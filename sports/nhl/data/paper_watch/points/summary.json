@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-11-28T18:00:01-05:00",
+ "generated_at": "2026-11-28T18:20:01-05:00",
  "slate": "2026-11-28",
  "active": true,
  "window": {
@@ -75,8 +75,8 @@
     "pulled": null,
     "locked": false,
     "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "close_fair_pct": 48.0,
+    "clv_pct": 5.7,
     "result": null,
     "units": null
    },
@@ -143,8 +143,8 @@
     "pulled": null,
     "locked": false,
     "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "close_fair_pct": 36.7,
+    "clv_pct": 2.9,
     "result": null,
     "units": null
    }
@@ -2756,7 +2756,7 @@
   }
  ],
  "nov2": {
-  "gaps_measured": 66,
+  "gaps_measured": 68,
   "gaps_logged": 76,
   "graded_picks": 50,
   "w": 27,
@@ -2765,9 +2765,9 @@
   "units": 12.318181818181817,
   "wins_z": 0.9785991858099126,
   "clv_gaps": {
-   "n": 66,
-   "mean": 0.04528612451462789,
-   "lb80": 0.042425711358068934,
+   "n": 68,
+   "mean": 0.045215804104900004,
+   "lb80": 0.04249221271915568,
    "pos_share": 1.0
   },
   "clv_flags": {
@@ -2777,13 +2777,13 @@
    "pos_share": 1.0
   },
   "clv_vetoed": {
-   "n": 20,
-   "mean": 0.04265499104128003,
-   "lb80": 0.03759372092109693,
+   "n": 22,
+   "mean": 0.04267683099969819,
+   "lb80": 0.03799771470563251,
    "pos_share": 1.0
   },
   "clv_passed_mean": 0.04643009558999653,
-  "clv_vetoed_mean": 0.04265499104128003,
+  "clv_vetoed_mean": 0.04267683099969819,
   "nights": 30,
   "nights_with_flags": 18,
   "population_slope": null,
