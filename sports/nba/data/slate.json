@@ -5,7 +5,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 328,
+   "pool_left": 320,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -18,11 +18,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-11-28T18:30:00-05:00",
-  "last_read_at": "2026-11-28T17:40:01-05:00",
+  "next_read_at": "2026-11-28T18:45:00-05:00",
+  "last_read_at": "2026-11-28T18:30:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-11-28T18:20:01-05:00"
+   "at": "2026-11-28T18:30:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -30,7 +30,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-11-28T18:20:01-05:00",
+    "at": "2026-11-28T18:30:01-05:00",
     "confirmed": [
      "BKN",
      "CHA",
@@ -48,7 +48,7 @@
    "away": "ORL",
    "home": "WAS",
    "state": "in",
-   "detail": "11:42 - 3rd",
+   "detail": "8:18 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -93,7 +93,7 @@
    "away": "BKN",
    "home": "CHA",
    "state": "in",
-   "detail": "7:01 - 1st",
+   "detail": "3:05 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -143,17 +143,22 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-11-28T11:00:01-05:00",
+   "read_at": "2026-11-28T18:30:01-05:00",
    "picks": 0,
-   "checks": [],
-   "last_check_at": null,
+   "checks": [
+    {
+     "read": "B",
+     "at": "2026-11-28T18:30:01-05:00"
+    }
+   ],
+   "last_check_at": "2026-11-28T18:30:01-05:00",
    "final": false,
-   "next_check_at": "2026-11-28T18:30:00-05:00",
-   "next_check_read": "B",
+   "next_check_at": "2026-11-28T18:45:00-05:00",
+   "next_check_read": "X75",
    "paused": false,
    "injury_clear": {
     "away": true,
-    "home": true
+    "home": false
    }
   },
   {
@@ -167,13 +172,18 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-11-28T11:00:01-05:00",
+   "read_at": "2026-11-28T18:30:01-05:00",
    "picks": 0,
-   "checks": [],
-   "last_check_at": null,
+   "checks": [
+    {
+     "read": "B",
+     "at": "2026-11-28T18:30:01-05:00"
+    }
+   ],
+   "last_check_at": "2026-11-28T18:30:01-05:00",
    "final": false,
-   "next_check_at": "2026-11-28T18:30:00-05:00",
-   "next_check_read": "B",
+   "next_check_at": "2026-11-28T18:45:00-05:00",
+   "next_check_read": "X75",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -208,12 +218,12 @@
  "picks": [],
  "empty": {
   "text": "No picks yet today",
-  "why": "424 lines read. Pinnacle moved alone on 37, none of them bettable yet.",
-  "next": "2026-11-28T18:30:00-05:00"
+  "why": "430 lines read. Pinnacle moved alone on 57, none of them bettable yet.",
+  "next": "2026-11-28T18:45:00-05:00"
  },
  "counts": {
-  "lines_read": 424,
-  "passing": 4,
+  "lines_read": 430,
+  "passing": 6,
   "games": 5
  },
  "safety_paused": false,
@@ -223,6 +233,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-11-28T18:20:01-05:00",
- "status_at": "2026-11-28T18:20:01-05:00"
+ "generated_at": "2026-11-28T18:30:01-05:00",
+ "status_at": "2026-11-28T18:30:01-05:00"
 }
