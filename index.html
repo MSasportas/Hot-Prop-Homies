@@ -580,7 +580,6 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .tile.trk{border:1.5px dashed var(--my-edge);cursor:pointer}
 .tile.trk.xo{grid-column:1 / -1;border-style:solid;background:var(--my-soft)}
 .trk.fin{opacity:.85}
-.trk.nosel{opacity:.5}
 .tile.trk.sel{border-style:solid;background:var(--my-soft)}
 .trktop{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px;min-width:0}
 .trktop .hs{width:30px;height:30px}
@@ -3826,13 +3825,13 @@ function renderHQ() {
 RENDER = { picks: renderPicks, live: renderLiveView, games: renderGames, record: renderRecord, lab: renderLab, info: renderInfo, hq: renderHQ };
 
 /* ---------- My Tracker ---------- */
-/* Matt's own notes: pick a player, a stat and a line, watch it live, group 2 or 3 into a parlay. Display only. It never reads or
+/* Matt's own notes: pick a player, a stat and a line, watch it live, group 2 or more into a parlay. Display only. It never reads or
    writes a pick, the Record, Discord or a pipeline file (the day's odds file is only read, to list the players Hard Rock has lines
    on), and nothing here feeds the Tonight line. Saved on this phone only (localStorage). The sections below: stats and pure rules,
    saving, feeds and polling, the tiles, the create sheet, the view. */
 var TRK_KEY = FIX ? 'hph.tracker.fx.v1' : 'hph.tracker.v1';
 var TRK_SEG_KEY = 'hph.live.seg';
-var TRK_MAX_BETS = 20, TRK_MAX_PARLAYS = 6, TRK_MAX_LEGS = 3, TRK_KEEP_DAYS = 2, TRK_LIST_MAX = 60;
+var TRK_MAX_BETS = 20, TRK_MAX_PARLAYS = 6, TRK_KEEP_DAYS = 2, TRK_LIST_MAX = 60;
 var TRK_LINE_MIN = 0.5, TRK_LINE_MAX = 199.5, TRK_LINE_STEP = 0.5;
 var TRK_SAVE_MS = 250, TRK_UNDO_MS = 5000, TRK_NOTE_MS = 4000, TRK_DAY_CUTOFF_H = 5, TRK_NAME_MAX = 60;
 var TRK_STAT_FLOOR = 13, TRK_FOLD_KEY = 'hph.tracker.fold', TRK_EMPTY_WAIT_MS = 4000, TRK_PULSE_MS = 2600, TRK_REVEAL_TRIES = 4, TRK_REVEAL_MARGIN = 80, TRK_RESTORE_MS = 400;
@@ -3932,7 +3931,7 @@ function trkSanitize(raw, today) {
   bets.forEach(function (b) { byId[b.id] = b; });
   arr(isObj(raw) ? raw.parlays : null).forEach(function (p) {
     if (!isObj(p) || parlays.length >= TRK_MAX_PARLAYS || !str(p.id)) return;
-    var legs = arr(p.legIds).map(str), ok = legs.length >= 2 && legs.length <= TRK_MAX_LEGS && legs.every(function (id, i) { return byId[id] && !byId[id].parlayId && legs.indexOf(id) === i; });
+    var legs = arr(p.legIds).map(str), ok = legs.length >= 2 && legs.every(function (id, i) { return byId[id] && !byId[id].parlayId && legs.indexOf(id) === i; });
     if (!ok || trkConflict(legs.map(function (id) { return byId[id]; }))) return;
     legs.forEach(function (id) { byId[id].parlayId = str(p.id); });
     parlays.push({ id: str(p.id), legIds: legs, createdAt: num(p.createdAt) || 0, upd: num(p.upd) || 0 });
@@ -4091,7 +4090,7 @@ function trkDissolve(pl) {
 function trkDeleteBet(id) { trkChange('Deleted.', function () { return trkRemoveBet(id); }); }
 function trkMakeParlay(ids) {
   var legs = ids.map(trkBet).filter(Boolean), pl;
-  if (legs.length < 2 || legs.length > TRK_MAX_LEGS || trkConflict(legs)) return;
+  if (legs.length < 2 || trkConflict(legs)) return;
   if (TK.parlays.length >= TRK_MAX_PARLAYS) { trkToast('6 parlays is the max. Ungroup one first.'); return; }
   trkChange('Parlay made. ' + legs.length + ' legs.', function () {
     pl = { id: trkId(), legIds: legs.map(function (b) { return b.id; }), createdAt: Date.now() };
@@ -4478,7 +4477,6 @@ function trkToggleSel(id) {
   if (!TK.select) return;
   if (TK.select.ids[id]) delete TK.select.ids[id];
   else {
-    if (ids.length >= TRK_MAX_LEGS) { trkToast('Parlays max out at 3 legs.'); return; }
     if (trkConflict(ids.concat(id).map(trkBet))) { trkToast("That's the same stat twice."); return; }
     TK.select.ids[id] = 1;
   }
@@ -4489,7 +4487,7 @@ function trkNode(b, o) {
   var ev = trkEval(b), tk = trkTrack(b, ev), stamp = ev.res ? TRK_STAMP[ev.res] : (ev.unresolved ? ['?', ''] : null), picked = !!(o.sel && TK.select && TK.select.ids[b.id]);
   var voidText = ev.res === 'VOID' ? (b.settled && b.settled.why === 'unfinished' ? 'Game did not finish.' : 'Did not play') : null, open = TK.open === b.id && !o.ro && !o.sel && !o.preview;
   var live = !o.ro && !o.preview, nameEl = h(live && !o.sel ? 'button' : 'span', { class: 'trkn', type: live && !o.sel ? 'button' : null, 'aria-expanded': live && !o.sel ? (open ? 'true' : 'false') : null, text: b.name });
-  var cls = (o.leg ? 'leg lv trk' : 'tile lv trk') + (ev.res ? ' fin' : '') + (open ? ' xo' : '') + (picked ? ' sel' : '') + (TK.pulseId === b.id && Date.now() < TK.pulseUntil ? ' pulse' : '') + (o.dim ? ' nosel' : ''), node;
+  var cls = (o.leg ? 'leg lv trk' : 'tile lv trk') + (ev.res ? ' fin' : '') + (open ? ' xo' : '') + (picked ? ' sel' : '') + (TK.pulseId === b.id && Date.now() < TK.pulseUntil ? ' pulse' : ''), node;
   node = h('div', { class: cls, 'data-id': o.preview ? null : b.id },
     h('div', { class: 'trktop' }, o.sel ? h('span', { class: 'trkck' }, h('input', { type: 'checkbox', checked: picked, 'aria-label': 'Select ' + b.name + ' ' + trkBetText(b).toLowerCase() })) : null, trkAvatar(b), nameEl, trkBadges(b, !o.leg)),
     h('div', { class: 'trkbet', text: trkBetText(b) }),
@@ -4571,7 +4569,7 @@ function renderTracker() {
   app.querySelector('.hdr').classList.add('trkhdr');
   app.appendChild(trkSwitch());
   if (S.sport !== 'all') app.appendChild(h('p', { class: 'trkhelp', text: 'My Tracker shows both sports.' }));
-  app.appendChild(h('div', { class: 'trkban', role: 'note' }, sel ? 'Pick 2 or 3 bets for your parlay.' : [h('b', { text: 'MY TRACKER.' }), ' Your own notes. Not a Hot Prop Homies pick. Not on the Record.']));
+  app.appendChild(h('div', { class: 'trkban', role: 'note' }, sel ? 'Pick 2 or more bets for your parlay.' : [h('b', { text: 'MY TRACKER.' }), ' Your own notes. Not a Hot Prop Homies pick. Not on the Record.']));
   if (TK.mem) app.appendChild(banner('warn', null, "Can't save on this browser. Your tracker will be gone when you close this tab."));
   if (sel) { trkSelectView(eligible); return; }
   if (TK.bets.length) app.appendChild(trkFoldRow(trkSummaryText(today.map(trkItemWord))));
@@ -4602,8 +4600,8 @@ function trkResetBlock() {
       h('button', { type: 'button', class: 'trkbtn', text: 'Cancel', on: { click: function () { TK.confirmAll = false; trkRerender(); } } })));
 }
 function trkSelectView(eligible) {
-  var n = Object.keys(TK.select.ids).length, full = n >= TRK_MAX_LEGS, bar = document.getElementById('trk-bar');
-  app.appendChild(h('div', { class: 'trklist' }, eligible.map(function (b) { return trkNode(b, { sel: true, dim: full && !TK.select.ids[b.id] }); })));
+  var n = Object.keys(TK.select.ids).length, bar = document.getElementById('trk-bar');
+  app.appendChild(h('div', { class: 'trklist' }, eligible.map(function (b) { return trkNode(b, { sel: true }); })));
   app.appendChild(smallFoot());
   if (!bar) { bar = h('div', { id: 'trk-bar', class: 'trkbar' }); document.body.appendChild(bar); }
   clear(bar);

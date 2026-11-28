@@ -23,7 +23,7 @@ FOLD_KEY = "hph.tracker.fold"
 RULE_FNS = ("str", "num", "arr", "isObj", "cnt", "tri", "nhlTeam", "normName", "nhlNameKey", "trkStats", "trkStat", "trkTeam", "trkNameKey", "trkValue", "trkResult",
             "trkLineCheck", "trkStepLine", "trkSamePlayer", "trkSameStat", "trkDuplicate", "trkConflict", "trkParlayStatus", "trkDayAdd", "trkPairTeams", "trkSanitize",
             "trkBoxIndex", "trkRowFor", "trkMatches", "trkHaystack", "trkBetText", "trkInitials", "trkSummaryText", "trkSub", "trkCount", "trkMergeList")
-RULE_VARS = ("TRK_NBA", "TRK_NHL", "TRK_MAX_BETS", "TRK_MAX_PARLAYS", "TRK_MAX_LEGS", "TRK_KEEP_DAYS", "TRK_LINE_MIN", "TRK_LINE_MAX", "TRK_LINE_STEP", "TRK_NAME_MAX",
+RULE_VARS = ("TRK_NBA", "TRK_NHL", "TRK_MAX_BETS", "TRK_MAX_PARLAYS", "TRK_KEEP_DAYS", "TRK_LINE_MIN", "TRK_LINE_MAX", "TRK_LINE_STEP", "TRK_NAME_MAX",
              "TRK_TEAMS_NBA", "TRK_TEAMS_NHL", "NBA_TRI", "NHL_TEAM")
 
 
@@ -170,9 +170,9 @@ class LineAndParlayRules(unittest.TestCase):
             trkDuplicate([a], Object.assign({}, c, { line: 25.5 })), trkDuplicate([a], Object.assign({}, c, { side: 'under' })), trkDuplicate([a], a)]));""")
         self.assertEqual(got, [True, True, True, False, False, False, False])
 
-    def test_the_page_caps_a_parlay_at_three_legs_and_a_tracker_at_twenty_bets(self):
-        got = rules("console.log(JSON.stringify([TRK_MAX_LEGS, TRK_MAX_BETS, TRK_MAX_PARLAYS]));")
-        self.assertEqual(got, [3, 20, 6])
+    def test_the_page_caps_a_tracker_at_twenty_bets_and_six_parlays(self):
+        got = rules("console.log(JSON.stringify([TRK_MAX_BETS, TRK_MAX_PARLAYS]));")
+        self.assertEqual(got, [20, 6])
 
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")
@@ -812,12 +812,12 @@ class Screens(unittest.TestCase):
                    bet("c", "Jayson Tatum", "BOS", "MIA", "nba|BOS@MIA", "rebounds", "over", 8.5, pid="4066338"), bet("d", "Nikita Kucherov", "TBL", "TOR", "nhl|TBL@TOR", "shots", "over", 4.5, sport="nhl", pid="8476453"),
                    bet("e", "Devin Booker", "PHX", "DEN", "nba|DEN@PHX", "assists", "over", 7.5, pid="3136193", home=True)]
 
-    def test_make_a_parlay_needs_two_eligible_singles_and_selects_two_or_three(self):
+    def test_make_a_parlay_needs_two_eligible_singles_and_selects_two_or_more(self):
         page = self.open(init=seed(self.PARLAY_BETS[:1]))
         self.assertEqual(page.locator("text=Make a parlay").count(), 0)
         page = self.open(init=seed(self.PARLAY_BETS))
         page.click("text=Make a parlay")
-        self.assertIn("Pick 2 or 3 bets for your parlay.", self.text(page, ".trkban"))
+        self.assertIn("Pick 2 or more bets for your parlay.", self.text(page, ".trkban"))
         self.assertTrue(page.locator("#trk-bar .trkbtn.solid").is_disabled())
         page.locator("#app .tile.trk", has_text="Tatum").click()
         self.assertTrue(page.locator("#trk-bar .trkbtn.solid").is_disabled())
@@ -826,13 +826,20 @@ class Screens(unittest.TestCase):
         self.assertFalse(page.locator("#trk-bar .trkbtn.solid").is_disabled())
         page.locator("#app .tile.trk", has_text="Booker").click()
         page.locator("#app .tile.trk", has_text="Jokić").first.click()
-        self.assertIn("Parlays max out at 3 legs.", self.text(page, "#trk-toast"))
-        self.assertIn("3 picked", self.text(page, "#trk-bar"))
-        self.assertEqual(page.locator("#app .tile.trk.nosel").count(), 2)
-        self.assertEqual(page.locator("#app input[type=checkbox]:checked").count(), 3)
+        self.assertIn("4 picked", self.text(page, "#trk-bar"))
+        self.assertEqual(page.locator("#app .tile.trk.nosel").count(), 0)
+        self.assertEqual(page.locator("#app input[type=checkbox]:checked").count(), 4)
+        self.assertFalse(page.locator("#trk-bar .trkbtn.solid").is_disabled())
         page.click("#trk-bar >> text=Cancel")
         self.assertEqual(page.locator("#trk-bar").count(), 0)
         self.assertEqual(page.locator("#app .pcard").count(), 0)
+
+    def test_a_parlay_takes_any_number_of_legs(self):
+        page = self.open(init=seed(self.PARLAY_BETS))
+        self.make_parlay(page, ["Tatum", "Kucherov", "Booker", "Jokić"])
+        page.click("#trk-bar .trkbtn.solid")
+        page.wait_for_selector("#app .pcard")
+        self.assertIn("4 legs", self.text(page, "#app .pcard"))
 
     def test_the_same_player_and_stat_twice_is_refused_with_a_toast(self):
         page = self.open(init=seed(self.PARLAY_BETS))
@@ -1014,7 +1021,7 @@ class Screens(unittest.TestCase):
         self.assertRegex(self.text(page, "#trkupd"), r"^Updated \d+s ago")
 
     # the polish pass
-    def test_the_select_bar_is_one_row_at_320_and_the_max_toast_sits_above_it(self):
+    def test_the_select_bar_is_one_row_at_320_and_a_toast_sits_above_it(self):
         page = self.open(init=seed(self.PARLAY_BETS), width=320)
         page.click("text=Make a parlay")
         page.wait_for_selector("#trk-bar")
@@ -1022,8 +1029,8 @@ class Screens(unittest.TestCase):
         self.assertEqual(len(set(mids)), 1, mids)
         right = page.evaluate("Math.max.apply(null, Array.from(document.querySelectorAll('#trk-bar > *')).map((e) => e.getBoundingClientRect().right)) <= window.innerWidth")
         self.assertTrue(right)
-        for name in ("Tatum", "Kucherov", "Booker", "Jokić"):
-            page.locator("#app .tile.trk", has_text=name).first.click()
+        for label in ("Over 30.5 points", "Under 35.5 points"):
+            page.locator("#app .tile.trk", has_text=label).click()
         page.wait_for_selector("#trk-toast:not([hidden])")
         toast = page.locator("#trk-toast").bounding_box()
         bar = page.locator("#trk-bar").bounding_box()
