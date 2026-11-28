@@ -1,5 +1,14 @@
 ## 2026-11-27, Run 33 (Researcher daily; price shop + HR lag, NBA ports of NHL S32a/H33a)
 
+## 2026-11-28, Run 34 (Researcher daily; HR MOVES ALONE + EARLY-READ TIMING, NBA ports)
+Registered before any test: H34n-a/b and P34n-a/b in HYPOTHESES.md (Run 34). Code research/code/run34/nba_r34.py, output nba_r34_results.txt. Stored data only (32 odds nights Oct 25 - Nov 27), no key. Discovery = all stored nights; forward from 2026-11-28 (none yet).
+- H34n-a FOLLOW HR solo move: n 77 graded, 37-40, -9.38u, ROI -12.2% [90% CI -28.8, +4.4], CLV_pin -7.8%. Over -28.0% [-47.3, -8.1] (n 51); under +18.9% (n 26, CI spans 0).
+- H34n-b FADE: n 78, 40-38, -0.38u, ROI -0.5% [-17.5, +17.2], CLV_pin -4.6%. Under +16.2% [-4.5, +36.8] (n 51, post hoc split).
+- P34n-a/b early-read EV >= +3% vs others' median: only 5 rows in 32 nights (4-0). NBA books at read A almost never leave HR 3% above consensus. Untestable, no result.
+**Verdict: H34n-a/b FAILED (no positive ROI with CLV; CLV negative in every cut). P34n untestable. No candidate. READY FOR SHARP: no.**
+Forward: auto-scorer's latest entry AH12 fwd -2.3% n194 (below bar); nothing clears.
+Next: (1) no scorers needed; (2) NBA idea backlog is thin on stored data: new edges likely need more reads a day (proposal for CEO only if Matt wants more pulls).
+
 ## 2026-11-28, AH12 (auto; Solo large (3+ pt, solo Pinnacle))
 Filter: MOVES where move >= 3 pts AND others < 1 pt. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
 Discovery (<2026-11-10, 30 nights): n 309 graded 304 165-139 +4.12u ROI +1.4% CLV_pin -3.4% (n 261)

@@ -1,3 +1,13 @@
+## 2026-11-28, Run 34 (Researcher daily; HR MOVES ALONE + EARLY-READ PRICE TIMING, priorities 1 and 3)
+Registered before any test: H34a/H34b/P34a/P34b in HYPOTHESES.md (Run 34). Code research/code/run34/h34_p34.py, output h34_p34_results.txt. Stored data only (45 odds nights Oct 12 - Nov 27), no key. Discovery = all stored nights; forward from 2026-11-28 (none yet). CLV not computable (no later read with >= 3 other books). Placebo column is not informative for these (shuffle ignores price tilt).
+- H34a FOLLOW HR's solo move (HR no-vig moves >= 2 pts, others < 0.5 pt): n 422 graded, 209-213, -49.51u, ROI -11.7% [90% CI -19.3, -4.4]. Over -17.5% (n 166), under -8.0%.
+- H34b FADE it: n 427, 214-213, -22.91u, ROI -5.4% [-13.1, +2.8]. Over -9.4%, under +1.0%. Both lose; HR moving alone is not a signal either way.
+- P34a early read A, EV >= +3% vs others' median fair, bet at A price: n 270, 149-121, +32.71u, ROI +12.1% [+1.6, +22.6]. Under 136-102 +16.1% [+4.8, +27.6] (n 238); over -17.6% (n 32).
+- P34b same rows, same side, at HR's C price: n 255, 140-115, +10.80u, ROI +4.2% [-6.2, +14.5]. Timing gap: the A price is about 8 pts of ROI better than the C price on identical bets. Hard Rock's price gets worse toward game time, consistent with the Q1b read-A note.
+**Verdict: H34a/H34b FAILED. P34a is a discovery lead, not a result:** the rule is Q1b-like (same family, same data), so not independent evidence; the over/under split is post hoc. No candidate. READY FOR SHARP: no.
+Forward re-score (run_all.sh ran clean, nights through 2026-11-27): Q1g +6.9% n924 p .0255 CLV +3.3%; Q1b +5.5% n1080 p .0305; Q1h +6.5% n667 p .05; Q1a +2.1% n1450 p .182. Bar n >= 300, p < 0.0033: none clears.
+Next: (1) P34a forward from 2026-11-28 needs an Engineer scorer (read A only); (2) if Matt cares about timing, the CEO could ask whether picks can post right after read A, since A beats C by about 8 pts on the same bets.
+
 ## 2026-11-27, Run 33 (Researcher daily; HARD ROCK LAGS THE CONSENSUS MOVE, priorities 1-2)
 Registered before any test: H33a in HYPOTHESES.md (Run 33). Code research/code/run33/hr_lag_h33.py, output hr_lag_h33_results.txt. Stored data only (45 odds nights Oct 12 - Nov 27), no key. Discovery = all stored nights; forward from 2026-11-27 (none yet).
 - Rule: shots; other books' median no-vig moves >= 2 pts toward a side A->C while HR's own no-vig moves < 0.5 pt that way; bet that side at HR's C price, -200..+200; first per player/night.

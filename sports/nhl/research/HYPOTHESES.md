@@ -822,3 +822,9 @@ Id H33a. Not a re-run of T31 (Pinnacle-only two-step trend), Q12, S32a (static p
 Population: market shots, games with pulls A and C. Same (player, line) two-sided at HR and on >= 3 other books at BOTH A and C (hold <= 15%). Consensus fair = median over other books of the no-vig over chance. Event: consensus moves >= 2 pts toward a side from A to C AND HR's own no-vig moves < 0.5 pt that way. Bet that side at HR's C price, -200..+200. First per player/night. 1u flat, graded from data/shadow.
 - H33a: rule above. CLV = median of other books' no-vig for the side at the last read after C, times HR price, minus 1. Over/under split is labelled post hoc.
 Code: research/code/run33/hr_lag_h33.py.
+
+## Run 34 (Researcher, 2026-11-28 daily). HR MOVES ALONE + EARLY-READ PRICE TIMING (priorities 1 and 3). Registered before any test.
+Ids H34a, H34b, P34a, P34b. Not a re-run of H33a (others move, HR does not), T31 (Pinnacle two-step), S32a or Q1 (static gap at B/C). Discovery = every stored odds night through 2026-11-27; forward from 2026-11-28. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered lower bound > 0, CLV > 0).
+- H34a/H34b HR solo move, shots. Same (player, line) two-sided at HR and >= 3 other books at A and C (hold <= 15%). Event: HR's own no-vig over chance moves >= 2 pts A->C toward side S while the other books' median moves < 0.5 pt toward S. H34a FOLLOW: bet S at HR's C price. H34b FADE: bet the opposite side at HR's C price. Price -200..+200, first per player/night. CLV = others' median no-vig at the last read after C, times HR price, minus 1.
+- P34a/P34b Early read, shots. Read A, HR two-sided, >= 3 other books, side with EV vs others' median fair >= +3% at HR's A price (-200..+200), first per player/night. P34a bets at the A price. P34b = same rows, same side, at HR's C price if the line is unchanged (paired timing comparison; EV filter set at A only). CLV as above.
+Code: research/code/run34/h34_p34.py.
