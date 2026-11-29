@@ -22,7 +22,7 @@
   "last_read_at": "2026-11-28T20:10:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-11-28T20:13:35-05:00"
+   "at": "2026-11-28T20:20:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -30,15 +30,17 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-11-28T20:13:35-05:00",
+    "at": "2026-11-28T20:20:01-05:00",
     "confirmed": [
      "BKN",
      "CHA",
      "CHI",
+     "HOU",
      "IND",
      "MIL",
      "OKC",
      "ORL",
+     "PHI",
      "WSH"
     ]
    },
@@ -97,7 +99,7 @@
    "away": "BKN",
    "home": "CHA",
    "state": "in",
-   "detail": "5:30 - 4th",
+   "detail": "4:00 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -142,7 +144,7 @@
    "away": "IND",
    "home": "CHI",
    "state": "in",
-   "detail": "9:30 - 1st",
+   "detail": "6:10 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -179,7 +181,7 @@
    "away": "OKC",
    "home": "MIL",
    "state": "in",
-   "detail": "10:24 - 1st",
+   "detail": "6:53 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -218,8 +220,8 @@
    "state": "pre",
    "detail": "11/28 - 8:30 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "read_at": "2026-11-28T20:10:01-05:00",
    "picks": 1,
@@ -296,8 +298,8 @@
     }
    },
    "id": "2026-11-28:401910050:4351851:threes:2.5:under",
-   "state": "clear",
-   "state_label": "Injury report clear",
+   "state": "starters",
+   "state_label": "Starters confirmed",
    "price_final": true,
    "pulled": null,
    "added_at": "2026-11-28T20:10:01-05:00",
@@ -330,6 +332,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-11-28T20:13:35-05:00",
- "status_at": "2026-11-28T20:13:35-05:00"
+ "generated_at": "2026-11-28T20:20:01-05:00",
+ "status_at": "2026-11-28T20:20:01-05:00"
 }
