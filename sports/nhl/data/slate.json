@@ -1,42 +1,38 @@
 {
  "slate_date": "2026-11-28",
- "generated_at": "2026-11-28T19:20:01-05:00",
- "status_at": "2026-11-28T19:20:01-05:00",
+ "generated_at": "2026-11-28T19:30:01-05:00",
+ "status_at": "2026-11-28T19:30:01-05:00",
  "valid_until": "2026-11-29T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-11-28T19:20:01-05:00",
-  "next_price_read_at": "2026-11-28T19:30:00-05:00",
-  "stats_built_at": "2026-11-28T19:00:01-05:00",
-  "stats_through": "2026-11-27",
-  "lineups_at": "2026-11-28T19:20:01-05:00",
+  "prices_at": "2026-11-28T19:30:01-05:00",
+  "next_price_read_at": "2026-11-28T20:15:00-05:00",
+  "stats_built_at": "2026-11-28T19:30:01-05:00",
+  "stats_through": "2026-11-28",
+  "lineups_at": "2026-11-28T19:30:01-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 24 of 26 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-11-28T19:20:01-05:00",
+   "at": "2026-11-28T19:30:01-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 2118,
+   "pulls_left": 2111,
    "keys": 9,
    "game_days_left": 3,
    "days_left": 3,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 154,
-  "flag_reads": 10,
+  "lines_checked": 187,
+  "flag_reads": 12,
   "tier": 4
  },
  "banners": [],
- "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "154 lines read, none cleared both checks. Today's earlier pick is on the Live tab. Next read at 7:30 PM."
- },
+ "empty": null,
  "games": [
   {
    "id": 2026020415,
@@ -446,8 +442,8 @@
      "home": "2026-11-28T16:30:00-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -522,11 +518,15 @@
      {
       "pull": "A",
       "at": "2026-11-28T13:00:00-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-11-28T19:30:01-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-11-28T19:30:00-05:00"
+     "pull": "C",
+     "at": "2026-11-28T20:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-11-28T18:00:01-05:00",
@@ -535,7 +535,7 @@
    },
    "started": false,
    "reads_done": false,
-   "picks": 0,
+   "picks": 2,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -563,11 +563,15 @@
      {
       "pull": "A",
       "at": "2026-11-28T13:00:00-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-11-28T19:30:01-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-11-28T19:30:00-05:00"
+     "pull": "C",
+     "at": "2026-11-28T20:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-11-28T18:00:01-05:00",
@@ -623,6 +627,132 @@
   }
  ],
  "picks": [
+  {
+   "id": "2026-11-28:2026020425:8486171:shots:2.5:over",
+   "price": 145,
+   "first_price": 145,
+   "first_price_at": "2026-11-28T19:30:01-05:00",
+   "worst_price": 145,
+   "p": 0.4412,
+   "breakeven": 0.4082,
+   "p_pct": 44,
+   "breakeven_pct": 41,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-11-28T19:30:01-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-11-28T19:30:01-05:00",
+     "price": 145
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": 1,
+   "tier": "main",
+   "game_id": 2026020425,
+   "player": "T. Hughes",
+   "player_id": 8486171,
+   "team": "COL",
+   "opp": "SJS",
+   "home": true,
+   "start": "2026-11-28T21:00:00-05:00",
+   "market": "shots",
+   "line": 2.5,
+   "side": "over",
+   "bet": "Over 2.5 shots on goal",
+   "price_at": "2026-11-28T19:30:01-05:00",
+   "gap_pct": 5.5,
+   "market_fair_pct": 43.1,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 44.1,
+    "model_pct": 46.7
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "6 other books say 43.1%; Hard Rock's +145 only needs 40.8%. Our model agrees (our blend: 44.1%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/3384529637016207794",
+   "links": {
+    "hardrock": {
+     "id": "3384529637016207794",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3384529637016207794"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 25,
+   "games_this_season": 25
+  },
+  {
+   "id": "2026-11-28:2026020425:8475726:shots:1.5:under",
+   "price": 130,
+   "first_price": 130,
+   "first_price_at": "2026-11-28T19:30:01-05:00",
+   "worst_price": 130,
+   "p": 0.455,
+   "breakeven": 0.4348,
+   "p_pct": 45,
+   "breakeven_pct": 43,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-11-28T19:30:01-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-11-28T19:30:01-05:00",
+     "price": 130
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": 2,
+   "tier": "main",
+   "game_id": 2026020425,
+   "player": "T. Toffoli",
+   "player_id": 8475726,
+   "team": "SJS",
+   "opp": "COL",
+   "home": false,
+   "start": "2026-11-28T21:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-11-28T19:30:01-05:00",
+   "gap_pct": 3.8,
+   "market_fair_pct": 45.1,
+   "n_books": 8,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 45.5,
+    "model_pct": 48.7
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "8 other books say 45.1%; Hard Rock's +130 only needs 43.5%. Our model agrees (our blend: 45.5%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/6508157640128987533",
+   "links": {
+    "hardrock": {
+     "id": "6508157640128987533",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6508157640128987533"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 107,
+   "games_this_season": 28
+  },
   {
    "id": "2026-11-28:2026020418:8476462:shots:2.5:over",
    "price": 110,
