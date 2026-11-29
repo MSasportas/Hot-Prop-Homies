@@ -1,40 +1,40 @@
 {
- "generated_at": "2026-11-28T22:20:00-05:00",
+ "generated_at": "2026-11-29T00:20:00-05:00",
  "summary": {
   "headline": {
-   "w": 73,
-   "l": 58,
+   "w": 74,
+   "l": 61,
    "push": 0,
    "void": 0,
-   "units": 22.9,
-   "hit_rate": 0.5573,
-   "needed": 0.4775,
-   "n": 131
+   "units": 21.4,
+   "hit_rate": 0.5481,
+   "needed": 0.4758,
+   "n": 135
   },
   "rows": [
    {
     "key": "shots",
     "label": "Shots on goal",
     "w": 59,
-    "l": 45,
+    "l": 47,
     "push": 0,
     "void": 0,
-    "units": 17.09,
-    "hit_rate": 0.5673,
-    "needed": 0.4872,
-    "n": 104
+    "units": 15.09,
+    "hit_rate": 0.5566,
+    "needed": 0.486,
+    "n": 106
    },
    {
     "key": "points",
     "label": "Points",
-    "w": 14,
-    "l": 13,
+    "w": 15,
+    "l": 14,
     "push": 0,
     "void": 0,
-    "units": 5.82,
-    "hit_rate": 0.5185,
-    "needed": 0.4399,
-    "n": 27
+    "units": 6.32,
+    "hit_rate": 0.5172,
+    "needed": 0.4387,
+    "n": 29
    }
   ],
   "cuts": [
@@ -59,13 +59,13 @@
       "key": "over_2.5",
       "label": "Over 2.5",
       "w": 5,
-      "l": 5,
+      "l": 6,
       "push": 0,
       "void": 0,
-      "units": 0.82,
-      "hit_rate": 0.5,
-      "needed": 0.4588,
-      "n": 10
+      "units": -0.18,
+      "hit_rate": 0.4545,
+      "needed": 0.4542,
+      "n": 11
      },
      {
       "key": "over_3.5",
@@ -83,13 +83,13 @@
       "key": "under_1.5",
       "label": "Under 1.5",
       "w": 26,
-      "l": 25,
+      "l": 26,
       "push": 0,
       "void": 0,
-      "units": 3.89,
-      "hit_rate": 0.5098,
-      "needed": 0.4752,
-      "n": 51
+      "units": 2.89,
+      "hit_rate": 0.5,
+      "needed": 0.4744,
+      "n": 52
      },
      {
       "key": "under_2.5",
@@ -138,25 +138,25 @@
       "key": "edge_2_3",
       "label": "2 to 3 pts",
       "w": 25,
-      "l": 25,
+      "l": 26,
       "push": 0,
       "void": 0,
-      "units": 1.2,
-      "hit_rate": 0.5,
-      "needed": 0.4888,
-      "n": 50
+      "units": 0.2,
+      "hit_rate": 0.4902,
+      "needed": 0.4878,
+      "n": 51
      },
      {
       "key": "edge_3_4",
       "label": "3 to 4 pts",
-      "w": 18,
-      "l": 11,
+      "w": 19,
+      "l": 13,
       "push": 0,
       "void": 0,
-      "units": 9.08,
-      "hit_rate": 0.6207,
-      "needed": 0.481,
-      "n": 29
+      "units": 8.58,
+      "hit_rate": 0.5938,
+      "needed": 0.4751,
+      "n": 32
      },
      {
       "key": "edge_4",
@@ -192,14 +192,14 @@
      {
       "key": "lineup",
       "label": "Lineup confirmed",
-      "w": 54,
-      "l": 39,
+      "w": 55,
+      "l": 42,
       "push": 0,
       "void": 0,
-      "units": 22.03,
-      "hit_rate": 0.5806,
-      "needed": 0.4751,
-      "n": 93
+      "units": 20.53,
+      "hit_rate": 0.567,
+      "needed": 0.4729,
+      "n": 97
      }
     ]
    },
@@ -235,14 +235,14 @@
      {
       "key": "plus",
       "label": "Even or plus money",
-      "w": 51,
-      "l": 43,
+      "w": 52,
+      "l": 46,
       "push": 0,
       "void": 0,
-      "units": 19.75,
-      "hit_rate": 0.5426,
-      "needed": 0.4501,
-      "n": 94
+      "units": 18.25,
+      "hit_rate": 0.5306,
+      "needed": 0.449,
+      "n": 98
      }
     ]
    }
@@ -250,13 +250,13 @@
   "days": [
    {
     "date": "2026-11-28",
-    "w": 0,
-    "l": 1,
+    "w": 1,
+    "l": 4,
     "push": 0,
     "void": 0,
-    "units": -1.0,
+    "units": -2.5,
     "n": 5,
-    "graded": false
+    "graded": true
    },
    {
     "date": "2026-11-27",
@@ -583,10 +583,10 @@
  "nights": [
   {
    "date": "2026-11-28",
-   "graded": false,
-   "w": 0,
-   "l": 1,
-   "units": -1.0,
+   "graded": true,
+   "w": 1,
+   "l": 4,
+   "units": -2.5,
    "entries": [
     {
      "id": "2026-11-28:2026020418:8476462:shots:2.5:over",
@@ -628,9 +628,9 @@
        "at": "2026-11-28T19:30:01-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "L",
+     "actual": "had 1",
+     "units": -1.0,
      "pulled": {
       "at": "2026-11-28T20:20:00-05:00",
       "reason": "Hard Rock took the line down"
@@ -654,9 +654,9 @@
        "at": "2026-11-28T20:20:00-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "W",
+     "actual": "had 0",
+     "units": 1.5,
      "pulled": null,
      "legs": []
     },
@@ -677,9 +677,9 @@
        "at": "2026-11-28T19:30:01-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "L",
+     "actual": "had 2",
+     "units": -1.0,
      "pulled": null,
      "legs": []
     },
@@ -700,9 +700,9 @@
        "at": "2026-11-28T20:20:00-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "L",
+     "actual": "had 1",
+     "units": -1.0,
      "pulled": null,
      "legs": []
     }
