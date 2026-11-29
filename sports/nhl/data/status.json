@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-11-28",
- "started_at": "2026-11-28T20:10:01-05:00",
- "status_at": "2026-11-28T20:10:01-05:00",
- "finished_at": "2026-11-28T20:10:03-05:00",
- "last_ok_at": "2026-11-28T20:10:01-05:00",
+ "started_at": "2026-11-28T20:20:00-05:00",
+ "status_at": "2026-11-28T20:20:00-05:00",
+ "finished_at": "2026-11-28T20:20:04-05:00",
+ "last_ok_at": "2026-11-28T20:20:00-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,7 +25,7 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "2 of 2 team pages read"
+   "note": "4 of 4 team pages read"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "2 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 3 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -55,12 +55,12 @@
   {
    "step": "gapguard",
    "status": "ok",
-   "note": "gap+guard: nothing new"
+   "note": "gap+guard: 2 close, 1 pull"
   },
   {
    "step": "engine",
    "status": "ok",
-   "note": "no change"
+   "note": "3 new event(s), 2 newly shown"
   },
   {
    "step": "grade",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "65 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -85,12 +85,12 @@
   {
    "step": "slate",
    "status": "ok",
-   "note": "2 open pick(s)"
+   "note": "3 open pick(s)"
   },
   {
    "step": "record",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "record.json"
   }
  ],
  "sources": {
@@ -115,7 +115,7 @@
   },
   {
    "n": 4,
-   "left": 17
+   "left": 10
   },
   {
    "n": 5,
@@ -138,14 +138,14 @@
    "left": 500
   }
  ],
- "pool_total": 2111,
+ "pool_total": 2104,
  "allowance": 104.9524,
  "tier": 4,
  "budget_today": 1364,
- "budget_used_today": 93,
+ "budget_used_today": 100,
  "prices_state": "ok",
- "prices_at": "2026-11-28T19:30:01-05:00",
- "next_price_read_at": "2026-11-28T20:15:00-05:00",
+ "prices_at": "2026-11-28T20:20:00-05:00",
+ "next_price_read_at": "2026-11-28T20:30:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [
@@ -156,17 +156,15 @@
  ],
  "excluded_teams": [],
  "stats_through": "2026-11-28",
- "lineups_at": "2026-11-28T20:10:01-05:00",
+ "lineups_at": "2026-11-28T20:20:00-05:00",
  "lineups_note": "Lineups posted for 25 of 26 teams checked so far.",
  "games_today": 13,
- "record_events": 402,
- "odds_notes": [
-  "key 1 refused (401)"
- ],
+ "record_events": 405,
+ "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "46208384215",
-  "iteration": 3,
+  "iteration": 4,
   "chain_link": 63,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
   "run_started_at": "2026-11-28T19:51:25-05:00"
