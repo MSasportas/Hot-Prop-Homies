@@ -1,5 +1,14 @@
 ## 2026-11-27, Run 33 (Researcher daily; price shop + HR lag, NBA ports of NHL S32a/H33a)
 
+## 2026-11-29, AH13 (auto; Stale HR + unders)
+Filter: MOVES where HR price unchanged AND side = under. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 31 nights): n 210 graded 206 116-90 +9.11u ROI +4.4% CLV_pin -3.1% (n 183)
+Discovery FAIR (ev_pin>=0): n 29 graded 29 14-15 -3.43u ROI -11.8% CLV_pin -0.1% (n 25)
+Forward (>=2026-11-10, 18 nights): n 145 graded 143 78-65 +1.76u ROI +1.2% CLV_pin -3.2% (n 132)
+Forward FAIR: n 18 graded 18 6-12 -6.81u ROI -37.8% CLV_pin +0.0% (n 17)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
+
 ## 2026-11-28, Run 34 (Researcher daily; HR MOVES ALONE + EARLY-READ TIMING, NBA ports)
 Registered before any test: H34n-a/b and P34n-a/b in HYPOTHESES.md (Run 34). Code research/code/run34/nba_r34.py, output nba_r34_results.txt. Stored data only (32 odds nights Oct 25 - Nov 27), no key. Discovery = all stored nights; forward from 2026-11-28 (none yet).
 - H34n-a FOLLOW HR solo move: n 77 graded, 37-40, -9.38u, ROI -12.2% [90% CI -28.8, +4.4], CLV_pin -7.8%. Over -28.0% [-47.3, -8.1] (n 51); under +18.9% (n 26, CI spans 0).
