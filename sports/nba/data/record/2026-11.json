@@ -1,6 +1,71 @@
 {
  "nights": [
   {
+   "date": "2026-11-21",
+   "graded": true,
+   "w": 0,
+   "l": 2,
+   "units": -2.0,
+   "entries": [
+    {
+     "id": "2026-11-21:401910023:4351851:points:12.5:under",
+     "kind": "single",
+     "player": "Anfernee Simons",
+     "bet": "Under 12.5 points",
+     "market": "points",
+     "team": "PHI",
+     "game": "MIL at PHI",
+     "price": -120,
+     "first_price": -120,
+     "last_price": -120,
+     "prices": [
+      {
+       "price": -120,
+       "at": "2026-11-21T12:00:01-05:00"
+      }
+     ],
+     "result": "L",
+     "actual": "18 points",
+     "units": -1.0,
+     "pulled": {
+      "at": "2026-11-21T12:30:01-05:00",
+      "reason": "Hard Rock took the line down",
+      "code": "line_gone"
+     },
+     "legs": [],
+     "window": "75 \u2192 60 min",
+     "book": "hardrock",
+     "under_fair": false
+    },
+    {
+     "id": "2026-11-21:401910027:4845367:points:17.5:under",
+     "kind": "single",
+     "player": "Stephon Castle",
+     "bet": "Under 17.5 points",
+     "market": "points",
+     "team": "SAS",
+     "game": "NOP at SAS",
+     "price": -110,
+     "first_price": -110,
+     "last_price": -110,
+     "prices": [
+      {
+       "price": -110,
+       "at": "2026-11-21T17:50:00-05:00"
+      }
+     ],
+     "result": "L",
+     "actual": "19 points",
+     "units": -1.0,
+     "pulled": null,
+     "legs": [],
+     "window": "180 \u2192 135 min",
+     "book": "hardrock",
+     "under_fair": false
+    }
+   ]
+  },
+  {
    "date": "2026-11-20",
    "graded": true,
    "w": 4,

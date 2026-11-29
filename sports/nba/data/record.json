@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T22:42:39-05:00",
+ "generated_at": "2026-11-29T16:20:01-05:00",
  "summary": {
   "headline": {
    "w": 75,
@@ -301,6 +301,7 @@
       "needed": 0.5405,
       "n": 47,
       "ids": [
+       "2026-11-29:401910053:4601023:points:6.5:under",
        "2026-11-27:401909326:3032977:points:27.5:under",
        "2026-11-27:401909331:3032976:points:8.5:under",
        "2026-11-24:401909315:3078576:points:13.5:under",
@@ -501,6 +502,7 @@
       "needed": 0.5297,
       "n": 90,
       "ids": [
+       "2026-11-29:401910053:4601023:points:6.5:under",
        "2026-11-28:401910050:4351851:threes:2.5:under",
        "2026-11-27:401909328:5124612:rebounds:6.5:under",
        "2026-11-27:401909326:3032977:points:27.5:under",
@@ -613,6 +615,7 @@
       "needed": 0.5221,
       "n": 98,
       "ids": [
+       "2026-11-29:401910053:4601023:points:6.5:under",
        "2026-11-28:401910050:4351851:threes:2.5:under",
        "2026-11-27:401909328:5124612:rebounds:6.5:under",
        "2026-11-27:401909326:3062679:threes:1.5:under",
@@ -828,6 +831,7 @@
       "needed": 0.5196,
       "n": 102,
       "ids": [
+       "2026-11-29:401910053:4601023:points:6.5:under",
        "2026-11-28:401910050:4351851:threes:2.5:under",
        "2026-11-27:401909326:3032977:points:27.5:under",
        "2026-11-27:401909331:3032976:points:8.5:under",
@@ -1038,6 +1042,7 @@
       "needed": 0.5506,
       "n": 84,
       "ids": [
+       "2026-11-29:401910053:4601023:points:6.5:under",
        "2026-11-27:401909328:5124612:rebounds:6.5:under",
        "2026-11-27:401909326:3032977:points:27.5:under",
        "2026-11-27:401909326:3062679:threes:1.5:under",
@@ -1130,6 +1135,16 @@
    }
   ],
   "days": [
+   {
+    "date": "2026-11-29",
+    "w": 0,
+    "l": 0,
+    "push": 0,
+    "void": 0,
+    "units": 0,
+    "n": 1,
+    "graded": false
+   },
    {
     "date": "2026-11-28",
     "w": 0,
@@ -1413,6 +1428,41 @@
   ]
  },
  "nights": [
+  {
+   "date": "2026-11-29",
+   "graded": false,
+   "w": 0,
+   "l": 0,
+   "units": 0,
+   "entries": [
+    {
+     "id": "2026-11-29:401910053:4601023:points:6.5:under",
+     "kind": "single",
+     "player": "Oso Ighodaro",
+     "bet": "Under 6.5 points",
+     "market": "points",
+     "team": "PHX",
+     "game": "PHX at UTA",
+     "price": -120,
+     "first_price": -120,
+     "last_price": -120,
+     "prices": [
+      {
+       "price": -120,
+       "at": "2026-11-29T16:20:01-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": "90 \u2192 45 min",
+     "book": "hardrock",
+     "under_fair": false
+    }
+   ]
+  },
   {
    "date": "2026-11-28",
    "graded": true,
@@ -1990,71 +2040,6 @@
      },
      "legs": [],
      "window": "60 \u2192 45 min",
-     "book": "hardrock",
-     "under_fair": false
-    }
-   ]
-  },
-  {
-   "date": "2026-11-21",
-   "graded": true,
-   "w": 0,
-   "l": 2,
-   "units": -2.0,
-   "entries": [
-    {
-     "id": "2026-11-21:401910023:4351851:points:12.5:under",
-     "kind": "single",
-     "player": "Anfernee Simons",
-     "bet": "Under 12.5 points",
-     "market": "points",
-     "team": "PHI",
-     "game": "MIL at PHI",
-     "price": -120,
-     "first_price": -120,
-     "last_price": -120,
-     "prices": [
-      {
-       "price": -120,
-       "at": "2026-11-21T12:00:01-05:00"
-      }
-     ],
-     "result": "L",
-     "actual": "18 points",
-     "units": -1.0,
-     "pulled": {
-      "at": "2026-11-21T12:30:01-05:00",
-      "reason": "Hard Rock took the line down",
-      "code": "line_gone"
-     },
-     "legs": [],
-     "window": "75 \u2192 60 min",
-     "book": "hardrock",
-     "under_fair": false
-    },
-    {
-     "id": "2026-11-21:401910027:4845367:points:17.5:under",
-     "kind": "single",
-     "player": "Stephon Castle",
-     "bet": "Under 17.5 points",
-     "market": "points",
-     "team": "SAS",
-     "game": "NOP at SAS",
-     "price": -110,
-     "first_price": -110,
-     "last_price": -110,
-     "prices": [
-      {
-       "price": -110,
-       "at": "2026-11-21T17:50:00-05:00"
-      }
-     ],
-     "result": "L",
-     "actual": "19 points",
-     "units": -1.0,
-     "pulled": null,
-     "legs": [],
-     "window": "180 \u2192 135 min",
      "book": "hardrock",
      "under_fair": false
     }
