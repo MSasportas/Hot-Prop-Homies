@@ -1,3 +1,12 @@
+## 2026-11-29, Run 35 (Researcher daily; DOES THE EARLY HR EDGE PERSIST? priorities 2-3)
+Registered before any test: E35a/E35b in HYPOTHESES.md (Run 35). Code research/code/run35/e35.py, output e35_results.txt. Stored data only (46 odds nights Oct 12 - Nov 28), no key. Discovery = all stored nights; forward from 2026-11-29 (none yet). Splits the P34a rows (read A, EV >= +3% vs others' median) by what HR does by read C; both bet at the A price.
+- E35a PERSIST (still EV >= +3% at C): n 55 graded, 32-23, +11.75u, ROI +21.4% [90% CI -2.8, +44.1], placebo 0.79. Under 29-17 +31.1% [+4.7, +56.3] (n 46); over 3-6 (n 9).
+- E35b CORRECTED (EV < 0 at C): n 160, 84-76, +9.41u, ROI +5.9% [-7.6, +18.5]. Under +10.8% (n 140); over -28.4% (n 20).
+- Reading: the early edge looks bigger where HR stays stale, as a stale price should. Both are small and CIs span zero; the under split is post hoc and overlaps Q1b/Q1g data. CLV not computable.
+**Verdict: lead only, no candidate. READY FOR SHARP: no.** Supports the P34a timing story (HR is slower early in the day); still needs a read-A scorer (Engineer) to go forward.
+Forward re-score (run_all.sh ran clean, nights through 2026-11-28): Q1g +6.4% n936 p .023 CLV +3.3%; Q1b +5.0% n1092 p .0445; Q1h +6.1% n680 p .0525; Q1a +1.9% n1469 p .216. Bar n >= 300, p < 0.0033: none clears.
+Next: (1) read-A forward scorer for P34a/E35a (Engineer); (2) Q1g/Q1b keep accruing.
+
 ## 2026-11-28, Run 34 (Researcher daily; HR MOVES ALONE + EARLY-READ PRICE TIMING, priorities 1 and 3)
 Registered before any test: H34a/H34b/P34a/P34b in HYPOTHESES.md (Run 34). Code research/code/run34/h34_p34.py, output h34_p34_results.txt. Stored data only (45 odds nights Oct 12 - Nov 27), no key. Discovery = all stored nights; forward from 2026-11-28 (none yet). CLV not computable (no later read with >= 3 other books). Placebo column is not informative for these (shuffle ignores price tilt).
 - H34a FOLLOW HR's solo move (HR no-vig moves >= 2 pts, others < 0.5 pt): n 422 graded, 209-213, -49.51u, ROI -11.7% [90% CI -19.3, -4.4]. Over -17.5% (n 166), under -8.0%.

@@ -1,3 +1,12 @@
+## 2026-11-29, Run 35 (Researcher daily; EARLY-READ EDGE AT A LOOSER BAR, NBA)
+Registered before any test: E35n-a/E35n-b in HYPOTHESES.md (Run 35); P34n at +3% fired only 5 times, so the bar drops to EV >= +1% vs others' median at read A. Code research/code/run35/nba_e35.py, output nba_e35_results.txt. Stored data only (33 nights Oct 25 - Nov 28), no key. Forward from 2026-11-29 (none yet).
+- E35n-a bet at A price: n 23, 22 graded, 14-8, +6.62u, ROI +30.1% [90% CI -6.1, +64.6], CLV_pin +1.5% (n 15). Under 12-6 +39.8% (n 19); over n 4.
+- E35n-b same rows at C price: n 17, 10-7, +3.81u, ROI +22.4% [-18.3, +62.5], CLV_pin -4.1%.
+- Reading: still only about 23 bets in 33 nights, CI spans zero. The A price is better than C on the same rows (CLV +1.5% vs -4.1%), same direction as NHL. Sample far too small to call.
+**Verdict: no candidate (n 22 is not a result). READY FOR SHARP: no.**
+Forward: auto-scorer's latest entry (AH13 fwd +1.2% n145, CLV_pin -3.2%) is below bar; nothing clears.
+Next: (1) forward counts accrue slowly (~0.7 a night); (2) proposal for the CEO: earlier reads or more reads per day would raise volume, only if Matt wants more pulls.
+
 ## 2026-11-27, Run 33 (Researcher daily; price shop + HR lag, NBA ports of NHL S32a/H33a)
 
 ## 2026-11-29, AH13 (auto; Stale HR + unders)

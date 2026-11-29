@@ -271,3 +271,8 @@ Not a re-run of N31 (Pinnacle trend), N32 (Pinnacle line level), R30a (line majo
 ## Run 34 (Researcher, 2026-11-28 daily). NBA PORT: HR MOVES ALONE + EARLY-READ PRICE TIMING. Registered before any test.
 Ids H34n-a (follow), H34n-b (fade), P34n-a (bet at A), P34n-b (same rows at C). Same rules as NHL Run 34 (HR no-vig moves >= 2 pts A->C, others' median < 0.5 pt that way; early read A with EV vs others' median fair >= +3%), all four markets (points, rebounds, assists, threes), price -200..+200, >= 3 other books, first per player/market/night. Not a re-run of H33n (others move, HR does not) or N31/N32. Discovery = every stored night through 2026-11-27; forward from 2026-11-28. Pass bar: rule 4.
 Code: research/code/run34/nba_r34.py.
+
+## Run 35 (Researcher, 2026-11-29 daily). NBA EARLY-READ EDGE AT A LOOSER BAR + PERSISTENCE (price timing, priority 3). Registered before any test.
+Ids E35n-a, E35n-b. P34n (EV >= +3% at read A) fired 5 times, so it is untestable; this lowers the bar once, in advance. Not a re-run of P34n (bar), S33n (raw-price shop) or H33n. Discovery = every stored night through 2026-11-28; forward from 2026-11-29. Pass bar: rule 4.
+Population: read A, HR two-sided, >= 3 other books, side with EV vs others' median fair >= +1% at HR's A price (-200..+200), first per player/market/night. E35n-a bets at the A price. E35n-b same rows, same side, at HR's C price if the line is unchanged (paired timing). CLV_pin as in P34n. Over/under and by-market splits are labelled post hoc.
+Code: research/code/run35/nba_e35.py.
