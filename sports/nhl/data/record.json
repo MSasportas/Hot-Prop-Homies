@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-11-28T21:00:01-05:00",
+ "generated_at": "2026-11-28T22:20:00-05:00",
  "summary": {
   "headline": {
    "w": 73,
-   "l": 57,
+   "l": 58,
    "push": 0,
    "void": 0,
-   "units": 23.9,
-   "hit_rate": 0.5615,
+   "units": 22.9,
+   "hit_rate": 0.5573,
    "needed": 0.4775,
-   "n": 130
+   "n": 131
   },
   "rows": [
    {
     "key": "shots",
     "label": "Shots on goal",
     "w": 59,
-    "l": 44,
+    "l": 45,
     "push": 0,
     "void": 0,
-    "units": 18.09,
-    "hit_rate": 0.5728,
-    "needed": 0.4873,
-    "n": 103
+    "units": 17.09,
+    "hit_rate": 0.5673,
+    "needed": 0.4872,
+    "n": 104
    },
    {
     "key": "points",
@@ -59,13 +59,13 @@
       "key": "over_2.5",
       "label": "Over 2.5",
       "w": 5,
-      "l": 4,
+      "l": 5,
       "push": 0,
       "void": 0,
-      "units": 1.82,
-      "hit_rate": 0.5556,
-      "needed": 0.4568,
-      "n": 9
+      "units": 0.82,
+      "hit_rate": 0.5,
+      "needed": 0.4588,
+      "n": 10
      },
      {
       "key": "over_3.5",
@@ -126,13 +126,13 @@
       "key": "edge_lt2",
       "label": "Under 2 pts",
       "w": 21,
-      "l": 17,
+      "l": 18,
       "push": 0,
       "void": 0,
-      "units": 7.55,
-      "hit_rate": 0.5526,
-      "needed": 0.464,
-      "n": 38
+      "units": 6.55,
+      "hit_rate": 0.5385,
+      "needed": 0.4643,
+      "n": 39
      },
      {
       "key": "edge_2_3",
@@ -193,13 +193,13 @@
       "key": "lineup",
       "label": "Lineup confirmed",
       "w": 54,
-      "l": 38,
+      "l": 39,
       "push": 0,
       "void": 0,
-      "units": 23.03,
-      "hit_rate": 0.587,
+      "units": 22.03,
+      "hit_rate": 0.5806,
       "needed": 0.4751,
-      "n": 92
+      "n": 93
      }
     ]
    },
@@ -236,13 +236,13 @@
       "key": "plus",
       "label": "Even or plus money",
       "w": 51,
-      "l": 42,
+      "l": 43,
       "push": 0,
       "void": 0,
-      "units": 20.75,
-      "hit_rate": 0.5484,
-      "needed": 0.4499,
-      "n": 93
+      "units": 19.75,
+      "hit_rate": 0.5426,
+      "needed": 0.4501,
+      "n": 94
      }
     ]
    }
@@ -251,10 +251,10 @@
    {
     "date": "2026-11-28",
     "w": 0,
-    "l": 0,
+    "l": 1,
     "push": 0,
     "void": 0,
-    "units": 0,
+    "units": -1.0,
     "n": 5,
     "graded": false
    },
@@ -585,8 +585,8 @@
    "date": "2026-11-28",
    "graded": false,
    "w": 0,
-   "l": 0,
-   "units": 0,
+   "l": 1,
+   "units": -1.0,
    "entries": [
     {
      "id": "2026-11-28:2026020418:8476462:shots:2.5:over",
@@ -605,9 +605,9 @@
        "at": "2026-11-28T18:20:01-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "L",
+     "actual": "had 2",
+     "units": -1.0,
      "pulled": null,
      "legs": []
     },
