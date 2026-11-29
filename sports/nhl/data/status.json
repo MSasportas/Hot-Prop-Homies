@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-11-29",
- "started_at": "2026-11-29T13:50:00-05:00",
- "status_at": "2026-11-29T13:50:00-05:00",
- "finished_at": "2026-11-29T13:50:01-05:00",
- "last_ok_at": "2026-11-29T13:50:00-05:00",
+ "started_at": "2026-11-29T14:00:01-05:00",
+ "status_at": "2026-11-29T14:00:01-05:00",
+ "finished_at": "2026-11-29T14:00:02-05:00",
+ "last_ok_at": "2026-11-29T14:00:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,13 +24,13 @@
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "checked in the last 20 minutes"
+   "status": "ok",
+   "note": "2 of 2 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "2 team(s) changed"
   },
   {
    "step": "odds",
@@ -84,8 +84,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -148,18 +148,20 @@
  "next_price_read_at": "2026-11-29T15:30:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
- "lineup_unmatched_names": [],
+ "lineup_unmatched_names": [
+  "Elias Nils Pettersson"
+ ],
  "excluded_teams": [],
  "stats_through": "2026-11-28",
- "lineups_at": "2026-11-29T13:40:01-05:00",
- "lineups_note": "Lineups posted for 1 of 2 teams checked so far.",
+ "lineups_at": "2026-11-29T14:00:01-05:00",
+ "lineups_note": "Lineups posted for 3 of 4 teams checked so far.",
  "games_today": 2,
  "record_events": 413,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "46294771578",
-  "iteration": 4,
+  "iteration": 5,
   "chain_link": 88,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
   "run_started_at": "2026-11-29T13:21:43-05:00"
