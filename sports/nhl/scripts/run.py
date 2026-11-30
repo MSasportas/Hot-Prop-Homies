@@ -34,6 +34,7 @@ Safe to run twice in a row: every decision is made from files on disk, and every
 """
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from datetime import timedelta
@@ -367,6 +368,14 @@ class Run:
             common.log("kill_gate_check failed: %s" % common.short_err(e))
             self._kill_gate_result = None
         return {"status": "ok", "note": "checked"}
+
+    def do_lab_retire(self):
+        script = os.path.join(common.ROOT, "..", "..", "scripts", "lab_retire.py")
+        lr = subprocess.run([sys.executable, "-I", script, "--sport", "nhl"],
+                            capture_output=True, text=True, timeout=120)
+        if lr.returncode != 0:
+            return {"status": "failed", "note": "lab_retire exit %d: %s" % (lr.returncode, lr.stderr[:200])}
+        return {"status": "ok"}
 
     def do_live(self):
         self.load_schedule()
@@ -704,6 +713,7 @@ def run(only=None, dry_run=False):
     r.soft_step("shadow", r.do_shadow)                      # after odds, engine and grade (TEAM.md item 17)
     r.soft_step("gg_grade", r.do_gg_grade)                  # the research log grades from the shadow results just written
     r.soft_step("kill_gate", r.do_kill_gate)
+    r.soft_step("lab_retire", r.do_lab_retire)
     failed = r.failed_step()
     last_run = {"ok": failed is None, "at": common.iso(now), "failed_step": failed}
     facts = None
