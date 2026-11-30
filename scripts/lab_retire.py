@@ -152,7 +152,16 @@ def write_lab_all(sport, sport_dir, cfg_dir, lab, arch_path, today):
         f = ev.get("final") or {}
         k = int(f.get("w") or 0) + int(f.get("l") or 0)
         ev_type = ev["event"]
-        status = "retired" if ev_type == "retired" else ("auto_promoted" if ev_type == "auto_promoted" else "passed")
+        if ev_type == "retired":
+            status = "retired"
+        elif ev_type == "auto_promoted":
+            status = "auto_promoted"
+        elif ev_type == "suspended":
+            status = "suspended"
+        elif ev_type == "fully_removed":
+            status = "fully_removed"
+        else:
+            status = "passed"
         records[tid] = {
             "id": tid, "title": ev.get("title"), "rule": ev.get("rule"),
             "status": status,
@@ -308,9 +317,11 @@ def promote(ts, track, lab, cfg_dir, sport_dir, sport):
     """
     promo = track.get("promote")
     has_key = promo is not None
+    rules_path = os.path.join(cfg_dir, "rules.json")
+    rules_snapshot = read_json(rules_path, {}) or {}
     if has_key:
         for patch in (promo.get("rules_patch") or []):
-            _apply_rules_patch(os.path.join(cfg_dir, "rules.json"), patch)
+            _apply_rules_patch(rules_path, patch)
         live_state = promo.get("live_state")
         if live_state:
             _replace_live_state(sport_dir, live_state)
@@ -323,7 +334,7 @@ def promote(ts, track, lab, cfg_dir, sport_dir, sport):
             "summary": track["summary"], "stats": track["stats"],
             "need": track["need"], "reason": "ready_weeks_gate", "final": None,
             "roi_upper95": None, "first_seen": track.get("first_seen") or DEFAULT_FIRST_SEEN,
-            "ready_at": track.get("ready_at")}
+            "ready_at": track.get("ready_at"), "rules_snapshot": rules_snapshot}
 
 
 def run(sport, root=REPO, now=None):

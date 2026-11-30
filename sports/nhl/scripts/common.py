@@ -208,7 +208,7 @@ def gap_guard_active(cfg, slate=None):
     """ops.gap_guard.active and the slate on or after live_from (2026-10-20, the first slate it covers). Nothing is
     shown, flagged or appended for an earlier slate."""
     p = gap_guard(cfg)
-    if not p.get("active"):
+    if not p.get("active") or p.get("suspended"):
         return False
     if slate and p.get("live_from") and slate < p["live_from"]:
         return False

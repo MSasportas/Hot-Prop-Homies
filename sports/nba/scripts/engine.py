@@ -552,7 +552,7 @@ def step(ctx, odds_doc):
     paused, _ = safety_paused(items, cfg)
     active = common.gap_guard_active(cfg, slate)
     ps = cfg.get("pin_solo") or {}
-    solo_on = bool(ps.get("active")) and slate >= ps.get("live_from", "9999")
+    solo_on = bool(ps.get("active")) and not ps.get("suspended") and slate >= ps.get("live_from", "9999")
     skip_prev = set(ps.get("skip_as_prev") or [])
     solo_rows = {}
     for gid, fs in by_game.items():

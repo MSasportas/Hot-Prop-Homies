@@ -131,25 +131,35 @@ class TestPromoteFunctionNHL(unittest.TestCase):
 
 class TestNHLKillGateAutoThresholds(unittest.TestCase):
 
-    def test_nhl_kill_gate_has_auto_thresholds(self):
-        if NHL_SCRIPTS not in sys.path:
-            sys.path.insert(0, NHL_SCRIPTS)
-        import importlib
-        # Import NHL-specific kill_gate
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            "kill_gate_nhl",
-            os.path.join(NHL_SCRIPTS, "kill_gate.py"))
-        kg = importlib.util.module_from_spec(spec)
-        # Only check constants; don't execute (needs common module)
+    def test_nhl_kill_gate_has_3state_constants(self):
         src = open(os.path.join(NHL_SCRIPTS, "kill_gate.py"), encoding="utf-8").read()
         self.assertIn("THRESHOLDS_EARLY_AUTO", src)
         self.assertIn("THRESHOLDS_LATE_AUTO", src)
-        self.assertIn("_is_auto_promoted", src)
+        self.assertIn("THRESHOLDS_FULL_REMOVE", src)
+        self.assertIn("_get_auto_promoted_event", src)
+        self.assertIn("_is_suspended_in_archive", src)
+        self.assertIn("_is_fully_removed_in_archive", src)
         self.assertIn("sport_dir=None", src)
 
     def test_promote_weeks_constant(self):
         self.assertEqual(lab_retire.PROMOTE_WEEKS, 2)
+
+    def test_promote_includes_rules_snapshot(self):
+        td = tempfile.mkdtemp()
+        cfg = os.path.join(td, "config")
+        os.makedirs(cfg, exist_ok=True)
+        lab_retire.write_json(os.path.join(cfg, "rules.json"),
+                              {"ops": {"gap_guard": {"gap_min": 3.0}}})
+        team_path = os.path.join(td, "TEAM.md")
+        with open(team_path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("> **LIVE STATE — v1.0 · replace**\n> old\n\nother\n")
+        lab = {"tests": []}
+        track = _make_track("snap_test", status=lab_retire.READY, ready_at="2026-01-01",
+                             rule="gap_guard", promote={"rules_patch": []})
+        lab["tests"].append(track)
+        ev = lab_retire.promote("2026-01-10T00:00:00+00:00", track, lab, cfg, td, "nhl")
+        self.assertIn("rules_snapshot", ev)
+        self.assertIn("ops", ev["rules_snapshot"])
 
 
 class TestApplyRulesPatch(unittest.TestCase):
