@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-11-30",
- "started_at": "2026-11-30T18:35:11-05:00",
- "status_at": "2026-11-30T18:35:11-05:00",
- "finished_at": "2026-11-30T18:35:13-05:00",
- "last_ok_at": "2026-11-30T18:35:11-05:00",
+ "started_at": "2026-11-30T18:45:38-05:00",
+ "status_at": "2026-11-30T18:45:38-05:00",
+ "finished_at": "2026-11-30T18:45:40-05:00",
+ "last_ok_at": "2026-11-30T18:45:38-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "2 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 5 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -55,7 +55,7 @@
   {
    "step": "gapguard",
    "status": "ok",
-   "note": "gap+guard: nothing new"
+   "note": "gap+guard: 1 close"
   },
   {
    "step": "engine",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "77 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -129,7 +129,7 @@
   },
   {
    "n": 5,
-   "left": 429
+   "left": 422
   },
   {
    "n": 6,
@@ -148,14 +148,14 @@
    "left": 500
   }
  ],
- "pool_total": 2028,
+ "pool_total": 2021,
  "allowance": 344.8333,
  "tier": 4,
  "budget_today": 2069,
- "budget_used_today": 41,
+ "budget_used_today": 48,
  "prices_state": "ok",
- "prices_at": "2026-11-30T18:15:59-05:00",
- "next_price_read_at": "2026-11-30T18:45:00-05:00",
+ "prices_at": "2026-11-30T18:45:38-05:00",
+ "next_price_read_at": "2026-11-30T20:00:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [],
@@ -168,10 +168,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "46537797124",
+  "run_id": "46539300043",
   "iteration": 1,
-  "chain_link": 185,
+  "chain_link": 193,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-11-30T18:34:37-05:00"
+  "run_started_at": "2026-11-30T18:44:54-05:00"
  }
 }
