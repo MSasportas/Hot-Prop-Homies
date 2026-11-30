@@ -1,3 +1,15 @@
+## 2026-11-28, Run 37 (Researcher daily; CROSS-MARKET: HR SHOTS MOVE, SAME PLAYER'S POINTS STALE, NHL)
+CEO FLAG (not READY FOR SHARP): Q1g (forward re-score through 2026-11-28, already in the Run 34/35 entries below: n 936, ROI +6.4%, 90% CI +1 to +12, CLV +3.3%, p .023) clears the routine bar (n >= 150, ROI > 0, CI > 0, CLV > 0) but NOT the registered Q1 bar: n >= 300 AND one-sided p < 0.0033 (Bonferroni over 15 variants, "fixed now, never lowered", RESEARCH/HYPOTHESES Q1). It is the best of 13 Q1 variants and was re-scored many times, so do not read it as a pass. CEO to confirm which bar governs; no rule change proposed.
+Registered X37a/b in HYPOTHESES.md (Run 37) before any test. Amended before any result: NHL points are stored at reads B and C only (never A), so the rule uses the B->C window (90->45 min). Code research/code/run37/nhl_x37.py (output nhl_x37_results.txt). Stored data only.
+Numbering note: another run also wrote a "Run 36" today (H36a); this one is Run 37.
+Discovery = all 47 stored nights (2026-10-12..2026-11-29), since the rule was registered after these nights were on disk. Rows dated 2026-11-28+ (2 rows) are not counted as forward.
+- X37a FOLLOW (HR shots no-vig moved >= 2 pts B->C toward S, bet the same-player points side S at HR's C price, points unchanged): n 23 graded, 9-14, -6.74u, ROI -29.3% [90% CI -58.4, +2.9], placebo share 0.19. Over n 10 -4.61u, under n 13 -2.13u.
+- X37b FADE (opposite points side, same rows): n 26 graded, 15-11, +4.44u, ROI +17.1% [-14.5, +44.8], placebo share 0.53. Over n 15 +2.40u, under n 11 +2.04u.
+- CLV: not measurable. NHL odds have no read after C, so the CLV column is empty; that is a data gap, not a result.
+**Verdict: nothing. Follow is negative and fade is positive, but both are mirror images of one rule on ~25 bets (so they cannot both be the edge), and both CIs cross zero. No candidate for the Sharp; no Lab card.**
+Forward re-score: this run's run_all.sh call did not complete in this environment (scorer exited 127 on Windows, no files changed); the current forward numbers are the ones logged today by Runs 34 and 35 (through 2026-11-28), which this entry relies on.
+Next: (1) a later read after C would be needed to measure points CLV (a data question for the CEO, not a credit spend here); (2) X37 stays discovery-only.
+
 ## 2026-11-27, Run 36 (Researcher scheduled daily; CONSENSUS OVERREACTION: FADE THE MOVE HARD ROCK IGNORES, priority 2; run on the 2026-11-30 clock)
 Registered before any test: H36a in HYPOTHESES.md (Run 36). Code research/code/run36/h36_fade.py, output h36_fade_results.txt. Stored data only (47 odds nights Oct 12 - Nov 29), no key. Discovery = all stored nights. These are the same rows H33a read, so this is not independent evidence. Forward from 2026-11-30 (none yet).
 - H36a FADE (others' median moves >= 2 pts toward S, HR's no-vig moves < 0.5 pt that way; bet the OPPOSITE side at HR's C price, -200..+200, first per player/night): n 135 graded, 68-67, -9.46u, ROI -7.0% [90% CI -19.7, +6.1], placebo 0.97. Over 47-42 -2.1% (n 89); under 21-25 -16.6% (n 46). CLV not computed (no later read with >= 3 other books, as H33a).

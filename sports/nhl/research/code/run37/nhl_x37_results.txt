@@ -1,0 +1,12 @@
+X37 NHL: HR shots move >=2 pts A->C alone, same player's points at HR unchanged. Nights 47 (2026-10-12..2026-11-29).
+Forward counts only nights registered after this commit; rows dated >= 2026-11-28 are on disk at registration and are shown descriptively.
+
+X37a follow points all n   23 graded   23    9-  14   -6.74u ROI -29.3% CI90 [-58.4, +2.9]    CLV_pin     - (n 0) placebo>=actual 0.186
+X37a follow points over n   10 graded   10    3-   7   -4.61u ROI -46.1% CI90 [-83.8, +0.3]    CLV_pin     - (n 0) placebo>=actual 1.0
+X37a follow points under n   13 graded   13    6-   7   -2.13u ROI -16.4% CI90 [-54.7, +25.2]   CLV_pin     - (n 0) placebo>=actual 0.346
+X37a follow points nights>=2026-11-28 n    1 graded    1    1-   0   +0.62u ROI +62.5% CI90 [+62.5, +62.5]   CLV_pin     - (n 0) placebo>=actual 1.0
+
+X37b fade points all   n   26 graded   26   15-  11   +4.44u ROI +17.1% CI90 [-14.5, +44.8]   CLV_pin     - (n 0) placebo>=actual 0.534
+X37b fade points over  n   15 graded   15    8-   7   +2.40u ROI +16.0% CI90 [-25.1, +52.0]   CLV_pin     - (n 0) placebo>=actual 0.422
+X37b fade points under n   11 graded   11    7-   4   +2.04u ROI +18.6% CI90 [-29.4, +63.8]   CLV_pin     - (n 0) placebo>=actual 1.0
+X37b fade points nights>=2026-11-28 n    1 graded    1    0-   1   -1.00u ROI -100.0% CI90 [-100.0, -100.0] CLV_pin     - (n 0) placebo>=actual 1.0
