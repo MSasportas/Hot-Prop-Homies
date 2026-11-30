@@ -8,7 +8,7 @@ This folder is `sports/nba/` in the Hot-Prop-Homies repo. Any Claude Code sessio
 3. When TEAM.md and `config/rules.json` disagree on any rule value, `config/rules.json` is the executable truth — flag the discrepancy and update TEAM.md.
 4. Before every push: `git pull --rebase origin main`, then push. Never force-push.
 
-## Current state (as of 2026-11-30)
+## Current state — keep current with TEAM.md
 - Live rule: pin_solo v2.6 — see TEAM.md section 4 LIVE STATE box
 - Markets: rebounds, threes (main line, over/under); parlays off
 - Book: Hard Rock only for picks and grading; DraftKings adds a second button only
