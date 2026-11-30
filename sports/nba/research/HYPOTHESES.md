@@ -295,6 +295,7 @@ Ids N37a, N37b, N37d. data/odds has reads X360/X240/X180/X135/X75/X60/X30 (11-14
 - N37b: same rows and side at HR's C price if the line is unchanged (paired).
 - N37d (descriptive, no bets, never a pass): mean HR EV vs others' median fair at every read type (A, B, C, D, X*) on the same lines, to show where the price is best. Labelled post hoc.
 Code: research/code/run37/n37.py.
+
 ## Run 39 (Researcher, 2026-11-30 daily; date of the run, the 11-29 slot already has Run 35). EXCHANGES AS THE FAIR (NBA port of NHL LL5). Registered before any test.
 Ids X36a, X36b, X36c. Market: exchange consensus (book-comparison priority 2). Reference fair = mean of the no-vig over fairs of novig and prophetx on the same player, line and side (each must pass the 0-15% hold check; at least one present). Hard Rock must be two-sided on that line; bet the side with EV vs the reference >= +2% at HR's price, -200..+200, first per player/market/night.
 - X36a: read B (about 90 min before tip) entry, bet at the HR B price.
@@ -304,3 +305,12 @@ Ids X36a, X36b, X36c. Market: exchange consensus (book-comparison priority 2). R
 - Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered lower bound > 0, CLV > 0).
 Code: sports/nba/research/code/run36/nba_x36.py, output nba_x36_results.txt.
 Finding (2026-11-30, discovery only): X36a n 242 graded, 123-119, ROI +6.6% [90% CI -4.7, +17.9], CLV -3.4% (n 42); X36b n 131 graded, 68-63, ROI +9.3% [-6.2, +25.2], CLV -1.7% (n 30); X36c n 8 (untestable). Recommendation: no candidate; the CLV is negative on both reads, so no Lab card. Forward from 2026-11-30 (none graded yet).
+
+## Run 38 (Researcher, 2026-11-30 scheduled run; registered before any test). B-READ PERSISTENCE OF THE CONSENSUS GAP (price timing + book comparison, priorities 2-3)
+Honest note: this is the read-B version of E35n (read A, closed as lead only). It is a variant, not a new market, and is counted as one variant.
+- N38 (NBA, points, rebounds, assists, threes). Reads B and C. Judge: median of >= 3 other books' proportional no-vig fair on the same line (fresh), as N37. Bet at B: Hard Rock side with EV >= +2% vs that consensus, price -200..+200, first qualifying read per player per market per night, 1u flat, graded from box scores (DNP void, push on whole-number line).
+- N38a PERSIST: that side still has EV >= 0 vs the consensus at C. Graded at the B price.
+- N38b FLIP: EV < 0 at C. Same rows, B price.
+- CLV_pin: Pinnacle fair at the last later read, as in N37.
+- Discovery = all stored nights (through 2026-11-29). Forward from 2026-11-30 (none yet). Pass bar: rule 3 of research/RESEARCH.md (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Stored data only, no key.
+- Code: sports/nba/research/code/run38/n38.py, output n38_results.txt.

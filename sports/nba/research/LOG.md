@@ -1,3 +1,14 @@
+## 2026-11-30, Run 38 (Researcher scheduled daily; B-READ PERSISTENCE OF THE CONSENSUS GAP, price timing + book comparison, priorities 2-3)
+Registered before any test: N38 in HYPOTHESES.md (Run 38). Honest label: read-B version of E35n (read A, closed as lead only), so one variant, not a new market. Code research/code/run38/n38.py, output n38_results.txt. Stored data only (34 nights Oct 25 - Nov 29), no key. Discovery = all stored nights; forward from 2026-11-30 (none yet).
+- N38 bet at the B price (points, rebounds, assists, threes; EV >= +2% vs median of >= 3 other books, -200..+200; first per player per market per night): only 28 graded sides in total. Too few to read.
+- N38a PERSIST (still EV >= 0 vs consensus at C): n 14, 6-8, -1.41u, ROI -10.1% [90% CI -54.8, +38.6], placebo 0.65.
+- N38b FLIP (EV < 0 at C): n 14, 6-8, -0.91u, ROI -6.5% [90% CI -53.2, +42.4], placebo 0.75.
+- Per-market cells (rebounds 3-0, assists 2-6, threes 1-2) are n 3 to 8: noise, no read.
+- CLV: close_pin exists on only 3 of 28 sides (needs a later read); not measurable. The persist split uses the C read, so no CLV can be read off it either way.
+**Verdict: untestable at this volume. The B-read gap is too rare on NBA (about 0.8 signals per night) to separate persist from flip. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward: nothing new to score here; auto-scorer latest entry (AH14, 2026-11-30) fwd n 12, +20.4%, CLV_pin -1.0%: far below n 150.
+Next: (1) NBA is out of stored-data edges at this volume: every book-gap rule (A, B, C reads, consensus or Pinnacle judge) now has n under 30 per split; (2) proposal for the CEO only if Matt wants more reads per game day (credits are his call), since stored data cannot grow the sample; (3) no further NBA variants on these reads.
+
 ## 2026-11-30, Run 39 (Researcher daily; EXCHANGES AS THE FAIR, NBA port of NHL LL5, priority 2)
 Registered before any test: X36a/X36b/X36c in HYPOTHESES.md (Run 39; code folder run36). Code research/code/run36/nba_x36.py, output nba_x36_results.txt. Stored data only (34 odds nights Oct 25 - Nov 29; no 11-30 odds file stored at this run), no key. Discovery = all stored nights through 2026-11-29; forward from 2026-11-30 (none yet). Reference fair = mean of novig and prophetx no-vig (hold 0-15%); bet the HR side with EV >= +2%, -200..+200, first per player/market/night.
 - X36a read B, bet at B price: n 246 (242 graded), 123-119, +15.87u, ROI +6.6% [90% CI -4.7, +17.9], CLV_pin -3.4% (n 42), placebo 0.96. Under 113-115 +4.0% (n 232); over 10-4 +48.2% (n 14).
