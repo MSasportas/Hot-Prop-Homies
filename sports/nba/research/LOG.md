@@ -1,4 +1,13 @@
 ## 2026-11-29, Run 35 (Researcher daily; EARLY-READ EDGE AT A LOOSER BAR, NBA)
+
+## 2026-11-30, AH14 (auto; Small FAIR moves (2-3 pt, ev_pin >= 0))
+Filter: MOVES where move 2-3 pts AND ev_pin >= 0 (the small-move FAIR question). MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 11 nights): n 17 graded 17 10-7 +2.87u ROI +16.9% CLV_pin -0.1% (n 16)
+Discovery FAIR (ev_pin>=0): n 17 graded 17 10-7 +2.87u ROI +16.9% CLV_pin -0.1% (n 16)
+Forward (>=2026-11-10, 6 nights): n 12 graded 12 7-5 +2.45u ROI +20.4% CLV_pin -1.0% (n 11)
+Forward FAIR: n 12 graded 12 7-5 +2.45u ROI +20.4% CLV_pin -1.0% (n 11)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered before any test: E35n-a/E35n-b in HYPOTHESES.md (Run 35); P34n at +3% fired only 5 times, so the bar drops to EV >= +1% vs others' median at read A. Code research/code/run35/nba_e35.py, output nba_e35_results.txt. Stored data only (33 nights Oct 25 - Nov 28), no key. Forward from 2026-11-29 (none yet).
 - E35n-a bet at A price: n 23, 22 graded, 14-8, +6.62u, ROI +30.1% [90% CI -6.1, +64.6], CLV_pin +1.5% (n 15). Under 12-6 +39.8% (n 19); over n 4.
 - E35n-b same rows at C price: n 17, 10-7, +3.81u, ROI +22.4% [-18.3, +62.5], CLV_pin -4.1%.
