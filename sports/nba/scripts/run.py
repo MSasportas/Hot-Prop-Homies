@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 import engine  # noqa: E402
 import espn  # noqa: E402
+import kill_gate  # noqa: E402
 import lineups  # noqa: E402
 import names  # noqa: E402
 import notify  # noqa: E402
@@ -412,6 +413,14 @@ class Run:
                 empty = {"text": "No picks yet today",
                          "why": "%d lines read. Pinnacle moved alone on %d, none of them bettable yet." % (lines_read, len(solo))
                          if solo else "%d lines read. Pinnacle hasn't moved alone on any of them yet." % lines_read, "next": nxt}
+        thin_streak, thin_alert = self._thin_streak(open_picks, games)
+        self._thin_streak_val = thin_streak
+        self._thin_alert_val = thin_alert
+        if thin_alert:
+            banners.append({"level": "info", "text": "NBA picks have been thin the last 3 nights — the team is reviewing."})
+        kg = getattr(self, "_kill_gate_result", None)
+        if isinstance(kg, dict) and kg.get("active"):
+            banners.append({"level": "warn", "text": "⚠️ Rule review in progress: %s. Matt has been alerted." % (kg.get("rule") or "live rule")})
         tomorrow = datetime.fromisoformat(self.slate) + timedelta(days=1)
         valid_until = common.iso(tomorrow.replace(hour=cfg["ops"]["rollover_hour"], tzinfo=common.ET))
         last_reads = [f["at"] for f in (getattr(self, "odds_doc", None) or {}).get("fetches", [])]
@@ -559,6 +568,28 @@ class Run:
         if errors:
             raise RuntimeError("; ".join(errors))
 
+    def kill_gate_check(self):
+        try:
+            result = kill_gate.check("NBA", "pin_solo", self.now)
+            self._kill_gate_result = result
+        except Exception as e:
+            common.log("kill_gate_check failed: %s" % common.short_err(e))
+            self._kill_gate_result = None
+
+    def _thin_streak(self, open_picks, games):
+        """Return (streak, alert). Increments once per slate when 0 picks and 3+ games."""
+        old_st = common.read_json(common.dpath("status.json"), {}) or {}
+        if not isinstance(old_st, dict):
+            old_st = {}
+        old_streak = int(old_st.get("thin_streak") or 0)
+        if old_st.get("thin_last_slate") == self.slate:
+            return old_streak, bool(old_st.get("thin_alert"))
+        if len(open_picks) == 0 and len(games) >= 3:
+            streak = old_streak + 1
+        else:
+            streak = 0
+        return streak, streak >= 3
+
     def write_status(self):
         o = getattr(self, "odds_res", None) or {}
         env = os.environ
@@ -574,7 +605,11 @@ class Run:
               "runner": {"event": env.get("PC_RUNNER_EVENT"), "run_id": env.get("PC_RUNNER_RUN_ID"),
                          "iteration": num("PC_RUNNER_ITERATION"), "chain_link": num("PC_RUNNER_LINK"),
                          "chain_started_at": env.get("PC_RUNNER_CHAIN_STARTED") or None,
-                         "run_started_at": env.get("PC_RUNNER_RUN_STARTED") or None}}
+                         "run_started_at": env.get("PC_RUNNER_RUN_STARTED") or None},
+              "thin_streak": getattr(self, "_thin_streak_val", 0),
+              "thin_alert": getattr(self, "_thin_alert_val", False),
+              "thin_last_slate": self.slate,
+              "kill_gate": getattr(self, "_kill_gate_result", None)}
         common.write_json(common.dpath("status.json"), st)
 
 
@@ -635,6 +670,7 @@ def main(argv):
     if r.explain:
         return 0
     r.step("grade", r.grade)
+    r.step("kill_gate", r.kill_gate_check, soft=True)
     r.step("publish", r.publish)
     if "publish" in r.steps and not r.steps["publish"]["ok"]:
         return 1

@@ -59,10 +59,11 @@ import record      # noqa: E402
 import sched       # noqa: E402
 import shadow      # noqa: E402
 import stats       # noqa: E402
+import kill_gate   # noqa: E402
 
 STEPS = ["rules", "schedule", "stats", "lineups", "lineup_history", "odds", "market_menu", "featured", "book_probe", "gapguard", "engine", "grade",
-         "live", "shadow", "gg_grade", "slate", "record", "status"]
-SOFT = ("lineup_history", "market_menu", "featured", "book_probe", "live", "shadow", "gg_grade")              # team logs: a failure is a "warn", never a failed run
+         "live", "shadow", "gg_grade", "kill_gate", "slate", "record", "status"]
+SOFT = ("lineup_history", "market_menu", "featured", "book_probe", "live", "shadow", "gg_grade", "kill_gate")  # team logs: a failure is a "warn", never a failed run
 
 
 def save_headshots(people):
@@ -358,6 +359,15 @@ class Run:
             note += "; " + "; ".join(notes[:3])
         return {"status": "ok" if n else "skipped", "note": note}
 
+    def do_kill_gate(self):
+        try:
+            result = kill_gate.check("NHL", "gap_guard", self.now)
+            self._kill_gate_result = result
+        except Exception as e:
+            common.log("kill_gate_check failed: %s" % common.short_err(e))
+            self._kill_gate_result = None
+        return {"status": "ok", "note": "checked"}
+
     def do_live(self):
         self.load_schedule()
         if self.readonly:
@@ -496,6 +506,9 @@ class Run:
         if not last_run["ok"]:
             banners.insert(0, {"level": "warn", "text": "Part of the last update failed at %s (%s). Some of what is below may be older."
                                                         % (common.fmt_time(now), last_run["failed_step"])})
+        kg = getattr(self, "_kill_gate_result", None)
+        if isinstance(kg, dict) and kg.get("active"):
+            banners.append({"level": "warn", "text": "⚠️ Rule review in progress: %s. Matt has been alerted." % (kg.get("rule") or "live rule")})
         unmatched = sorted({n for f in doc.get("fetches", []) for n in f.get("unmatched", [])})
         # per game: every read that could make a pick is in (or its window closed), so no new pick can come. Only said
         # when this run's Gap + Guard step looked at those reads (a failed step leaves them for the next run).
@@ -690,6 +703,7 @@ def run(only=None, dry_run=False):
     r.soft_step("live", r.do_live)                          # page's Live tab, from the boxes grade just read (display only)
     r.soft_step("shadow", r.do_shadow)                      # after odds, engine and grade (TEAM.md item 17)
     r.soft_step("gg_grade", r.do_gg_grade)                  # the research log grades from the shadow results just written
+    r.soft_step("kill_gate", r.do_kill_gate)
     failed = r.failed_step()
     last_run = {"ok": failed is None, "at": common.iso(now), "failed_step": failed}
     facts = None

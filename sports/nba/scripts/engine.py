@@ -553,10 +553,13 @@ def step(ctx, odds_doc):
     active = common.gap_guard_active(cfg, slate)
     ps = cfg.get("pin_solo") or {}
     solo_on = bool(ps.get("active")) and slate >= ps.get("live_from", "9999")
+    skip_prev = set(ps.get("skip_as_prev") or [])
     solo_rows = {}
     for gid, fs in by_game.items():
         rows_ = []
         for a, b in solo_pairs(fs):
+            if skip_prev and a["read"] in skip_prev:
+                continue
             rows_ += solo_moves(a, b, ctx)
         solo_rows[gid] = rows_
 
