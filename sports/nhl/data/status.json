@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-11-30",
- "started_at": "2026-11-30T18:00:47-05:00",
- "status_at": "2026-11-30T18:00:47-05:00",
- "finished_at": "2026-11-30T18:00:49-05:00",
- "last_ok_at": "2026-11-30T18:00:47-05:00",
+ "started_at": "2026-11-30T18:07:34-05:00",
+ "status_at": "2026-11-30T18:07:34-05:00",
+ "finished_at": "2026-11-30T18:07:36-05:00",
+ "last_ok_at": "2026-11-30T18:07:34-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "checked in the last 20 minutes"
+   "status": "ok",
+   "note": "4 of 4 team pages read"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "2 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 5 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "book_probe",
@@ -55,12 +55,12 @@
   {
    "step": "gapguard",
    "status": "ok",
-   "note": "gap+guard: 1 flag"
+   "note": "gap+guard: nothing new"
   },
   {
    "step": "engine",
    "status": "ok",
-   "note": "1 new event(s), 1 newly shown"
+   "note": "no change"
   },
   {
    "step": "grade",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "77 line read(s) logged"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -99,8 +99,8 @@
   },
   {
    "step": "record",
-   "status": "ok",
-   "note": "record.json"
+   "status": "skipped",
+   "note": "unchanged"
   }
  ],
  "sources": {
@@ -161,17 +161,17 @@
  "lineup_unmatched_names": [],
  "excluded_teams": [],
  "stats_through": "2026-11-30",
- "lineups_at": "2026-11-30T17:51:25-05:00",
+ "lineups_at": "2026-11-30T18:07:34-05:00",
  "lineups_note": "Lineups posted for 6 of 10 teams checked so far.",
  "games_today": 6,
  "record_events": 415,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "46532492677",
+  "run_id": "46533510796",
   "iteration": 1,
-  "chain_link": 168,
+  "chain_link": 169,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-11-30T18:00:13-05:00"
+  "run_started_at": "2026-11-30T18:06:35-05:00"
  }
 }
