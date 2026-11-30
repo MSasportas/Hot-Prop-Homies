@@ -1,3 +1,14 @@
+## 2026-11-28, Run 37 (Researcher daily; CROSS-MARKET: HR POINTS MOVE, SAME PLAYER'S ASSISTS STALE, NBA)
+Registered X37n-a/b in HYPOTHESES.md (Run 37) before any test. Not a re-run of H34, H33a/H36, N31/N32 or R30a. Code research/code/run37/nba_x37.py (output nba_x37_results.txt). Stored data only (odds reads A and C, box scores for grading).
+Numbering note: another run also wrote a "Run 36" today (H36n); this one is Run 37 to keep ids unique.
+Discovery = all 34 stored nights (2026-10-25..2026-11-29), since the rule was registered after these nights were already on disk. Rows dated 2026-11-28 or later are shown descriptively and are NOT counted as forward.
+- X37n-a FOLLOW (HR points moved >= 2 pts A->C, bet the same-player assists side in that direction, HR assists unchanged): n 65 graded, 34-31, +0.51u, ROI +0.8% [90% CI -17.7, +19.4], CLV_pin -5.1% (n 64), placebo share 0.82. Over n 27 -0.70u, under n 38 +1.20u.
+- X37n-b FADE (opposite side, same rows): n 65 graded, 31-34, -8.17u, ROI -12.6% [-30.5, +5.6], CLV_pin -6.6% (n 64), placebo 0.83. Over n 38 -5.45u, under n 27 -2.72u.
+- Post-registration rows (2026-11-28+): 4 graded, follow 3-1 +1.03u; too few to read.
+**Verdict: nothing. No cross-market lag: the assists price does not follow the points move, and the follow side is flat with CLV negative (HR's price is worse than the later consensus). No candidate for the Sharp; no Lab card.**
+READY FOR SHARP: no (no forward test passed the bar; auto-scorer forward entries below are all under n 150).
+Next: (1) no further cross-market work on assists until a larger sample exists (stored data gives about 0.7 graded per night); (2) keep the auto-scorer running; its latest AH13 forward entry (2026-11-29) is n 145, ROI +1.2%, CLV_pin -3.2%, below the bar.
+
 ## 2026-11-27, Run 36 (Researcher scheduled daily; NBA FADE OF THE HR-STALE CONSENSUS MOVE, priority 2; run on the 2026-11-30 clock)
 Registered before any test: H36n in HYPOTHESES.md (Run 36), the mirror of H33n. Code research/code/run36/nba_h36.py, output nba_h36_results.txt. Stored data only (34 nights Oct 25 - Nov 29), no key. Discovery = all stored nights. These are the rows H33n already read, so this is not independent evidence. Forward from 2026-11-30 (none yet).
 - H36n FADE (same trigger as H33n; bet the OPPOSITE side at HR's C price, -200..+200, first per player/night): n 79 graded, 37-42, -9.33u, ROI -11.8% [90% CI -29.0, +6.0], CLV_pin -8.9% (n 75), placebo 0.65. Over 23-29 -19.4% (n 52); under 14-13 +2.8% (n 27). By market: points 11-8 +7.2% (n 19, CI spans zero), assists -6.2% (n 21), rebounds -26.4% (n 23), threes -20.7% (n 16).
