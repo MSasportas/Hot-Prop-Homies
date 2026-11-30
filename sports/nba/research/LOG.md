@@ -1,3 +1,13 @@
+## 2026-11-30, Run 39 (Researcher daily; EXCHANGES AS THE FAIR, NBA port of NHL LL5, priority 2)
+Registered before any test: X36a/X36b/X36c in HYPOTHESES.md (Run 39; code folder run36). Code research/code/run36/nba_x36.py, output nba_x36_results.txt. Stored data only (34 odds nights Oct 25 - Nov 29; no 11-30 odds file stored at this run), no key. Discovery = all stored nights through 2026-11-29; forward from 2026-11-30 (none yet). Reference fair = mean of novig and prophetx no-vig (hold 0-15%); bet the HR side with EV >= +2%, -200..+200, first per player/market/night.
+- X36a read B, bet at B price: n 246 (242 graded), 123-119, +15.87u, ROI +6.6% [90% CI -4.7, +17.9], CLV_pin -3.4% (n 42), placebo 0.96. Under 113-115 +4.0% (n 232); over 10-4 +48.2% (n 14).
+- X36b read C, bet at C price (rows with no qualifying B read): n 132 (131 graded), 68-63, +12.16u, ROI +9.3% [-6.2, +25.2], CLV_pin -1.7% (n 30), placebo 0.94. Under +9.8% (n 124).
+- X36c (same as X36a with a Pinnacle agreement filter): n 8 at B and n 8 at C. Untestable.
+Reading: ROI is positive on both reads, but the CI spans zero, CLV is negative on both reads (the wrong sign for a real exchange edge), the sample with CLV is small (42 and 30), and it is again mostly unders. Discovery only, no forward rows yet.
+**Verdict: no candidate. READY FOR SHARP: no. No Lab card; the rule does not clear the CLV part of the bar.**
+Forward: auto-scorer's latest entry (AH14 fwd +20.4% n12, CLV_pin -1.0%) is far below the bar; nothing clears.
+Next: (1) X36a/X36b forward from 2026-11-30 needs an Engineer scorer (read B and C, exchange fair) if the CEO wants it; (2) CLV is the number to watch: if the forward CLV turns positive with n above 100, the rule is worth a second look.
+
 ## 2026-11-28, Run 37 (Researcher daily; CROSS-MARKET: HR POINTS MOVE, SAME PLAYER'S ASSISTS STALE, NBA)
 Registered X37n-a/b in HYPOTHESES.md (Run 37) before any test. Not a re-run of H34, H33a/H36, N31/N32 or R30a. Code research/code/run37/nba_x37.py (output nba_x37_results.txt). Stored data only (odds reads A and C, box scores for grading).
 Numbering note: another run also wrote a "Run 36" today (H36n); this one is Run 37 to keep ids unique.

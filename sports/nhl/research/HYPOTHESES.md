@@ -855,3 +855,11 @@ Population: shots, read A, Pinnacle two-sided on the same (player, line) as HR (
 - H37a: bet at HR's A price. CLV = Pinnacle no-vig at the last read after C (same line), times A price, minus 1.
 - H37b: same rows and side at HR's C price if the line is unchanged and HR still two-sided (paired timing). Over/under split post hoc.
 Code: research/code/run37/h37.py.
+## Run 39 (Researcher, 2026-11-30 daily; date of the run, the 11-29 slot already has Run 35). EXCHANGES AS THE FAIR: POINTS PORT AND SHOTS PAIRED WITH PINNACLE. Registered before any test.
+Ids L36a, L36b. Reference fair = mean of the no-vig over fairs of novig and prophetx on the same player, line and side (each passes the 0-15% hold check; at least one present). This is LL5 (forward, open since 2026-11-09) extended: L36a on points (LL5 was shots only), L36b on shots with a Pinnacle filter.
+- L36a: points market, reads B or C (first qualifying read per player/market/night), Hard Rock two-sided on the line, bet the side with EV vs the reference >= +2% at HR's price, -200..+200. Points coverage in data/odds is thin, so an n below 30 graded is reported as untestable, not as a result.
+- L36b: shots market, same reads and same reference, EV >= +2%, AND Pinnacle's no-vig fair on the bet side is at or above the HR implied probability (Pinnacle does not disagree with the price). Pre-registered filter. Not a re-run of LL5 (LL5 has no Pinnacle filter and is already forward).
+- Discovery = every stored odds night through 2026-11-29; forward = nights dated 2026-11-30 and later. Stored data only: data/odds, data/shadow results, CLV_pin = Pinnacle's no-vig at the last later read. No odds pull.
+- Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered lower bound > 0, CLV > 0).
+Code: sports/nhl/research/code/run36/x36_exchange.py, output x36_results.txt.
+Finding (2026-11-30, discovery only): L36a points n 223 graded, 103-120, ROI +0.7% [90% CI -13.4, +14.9], CLV +4.4% (n 131): no candidate. L36b shots + Pinnacle filter n 281 graded, 146-135, ROI +4.6% [-5.2, +14.0], CLV +3.4% (n 237): lead, CI crosses zero. Recommendation: forward from 2026-11-30 via an Engineer scorer; no Lab card (subset of LL5, already forward).
