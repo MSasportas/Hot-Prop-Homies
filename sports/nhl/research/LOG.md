@@ -1,3 +1,11 @@
+## 2026-11-27, Run 36 (Researcher scheduled daily; CONSENSUS OVERREACTION: FADE THE MOVE HARD ROCK IGNORES, priority 2; run on the 2026-11-30 clock)
+Registered before any test: H36a in HYPOTHESES.md (Run 36). Code research/code/run36/h36_fade.py, output h36_fade_results.txt. Stored data only (47 odds nights Oct 12 - Nov 29), no key. Discovery = all stored nights. These are the same rows H33a read, so this is not independent evidence. Forward from 2026-11-30 (none yet).
+- H36a FADE (others' median moves >= 2 pts toward S, HR's no-vig moves < 0.5 pt that way; bet the OPPOSITE side at HR's C price, -200..+200, first per player/night): n 135 graded, 68-67, -9.46u, ROI -7.0% [90% CI -19.7, +6.1], placebo 0.97. Over 47-42 -2.1% (n 89); under 21-25 -16.6% (n 46). CLV not computed (no later read with >= 3 other books, as H33a).
+- Reading: follow (H33a, -14.3%, n116) and fade (H36a, -7.0%, n135) both lose on the same events. The consensus move at HR's stale price is close to fair, and the hold decides both sides. There is no side to bet from this trigger.
+**Verdict: FAILED. No candidate. READY FOR SHARP: no.**
+Forward re-score (run_all.sh, ran clean from the shallow clone, so Q2 lineup events are still incomplete; nights through 2026-11-28): Q1g +6.4% n936 p .023 CLV +3.3%; Q1b +5.0% n1092 p .0445 CLV +3.4%; Q1h +6.1% n680 p .0525; Q1a +1.9% n1469 p .216. Bar n >= 300, p < 0.0033: none clears. Numbers match the Run 35 re-score (no new graded nights).
+Next: (1) Q1g/Q1b keep accruing; (2) Engineer: `git fetch --unshallow` so Q2 lineup events score (asked on Runs 32-35 too).
+
 ## 2026-11-29, Run 35 (Researcher daily; DOES THE EARLY HR EDGE PERSIST? priorities 2-3)
 Registered before any test: E35a/E35b in HYPOTHESES.md (Run 35). Code research/code/run35/e35.py, output e35_results.txt. Stored data only (46 odds nights Oct 12 - Nov 28), no key. Discovery = all stored nights; forward from 2026-11-29 (none yet). Splits the P34a rows (read A, EV >= +3% vs others' median) by what HR does by read C; both bet at the A price.
 - E35a PERSIST (still EV >= +3% at C): n 55 graded, 32-23, +11.75u, ROI +21.4% [90% CI -2.8, +44.1], placebo 0.79. Under 29-17 +31.1% [+4.7, +56.3] (n 46); over 3-6 (n 9).

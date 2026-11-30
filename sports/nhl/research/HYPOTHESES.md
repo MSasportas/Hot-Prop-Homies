@@ -834,3 +834,9 @@ Ids E35a, E35b. Splits the P34a population (shots, read A, EV >= +3% vs others' 
 - E35a PERSIST: same (player, line) still two-sided at C and EV >= +3% on the same side vs others' median at C (HR still stale). Bet at the A price.
 - E35b CORRECTED: same line at C, EV < 0 on that side at C (HR repriced or others moved toward HR). Bet at the A price. Prediction if the A price is a real edge: E35b beats the C price by the most.
 Metrics as P34. CLV = others' median no-vig at last read after C, times A price, minus 1. Code: research/code/run35/e35.py.
+
+## Run 36 (Researcher, 2026-11-27 scheduled slot, run on the 2026-11-30 clock). CONSENSUS OVERREACTION: FADE THE OTHER BOOKS' MOVE WHEN HR STAYS PUT (book comparison, priority 2). Registered before any test.
+Id H36a. Mirror of H33a (same population, same trigger, opposite side). H33a asked whether Hard Rock lags a consensus move (follow it, lost -14.3%). H36a asks the other way: when the other books move >= 2 pts and Hard Rock does not, is the consensus side already overpriced, so the opposite side at HR's C price wins? Not a re-run of H33a's bet: it is the opposite bet, so it is a separate test, but the rows are the same nights, so it is NOT independent of H33a and cannot pass on existing data alone.
+Population: shots, games with pulls A and C, same (player, line) two-sided at HR and >= 3 other books at both reads (as H33a). Trigger: consensus moves >= 2 pts A->C toward side S AND HR's own no-vig moves < 0.5 pt that way. Bet the OPPOSITE side at HR's C price, -200..+200, first per player/night, 1u flat, graded from data/shadow.
+Discovery = every stored odds night through 2026-11-29 (seen for H33a). Forward = games from 2026-11-30 onward. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% lower bound > 0, CLV > 0). Over/under split is post hoc.
+Code: research/code/run36/h36_fade.py.
