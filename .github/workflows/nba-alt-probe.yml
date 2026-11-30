@@ -2,9 +2,6 @@
 name: nba-alt-probe
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['sports/nba/research/alt_probe.py', '.github/workflows/nba-alt-probe.yml']
 permissions:
   contents: write
 concurrency:

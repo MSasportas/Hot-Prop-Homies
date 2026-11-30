@@ -2,9 +2,6 @@
 name: nba-qa-live
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['sports/nba/probe/qa_live.py', '.github/workflows/nba-qa-live.yml']
 permissions:
   contents: read
 jobs:

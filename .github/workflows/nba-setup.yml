@@ -2,9 +2,6 @@
 name: nba-setup
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['sports/nba/scripts/seed_probe.py', '.github/workflows/nba-setup.yml']
 permissions:
   contents: write
 concurrency:

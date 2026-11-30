@@ -29,6 +29,13 @@ Engineer (all code) · QA (tests every change before it goes live, real browser 
 Rule changes: the Data Scientist names the sample first; the Sharp decides; log it in section 8.
 
 ## 4. Current rules (v3.5, 2026-11-09: model must reach break-even; v3.4, 2026-11-03: no plus-money cap; first slate 2026-10-20). Source of truth: `config/rules.json` (`ops.gap_guard`)
+
+> **LIVE STATE — v3.5 · 2026-11-09 · replace this block on every rule change, do not annotate**
+> Markets: shots on goal (1.5, 2.5, 3.5) over/under · Points: live behind the scenes (Backstage tab, since 2026-11-12) · Parlays: not offered
+> Rule: Gap + Guard — Hard Rock EV vs market fair ≥+3.0% (4+ books, Pinnacle required); model final EV ≥+2.0% AND model chance ≥ break-even (v3.5)
+> Reads: B (90 min) and C (45 min) only · require_lineup_confirmed: true (2026-11-18)
+> Source of truth: `config/rules.json` beats this file on any rule value conflict.
+
 There is ONE rule: Gap + Guard. Hard Rock's price must beat the other books' middle price by a margin (the gap), and our
 model must not disagree (the guard). The v1.0 and v2.0 engines, the "previous" rules block, `rules_for`, the pause and the
 paper mode are gone; they are not options. History of why: section 7 items 17-21 and section 8. All EV% below = fair

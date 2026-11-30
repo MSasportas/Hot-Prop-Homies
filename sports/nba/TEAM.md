@@ -6,7 +6,7 @@ Live page: https://msasportas.github.io/Hot-Prop-Homies/ · Repo: MSasportas/Hot
 Sister product: Prop Check NHL (sports/nhl/ in the same repo). Both share the same repo; NHL code is READ ONLY from here.
 
 ## 1. The product
-Every NBA game day: every rebounds, points, assists and 3-pointers-made leg that qualifies at a real Hard Rock (`hardrockbet`) price, ranked best first, each with
+Every NBA game day: every rebounds and 3-pointers made leg that qualifies at a real Hard Rock (`hardrockbet`) price, ranked best first, each with
 the price, our chance vs the price's break-even and a one-line plain reason. The page updates through the day; each pick shows how
 settled it is (Early / Injury report clear / Starters confirmed, then Locked) and pulled picks stay visible with the reason and what it
 means if Matt already bet. **Page (2026-11-04 redesign, copied from NHL): Ballpark theme, light only, phone first (~380px), six rail tabs Picks · Live · Games · Record · Lab · Info; Hard Rock only for picks, prices and grading; a DraftKings link is a convenience bet-slip link only (see the 2026-11-20 log row).** The Record is the scoreboard. Parlays are not offered (Matt, setup).
@@ -21,7 +21,7 @@ feed's `app.hardrock.bet/?deep_link_value=betslip/<id>` only opens the app, so w
 | Fact | Locked value |
 |---|---|
 | Book | **Hard Rock** Florida. A pick needs a real Hard Rock number. DraftKings adds a second button when it passes the same check (Matt, 2026-11-03 9:46 AM) |
-| Markets | **Player rebounds, points, assists and 3-pointers made (points + assists added 2026-10-25 8:22 PM; threes 2026-10-26 11:21 PM, Matt). Main line only (no alt ladders). Over and under.** Everything else is out |
+| Markets | **Player rebounds and 3-pointers made (threes added 2026-10-26; points and assists removed 2026-11-30). Main line only. Over and under.** Everything else is out |
 | Price | No single leg worse than -200. Plus money is fine |
 | Parlays | **Off** |
 | When Matt bets | **The last hour before tip** (the page must be sharpest then) |
@@ -45,7 +45,13 @@ QA (tests every change before it goes live, real browser at 380px, hasn't seen t
 Rule changes: the Data Scientist names the sample first; the Sharp decides; log it in section 8. Customer facts (section 1) never change
 without Matt.
 
-## 4. Current rules (v2.5, 2026-11-03). Source of truth: `config/rules.json` (`pin_solo`, `watch.pin_judge`)
+## 4. Current rules (v2.6, 2026-11-03). Source of truth: `config/rules.json` (`pin_solo`, `watch.pin_judge`)
+
+> **LIVE STATE — v2.6 · 2026-11-03 · replace this block on every rule change, do not annotate**
+> Markets: rebounds, threes (main line, over/under) · Parlays: off
+> Rule: pin_solo — Pinnacle moves ≥2 pts between back-to-back reads; Hard Rock quotes same line both reads at or better than Pinnacle's fair price (-200..+200, ≤15 min old, one pick per player/market/night). DraftKings adds a second button when it also passes.
+> Reads: X360, X240, X180, X135, B, X75, X60, C, X30, D · LVA1 filter: skip unders where Pinnacle line ≥3% below player's rolling avg
+> Source of truth: `config/rules.json` beats this file on any rule value conflict.
 **LIVE v2.6 (Matt, 2026-11-03 9:46 AM): Hard Rock only makes picks; the other books don't matter; DraftKings adds a button when it
 agrees.** Rule: between back-to-back checks, Pinnacle moves 2+ pts on a line; Hard Rock quotes that same line on both checks at a
 price at or better than Pinnacle's fair price (-200..+200, B/C/D reads, <= 15 min old, eligible, one pick per player per market a

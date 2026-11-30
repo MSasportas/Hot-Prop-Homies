@@ -71,7 +71,7 @@ Casual bettor, always on his phone. Not an engineer. He does not run, approve, o
 
 ## Fixed (no one changes these)
 
-- Matt's betting: Hard Rock Florida only; no leg worse than -200; parlays 2-3 legs max; $10/unit NBA
+- Matt's betting: Hard Rock Florida only; no leg worse than -200; parlays off (both sports); $10/unit NBA
 - The Record: every pick exactly as shown, graded at posted price, append-only
 - Paid data sources require Matt
 - Record resets require Matt's explicit order

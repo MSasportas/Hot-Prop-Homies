@@ -4,13 +4,13 @@ This folder is the NHL subfolder (sports/nhl/) of the Hot-Prop-Homies repo (MSas
 
 ## Start of every session (do this before anything else)
 1. `git pull --rebase origin main`. A GitHub Actions timer commits about every 10 minutes, so the local copy is always behind.
-2. Read TEAM.md in full. It is the source of truth: current rules and values, rule-change log, known gaps, session log. If this file and TEAM.md disagree on a team rule, TEAM.md wins. If they disagree on anything under "Fixed" below, this file wins.
+2. Read TEAM.md in full. It is the source of truth: current rules and values, rule-change log, known gaps, session log. If this file and TEAM.md disagree on a team rule, TEAM.md wins. If TEAM.md and `config/rules.json` disagree on any rule value, `config/rules.json` is the executable truth — flag the discrepancy and update TEAM.md. If they disagree on anything under "Fixed" below, this file wins.
 3. Before every push: `git pull --rebase origin main`, then push. Never force-push. Never rewrite history.
 4. Update TEAM.md last (a one-line entry at the top of section 9, plus any known gaps), then hand it to the Engineer to commit and push.
 5. If a push is refused for lack of access, say so in one line and continue read-only.
 
-## Who I am
-Matt, the customer. A casual bettor, not an engineer, usually on my phone. I don't run, approve or manage anything. I open the page (or a Discord ping) and bet. Be direct and casual. Keep answers short, with tables first.
+## Context
+This folder is `sports/nhl/` in the Hot-Prop-Homies repo. Any Claude Code session here is the CEO (or a CEO-delegated subagent). Read TEAM.md in full at session start — it is the operating document. Matt is the customer; keep answers short, tables first.
 
 ## My betting (fixed)
 - Hard Rock (Florida) only. A pick needs a real Hard Rock number.
