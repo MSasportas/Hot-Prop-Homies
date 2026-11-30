@@ -272,39 +272,9 @@
    "plain": "Bet points when Hard Rock pays 5%+ more than Pinnacle's fair price",
    "why": "Pinnacle is the book pros trust most. If Hard Rock pays more, that is a bargain.",
    "outcome": "review"
-  },
-  {
-   "id": "fwd_R28b_lva_under",
-   "title": "Shots line 5%+ below average (under)",
-   "rule": "Shots, research only. The line sits 5%+ below the player's rolling shots average (5+ games): bet the under. Counting from Nov 21. Full rule: research/HYPOTHESES.md (Run 28).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "R28b under",
-   "need": 300,
-   "gate": "Passes only at 300 graded with a clear profit and beating the close.",
-   "first_seen": "2026-11-21",
-   "name": "Shots line below average",
-   "plain": "Bet UNDER when a player's shots line is well below his average",
-   "why": "We check if a line far from a player's usual is a bargain on one side.",
-   "outcome": "review"
-  },
-  {
-   "id": "fwd_R28c_rest",
-   "title": "Skater rest: 3+ days off over, back-to-back under",
-   "rule": "Shots, research only. 3+ days of rest bets the over, 0-1 days bets the under. Counting from Nov 21. Full rule: research/HYPOTHESES.md (Run 28).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "R28c rest",
-   "need": 300,
-   "gate": "Passes only at 300 graded with a clear profit and beating the close.",
-   "first_seen": "2026-11-21",
-   "name": "Skater rest days",
-   "plain": "Bet shots OVER after 3+ days off, UNDER after 0 to 1",
-   "why": "Rest may change how much a skater shoots. Books may not price it fully.",
-   "outcome": "review"
   }
  ],
- "retired_count": 5,
+ "retired_count": 7,
  "queued": [
   {
    "id": "fwd_R28c_rest_mirror",
