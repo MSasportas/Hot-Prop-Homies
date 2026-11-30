@@ -143,6 +143,40 @@ def archive_event(ts, event, track, verdict, reason=None):
             "roi_upper95": verdict["roi_upper95"], "first_seen": track.get("first_seen") or DEFAULT_FIRST_SEEN}
 
 
+def write_lab_all(sport, sport_dir, cfg_dir, lab, arch_path, today):
+    """Write lab_all.json: one record per hypothesis, covering active + retired + passed."""
+    records = {}
+    for ev in archive_events(arch_path):
+        tid = ev["id"]
+        f = ev.get("final") or {}
+        k = int(f.get("w") or 0) + int(f.get("l") or 0)
+        is_retired = ev["event"] == "retired"
+        records[tid] = {
+            "id": tid, "title": ev.get("title"), "rule": ev.get("rule"),
+            "status": "retired" if is_retired else "passed",
+            "need": ev.get("need"), "k": k,
+            "units": f.get("units"), "roi": f.get("roi"), "clv": f.get("clv"),
+            "first_seen": ev.get("first_seen"),
+            "ready_at": None if is_retired else ev["ts"],
+            "retired_at": ev["ts"] if is_retired else None,
+            "retire_reason": ev.get("reason"),
+        }
+    for track in lab.get("tests") or []:
+        tid = track["id"]
+        status = READY if track.get("status") == READY else "active"
+        block = read_block(sport_dir, track)
+        f = final_stats(track, block) if block else {}
+        records[tid] = {
+            "id": tid, "title": track.get("title"), "rule": track.get("rule"),
+            "status": status, "need": track.get("need"),
+            "k": f.get("k"), "units": f.get("units"), "roi": f.get("roi"), "clv": f.get("clv"),
+            "first_seen": track.get("first_seen") or DEFAULT_FIRST_SEEN,
+            "ready_at": track.get("ready_at"), "retired_at": None, "retire_reason": None,
+        }
+    out = {"sport": sport, "updated": today.isoformat(), "tests": list(records.values())}
+    write_json(os.path.join(cfg_dir, "lab_all.json"), out)
+
+
 def _discord_ping(url, msg):
     """POST a plain-text message to a Discord webhook. Never raises."""
     try:
@@ -238,6 +272,10 @@ def run(sport, root=REPO, now=None):
         write_json(lab_path, lab)
     _ping_ready(sport, [ev for ev in events if ev["event"] == "ready"])
     write_json(state_path, {"updated": ts, "tracks": new_state})
+    try:
+        write_lab_all(sport, sport_dir, cfg_dir, lab, arch_path, today)
+    except Exception as e:
+        print("lab_retire: lab_all.json write failed for %s: %s" % (sport, e))
     return events
 
 
