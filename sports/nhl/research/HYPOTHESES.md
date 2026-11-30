@@ -840,3 +840,11 @@ Id H36a. Mirror of H33a (same population, same trigger, opposite side). H33a ask
 Population: shots, games with pulls A and C, same (player, line) two-sided at HR and >= 3 other books at both reads (as H33a). Trigger: consensus moves >= 2 pts A->C toward side S AND HR's own no-vig moves < 0.5 pt that way. Bet the OPPOSITE side at HR's C price, -200..+200, first per player/night, 1u flat, graded from data/shadow.
 Discovery = every stored odds night through 2026-11-29 (seen for H33a). Forward = games from 2026-11-30 onward. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% lower bound > 0, CLV > 0). Over/under split is post hoc.
 Code: research/code/run36/h36_fade.py.
+
+## Run 37 (Researcher, dated 2026-11-28 scheduled run; registered before any test). CROSS-MARKET STALE PRICE: SHOTS MOVE, SAME PLAYER'S POINTS STALE (priority 1 line movement, priority 4 new market pairing)
+Ids X37a (follow), X37b (fade). New: no closed or active idea moves one market and bets a different market of the same player. Not a re-run of H33a/H36a (shots, others move, same market), H34 (same market, HR alone) or PL1/PT1/PT2 (points vs others only).
+Population: reads B and C (AMENDED before any result was computed: NHL points are stored at reads B and C only, never at A; the 90->45 min window replaces A->C). Source market shots. Same (player, line) two-sided at HR at B and C (hold <= 15%); HR shots no-vig over moves >= 2 pts B->C toward side S (over: move >= +0.02; under: move <= -0.02). Target = points for the same player at HR: at C, the points line with fair over closest to 0.5 (two-sided, hold <= 15%), also two-sided at B on that same line, with HR points no-vig over unchanged (|move| < 0.5 pt).
+- X37a FOLLOW: bet the points side S at HR's C price, -200..+200, first per player/night.
+- X37b FADE: bet the opposite points side at HR's C price, same rows.
+CLV = others' median no-vig of the points side at the last read after C (>= 3 other books), times HR price, minus 1. Over/under split labelled post hoc. Discovery = every stored odds night through 2026-11-27; forward = nights after this registration commit. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered lower bound > 0, CLV > 0).
+Code: sports/nhl/research/code/run37/nhl_x37.py (output nhl_x37_results.txt).
