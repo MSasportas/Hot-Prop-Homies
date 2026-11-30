@@ -1,3 +1,12 @@
+## 2026-11-27, Run 36 (Researcher scheduled daily; NBA FADE OF THE HR-STALE CONSENSUS MOVE, priority 2; run on the 2026-11-30 clock)
+Registered before any test: H36n in HYPOTHESES.md (Run 36), the mirror of H33n. Code research/code/run36/nba_h36.py, output nba_h36_results.txt. Stored data only (34 nights Oct 25 - Nov 29), no key. Discovery = all stored nights. These are the rows H33n already read, so this is not independent evidence. Forward from 2026-11-30 (none yet).
+- H36n FADE (same trigger as H33n; bet the OPPOSITE side at HR's C price, -200..+200, first per player/night): n 79 graded, 37-42, -9.33u, ROI -11.8% [90% CI -29.0, +6.0], CLV_pin -8.9% (n 75), placebo 0.65. Over 23-29 -19.4% (n 52); under 14-13 +2.8% (n 27). By market: points 11-8 +7.2% (n 19, CI spans zero), assists -6.2% (n 21), rebounds -26.4% (n 23), threes -20.7% (n 16).
+- Reading: the CLV is the telling number. After the fade bet, the other books kept moving toward the consensus side, so the fade is on the wrong side of the close. Consensus moves that HR has not taken tend to persist; HR's stale price is not a fade opportunity.
+- The same script also re-ran the closed S33n price-shop section on the new nights: n 334 graded, -3.1%, CLV_pin -0.8% (n 287). Not a new test; recorded only so the output file is not misread.
+**Verdict: FAILED. No candidate. READY FOR SHARP: no.**
+Forward: the nightly auto-scorer's latest entry (AH13, 2026-11-29) is n 145 graded, +1.2%, CLV_pin -3.2%. Nothing clears the bar.
+Next: (1) H36n forward from 2026-11-30 is not needed to decide (the close already runs against it); keep only if the CEO wants the fade watched; (2) no data proposal.
+
 ## 2026-11-29, Run 35 (Researcher daily; EARLY-READ EDGE AT A LOOSER BAR, NBA)
 
 ## 2026-11-30, AH14 (auto; Small FAIR moves (2-3 pt, ev_pin >= 0))

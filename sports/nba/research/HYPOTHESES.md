@@ -276,3 +276,7 @@ Code: research/code/run34/nba_r34.py.
 Ids E35n-a, E35n-b. P34n (EV >= +3% at read A) fired 5 times, so it is untestable; this lowers the bar once, in advance. Not a re-run of P34n (bar), S33n (raw-price shop) or H33n. Discovery = every stored night through 2026-11-28; forward from 2026-11-29. Pass bar: rule 4.
 Population: read A, HR two-sided, >= 3 other books, side with EV vs others' median fair >= +1% at HR's A price (-200..+200), first per player/market/night. E35n-a bets at the A price. E35n-b same rows, same side, at HR's C price if the line is unchanged (paired timing). CLV_pin as in P34n. Over/under and by-market splits are labelled post hoc.
 Code: research/code/run35/nba_e35.py.
+
+## Run 36 (Researcher, 2026-11-27 scheduled slot, run on the 2026-11-30 clock). NBA CONSENSUS OVERREACTION: FADE THE OTHER BOOKS' MOVE WHEN HR STAYS PUT (book comparison, priority 2). Registered before any test.
+Id H36n. Mirror of H33n (the NBA port of H33a): same population and trigger, bet the OPPOSITE side at HR's C price. Discovery = every stored odds night through 2026-11-29 (the rows H33n already read, so this is not independent). Forward = games from 2026-11-30 onward. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% lower bound > 0, CLV_pin > 0). Over/under split post hoc.
+Code: research/code/run36/nba_h36.py.
