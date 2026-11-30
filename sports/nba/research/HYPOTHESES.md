@@ -288,3 +288,10 @@ Population: reads A and C. Source market points. Same (player, line) two-sided a
 - X37n-b FADE: bet the opposite assists side at HR's C price, same rows.
 CLV = others' median no-vig of the assists side at the last read after C (>= 3 other books), times HR price, minus 1. Over/under split labelled post hoc. Discovery = every stored odds night through 2026-11-27; forward = nights after this registration commit. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered lower bound > 0, CLV > 0).
 Code: sports/nba/research/code/run37/nba_x37.py (output nba_x37_results.txt).
+
+## Run 37b (Researcher, 2026-11-30 daily). THE EARLY X READS: IS HR'S PRICE BETTER HOURS BEFORE TIP? (price timing, priority 3). Registered before any test.
+Ids N37a, N37b, N37d. data/odds has reads X360/X240/X180/X135/X75/X60/X30 (11-14 nights, Nov 12 - Nov 28) that no earlier run used. Not a re-run of E35n (read A at 11 AM), P34n, S33n. Discovery = every stored night through 2026-11-29; forward from 2026-11-30. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% lower bound > 0, CLV_pin > 0). Discovery cannot pass; ~13 nights is thin by design.
+- N37a: for each game, the EARLIEST read among X360/X240/X180 that exists. Per (player, market, line), HR two-sided, >= 3 other books two-sided at that read (hold <= 15%); bet the side with EV vs the others' median no-vig >= +2% at HR's price at that read (-200..+200). First per player/market/night. Bet at that early price. CLV_pin as in earlier NBA runs (Pinnacle no-vig at the last later read).
+- N37b: same rows and side at HR's C price if the line is unchanged (paired).
+- N37d (descriptive, no bets, never a pass): mean HR EV vs others' median fair at every read type (A, B, C, D, X*) on the same lines, to show where the price is best. Labelled post hoc.
+Code: research/code/run37/n37.py.

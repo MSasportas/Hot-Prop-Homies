@@ -848,3 +848,10 @@ Population: reads B and C (AMENDED before any result was computed: NHL points ar
 - X37b FADE: bet the opposite points side at HR's C price, same rows.
 CLV = others' median no-vig of the points side at the last read after C (>= 3 other books), times HR price, minus 1. Over/under split labelled post hoc. Discovery = every stored odds night through 2026-11-27; forward = nights after this registration commit. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered lower bound > 0, CLV > 0).
 Code: sports/nhl/research/code/run37/nhl_x37.py (output nhl_x37_results.txt).
+
+## Run 37b (Researcher, 2026-11-30 daily). PINNACLE AS THE EARLY-READ JUDGE (book comparison + price timing, priorities 2-3). Registered before any test.
+Ids H37a, H37b. P34a/E35 judged read A against the MEDIAN of other books; Q12 judged Pinnacle at B/C; Q22 only filtered Q1b at A. Nothing bets read A on Pinnacle alone. Not a re-run of P34a (median fair), Q12 (reads B/C) or Q22a/b (Q1b filter). Discovery = every stored odds night through 2026-11-29; forward from 2026-11-30. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered lower bound > 0, CLV > 0).
+Population: shots, read A, Pinnacle two-sided on the same (player, line) as HR (hold <= 15%), HR two-sided. Bet the side with EV vs Pinnacle's no-vig fair >= +3% at HR's A price (-200..+200). First per player/night. 1u flat, graded from data/shadow.
+- H37a: bet at HR's A price. CLV = Pinnacle no-vig at the last read after C (same line), times A price, minus 1.
+- H37b: same rows and side at HR's C price if the line is unchanged and HR still two-sided (paired timing). Over/under split post hoc.
+Code: research/code/run37/h37.py.

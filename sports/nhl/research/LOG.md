@@ -10,6 +10,15 @@ Discovery = all 47 stored nights (2026-10-12..2026-11-29), since the rule was re
 Forward re-score: this run's run_all.sh call did not complete in this environment (scorer exited 127 on Windows, no files changed); the current forward numbers are the ones logged today by Runs 34 and 35 (through 2026-11-28), which this entry relies on.
 Next: (1) a later read after C would be needed to measure points CLV (a data question for the CEO, not a credit spend here); (2) X37 stays discovery-only.
 
+## 2026-11-30, Run 37b (Researcher scheduled daily; PINNACLE AS THE EARLY-READ JUDGE, priorities 2-3)
+Registered before any test: H37a/H37b in HYPOTHESES.md (Run 37). Code research/code/run37/h37.py, output h37_results.txt. Stored data only (48 odds nights Oct 12 - Nov 30), no key. Discovery = all stored nights; forward from 2026-11-30 (none yet). Shots, read A, HR side with EV >= +3% vs Pinnacle alone, -200..+200, first per player/night.
+- H37a bet at A price: n 233 (229 graded), 125-104, +23.98u, ROI +10.5% [90% CI -0.5, +21.3], placebo 0.996. Under 102-76 +15.7% [+3.5, +27.7] (n 181); over 23-28 -7.8% (n 51). CLV not computable (no Pinnacle read after C).
+- H37b same rows at C price: n 218, 119-98, +9.13u, ROI +4.2% [-6.1, +15.0]. Under +9.4% (n 170); over -14.7% (n 48).
+- Reading: matches P34a/E35 (A price ~6 pts better than C on the same bets; edge sits in unders). Pinnacle-judged rows overlap the Q1b read-A family, so this is the same lead seen through a second judge, not independent evidence. The under split is post hoc.
+**Verdict: lead only, CI spans zero overall. No candidate. READY FOR SHARP: no.**
+Forward re-score (run_all.sh, ran clean, nights through 2026-11-29): Q1g +6.3% n937 p .0295; Q1b +4.9% n1093 p .0555; Q1h +6.0% n681 p .0645; Q1a +1.7% n1473 p .237. Bar n >= 300, p < 0.0033: none clears.
+Next: (1) a read-A forward scorer (Engineer) now backs P34a, E35a and H37a; the A-read price keeps beating C by 6-8 pts; (2) Q1g/Q1b keep accruing.
+
 ## 2026-11-27, Run 36 (Researcher scheduled daily; CONSENSUS OVERREACTION: FADE THE MOVE HARD ROCK IGNORES, priority 2; run on the 2026-11-30 clock)
 Registered before any test: H36a in HYPOTHESES.md (Run 36). Code research/code/run36/h36_fade.py, output h36_fade_results.txt. Stored data only (47 odds nights Oct 12 - Nov 29), no key. Discovery = all stored nights. These are the same rows H33a read, so this is not independent evidence. Forward from 2026-11-30 (none yet).
 - H36a FADE (others' median moves >= 2 pts toward S, HR's no-vig moves < 0.5 pt that way; bet the OPPOSITE side at HR's C price, -200..+200, first per player/night): n 135 graded, 68-67, -9.46u, ROI -7.0% [90% CI -19.7, +6.1], placebo 0.97. Over 47-42 -2.1% (n 89); under 21-25 -16.6% (n 46). CLV not computed (no later read with >= 3 other books, as H33a).
