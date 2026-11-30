@@ -548,7 +548,7 @@ class Run:
                 errors.append("auto_hyp exit %d: %s" % (ah.returncode, ah.stderr[:200]))
         except Exception as e:
             errors.append("auto_hyp: %s" % common.short_err(e))
-        # --- lab_forward.py: NP1-NP4 and LVA1-LVA2 forward tallies ---
+        # --- lab_forward.py: NP1-NP4 and under_avg_skip/LVA2 forward tallies ---
         try:
             script = os.path.join(repo, "research", "code", "lab_forward.py")
             lf = subprocess.run([sys.executable, script], capture_output=True, text=True, timeout=120)

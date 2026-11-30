@@ -3,7 +3,7 @@
 SPEC ONLY, for the Engineer. A dead test retires on its own; a passing test is only ever handed to the Sharp.
 
 ## 0. Facts this builds on
-- Tracks: `sports/{nba,nhl}/config/lab.json` -> `tests[]` with `id, title, rule, summary, stats, need, gate, discovery, base`. NBA has 27 tracks (need 150 for most; LVA1 40, LVA2 30, DM1 100, DM2 80, DM3 50, fast_checks 100). NHL has 21, all need 300, all read from `sports/nhl/research/fwd/lab.json` (written by `research/code/fwd/lab_export.py`) plus `q24.json`.
+- Tracks: `sports/{nba,nhl}/config/lab.json` -> `tests[]` with `id, title, rule, summary, stats, need, gate, discovery, base`. NBA has 27 tracks (need 150 for most; under_avg_skip 40, LVA2 30, DM1 100, DM2 80, DM3 50, fast_checks 100). NHL has 21, all need 300, all read from `sports/nhl/research/fwd/lab.json` (written by `research/code/fwd/lab_export.py`) plus `q24.json`.
 - Numbers: summary file block `summary[stats]` = `{w, l, push, void, pending, units, clv?}`. `units` is already graded at posted price, so ROI per bet = `units / (w + l)`. Hit rate vs break-even is NOT used (break-even moves with price).
 - Consumers: Lab tab (`renderLab` in the root `index.html`) draws every entry in `tests[]`; HQ "Lab - on the radar" reads the same configs (`labCfg`, `hqGate`).
 - `fast_checks` is a live trial of real Record picks: excluded from auto-retire (`no_auto_retire: true`).

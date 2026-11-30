@@ -22,7 +22,14 @@ that only produces volume at negative value is a fail, said plainly: the bar bel
   4 markets, one snapshot ≈ 49,000 credits). That needs a paid plan: only Matt can buy it (ask the CEO, never assume).
 - **Free:** ESPN JSON (from a GitHub runner only; the chat sandbox can't reach it), Rotowire lineups page. Never pay.
 
+## Hypothesis naming (new from 2026-11-30)
+Every new hypothesis id uses a descriptive kebab-case slug that says what the idea is — not an alphanumeric code.
+Good: `early-read-unders`, `pinnacle-lag-fade`, `stale-hr-follow`, `consensus-gap-rebounds`
+Bad: AH13, Q1g, F34n-a, R7b
+Existing entries keep their original ids. New entries registered after 2026-11-30 must use a slug.
+
 ## Rules (contamination = failure)
+0. **Check ideas/inbox.md.** At the start of every research session, read `ideas/inbox.md` (repo root). For any row with status blank or "unregistered", register it in HYPOTHESES.md (following rule 1 below) and update its status in ideas/inbox.md to "registered — <hypothesis-id>".
 1. **Register first.** Add the hypothesis to HYPOTHESES.md (id, exact rule, data, metric, pass bar) and commit BEFORE scoring.
 2. **No leakage.** Inputs only from data timestamped before the read the bet would be placed on. Bet at that read's price.
 3. **Forward first.** With no historical prices, every price-based idea is judged forward on the live shadow log, nights

@@ -54,6 +54,8 @@ Run specialists in parallel where tasks are independent.
 
 Casual bettor, always on his phone. Not an engineer. He does not run, approve, or manage anything. Be direct and casual. Short answers, tables first. Come to him only for: more odds keys, paying for something, a GitHub setting the team can't reach, a Record reset, or taking NBA research live. Give him exact taps in one short message. Never explain the whole situation.
 
+If Matt mentions a research idea in conversation, the CEO writes it to `ideas/inbox.md` and routes it to the relevant Researcher. Matt does not follow up.
+
 ## How you are judged
 
 1. The picks hit. Fewer picks beats picks that miss.

@@ -1,4 +1,4 @@
-"""Lab forward tallies for NP1-NP4 and LVA1-LVA2 (research/code/lab_forward.py): the writers that had been missing."""
+"""Lab forward tallies for NP1-NP4 and under_avg_skip/LVA2 (research/code/lab_forward.py): the writers that had been missing."""
 import os
 import sys
 import tempfile
@@ -75,8 +75,8 @@ class TestLva(unittest.TestCase):
                 "game_id": GID, "why": why}
 
     def test_lva1_scores_the_unders_the_engine_skipped(self):
-        rows = [self.row("under", 6.0, "LVA1: line 6.0 is 25% below rolling avg 8.0"),
-                self.row("under", 6.0, "LVA1: line 6.0 is 25% below rolling avg 8.0")]
+        rows = [self.row("under", 6.0, "under-avg-skip: line 6.0 is 25% below rolling avg 8.0"),
+                self.row("under", 6.0, "under-avg-skip: line 6.0 is 25% below rolling avg 8.0")]
         lva1, lva2 = lf.lva_bets({DAY: rows}, self.history(8.0), self.CFG)
         self.assertEqual([b["res"] for b in lva1], ["L"])      # 9 rebounds beats the 6.0 line: the skipped under lost
         self.assertEqual(lva2, [])

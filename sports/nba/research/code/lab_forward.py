@@ -1,4 +1,4 @@
-"""lab_forward.py: nightly forward tallies for the Lab tracks NP1-NP4, LVA1-LVA2 and R28a/b/d/e (HYPOTHESES.md, Run 28).
+"""lab_forward.py: nightly forward tallies for the Lab tracks NP1-NP4, under_avg_skip/LVA2 and R28a/b/d/e (HYPOTHESES.md, Run 28).
 Reads data/odds/*.json, data/odds_close/*.json, data/shadow/*.json, data/state/injuries.json and the box scores. Writes
 data/research/lab_np.json, lab_lva.json and lab_r28.json (research only: never picks, never the Record). run.py's nightly
 research step runs this file. Every bet is graded at the Hard Rock price posted on the side actually bet.
@@ -12,7 +12,7 @@ import common, odds
 import np1_np2_np3_discovery as np_disc
 
 NP_FWD = "2026-11-15"   # NP1-NP4 forward period starts (HYPOTHESES.md, Run NP)
-LVA_FWD = "2026-11-16"  # LVA1-LVA2 forward period starts (HYPOTHESES.md, Run LVA)
+LVA_FWD = "2026-11-16"  # under_avg_skip/LVA2 forward period starts (HYPOTHESES.md, Run LVA)
 R28_FWD = "2026-11-22"  # R28a/b/d/e forward period starts (HYPOTHESES.md, Run 28)
 EPS = 1e-9              # float slack on the threshold test, as engine.py
 NP_RUNNERS = {"NP1": np_disc.run_np1, "NP2": np_disc.run_np2, "NP3": np_disc.run_np3, "NP4": np_disc.run_np4}
@@ -84,8 +84,8 @@ def rolling_avg(player_games, day, stat, min_games):
 
 
 def lva_bets(shadow_days, box, cfg):
-    """({LVA1 bets}, {LVA2 bets}) from the pin_solo rows in data/shadow/<night>.json, first row per player/market/side/night.
-    LVA1: unders the engine skipped for sitting `threshold` below the rolling average (their why starts with "LVA1:").
+    """({under_avg_skip bets}, {LVA2 bets}) from the pin_solo rows in data/shadow/<night>.json, first row per player/market/side/night.
+    under-avg-skip: unders the engine skipped (their why starts with "LVA1:" or "under-avg-skip:").
     LVA2: live overs whose line sits `threshold` above it."""
     hist = collections.defaultdict(list)
     for (_, pid), row in box.items():
@@ -97,7 +97,7 @@ def lva_bets(shadow_days, box, cfg):
             key = (r["pid"], r["market"], r["side"])
             if r.get("rule") != "pin_solo" or key in seen:
                 continue
-            skipped = str(r.get("why") or "").startswith("LVA1:")
+            skipped = str(r.get("why") or "").startswith(("LVA1:", "under-avg-skip:"))
             if not (skipped or (not r.get("why") and r["side"] == "over")):
                 continue
             bet = {"day": day, "price": r["price"],
@@ -124,10 +124,10 @@ def load_shadow_days():
 
 def export_lva(box=None):
     box = np_disc._load_box() if box is None else box
-    cfg = common.read_json(R + "config/rules.json", {})["pin_solo"]["lva1"]
+    cfg = common.read_json(R + "config/rules.json", {})["pin_solo"]["under_avg_skip"]
     lva1, lva2 = lva_bets(load_shadow_days(), box, cfg)
     gone = retired("research/lab_lva.json")
-    doc = {tid: tally(bets) for tid, bets in (("LVA1", lva1), ("LVA2", lva2)) if tid not in gone}
+    doc = {tid: tally(bets) for tid, bets in (("under_avg_skip", lva1), ("LVA2", lva2)) if tid not in gone}
     return write_summary(R + "data/research/lab_lva.json", doc)
 
 
@@ -264,7 +264,7 @@ def run_r28b(days, box, news):
 
 
 def run_r28d(days, box, cfg):
-    """({R28d_under bets}, {R28d_over bets}): LVA1/LVA2's line-vs-rolling-average rule on every Hard Rock side with a Pinnacle quote on the
+    """({R28d_under bets}, {R28d_over bets}): under_avg_skip/LVA2's line-vs-rolling-average rule on every Hard Rock side with a Pinnacle quote on the
     same line. Under when the line sits `threshold` below the player's rolling average, Over when it sits that far above. First read
     per player/market/night."""
     hist = collections.defaultdict(list)
@@ -336,7 +336,7 @@ def r28_bets(days, closes, box, news, cfg):
 def export_r28(days=None, box=None):
     days = np_disc.load_days() if days is None else days
     box = np_disc._load_box() if box is None else box
-    cfg = common.read_json(R + "config/rules.json", {})["pin_solo"]["lva1"]
+    cfg = common.read_json(R + "config/rules.json", {})["pin_solo"]["under_avg_skip"]
     news = newly_out(R + "data/research/r28b_news.json", common.read_json(R + "data/state/injuries.json", {}) or {})
     gone = retired("research/lab_r28.json")
     bets = r28_bets(days, load_closes(), box, news, cfg)

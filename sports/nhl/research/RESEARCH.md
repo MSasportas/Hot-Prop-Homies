@@ -42,7 +42,14 @@ The aim is ROI, but a false edge costs Matt real money: the bar below never move
 `sh research/code/fwd/run_all.sh` re-scores EVERY registered forward idea (Q1-Q19) into research/fwd/. Deepen the clone first so Q17 runs.
 **Register a scorer there the same day you register a forward idea** (2026-11-03: Q12, Q13, Q19 had none). Points (Q14) is scored by the timer's points watch.
 
+## Hypothesis naming (new from 2026-11-30)
+Every new hypothesis id uses a descriptive kebab-case slug that says what the idea is — not an alphanumeric code.
+Good: `early-read-unders`, `pinnacle-lag-fade`, `stale-hr-follow`, `consensus-gap-rebounds`
+Bad: AH13, Q1g, F34n-a, R7b
+Existing entries keep their original ids. New entries registered after 2026-11-30 must use a slug.
+
 ## Rules (contamination = failure)
+0. **Check ideas/inbox.md.** At the start of every research session, read `ideas/inbox.md` (repo root). For any row with status blank or "unregistered", register it in HYPOTHESES.md (following rule 1 below) and update its status in ideas/inbox.md to "registered — <hypothesis-id>".
 1. **Register first.** Before testing, add the hypothesis to HYPOTHESES.md (id, exact rule, data, metric) and commit.
 2. **No leakage.** Every input to a projection comes from data dated strictly before the game. No closing price,
    result, later stat, or lineup not known at bet time. Prices: bet at the snapshot price you would have had.
