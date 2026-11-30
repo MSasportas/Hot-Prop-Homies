@@ -135,6 +135,33 @@ def read_block(sport_dir, track):
     return block if isinstance(block, dict) and "units" in block else None
 
 
+def _backfill_ready_weeks(track, sport_dir, today):
+    """Longest run of consecutive 7-day windows with positive units, from per-pick `bets` in the summary.
+    Capped at PROMOTE_WEEKS. Returns 0 when there is no bets list. Never raises."""
+    try:
+        base = sport_dir if track.get("base") == "root" else os.path.join(sport_dir, "data")
+        doc = read_json(os.path.join(base, track["summary"]))
+        block = doc.get(track["stats"]) if isinstance(doc, dict) else None
+        bets = block.get("bets") if isinstance(block, dict) else None
+        if not isinstance(bets, list) or not bets:
+            return 0
+        start = datetime.date.fromisoformat(track.get("first_seen") or DEFAULT_FIRST_SEEN)
+        n_windows = (today - start).days // WINDOW_DAYS + 1
+        sums = [0.0] * n_windows
+        for b in bets:
+            idx = (datetime.date.fromisoformat(b["date"]) - start).days // WINDOW_DAYS
+            if b.get("pl") is not None and 0 <= idx < n_windows:
+                sums[idx] += b["pl"]
+        best = run_len = 0
+        for total in sums:
+            run_len = run_len + 1 if total > 0 else 0
+            best = max(best, run_len)
+        return min(best, PROMOTE_WEEKS)
+    except Exception as e:
+        print("lab_retire: ready_weeks back-fill failed for %s: %s" % (track.get("id"), e))
+        return 0
+
+
 def archive_event(ts, event, track, verdict, reason=None):
     f = verdict["final"]
     final = {key: f[key] for key in ("w", "l", "push", "void", "pending", "units")}
@@ -379,7 +406,7 @@ def run(sport, root=REPO, now=None):
             if not first_ra:
                 first_ra = track.get("ready_at") or today.isoformat()
             if not last_rw or (today - datetime.date.fromisoformat(last_rw)).days >= 7:
-                rw += 1
+                rw = max(1, _backfill_ready_weeks(track, sport_dir, today)) if rw == 0 else rw + 1
                 last_rw = today.isoformat()
         else:
             rw, first_ra, last_rw = 0, None, None

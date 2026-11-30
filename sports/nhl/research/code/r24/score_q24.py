@@ -74,7 +74,8 @@ lab = {"version": 1, "active": True, "note": "Research only: 1 PM read bets, nev
        "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"), "from": START,
        "fwd": {"w": sum(1 for b in g if b["pl"] > 0), "l": sum(1 for b in g if b["pl"] < 0), "push": sum(1 for b in g if b["pl"] == 0),
                "void": len(fwd) - len(g), "units": round(sum(b["pl"] for b in g), 3),
-               "clv_flags": {"n": len(clv), "mean": round(sum(clv) / len(clv), 4) if clv else None}}}
+               "clv_flags": {"n": len(clv), "mean": round(sum(clv) / len(clv), 4) if clv else None},
+               "bets": [{"date": b["date"], "pl": b["pl"]} for b in g]}}
 tmp = os.path.join(ROOT, "research/fwd/q24.json.tmp")
 json.dump(lab, open(tmp, "w"), indent=1); os.replace(tmp, os.path.join(ROOT, "research/fwd/q24.json"))
 print("\n".join(out))

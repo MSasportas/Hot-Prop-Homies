@@ -164,7 +164,9 @@ def main():
     out += ["", "Descriptive, seen nights < %s (not a test, never a result):" % START, "", hdr]
     out += [row(v, [b for b in allb[v] if b["date"] < START]) for v in VARS]
     open(os.path.join(ROOT, "research/fwd/ll.md"), "w").write("\n".join(out) + "\n")
-    json.dump({v: F.summarize([b for b in allb[v] if b["date"] >= START]) for v in VARS}, open(os.path.join(ROOT, "research/fwd/ll.json"), "w"), indent=1)
+    fwd = {v: [b for b in allb[v] if b["date"] >= START] for v in VARS}
+    json.dump({v: dict(F.summarize(fwd[v]), bets=[{"date": b["date"], "pl": b["pl"]} for b in fwd[v]]) for v in VARS},
+              open(os.path.join(ROOT, "research/fwd/ll.json"), "w"), indent=1)
     print("\n".join(out))
 
 
