@@ -10,8 +10,31 @@ import record
 # First 50 live bets; after that, the late thresholds apply
 THRESHOLDS_EARLY = {"roi_pct": -15.0, "consec_l": 8, "n_cutoff": 50}
 THRESHOLDS_LATE  = {"roi_pct":  -5.0, "consec_l": 10}
+# Tighter thresholds for auto-promoted rules (promoted via lab_retire)
+THRESHOLDS_EARLY_AUTO = {"roi_pct": -10.0, "consec_l": 5, "n_cutoff": 50}
+THRESHOLDS_LATE_AUTO  = {"roi_pct":  -3.0, "consec_l": 7}
 ALERT_REPEAT_H = 24
 TIMEOUT = 5
+
+
+def _is_auto_promoted(sport_dir, rule_id):
+    """Return True if rule_id was promoted via the lab auto-promote gate."""
+    base = sport_dir or getattr(common, "ROOT", None)
+    if not base or not rule_id:
+        return False
+    arch = os.path.join(base, "config", "lab_retired.jsonl")
+    try:
+        with open(arch, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    ev = json.loads(line.strip())
+                    if ev.get("event") == "auto_promoted" and ev.get("rule") == rule_id:
+                        return True
+                except (ValueError, KeyError):
+                    pass
+    except OSError:
+        pass
+    return False
 
 
 def _state_path():
@@ -23,10 +46,11 @@ def _load_state():
     return s if isinstance(s, dict) else {}
 
 
-def check(sport, rule_id, now):
+def check(sport, rule_id, now, sport_dir=None):
     """Return kill-gate state dict. Sends Discord alert if newly triggered or after ALERT_REPEAT_H.
 
     rule_id: "gap_guard" (NHL) or None to match all single graded picks.
+    sport_dir: sport root path — used to detect auto-promoted rules (tighter kill thresholds).
     """
     items = record.fold(record.read_events())
     graded = [it for it in items.values()
@@ -45,7 +69,10 @@ def check(sport, rule_id, now):
             consec_l += 1
         else:
             break
-    t = THRESHOLDS_LATE if n > THRESHOLDS_EARLY["n_cutoff"] else THRESHOLDS_EARLY
+    is_auto = _is_auto_promoted(sport_dir, rule_id)
+    t_early = THRESHOLDS_EARLY_AUTO if is_auto else THRESHOLDS_EARLY
+    t_late = THRESHOLDS_LATE_AUTO if is_auto else THRESHOLDS_LATE
+    t = t_late if n > t_early["n_cutoff"] else t_early
     trigger = None
     if roi_pct < t["roi_pct"]:
         trigger = "ROI %.1f%% (threshold %.1f%%)" % (roi_pct, t["roi_pct"])

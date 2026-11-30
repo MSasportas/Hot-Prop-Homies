@@ -28,6 +28,7 @@ STALL_AGE_DAYS = 45
 STALL_IDLE_DAYS = 21
 DEFAULT_FIRST_SEEN = "2026-11-12"     # the Lab config date: tracks without first_seen started then
 READY = "ready_for_sharp"
+PROMOTE_WEEKS = 2       # consecutive 7-day windows passing → auto-promote
 
 FAIL_FULL, FAIL_EARLY, CAP, STALLED = "fail_full", "fail_early", "inconclusive_cap", "stalled"
 RETIRE_REASONS = (FAIL_FULL, FAIL_EARLY, CAP, STALLED)
@@ -150,16 +151,17 @@ def write_lab_all(sport, sport_dir, cfg_dir, lab, arch_path, today):
         tid = ev["id"]
         f = ev.get("final") or {}
         k = int(f.get("w") or 0) + int(f.get("l") or 0)
-        is_retired = ev["event"] == "retired"
+        ev_type = ev["event"]
+        status = "retired" if ev_type == "retired" else ("auto_promoted" if ev_type == "auto_promoted" else "passed")
         records[tid] = {
             "id": tid, "title": ev.get("title"), "rule": ev.get("rule"),
-            "status": "retired" if is_retired else "passed",
+            "status": status,
             "need": ev.get("need"), "k": k,
             "units": f.get("units"), "roi": f.get("roi"), "clv": f.get("clv"),
             "first_seen": ev.get("first_seen"),
-            "ready_at": None if is_retired else ev["ts"],
-            "retired_at": ev["ts"] if is_retired else None,
-            "retire_reason": ev.get("reason"),
+            "ready_at": ev["ts"] if ev_type == "ready" else (None if ev_type == "retired" else ev.get("ready_at")),
+            "retired_at": ev["ts"] if ev_type == "retired" else None,
+            "retire_reason": ev.get("reason") if ev_type == "retired" else None,
         }
     for track in lab.get("tests") or []:
         tid = track["id"]
@@ -221,6 +223,109 @@ def _ping_ready(sport, ready_events):
         pass
 
 
+def _apply_rules_patch(rules_path, patch):
+    """Apply one JSON Pointer patch op ('replace'/'add') to rules.json. Never raises."""
+    try:
+        rules = read_json(rules_path, {}) or {}
+        parts = [p for p in (patch.get("path") or "").strip("/").split("/") if p]
+        if not parts:
+            return
+        obj = rules
+        for p in parts[:-1]:
+            obj = obj.setdefault(p, {})
+        obj[parts[-1]] = patch["value"]
+        write_json(rules_path, rules)
+    except Exception as e:
+        print("lab_retire: rules_patch failed: %s" % e)
+
+
+def _replace_live_state(sport_dir, new_block):
+    """Replace the LIVE STATE blockquote block in TEAM.md. Never raises."""
+    team_path = os.path.join(sport_dir, "TEAM.md")
+    try:
+        with open(team_path, encoding="utf-8") as fh:
+            lines = fh.readlines()
+        start = end = None
+        for i, line in enumerate(lines):
+            if start is None and line.startswith("> **LIVE STATE"):
+                start = i
+            elif start is not None and not line.startswith(">"):
+                end = i
+                break
+        if start is None:
+            return
+        if end is None:
+            end = len(lines)
+        new_lines = [b + "\n" for b in new_block.splitlines()]
+        lines[start:end] = new_lines
+        with open(team_path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.writelines(lines)
+    except Exception as e:
+        print("lab_retire: TEAM.md LIVE STATE replace failed: %s" % e)
+
+
+def _write_promote_pending(cfg_dir, ts, track):
+    """Append a pending entry when a track auto-promotes but has no promote key."""
+    path = os.path.join(cfg_dir, "lab_promote_pending.json")
+    pending = read_json(path, []) or []
+    if not isinstance(pending, list):
+        pending = []
+    pending.append({"ts": ts, "id": track["id"], "title": track.get("title"),
+                    "rule": track.get("rule"), "ready_at": track.get("ready_at"),
+                    "note": "No promote key — Sharp must review and configure rules.json manually."})
+    write_json(path, pending)
+
+
+def _ping_promoted(sport, track, promo):
+    """Send a Discord ping on auto-promotion. Never raises."""
+    try:
+        url = (os.environ.get("DISCORD_WEBHOOK_TEST", "") or
+               os.environ.get("DISCORD_WEBHOOK_URL", "")).strip()
+        if not url:
+            return
+        has_patch = bool((promo or {}).get("rules_patch"))
+        action = "rules.json updated — now live" if has_patch else "PENDING — Sharp reviews lab_promote_pending.json"
+        msg = (
+            '🚀 Lab auto-promote: "{title}" ({sport})\n'
+            "Rule: {rule}\n"
+            "{action}"
+        ).format(
+            title=track.get("title") or track["id"],
+            sport=sport.upper(),
+            rule=track.get("rule") or "",
+            action=action,
+        )
+        _discord_ping(url, msg)
+    except Exception:
+        pass
+
+
+def promote(ts, track, lab, cfg_dir, sport_dir, sport):
+    """Auto-promote a track that passed PROMOTE_WEEKS consecutive weekly windows.
+
+    Removes track from lab['tests'] (caller writes lab.json). Returns archive event dict.
+    If track has no 'promote' key, writes lab_promote_pending.json for Sharp review.
+    """
+    promo = track.get("promote")
+    has_key = promo is not None
+    if has_key:
+        for patch in (promo.get("rules_patch") or []):
+            _apply_rules_patch(os.path.join(cfg_dir, "rules.json"), patch)
+        live_state = promo.get("live_state")
+        if live_state:
+            _replace_live_state(sport_dir, live_state)
+    else:
+        _write_promote_pending(cfg_dir, ts, track)
+    _ping_promoted(sport, track, promo)
+    lab["tests"].remove(track)
+    return {"ts": ts, "event": "auto_promoted", "id": track["id"],
+            "title": track.get("title"), "rule": track.get("rule"),
+            "summary": track["summary"], "stats": track["stats"],
+            "need": track["need"], "reason": "ready_weeks_gate", "final": None,
+            "roi_upper95": None, "first_seen": track.get("first_seen") or DEFAULT_FIRST_SEEN,
+            "ready_at": track.get("ready_at")}
+
+
 def run(sport, root=REPO, now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
     today = now.astimezone().date() if now.tzinfo else now.date()
@@ -253,15 +358,46 @@ def run(sport, root=REPO, now=None):
         if reason is None and (verdict["verdict"] != "skip" or verdict["reason"] is None) and is_stalled(track, k, entry, today):
             reason = STALLED
         streak = entry.get("fail_streak", 0) + 1 if reason else 0
-        new_state[track["id"]] = {"fail_streak": streak, "k": k, "k_changed": today.isoformat() if changed else entry.get("k_changed", today.isoformat())}
+        # Weekly-pass tracking for auto-promote gate
+        is_ready_tonight = (track.get("status") == READY or
+                            (verdict["verdict"] == "ready" and track.get("status") != READY))
+        rw = entry.get("ready_weeks", 0)
+        first_ra = entry.get("first_ready_at")
+        last_rw = entry.get("last_ready_week_at")
+        if is_ready_tonight and not reason:
+            if not first_ra:
+                first_ra = track.get("ready_at") or today.isoformat()
+            if not last_rw or (today - datetime.date.fromisoformat(last_rw)).days >= 7:
+                rw += 1
+                last_rw = today.isoformat()
+        else:
+            rw, first_ra, last_rw = 0, None, None
+        new_state[track["id"]] = {
+            "fail_streak": streak, "k": k,
+            "k_changed": today.isoformat() if changed else entry.get("k_changed", today.isoformat()),
+            "ready_weeks": rw, "first_ready_at": first_ra, "last_ready_week_at": last_rw,
+        }
         if reason and streak >= STREAK_NEEDED and track["id"] not in already:
             retiring.append((track, verdict, reason))
         elif verdict["verdict"] == "ready" and track.get("status") != READY:
             track["status"], track["ready_at"] = READY, today.isoformat()
             events.append(archive_event(ts, "ready", track, verdict))
+    retiring_ids = {t["id"] for t, _, _ in retiring[:MAX_RETIRE_PER_RUN]}
     for track, verdict, reason in retiring[:MAX_RETIRE_PER_RUN]:
         events.append(archive_event(ts, "retired", track, verdict, reason))
         lab["tests"].remove(track)
+        new_state.pop(track["id"], None)
+    # Auto-promote tracks at PROMOTE_WEEKS consecutive weekly passes
+    to_promote = [
+        t for t in list(lab.get("tests") or [])
+        if t.get("status") == READY
+        and not t.get("no_auto_retire")
+        and t["id"] not in retiring_ids
+        and new_state.get(t["id"], {}).get("ready_weeks", 0) >= PROMOTE_WEEKS
+    ]
+    for track in to_promote:
+        ev = promote(ts, track, lab, cfg_dir, sport_dir, sport)
+        events.append(ev)
         new_state.pop(track["id"], None)
     if events:
         with open(arch_path, "a", encoding="utf-8", newline="\n") as fh:

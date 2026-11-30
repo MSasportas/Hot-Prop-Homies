@@ -570,7 +570,7 @@ class Run:
 
     def kill_gate_check(self):
         try:
-            result = kill_gate.check("NBA", "pin_solo", self.now)
+            result = kill_gate.check("NBA", "pin_solo", self.now, sport_dir=common.ROOT)
             self._kill_gate_result = result
         except Exception as e:
             common.log("kill_gate_check failed: %s" % common.short_err(e))
