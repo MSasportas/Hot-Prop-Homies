@@ -280,3 +280,11 @@ Code: research/code/run35/nba_e35.py.
 ## Run 36 (Researcher, 2026-11-27 scheduled slot, run on the 2026-11-30 clock). NBA CONSENSUS OVERREACTION: FADE THE OTHER BOOKS' MOVE WHEN HR STAYS PUT (book comparison, priority 2). Registered before any test.
 Id H36n. Mirror of H33n (the NBA port of H33a): same population and trigger, bet the OPPOSITE side at HR's C price. Discovery = every stored odds night through 2026-11-29 (the rows H33n already read, so this is not independent). Forward = games from 2026-11-30 onward. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% lower bound > 0, CLV_pin > 0). Over/under split post hoc.
 Code: research/code/run36/nba_h36.py.
+
+## Run 37 (Researcher, dated 2026-11-28 scheduled run; registered before any test). CROSS-MARKET STALE PRICE: POINTS MOVE, SAME PLAYER'S ASSISTS STALE (priority 1 line movement, priority 4 new market pairing)
+Ids X37n-a (follow), X37n-b (fade). New: no closed or active idea moves one market and bets a different market of the same player. Not a re-run of H34 (same market, HR moves alone), H33a/H36 (others move, same market), N31/N32/R30a (single market).
+Population: reads A and C. Source market points. Same (player, line) two-sided at HR at A and C (hold <= 15%); HR points no-vig over moves >= 2 pts A->C toward side S (over: move >= +0.02; under: move <= -0.02). Target = assists for the same player at HR: at C, the assists line with fair over closest to 0.5 (two-sided, hold <= 15%), also two-sided at A on that same line, with HR assists no-vig over unchanged (|move| < 0.5 pt).
+- X37n-a FOLLOW: bet the assists side S at HR's C price, -200..+200, first per player/night.
+- X37n-b FADE: bet the opposite assists side at HR's C price, same rows.
+CLV = others' median no-vig of the assists side at the last read after C (>= 3 other books), times HR price, minus 1. Over/under split labelled post hoc. Discovery = every stored odds night through 2026-11-27; forward = nights after this registration commit. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered lower bound > 0, CLV > 0).
+Code: sports/nba/research/code/run37/nba_x37.py (output nba_x37_results.txt).
