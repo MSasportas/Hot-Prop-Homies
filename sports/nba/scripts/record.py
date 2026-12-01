@@ -419,17 +419,14 @@ def build_views(events, cfg):
         rows.append(_row("parlays", "Parlays", par, need))
     head = _row("headline", "Singles", singles, need)
     head.pop("key"); head.pop("label")
-    keep = cfg["ui"]["record_nights"]
     months = {}
-    for n in nights[keep:]:
-        months.setdefault(n["date"][:7], {"nights": []})["nights"].append(n)
     rf = _replay_facts(cfg)
     facts = [(e, _facts_live(items[e["id"]], e) if e["id"] in items else rf.get(e["id"])) for e in singles]
     rec = {"generated_at": events[-1]["at"] if events else None,
            "summary": {"headline": head, "rows": rows, "cuts": cuts([x for x in facts if x[1]], need, cfg),
                        "days": days_view(nights)},
-           "nights": nights[:keep],
-           "older": ["record/%s.json" % m for m in sorted(months, reverse=True)]}
+           "nights": nights,
+           "older": []}
     return rec, months
 
 

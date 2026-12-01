@@ -310,15 +310,12 @@ def build_views(events, cfg):
         days.append({"date": n["date"], "w": n["w"], "l": n["l"],
                      "push": sum(1 for e in s if e["result"] == "PUSH"), "void": sum(1 for e in s if e["result"] == "VOID"),
                      "units": n["units"], "n": len(s), "graded": n["graded"]})
-    keep = cfg["ops"]["record_nights"]
     months = {}
-    for n in nights[keep:]:
-        months.setdefault(n["date"][:7], {"nights": []})["nights"].append(n)
     rec = {"generated_at": events[-1]["at"] if events else None,
            "summary": {"headline": head, "rows": rows,
                        "cuts": cuts([(e, _facts(e, items[e["id"]])) for e in singles], need), "days": days},
-           "nights": nights[:keep],
-           "older": ["record/%s.json" % m for m in sorted(months, reverse=True)]}
+           "nights": nights,
+           "older": []}
     return rec, months
 
 

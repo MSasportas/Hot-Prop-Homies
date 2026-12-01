@@ -2597,12 +2597,8 @@ function renderRecord() {
   app.appendChild(smallFoot());
 }
 function allNights() {
-  var seen = {}, nights = [];
-  var add = function (nt) { if (isObj(nt) && nt.date && !seen[nt.date]) { seen[nt.date] = 1; nights.push(nt); } };
-  arr(S.record && S.record.nights).forEach(add);
-  Object.keys(S.months).forEach(function (k) { arr(S.months[k] && S.months[k].nights).forEach(add); });
-  nights.sort(function (a, b) { return str(a.date) < str(b.date) ? 1 : (str(a.date) > str(b.date) ? -1 : 0); });
-  return nights;
+  return arr(S.record && S.record.nights).filter(function (nt) { return isObj(nt) && nt.date; })
+    .slice().sort(function (a, b) { return str(a.date) < str(b.date) ? 1 : (str(a.date) > str(b.date) ? -1 : 0); });
 }
 function nightSection(nt, ents) {
   var wl = (num(nt.w) || 0) + (num(nt.l) || 0), tail = null;
@@ -2652,10 +2648,6 @@ function calendar(sum, filtNights) {
   if (!keys.length) return;
   var months = []; keys.forEach(function (k) { var mo = k.slice(0, 7); if (months.indexOf(mo) < 0) months.push(mo); });
   if (!S.calMonth || months.indexOf(S.calMonth) < 0) S.calMonth = months[months.length - 1];
-  /* auto-load the archive file for the month being shown if it isn't loaded yet */
-  var calArchivePath = 'record/' + S.calMonth + '.json';
-  var calOlder = arr(S.record && S.record.older).map(function(x) { return str(x).replace(/^\/+/, ''); });
-  if (calOlder.indexOf(calArchivePath) >= 0 && !S.months[calArchivePath]) loadMonth(calArchivePath, true);
   var mi = months.indexOf(S.calMonth), y = +S.calMonth.slice(0, 4), mo = +S.calMonth.slice(5, 7);
   var nav = function (dir, ic, lbl) {
     var to = months[mi + dir];
@@ -2704,31 +2696,20 @@ function calendar(sum, filtNights) {
     h('span', null, h('i', { style: 'background:rgba(var(--bad-rgb),.62)' }), 'Units down'),
     h('span', null, h('i', { style: 'border:1px solid var(--line)' }), 'No picks'),
     h('span', null, 'Darker = bigger')));
-  /* tap a day: that day's picks (an older month's file is loaded on demand) */
+  /* tap a day: that day's picks */
   if (S.selDay) {
     var nt = (filtNights || allNights()).filter(function (x) { return x.date === S.selDay; })[0], box = h('div', { class: 'dayd' });
     if (nt) box.appendChild(nightSection(nt, arr(nt.entries).filter(isObj)));
     else {
-      var path = 'record/' + S.selDay.slice(0, 7) + '.json', listed = arr(S.record.older).map(function (x) { return str(x).replace(/^\/+/, ''); }).indexOf(path) >= 0;
-      if (filtNights) box.appendChild(h('p', { class: 'mu', style: 'margin-top:8px', text: 'No picks match this filter for ' + fDateLong(S.selDay) + '.' }));
-      else if (listed && !S.months[path]) { loadMonth(path); box.appendChild(h('p', { class: 'mu', style: 'margin-top:8px', text: 'Loading ' + fDateLong(S.selDay) }));
-      } else if (listed && S.months[path] && S.months[path].busy) box.appendChild(h('p', { class: 'mu', style: 'margin-top:8px', text: 'Loading ' + fDateLong(S.selDay) }));
-      else box.appendChild(h('p', { class: 'mu', style: 'margin-top:8px', text: S.months[path] && S.months[path]._err ? "Couldn't load that day. Tap it again." : 'No picks listed for ' + fDateLong(S.selDay) + '.' }));
+      box.appendChild(h('p', { class: 'mu', style: 'margin-top:8px', text: (filtNights ? 'No picks match this filter for ' : 'No picks listed for ') + fDateLong(S.selDay) + '.' }));
     }
     app.appendChild(box);
   } else app.appendChild(h('p', { class: 'note', style: 'margin-top:6px', text: 'Tap a day to see its picks.' }));
 }
-/* an opened cut row: its picks, newest first, from every month (older month files load on demand) */
+/* an opened cut row: its picks, newest first */
 function cutList(ids) {
   var want = {}, box = h('div', { class: 'cutl' });
   ids.forEach(function (i) { want[i] = 1; });
-  var older = arr(S.record && S.record.older).map(function (x) { return str(x).replace(/^\/+/, '').replace(/\.\.\//g, ''); });
-  var busy = false, err = false;
-  older.forEach(function (p) {
-    if (!S.months[p]) loadMonth(p, true);
-    if (S.months[p] && S.months[p].busy) busy = true;
-    if (S.months[p] && S.months[p]._err) err = true;
-  });
   var seen = {}, list = [];
   allNights().forEach(function (nt) { arr(nt.entries).filter(isObj).forEach(function (e) {
     var i = str(e.id); if (want[i] && !seen[i]) { seen[i] = 1; list.push([nt.date, e]); } }); });
@@ -2737,14 +2718,8 @@ function cutList(ids) {
     if (x[0] !== lastDate) { lastDate = x[0]; box.appendChild(h('div', { class: 'cutd', text: fDateLong(x[0]) })); }
     box.appendChild(entryRow(x[1]));
   });
-  if (busy) box.appendChild(h('p', { class: 'mu', text: 'Loading older picks' }));
-  else if (err) box.appendChild(h('p', { class: 'mu', text: "Couldn't load some older picks. Close and open the row to try again." }));
-  else if (!list.length) box.appendChild(h('p', { class: 'mu', text: 'No picks listed.' }));
+  if (!list.length) box.appendChild(h('p', { class: 'mu', text: 'No picks listed.' }));
   return box;
-}
-function loadMonth(path, keepDay) {
-  S.months[path] = { busy: true };
-  getJSON(getBase(S.sport) + path).then(function (j) { S.months[path] = j; rerender(); }, function () { S.months[path] = { _err: true }; if (!keepDay) S.selDay = null; rerender(); });
 }
 function entryRow(e, withDate) {
   var res = e.result == null ? null : str(e.result), known = { W: 1, L: 1, PUSH: 1, VOID: 1 };

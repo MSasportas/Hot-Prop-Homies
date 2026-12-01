@@ -62,6 +62,7 @@ If Matt mentions a research idea in conversation, the CEO writes it to `ideas/in
 2. Always current when Matt opens it.
 3. A usable set of picks most nights.
 4. Readable on a phone in seconds.
+5. Fix root causes, not symptoms. When a bug is found, solve the real problem. Do not ship workarounds or bandaids.
 
 ## CEO hard limits (you, right now)
 
