@@ -880,3 +880,14 @@ Population: shots (and points at reads B->C), same (player, line) two-sided at H
 - X40a FOLLOW: bet S at HR's C price. X40b FADE: bet the opposite side, same rows. Price -200..+200, first per player/night, 1u flat, graded from data/shadow. CLV not computable in NHL (no read after C).
 - Discovery = every stored odds night through 2026-11-30; forward from 2026-12-01. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% CI > 0, CLV > 0). Over/under split post hoc.
 Code: sports/nhl/research/code/run40/x40.py.
+
+## Run 41 (Researcher, 2026-12-01 second daily run; registered before any test). BOOK COVERAGE: BOOKS PULL A PLAYER'S PROP, HARD ROCK KEEPS IT (line movement + book comparison, priorities 1-2)
+Ids Y41a, Y41b, Y41c. New: every closed move/gap idea reads PRICES on lines both books post. None uses a book's decision to stop posting a player (coverage) as the signal. The queued "HR line age" idea used last_update (poll time) and was dropped; this does not use last_update.
+Markets: shots, points. Reads: early read E = A for shots, B for points (points are stored at B and C only); late read C (~45 min before start). "Lists the player" = the book has any outcome with that player id in that market (any line).
+- Y41a DROP-UNDER: a book DROPS the player if it lists him at E, does not list him at C, and still lists at least one other player in that market for that game at C (so it did not just drop the game). Trigger: >= 2 other books drop the player. HR main line at C (two-sided, no-vig over closest to 0.5) must exist. Bet UNDER at HR's C price.
+- Y41b DROP-OVER: same rows, bet OVER (the mirror; both cannot be the edge).
+- Y41c THIN-UNDER (static, read C): HR posts the player two-sided at C, <= 1 other book lists him in that market, while the median other-book count per HR-listed player in that game and market is >= 3. Bet UNDER at HR's C price.
+- All: price -200..+200, first per player per market per night, 1u flat, graded from data/shadow (DNP/no-TOI void). Baseline printed for context: every HR main-line UNDER at C (same filters), so an under-bias is not mistaken for a coverage signal. CLV: not computable (NHL has no read after C).
+- Discovery = every stored odds night through 2026-11-30; forward from 2026-12-02. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar to earn a forward test + Lab card: n >= 60 graded, ROI > baseline under ROI by >= 5 pts, 90% CI lower bound > 0.
+Code: sports/nhl/research/code/run41/y41.py.
+Finding (2026-12-01, discovery only): Y41a n 1 graded / Y41b n 2 (untestable, drops too rare); Y41c n 109 graded ROI +2.1% [-11.2, +15.5] vs baseline unders -4.8%. Recommendation: closed, no candidate, no Lab card.

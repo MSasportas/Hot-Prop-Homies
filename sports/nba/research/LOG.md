@@ -1,3 +1,13 @@
+## 2026-12-01, Run 41 (Researcher scheduled daily, second run today; BOOK COVERAGE: BOOKS PULL A PLAYER'S PROP, NBA, priorities 1-2)
+Registered before any test: Y41n-a/b/c in HYPOTHESES.md (Run 41). New signal family: a book's decision to stop listing a player (coverage), not a price. Code research/code/run41/nba_y41.py, output nba_y41_results.txt. Stored data only (36 nights Oct 25 - Dec 1), no key. Discovery = nights through 2026-11-30; forward from 2026-12-02 (none yet).
+- Baseline (every HR main-line under at C): n 11954 graded, ROI -4.1% [-5.7, -2.6], CLV_pin -5.5%.
+- Y41n-a DROP-UNDER (>= 2 other books list the player at A, drop him by C, still list others): n 169 graded, 86-83, -8.20u, ROI -4.9% [90% CI -21.3, +10.2], CLV_pin -6.0% (n 63), placebo 0.83. No better than baseline. Points +15.9% (n 45, post hoc, CI spans zero); others negative.
+- Y41n-b DROP-OVER (mirror): n 169, 82-87, -15.51u, ROI -9.2% [-23.6, +6.7], CLV_pin -6.0%.
+- Y41n-c THIN-UNDER (<= 1 other book at C, game median >= 3): n 13, 4-9. Untestable (NBA coverage is almost always full).
+**Verdict: FAILED. Books pulling a player is not a usable signal at HR's price; both sides lose, CLV negative. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward: auto-scorer's latest entry (AH15, 2026-12-01) fwd n 6, -70.5%: far below n 150. Nothing clears.
+Next: (1) coverage family closed for NBA; (2) stored-data market ideas remain thin; more reads or new markets (blocks, steals, combos) need a CEO proposal (credits are Matt's call).
+
 ## 2026-12-01, Run 40 (Researcher daily; EXCHANGE-LED MOVE, NBA PORT, priorities 1-2)
 Registered before any test: X40n-a/X40n-b in HYPOTHESES.md (Run 40). Code research/code/run40/nba_x40.py, output nba_x40_results.txt. Stored data only (35 nights Oct 25 - Nov 30), no key. Discovery = all stored nights; forward from 2026-12-01 (none yet). Trigger: novig/prophetx no-vig moved >= 2 pts A->C, HR moved < 0.5 pt; bet at HR's C price, -200..+200, first per player/market/night.
 - X40n-a FOLLOW: n 537 graded, 274-263, -14.91u, ROI -2.8% [90% CI -9.9, +4.4], CLV_pin -5.3% (n 300). Over -9.3%, under +1.7% (post hoc). By market: assists +8.0% (n 135), rebounds +7.8% (n 136), points -14.6% (n 139), threes -12.6% (n 127); every cell CI spans zero or is negative.

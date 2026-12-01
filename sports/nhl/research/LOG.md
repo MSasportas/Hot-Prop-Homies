@@ -1,3 +1,13 @@
+## 2026-12-01, Run 41 (Researcher scheduled daily, second run today; BOOK COVERAGE: BOOKS PULL A PLAYER'S PROP, priorities 1-2)
+Registered before any test: Y41a/b/c in HYPOTHESES.md (Run 41). New signal family: a book's decision to stop listing a player (coverage), not a price. Code research/code/run41/y41.py, output y41_results.txt. Stored data only (49 odds nights Oct 12 - Dec 1), no key. Discovery = nights through 2026-11-30; forward from 2026-12-02 (none yet).
+- Baseline (every HR main-line under at C): n 7838 graded, ROI -4.8% [90% CI -7.0, -2.4]. Shots -2.9%, points -7.5%.
+- Y41a DROP-UNDER (>= 2 other books list the player early, drop him by C, still list others): n 6 rows, 1 graded. Y41b mirror: 2 graded. UNTESTABLE: NHL books almost never pull a single player between reads.
+- Y41c THIN-UNDER (<= 1 other book lists the player at C while the game median is >= 3): n 109 graded, 64-45, +2.33u, ROI +2.1% [-11.2, +15.5], placebo 0.89. Shots -2.0% (n 93); points +26.4% (n 16, noise). ~7 pts above baseline, but CI spans zero; misses the discovery bar (lower bound > 0).
+- CLV: not computable (no NHL read after C).
+**Verdict: FAILED / untestable. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward re-score (run_all.sh, scoring ran; lab_export threw the same TypeError as Run 40, so Lab cards still not refreshed): Q1g +5.7% n946 p .043; Q1b +4.4% n1103 p .075; Q1h +5.4% n686 p .080; Q1a +1.4% n1490 p .275. Bar n >= 300, p < 0.0033: none clears. Q1g/Q1b drifted down from Run 40 (+6.2% / +4.9%).
+Next: (1) Engineer: fix fwd/lab_export.py (int() on a list; second run in a row); (2) coverage is closed for NHL (drops too rare, thin coverage flat).
+
 ## 2026-12-01, Run 40 (Researcher scheduled daily; EXCHANGE-LED MOVE, NOVIG/PROPHETX MOVE AND HARD ROCK STAYS, priorities 1-2)
 Registered before any test: X40a/X40b in HYPOTHESES.md (Run 40). Code research/code/run40/x40.py, output x40_results.txt. Stored data only (48 odds nights Oct 12 - Nov 30), no key. Discovery = all stored nights; forward from 2026-12-01 (none yet). Trigger: exchange no-vig moved >= 2 pts (shots A->C, points B->C), HR moved < 0.5 pt; bet at HR's C price, -200..+200.
 - X40a FOLLOW: n 280 graded, 135-145, -31.81u, ROI -11.4% [90% CI -21.3, -2.2]. Over -8.7% (n 194), under -17.3% (n 86). Shots n 269 -8.9%; points n 11 (too few).

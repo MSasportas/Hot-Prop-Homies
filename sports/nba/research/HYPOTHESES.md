@@ -321,3 +321,14 @@ Population: points, rebounds, assists, threes; read A and C, same (player, line)
 - X40n-a FOLLOW: bet S at HR's C price. X40n-b FADE: opposite side, same rows. -200..+200, first per player/market/night, 1u flat. CLV_pin where a later read exists.
 - Discovery = stored nights through 2026-11-30; forward from 2026-12-01. Pass bar: rule 4. Over/under and market splits post hoc.
 Code: sports/nba/research/code/run40/nba_x40.py.
+
+## Run 41 (Researcher, 2026-12-01 second daily run; registered before any test). BOOK COVERAGE: BOOKS PULL A PLAYER'S PROP, HARD ROCK KEEPS IT (line movement + book comparison, priorities 1-2)
+Ids Y41na, Y41nb, Y41nc. New: every closed move/gap idea reads PRICES on lines both books post. None uses a book's decision to stop posting a player (coverage) as the signal. The queued "HR line age" idea used last_update (poll time) and was dropped; this does not use last_update.
+Markets: points, rebounds, assists, threes. Reads: early read E = A; late read C (~45 min before start). "Lists the player" = the book has any outcome with that player id in that market (any line).
+- Y41na DROP-UNDER: a book DROPS the player if it lists him at E, does not list him at C, and still lists at least one other player in that market for that game at C (so it did not just drop the game). Trigger: >= 2 other books drop the player. HR main line at C (two-sided, no-vig over closest to 0.5) must exist. Bet UNDER at HR's C price.
+- Y41nb DROP-OVER: same rows, bet OVER (the mirror; both cannot be the edge).
+- Y41nc THIN-UNDER (static, read C): HR posts the player two-sided at C, <= 1 other book lists him in that market, while the median other-book count per HR-listed player in that game and market is >= 3. Bet UNDER at HR's C price.
+- All: price -200..+200, first per player per market per night, 1u flat, graded from data/state/box (DNP/no-TOI void). Baseline printed for context: every HR main-line UNDER at C (same filters), so an under-bias is not mistaken for a coverage signal. CLV_pin = Pinnacle no-vig on the bet side at the last later read, where one exists.
+- Discovery = every stored odds night through 2026-11-30; forward from 2026-12-02. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar to earn a forward test + Lab card: n >= 60 graded, ROI > baseline under ROI by >= 5 pts, 90% CI lower bound > 0.
+Code: sports/nba/research/code/run41/nba_y41.py.
+Finding (2026-12-01, discovery only): Y41n-a n 169 ROI -4.9% [-21.3, +10.2] CLV_pin -6.0% (baseline unders -4.1%); Y41n-b -9.2%; Y41n-c n 13 (untestable). Recommendation: closed, no candidate, no Lab card.
