@@ -136,7 +136,7 @@ if git diff --cached --quiet; then
 fi
 git commit -q -m "run: $(TZ=America/New_York date '+%Y-%m-%d %-I:%M %p ET')"
 for attempt in 1 2 3; do
-  if git pull -q --rebase origin "$BRANCH"; then
+  if git pull -q --rebase -Xtheirs origin "$BRANCH"; then
     check_history                                   # exits (pushing nothing) if origin's Record was edited
     if git push -q origin "HEAD:$BRANCH"; then
       "$PY" scripts/guard_record.py --remember HEAD || true    # origin now holds this Record
