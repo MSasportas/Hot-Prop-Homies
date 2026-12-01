@@ -5,7 +5,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 6396,
+   "pool_left": 6388,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -18,11 +18,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-01T13:00:00-05:00",
-  "last_read_at": "2026-12-01T11:00:00-05:00",
+  "next_read_at": "2026-12-01T13:30:00-05:00",
+  "last_read_at": "2026-12-01T13:00:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-01T12:40:00-05:00"
+   "at": "2026-12-01T13:00:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -48,13 +48,18 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-01T11:00:00-05:00",
+   "read_at": "2026-12-01T13:00:01-05:00",
    "picks": 0,
-   "checks": [],
-   "last_check_at": null,
+   "checks": [
+    {
+     "read": "X360",
+     "at": "2026-12-01T13:00:01-05:00"
+    }
+   ],
+   "last_check_at": "2026-12-01T13:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-01T13:00:00-05:00",
-   "next_check_read": "X360",
+   "next_check_at": "2026-12-01T15:00:00-05:00",
+   "next_check_read": "X240",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -72,13 +77,18 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-01T11:00:00-05:00",
+   "read_at": "2026-12-01T13:00:01-05:00",
    "picks": 0,
-   "checks": [],
-   "last_check_at": null,
+   "checks": [
+    {
+     "read": "X360",
+     "at": "2026-12-01T13:00:01-05:00"
+    }
+   ],
+   "last_check_at": "2026-12-01T13:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-01T13:00:00-05:00",
-   "next_check_read": "X360",
+   "next_check_at": "2026-12-01T15:00:00-05:00",
+   "next_check_read": "X240",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -233,11 +243,11 @@
  "picks": [],
  "empty": {
   "text": "No picks yet today",
-  "why": "742 lines read. Pinnacle hasn't moved alone on any of them yet.",
-  "next": "2026-12-01T13:00:00-05:00"
+  "why": "750 lines read. Pinnacle hasn't moved alone on any of them yet.",
+  "next": "2026-12-01T13:30:00-05:00"
  },
  "counts": {
-  "lines_read": 742,
+  "lines_read": 750,
   "passing": 0,
   "games": 8
  },
@@ -248,6 +258,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-01T11:00:00-05:00",
- "status_at": "2026-12-01T12:40:00-05:00"
+ "generated_at": "2026-12-01T13:00:01-05:00",
+ "status_at": "2026-12-01T13:00:01-05:00"
 }
