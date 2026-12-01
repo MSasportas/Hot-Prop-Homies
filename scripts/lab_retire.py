@@ -23,6 +23,7 @@ PENDING_MAX = 0.25          # skip a run while more than this share of graded be
 VOID_MAX = 0.5              # voids above this share of graded bets is a data-quality problem, not a verdict
 STREAK_NEEDED = 2           # consecutive nightly fails before a retirement
 MAX_RETIRE_PER_RUN = 5
+MIN_ROI = 0.05              # Gate 1: at least 5% ROI to pass
 CAP_MULT = 2                # a track still undecided at this many times `need` is retired
 STALL_AGE_DAYS = 45
 STALL_IDLE_DAYS = 21
@@ -111,7 +112,7 @@ def evaluate(track, block):
         return dict(out, verdict="retire", reason=FAIL_EARLY)
     if k >= need:
         proven = clv > 0 if clv is not None else f["roi"] - Z_FULL * f["se"] > 0
-        if f["units"] > 0 and proven:
+        if f["units"] > 0 and proven and f["roi"] >= MIN_ROI:
             return dict(out, verdict="ready")
         if k >= CAP_MULT * need:
             return dict(out, verdict="retire", reason=CAP)
