@@ -1,6 +1,6 @@
 {
  "note": "The page's Lab tab. Matt 2026-11-12: EVERYTHING being tested is listed here, and a tile opens to its picks. Each entry's numbers come live from its summary file (path relative to data/). Remove an entry when its test is closed or goes live.",
- "updated": "2026-11-26",
+ "updated": "2026-12-01",
  "tests": [
   {
    "id": "fast_checks",
@@ -254,7 +254,12 @@
    "plain": "Bet the way the sharp books lean when casual books disagree",
    "why": "Books the pros use (sharp books) are usually right.",
    "outcome": "review",
-   "promote": {"rules_patch": [], "live_state": null}
+   "promote": {
+    "rules_patch": [],
+    "live_state": null
+   },
+   "status": "ready_for_sharp",
+   "ready_at": "2026-12-01"
   },
   {
    "id": "NP2",

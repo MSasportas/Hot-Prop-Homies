@@ -1,4 +1,13 @@
 ## 2026-11-30, Run 38 (Researcher scheduled daily; B-READ PERSISTENCE OF THE CONSENSUS GAP, price timing + book comparison, priorities 2-3)
+
+## 2026-12-01, AH15 (auto; Late + FAIR (last 90 min, ev_pin >= 0))
+Filter: MOVES where window is last 90 min AND ev_pin >= 0. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 13 nights): n 28 graded 28 16-12 +2.61u ROI +9.3% CLV_pin -0.3% (n 18)
+Discovery FAIR (ev_pin>=0): n 28 graded 28 16-12 +2.61u ROI +9.3% CLV_pin -0.3% (n 18)
+Forward (>=2026-11-10, 4 nights): n 6 graded 6 1-5 -4.23u ROI -70.5% CLV_pin -0.5% (n 5)
+Forward FAIR: n 6 graded 6 1-5 -4.23u ROI -70.5% CLV_pin -0.5% (n 5)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered before any test: N38 in HYPOTHESES.md (Run 38). Honest label: read-B version of E35n (read A, closed as lead only), so one variant, not a new market. Code research/code/run38/n38.py, output n38_results.txt. Stored data only (34 nights Oct 25 - Nov 29), no key. Discovery = all stored nights; forward from 2026-11-30 (none yet).
 - N38 bet at the B price (points, rebounds, assists, threes; EV >= +2% vs median of >= 3 other books, -200..+200; first per player per market per night): only 28 graded sides in total. Too few to read.
 - N38a PERSIST (still EV >= 0 vs consensus at C): n 14, 6-8, -1.41u, ROI -10.1% [90% CI -54.8, +38.6], placebo 0.65.
