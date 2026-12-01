@@ -3047,6 +3047,7 @@ function labChips(models) {
   LAB_CHIP_ORDER.forEach(function (s) { if (counts[s]) add(s, counts[s] + ' ' + LAB_STATUS[s].toLowerCase()); });
   return row;
 }
+var LAB_NONE_READY = 'No tests ready to promote yet.';
 var LAB_BUCKETS = [
   { key: 'testing', label: 'TESTING', tail: 'still building', has: function (m) { return m.status !== 'ready'; } },
   { key: 'ready', label: 'READY TO PROMOTE', tail: 'ready to promote', has: function (m) { return m.status === 'ready'; } }
@@ -3056,7 +3057,7 @@ function labBucketHas(m) {
   return !b || b.has(m);
 }
 function labPipeLabel(b, n, on) {
-  if (!n && b.key === 'ready' && !on) return 'No tests ready to promote yet.';
+  if (!n && b.key === 'ready' && !on) return LAB_NONE_READY;
   return n + ' test' + (n === 1 ? '' : 's') + ' ' + b.tail + '. ' + (on ? 'Active filter. Tap to clear.' : 'Tap to filter.');
 }
 /* pipeline strip: tests still building next to tests ready to promote; each block filters the list */
@@ -3247,6 +3248,7 @@ function renderLab() {
   if (models.length) renderLabPipeline(models);
   var scoped = models.filter(labBucketHas);
   if (scoped.length) app.appendChild(labChips(scoped));
+  else if (S.labBucket === 'ready') app.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: LAB_NONE_READY })));
   var list = h('div', { class: 'lab-list' });
   labSortModels(scoped.filter(function (m) { return !S.labFilter || m.status === S.labFilter; })).forEach(function (m) { list.appendChild(labCard(m)); });
   app.appendChild(list);
