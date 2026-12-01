@@ -244,7 +244,7 @@ def _ping_ready(sport, ready_events):
                 'Lab: "{title}" ({sport}) has hit the pass bar\n'
                 "Rule: {rule}\n"
                 "Result: {k} bets · {units:+.1f}u · {roi:+.1%} ROI{clv_line}\n"
-                "Status: ready_for_sharp — Sharp to decide whether to take it live"
+                "Status: Watching for 2 consecutive passing weekly windows — will auto-promote automatically. No action needed."
             ).format(
                 title=ev.get("title") or ev["id"],
                 sport=sport.upper(),
