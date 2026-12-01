@@ -2652,6 +2652,10 @@ function calendar(sum, filtNights) {
   if (!keys.length) return;
   var months = []; keys.forEach(function (k) { var mo = k.slice(0, 7); if (months.indexOf(mo) < 0) months.push(mo); });
   if (!S.calMonth || months.indexOf(S.calMonth) < 0) S.calMonth = months[months.length - 1];
+  /* auto-load the archive file for the month being shown if it isn't loaded yet */
+  var calArchivePath = 'record/' + S.calMonth + '.json';
+  var calOlder = arr(S.record && S.record.older).map(function(x) { return str(x).replace(/^\/+/, ''); });
+  if (calOlder.indexOf(calArchivePath) >= 0 && !S.months[calArchivePath]) loadMonth(calArchivePath, true);
   var mi = months.indexOf(S.calMonth), y = +S.calMonth.slice(0, 4), mo = +S.calMonth.slice(5, 7);
   var nav = function (dir, ic, lbl) {
     var to = months[mi + dir];
@@ -2679,7 +2683,7 @@ function calendar(sum, filtNights) {
   for (i = 0; i < first; i++) cal.appendChild(h('span', { class: 'cd blank' }));
   for (i = 1; i <= days; i++) {
     var key = S.calMonth + '-' + (i < 10 ? '0' : '') + i, d = m[key];
-    if (!d || !d.n) { cal.appendChild(h('span', filtNights ? { class: 'cd blank' } : { class: 'cd none', text: String(i) })); continue; }
+    if (!d || !d.n) { cal.appendChild(h('span', { class: 'cd none', text: String(i) })); continue; }
     var wl = (num(d.w) || 0) + (num(d.l) || 0), u = num(d.units) || 0, cls = 'cd has', style = null;
     if (!d.graded && !wl) cls += ' open';
     else if (!wl || Math.abs(u) < 0.005) cls += ' even';
