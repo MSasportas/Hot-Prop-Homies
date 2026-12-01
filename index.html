@@ -415,6 +415,16 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .lab-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .lab-chip{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:22px;background:transparent;color:var(--fg2);font:600 12px/16px var(--num);white-space:nowrap;cursor:pointer}
 .lab-chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.lab-pipe{display:flex;gap:10px;margin:14px 0 0;max-width:560px}
+.lab-pipe-b{flex:1;min-height:60px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);text-align:left;cursor:pointer}
+.lab-pipe-b[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.lab-pipe-b:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lab-pipe-n{display:block;font:700 28px/32px var(--num);color:var(--fg)}
+.lab-pipe-b.ready .lab-pipe-n{color:var(--accent)}
+.lab-pipe-b.ready.zero .lab-pipe-n{color:var(--muted)}
+.lab-pipe-b[aria-pressed=true] .lab-pipe-n{color:var(--accent)}
+.lab-pipe-l{display:block;margin-top:4px;font:600 10px/14px var(--num);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.lab-pipe .skel.sm{flex:1;width:auto;height:60px;margin-top:0;border-radius:8px}
 .lab-chip:focus-visible,.lc-dh:focus-visible,.lc-more:focus-visible,.lab-link:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .lab-list{max-width:560px}
 .lc{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;scroll-margin-top:72px}
@@ -2862,7 +2872,7 @@ function labReveal(id) {
 function labShow(t) {
   var id = labKey(t);
   S.labOpen = S.labOpen || {};
-  S.labOpen[id] = true; S.labFilter = null;
+  S.labOpen[id] = true; S.labFilter = null; S.labBucket = null;
   LAB_REDRAW();
   labReveal(id);
 }
@@ -3037,6 +3047,30 @@ function labChips(models) {
   LAB_CHIP_ORDER.forEach(function (s) { if (counts[s]) add(s, counts[s] + ' ' + LAB_STATUS[s].toLowerCase()); });
   return row;
 }
+var LAB_BUCKETS = [
+  { key: 'testing', label: 'TESTING', tail: 'still building', has: function (m) { return m.status !== 'ready'; } },
+  { key: 'ready', label: 'READY TO PROMOTE', tail: 'ready to promote', has: function (m) { return m.status === 'ready'; } }
+];
+function labBucketHas(m) {
+  var b = LAB_BUCKETS.filter(function (x) { return x.key === S.labBucket; })[0];
+  return !b || b.has(m);
+}
+function labPipeLabel(b, n, on) {
+  if (!n && b.key === 'ready' && !on) return 'No tests ready to promote yet.';
+  return n + ' test' + (n === 1 ? '' : 's') + ' ' + b.tail + '. ' + (on ? 'Active filter. Tap to clear.' : 'Tap to filter.');
+}
+/* pipeline strip: tests still building next to tests ready to promote; each block filters the list */
+function renderLabPipeline(models) {
+  var row = h('div', { class: 'lab-pipe', role: 'group', 'aria-label': 'Lab pipeline' });
+  LAB_BUCKETS.forEach(function (b) {
+    var n = models.filter(b.has).length, on = S.labBucket === b.key;
+    row.appendChild(h('button', {
+      class: 'lab-pipe-b ' + b.key + (n ? '' : ' zero'), type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': labPipeLabel(b, n, on),
+      on: { click: function () { S.labBucket = on ? null : b.key; S.labFilter = null; LAB_REDRAW(); } }
+    }, h('span', { class: 'lab-pipe-n', text: String(n) }), h('span', { class: 'lab-pipe-l', text: b.label })));
+  });
+  app.appendChild(row);
+}
 function LAB_REDRAW() { render(); }
 
 /* ---------- Lab Tonight: today's paper picks with live tracking ---------- */
@@ -3196,7 +3230,11 @@ function labRetiredLine() {
 function renderLab() {
   top('Lab', false);
   app.appendChild(h('p', { class: 'lab-lede' }, LAB_LEDE[0], h('br'), LAB_LEDE[1]));
-  if (!S.loaded) { app.appendChild(h('div', { class: 'stack' }, h('div', { class: 'skel sm' }), h('div', { class: 'skel' }))); return; }
+  if (!S.loaded) {
+    app.appendChild(h('div', { class: 'lab-pipe' }, h('div', { class: 'skel sm' }), h('div', { class: 'skel sm' })));
+    app.appendChild(h('div', { class: 'stack' }, h('div', { class: 'skel' })));
+    return;
+  }
   renderLabToday();
   var tests = S.lab ? arr(S.lab.tests).filter(isObj) : [];
   if (!S.lab) {
@@ -3206,9 +3244,11 @@ function renderLab() {
   if (!tests.length) app.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: 'Nothing is being tracked on paper right now.' })));
   ['labOpen', 'labMath', 'labPicksOpen', 'labAllNights', 'labSeen', 'labSpark'].forEach(function (k) { S[k] = S[k] || {}; });
   var models = tests.map(labModel);
-  if (models.length) app.appendChild(labChips(models));
+  if (models.length) renderLabPipeline(models);
+  var scoped = models.filter(labBucketHas);
+  if (scoped.length) app.appendChild(labChips(scoped));
   var list = h('div', { class: 'lab-list' });
-  labSortModels(models.filter(function (m) { return !S.labFilter || m.status === S.labFilter; })).forEach(function (m) { list.appendChild(labCard(m)); });
+  labSortModels(scoped.filter(function (m) { return !S.labFilter || m.status === S.labFilter; })).forEach(function (m) { list.appendChild(labCard(m)); });
   app.appendChild(list);
   var retLine = labRetiredLine();
   if (retLine) app.appendChild(retLine);
@@ -4718,7 +4758,7 @@ function route() {
   var v = viewFromHash();
   if (location.hash === '#tracker' && TK.seg !== 'tracker') { TK.seg = 'tracker'; trkSegSave('tracker'); if (v === S.view) trkRerender(); }
   if (v !== S.view) {
-    S.scroll[S.view] = window.scrollY || 0; S.view = v; S.labFilter = null; render(); window.scrollTo(0, S.scroll[v] || 0);
+    S.scroll[S.view] = window.scrollY || 0; S.view = v; S.labFilter = null; S.labBucket = null; render(); window.scrollTo(0, S.scroll[v] || 0);
     if (v === 'live' || v === 'lab') liveGo(true); else liveStop();
     if (v === 'live') trkGo(true); else trkStop();
     if (v === 'hq') loadHQ();
