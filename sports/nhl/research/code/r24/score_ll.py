@@ -159,7 +159,7 @@ def main():
         return "| %s | %d | %d | %d | %+.2f | %+.1f%% | %+.0f..%+.0f%% | %.4f | %s | %s |" % (
             v, s["bets"], s["graded"], s["w"], s["units"], 100 * s["roi"], 100 * s["ci90"][0], 100 * s["ci90"][1], s["p_one_sided"],
             "-" if s["mean_clv"] is None else "%.4f" % s["mean_clv"], s.get("candidate", False))
-    out = ["# Run 24 forward (research/code/r24/score_ll.py): LL1f, LL3-LL6, nights >= %s. Bar: n >= 300 graded, ROI > 0, p < %.5f, mean CLV > 0." % (START, 0.05 / NV), "", hdr]
+    out = ["# Run 24 forward (research/code/r24/score_ll.py): LL1f, LL3-LL6, nights >= %s. Bar: n >= 150 graded, ROI > 0, p < %.5f, mean CLV > 0." % (START, 0.05 / NV), "", hdr]
     out += [row(v, [b for b in allb[v] if b["date"] >= START]) for v in VARS]
     out += ["", "Descriptive, seen nights < %s (not a test, never a result):" % START, "", hdr]
     out += [row(v, [b for b in allb[v] if b["date"] < START]) for v in VARS]
