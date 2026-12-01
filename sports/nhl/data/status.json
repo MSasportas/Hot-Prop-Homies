@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-01",
- "started_at": "2026-12-01T16:30:06-05:00",
- "status_at": "2026-12-01T16:30:06-05:00",
- "finished_at": "2026-12-01T16:30:07-05:00",
- "last_ok_at": "2026-12-01T16:30:06-05:00",
+ "started_at": "2026-12-01T16:41:24-05:00",
+ "status_at": "2026-12-01T16:41:24-05:00",
+ "finished_at": "2026-12-01T16:41:25-05:00",
+ "last_ok_at": "2026-12-01T16:41:24-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,12 +25,12 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "2 of 2 team pages read"
+   "note": "Daily Faceoff did not answer: lineups not checked"
   },
   {
    "step": "lineup_history",
-   "status": "ok",
-   "note": "2 team(s) changed"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "odds",
@@ -94,8 +94,8 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "0 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
@@ -107,8 +107,8 @@
   "nhl_web": "ok",
   "nhl_stats": "ok",
   "odds": "ok",
-  "dailyfaceoff": "ok",
-  "dailyfaceoff_goalies": "ok"
+  "dailyfaceoff": "failed",
+  "dailyfaceoff_goalies": "failed"
  },
  "keys": [
   {
@@ -171,10 +171,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "46749284354",
+  "run_id": "46751513540",
   "iteration": 1,
-  "chain_link": 476,
+  "chain_link": 485,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-01T16:29:01-05:00"
+  "run_started_at": "2026-12-01T16:41:00-05:00"
  }
 }
