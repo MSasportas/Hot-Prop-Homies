@@ -240,6 +240,7 @@ season backtest (NHL TEAM.md item 20); a single-player model does not beat a ~7%
 ## 8. Rule-change log
 | Date | Change | Why | Sample |
 |---|---|---|---|
+| 2026-11-30 | Forward-test sample bar lowered 150 → 50 | Aggressive style: strong signal at 50 bets + weekly gate + tight kill gate on live. Matches NHL policy (NHL Sharp approved). | n/a (forward-test config) |
 | 2026-11-30 | Kill points market | n=52, -7.6% ROI; highest-volume market dragging the product; 25-pick gate cleared | DS + NBA Sharp |
 | 2026-11-30 | Kill assists market | n=29, -2.0% overall, last-20 trend -11.9%; market heading wrong direction; 25-pick gate cleared | DS + NBA Sharp |
 | 2026-11-30 | Tighten under-avg-skip filter: threshold 0.05 → 0.03 | Overs +18.3% (n=48) vs unders -0.4% (n=101); skip more weak under setups | DS + NBA Sharp |
