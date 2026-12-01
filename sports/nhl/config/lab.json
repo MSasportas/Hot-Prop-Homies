@@ -46,21 +46,9 @@
    "name": "Bargain, books split",
    "plain": "Bet when Hard Rock pays 1%+ more and the other books disagree",
    "why": "When books disagree, a good price may just be noise. We check.",
-   "outcome": "review"
-  },
-  {
-   "id": "fwd_LL4a_fade",
-   "title": "Hard Rock moves alone: bet against it",
-   "rule": "Shots, research only. Run 24, counting from Nov 9. Full rule: research/HYPOTHESES.md (LL4a).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "LL4a fade",
-   "need": 50,
-   "gate": "Passes only at 50 graded with a clear profit and beating the close.",
-   "name": "Hard Rock alone: go against",
-   "plain": "When only Hard Rock moves a price, bet the other way",
-   "why": "A move nobody else made may be a mistake.",
-   "outcome": "review"
+   "outcome": "review",
+   "status": "ready_for_sharp",
+   "ready_at": "2026-12-01"
   },
   {
    "id": "fwd_LL5_exch",
@@ -81,20 +69,6 @@
     "rules_patch": [],
     "live_state": null
    }
-  },
-  {
-   "id": "fwd_LL6_line",
-   "title": "Hard Rock's line differs from the other books",
-   "rule": "Shots, research only. Run 24, counting from Nov 9. Full rule: research/HYPOTHESES.md (LL6).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "LL6 line",
-   "need": 50,
-   "gate": "Passes only at 50 graded with a clear profit and beating the close.",
-   "name": "Different line at Hard Rock",
-   "plain": "Bet when Hard Rock's line is different from the other books",
-   "why": "A different line can hide a better chance to win.",
-   "outcome": "review"
   },
   {
    "id": "fwd_MM2a_split",
@@ -136,7 +110,9 @@
    "name": "Gap lasts 90 to 45 min",
    "plain": "Bet when a price gap stays from 90 to 45 minutes before the game",
    "why": "A gap that lasts is likelier to be real than one that flashes.",
-   "outcome": "review"
+   "outcome": "review",
+   "status": "ready_for_sharp",
+   "ready_at": "2026-12-01"
   },
   {
    "id": "fwd_MM3b_confirm",
@@ -164,20 +140,6 @@
    "name": "Game total moved",
    "plain": "Bet shots when the game total moved but player prices did not",
    "why": "If the game's expected scoring changed, a player's price may be behind.",
-   "outcome": "review"
-  },
-  {
-   "id": "fwd_MM5a_follow",
-   "title": "Hard Rock shifted its line: follow it",
-   "rule": "Shots, research only. Run 25, counting from Nov 10. Full rule: research/HYPOTHESES.md (MM5a).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "MM5a follow",
-   "need": 50,
-   "gate": "Passes only at 50 graded with a clear profit and beating the close.",
-   "name": "Hard Rock line shift: follow",
-   "plain": "When Hard Rock shifts its line, bet the way it moved",
-   "why": "Hard Rock may know something.",
    "outcome": "review"
   },
   {
@@ -280,7 +242,7 @@
    "outcome": "review"
   }
  ],
- "retired_count": 7,
+ "retired_count": 10,
  "queued": [
   {
    "id": "fwd_R28c_rest_mirror",

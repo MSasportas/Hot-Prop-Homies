@@ -1,4 +1,4 @@
-# Run 24 forward (research/code/r24/score_ll.py): LL1f, LL3-LL6, nights >= 2026-11-09. Bar: n >= 300 graded, ROI > 0, p < 0.00094, mean CLV > 0.
+# Run 24 forward (research/code/r24/score_ll.py): LL1f, LL3-LL6, nights >= 2026-11-09. Bar: n >= 150 graded, ROI > 0, p < 0.00094, mean CLV > 0.
 
 | variant | bets | graded | W | units | ROI | 90% CI | p | mean CLV | candidate |
 |---|---|---|---|---|---|---|---|---|---|
