@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-11-30",
- "generated_at": "2026-11-30T18:54:29-05:00",
- "status_at": "2026-11-30T18:54:29-05:00",
+ "generated_at": "2026-11-30T19:00:21-05:00",
+ "status_at": "2026-11-30T19:00:21-05:00",
  "valid_until": "2026-12-01T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-11-30T18:54:29-05:00",
+   "at": "2026-11-30T19:00:21-05:00",
    "failed_step": null
   },
   "pool": {
@@ -120,8 +120,8 @@
      "home": "2026-11-30T16:00:00-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -166,8 +166,8 @@
      "home": "2026-11-30T16:00:00-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -308,69 +308,6 @@
  ],
  "picks": [
   {
-   "id": "2026-11-30:2026020432:8478438:shots:1.5:under",
-   "price": 140,
-   "first_price": 140,
-   "first_price_at": "2026-11-30T17:31:01-05:00",
-   "worst_price": 140,
-   "p": 0.4435,
-   "breakeven": 0.4167,
-   "p_pct": 44,
-   "breakeven_pct": 42,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-11-30T17:31:01-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-11-30T17:31:01-05:00",
-     "price": 140
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020432,
-   "player": "T. Novak",
-   "player_id": 8478438,
-   "team": "PIT",
-   "opp": "CBJ",
-   "home": true,
-   "start": "2026-11-30T19:00:00-05:00",
-   "market": "shots",
-   "line": 1.5,
-   "side": "under",
-   "bet": "Under 1.5 shots on goal",
-   "price_at": "2026-11-30T17:31:01-05:00",
-   "gap_pct": 7.3,
-   "market_fair_pct": 44.7,
-   "n_books": 5,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 44.4,
-    "model_pct": 44.6
-   },
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "5 other books say 44.7%; Hard Rock's +140 only needs 41.7%. Our model agrees (our blend: 44.3%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/8693622521110593964",
-   "links": {
-    "hardrock": {
-     "id": "8693622521110593964",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8693622521110593964"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 108,
-   "games_this_season": 26
-  },
-  {
    "id": "2026-11-30:2026020433:8477989:shots:1.5:over",
    "price": 100,
    "first_price": 100,
@@ -396,7 +333,7 @@
    "pulled": null,
    "price_final": true,
    "graded": null,
-   "rank": 2,
+   "rank": 1,
    "tier": "main",
    "game_id": 2026020433,
    "player": "C. Dvorak",
@@ -432,6 +369,73 @@
    "thin": false,
    "games_used": 109,
    "games_this_season": 29
+  },
+  {
+   "id": "2026-11-30:2026020432:8478438:shots:1.5:under",
+   "price": 140,
+   "first_price": 140,
+   "first_price_at": "2026-11-30T17:31:01-05:00",
+   "worst_price": 140,
+   "p": 0.4435,
+   "breakeven": 0.4167,
+   "p_pct": 44,
+   "breakeven_pct": 42,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-11-30T17:31:01-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-11-30T19:00:21-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-11-30T17:31:01-05:00",
+     "price": 140
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020432,
+   "player": "T. Novak",
+   "player_id": 8478438,
+   "team": "PIT",
+   "opp": "CBJ",
+   "home": true,
+   "start": "2026-11-30T19:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-11-30T17:31:01-05:00",
+   "gap_pct": 7.3,
+   "market_fair_pct": 44.7,
+   "n_books": 5,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 44.4,
+    "model_pct": 44.6
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "5 other books say 44.7%; Hard Rock's +140 only needs 41.7%. Our model agrees (our blend: 44.3%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/8693622521110593964",
+   "links": {
+    "hardrock": {
+     "id": "8693622521110593964",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8693622521110593964"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 108,
+   "games_this_season": 26
   }
  ],
  "parlays": [],
