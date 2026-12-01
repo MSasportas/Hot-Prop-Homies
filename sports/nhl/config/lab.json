@@ -19,22 +19,6 @@
    "ready_at": "2026-11-30"
   },
   {
-   "id": "fwd_LL3a_tight",
-   "title": "Hard Rock 1%+ better, other books agree closely",
-   "rule": "Shots, research only. Run 24, counting from Nov 9. Full rule: research/HYPOTHESES.md (LL3a).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "LL3a tight",
-   "need": 50,
-   "gate": "Passes only at 50 graded with a clear profit and beating the close.",
-   "name": "Bargain, books agree",
-   "plain": "Bet when Hard Rock pays 1%+ more and the other books all agree",
-   "why": "If every other book agrees, the bargain is more likely real.",
-   "outcome": "review",
-   "status": "ready_for_sharp",
-   "ready_at": "2026-12-01"
-  },
-  {
    "id": "fwd_LL3b_loose",
    "title": "Hard Rock 1%+ better, other books disagree",
    "rule": "Shots, research only. Run 24, counting from Nov 9. Full rule: research/HYPOTHESES.md (LL3b).",
@@ -49,26 +33,6 @@
    "outcome": "review",
    "status": "ready_for_sharp",
    "ready_at": "2026-12-01"
-  },
-  {
-   "id": "fwd_LL5_exch",
-   "title": "Exchanges as the fair price",
-   "rule": "Shots, research only. Run 24, counting from Nov 9. Full rule: research/HYPOTHESES.md (LL5).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "LL5 exch",
-   "need": 50,
-   "gate": "Passes only at 50 graded with a clear profit and beating the close.",
-   "name": "Exchange prices",
-   "plain": "Use betting exchange prices to find bargains",
-   "why": "Exchanges have almost no markup, so their price is a good guide to the real odds.",
-   "outcome": "review",
-   "status": "ready_for_sharp",
-   "ready_at": "2026-11-28",
-   "promote": {
-    "rules_patch": [],
-    "live_state": null
-   }
   },
   {
    "id": "fwd_MM2a_split",
@@ -242,7 +206,7 @@
    "outcome": "review"
   }
  ],
- "retired_count": 10,
+ "retired_count": 12,
  "queued": [
   {
    "id": "fwd_R28c_rest_mirror",
