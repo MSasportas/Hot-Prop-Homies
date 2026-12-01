@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-01",
- "started_at": "2026-12-01T18:00:23-05:00",
- "status_at": "2026-12-01T18:00:23-05:00",
- "finished_at": "2026-12-01T18:00:25-05:00",
- "last_ok_at": "2026-12-01T18:00:23-05:00",
+ "started_at": "2026-12-01T18:03:31-05:00",
+ "status_at": "2026-12-01T18:03:31-05:00",
+ "finished_at": "2026-12-01T18:03:33-05:00",
+ "last_ok_at": "2026-12-01T18:03:31-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "checked in the last 20 minutes"
+   "status": "ok",
+   "note": "4 of 4 team pages read"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "1 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 9 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "book_probe",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "33 line read(s) logged"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -164,17 +164,17 @@
  ],
  "excluded_teams": [],
  "stats_through": "2026-11-30",
- "lineups_at": "2026-12-01T17:53:15-05:00",
+ "lineups_at": "2026-12-01T18:03:31-05:00",
  "lineups_note": "Lineups posted for 6 of 12 teams checked so far.",
  "games_today": 9,
  "record_events": 419,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "46765388889",
+  "run_id": "46765937138",
   "iteration": 1,
-  "chain_link": 539,
+  "chain_link": 541,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-01T17:59:42-05:00"
+  "run_started_at": "2026-12-01T18:02:56-05:00"
  }
 }
