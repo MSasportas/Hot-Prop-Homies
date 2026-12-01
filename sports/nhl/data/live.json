@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-11-30",
- "generated_at": "2026-11-30T19:29:36-05:00",
+ "generated_at": "2026-11-30T19:32:08-05:00",
  "games": [
   {
    "game_id": 2026020432,
@@ -8,20 +8,41 @@
    "schedule_state": "OK",
    "period": 1,
    "period_type": "REG",
-   "clock": "09:48",
+   "clock": "08:07",
    "in_intermission": false,
-   "running": false,
+   "running": true,
    "away": {
     "abbrev": "CBJ",
     "score": 0,
-    "sog": 6
+    "sog": 7
    },
    "home": {
     "abbrev": "PIT",
     "score": 1,
     "sog": 6
    },
-   "updated_at": "2026-11-30T19:29:36-05:00"
+   "updated_at": "2026-11-30T19:32:08-05:00"
+  },
+  {
+   "game_id": 2026020433,
+   "state": "PRE",
+   "schedule_state": "OK",
+   "period": null,
+   "period_type": null,
+   "clock": null,
+   "in_intermission": false,
+   "running": false,
+   "away": {
+    "abbrev": "PHI",
+    "score": null,
+    "sog": null
+   },
+   "home": {
+    "abbrev": "TOR",
+    "score": null,
+    "sog": null
+   },
+   "updated_at": "2026-11-30T19:32:08-05:00"
   }
  ],
  "picks": {
@@ -29,6 +50,11 @@
    "game_id": 2026020432,
    "market": "shots",
    "stat": 0
+  },
+  "2026-11-30:2026020433:8477989:shots:1.5:over": {
+   "game_id": 2026020433,
+   "market": "shots",
+   "stat": null
   }
  }
 }
