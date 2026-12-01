@@ -1,3 +1,12 @@
+## 2026-12-01, Run 40 (Researcher scheduled daily; EXCHANGE-LED MOVE, NOVIG/PROPHETX MOVE AND HARD ROCK STAYS, priorities 1-2)
+Registered before any test: X40a/X40b in HYPOTHESES.md (Run 40). Code research/code/run40/x40.py, output x40_results.txt. Stored data only (48 odds nights Oct 12 - Nov 30), no key. Discovery = all stored nights; forward from 2026-12-01 (none yet). Trigger: exchange no-vig moved >= 2 pts (shots A->C, points B->C), HR moved < 0.5 pt; bet at HR's C price, -200..+200.
+- X40a FOLLOW: n 280 graded, 135-145, -31.81u, ROI -11.4% [90% CI -21.3, -2.2]. Over -8.7% (n 194), under -17.3% (n 86). Shots n 269 -8.9%; points n 11 (too few).
+- X40b FADE: n 281 graded, 145-136, -12.30u, ROI -4.4% [-13.5, +4.7]. Shots -6.7%; points n 15 +37.7% (noise).
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED. Both sides lose, like H33a/H36a: the hold at HR's stale price eats any exchange signal. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward re-score (run_all.sh; its lab_export step threw a TypeError at the end, after scoring, so Lab cards were not refreshed; Engineer to look): Q1g +6.2% n938 p .0265; Q1b +4.9% n1095 p .051; Q1h +6.0% n681 p .0645; Q1a +1.9% n1477 p .2175. Bar n >= 300, p < 0.0033: none clears.
+Next: (1) Engineer: fix fwd/lab_export.py (v.get("bets") is a list for some entry); (2) the market-move family (median, Pinnacle, HR-alone, exchanges) is now closed on shots in both directions; only the read-A price lead (P34a/E35a/H37a) is still standing.
+
 ## 2026-11-30, Run 38 (Researcher scheduled daily; B-READ PERSISTENCE OF THE PINNACLE GAP, shots, priorities 2-3)
 Registered before any test: H38 in HYPOTHESES.md (Run 38). Honest label: read-B version of E35a/E35b (read A, closed as lead only), so one variant, not a new market. Code research/code/run38/h38.py, output h38_results.txt. Stored data only (48 odds nights Oct 12 - Nov 30), no key. Judge: Pinnacle alone (fresh, two-sided, hold 0-15%). Bet at B, EV >= +3% vs Pinnacle fair, -200..+200, first per player per night. Forward from 2026-11-30 (none yet).
 - H38 bet at B price (all): n 217 graded, 111-105, +12.54u, ROI +5.8% [90% CI -5.7, +17.1], placebo 0.97. Over 74 n, -5.7% [-25.6, +13.1]; under 143 n, +11.7% [-3.5, +25.9] (post hoc split).

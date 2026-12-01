@@ -314,3 +314,10 @@ Honest note: this is the read-B version of E35n (read A, closed as lead only). I
 - CLV_pin: Pinnacle fair at the last later read, as in N37.
 - Discovery = all stored nights (through 2026-11-29). Forward from 2026-11-30 (none yet). Pass bar: rule 3 of research/RESEARCH.md (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Stored data only, no key.
 - Code: sports/nba/research/code/run38/n38.py, output n38_results.txt.
+
+## Run 40 (Researcher, 2026-12-01 daily; registered before any test). EXCHANGE-LED MOVE, NBA PORT (line movement + book comparison, priorities 1-2)
+Ids X40n-a (follow), X40n-b (fade). New: R33/R36 used the median of all other books; no closed idea uses novig/prophetx movement as the trigger (R39 used them as a static fair). Not a re-run of N31/N32 (Pinnacle).
+Population: points, rebounds, assists, threes; read A and C, same (player, line) two-sided at HR at both reads and at novig and/or prophetx at both (hold 0-15%; exchange fair = mean of those present). Trigger: exchange no-vig over moves >= 2 pts toward side S A->C AND HR's no-vig moves < 0.5 pt toward S.
+- X40n-a FOLLOW: bet S at HR's C price. X40n-b FADE: opposite side, same rows. -200..+200, first per player/market/night, 1u flat. CLV_pin where a later read exists.
+- Discovery = stored nights through 2026-11-30; forward from 2026-12-01. Pass bar: rule 4. Over/under and market splits post hoc.
+Code: sports/nba/research/code/run40/nba_x40.py.

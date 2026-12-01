@@ -873,3 +873,10 @@ Honest note: this is the read-B version of E35a/E35b (read A, closed as lead onl
 - CLV: no read after C, so the C-read Pinnacle fair is reported as a proxy only.
 - Discovery = all stored nights (through 2026-11-29). Forward from 2026-11-30 (none yet). Pass bar for any forward read: rule 4 (n >= 150 graded, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Stored data only, no key.
 - Code: sports/nhl/research/code/run38/h38.py, output h38_results.txt.
+
+## Run 40 (Researcher, 2026-12-01 daily; registered before any test). EXCHANGE-LED MOVE: NOVIG/PROPHETX MOVE, HARD ROCK STAYS PUT (line movement + book comparison, priorities 1-2)
+Ids X40a (follow), X40b (fade). New: H33a/H36a used the median of all other books; no closed idea uses the two exchanges' (order-book, no-house) movement as the trigger. L36/LL5 use the exchanges as a static fair, not as a mover. Not a re-run of T31 (Pinnacle).
+Population: shots (and points at reads B->C), same (player, line) two-sided at HR at both reads and at novig and/or prophetx at both reads (each hold 0-15%; exchange fair = mean of those present). Trigger: exchange no-vig over moves >= 2 pts toward side S (A->C for shots; B->C for points) AND HR's own no-vig moves < 0.5 pt toward S.
+- X40a FOLLOW: bet S at HR's C price. X40b FADE: bet the opposite side, same rows. Price -200..+200, first per player/night, 1u flat, graded from data/shadow. CLV not computable in NHL (no read after C).
+- Discovery = every stored odds night through 2026-11-30; forward from 2026-12-01. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% CI > 0, CLV > 0). Over/under split post hoc.
+Code: sports/nhl/research/code/run40/x40.py.

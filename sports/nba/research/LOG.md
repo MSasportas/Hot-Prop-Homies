@@ -1,3 +1,11 @@
+## 2026-12-01, Run 40 (Researcher daily; EXCHANGE-LED MOVE, NBA PORT, priorities 1-2)
+Registered before any test: X40n-a/X40n-b in HYPOTHESES.md (Run 40). Code research/code/run40/nba_x40.py, output nba_x40_results.txt. Stored data only (35 nights Oct 25 - Nov 30), no key. Discovery = all stored nights; forward from 2026-12-01 (none yet). Trigger: novig/prophetx no-vig moved >= 2 pts A->C, HR moved < 0.5 pt; bet at HR's C price, -200..+200, first per player/market/night.
+- X40n-a FOLLOW: n 537 graded, 274-263, -14.91u, ROI -2.8% [90% CI -9.9, +4.4], CLV_pin -5.3% (n 300). Over -9.3%, under +1.7% (post hoc). By market: assists +8.0% (n 135), rebounds +7.8% (n 136), points -14.6% (n 139), threes -12.6% (n 127); every cell CI spans zero or is negative.
+- X40n-b FADE: n 532 graded, 254-278, -58.16u, ROI -10.9% [-17.6, -3.7], CLV_pin -7.0% (n 299).
+**Verdict: FAILED. Follow is flat and CLV is negative (HR's price is worse than the later Pinnacle fair), fade loses outright. The market splits are noise. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward: auto-scorer's latest entry (AH15, 2026-12-01) fwd n 6, -70.5%: far below n 150.
+Next: (1) NBA stored-data ideas on moves are exhausted for A/C reads; (2) only a proposal for more reads per game day (credits are Matt's call) can grow the sample.
+
 ## 2026-11-30, Run 38 (Researcher scheduled daily; B-READ PERSISTENCE OF THE CONSENSUS GAP, price timing + book comparison, priorities 2-3)
 
 ## 2026-12-01, AH15 (auto; Late + FAIR (last 90 min, ev_pin >= 0))
