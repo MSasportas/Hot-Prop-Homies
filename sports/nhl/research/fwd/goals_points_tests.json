@@ -1,0 +1,42 @@
+[
+  {
+    "id": "points-def-gap",
+    "title": "Defender points over when HR lags consensus",
+    "market": "points",
+    "rule": "Points market, B-read (open). Player is a defenseman (pos=D). HR no-vig fair over is at least 1% below consensus median no-vig fair over (hr_vs_consensus <= -0.01). HR over price >= -200. Line = 0.5 (default; also apply to 1.5 if it appears). Bet the over at the B-read Hard Rock price.",
+    "rationale": "In 190 seen bets (Oct 28 – Nov 30), the defender over at this gap hit at +6.0% ROI. Defenders score infrequently and are a thin market; HR appears to lag consensus on updating their lines for this position. CLV is -1.0% (small price drift against us by game time), but raw win rate still positive. Volume: ~5 qualifying bets per game day, so 100 bets reachable in ~3 weeks.",
+    "seen_n": 190,
+    "seen_roi": 0.060,
+    "seen_clv": -0.010,
+    "need": 100,
+    "decision_bar": "n >= 100 graded, ROI > 0, one-sided game-clustered bootstrap p < 0.05",
+    "variants": [
+      {
+        "id": "points-def-gap-1pct",
+        "gap_threshold": -0.01,
+        "seen_n": 190,
+        "seen_roi": 0.060
+      },
+      {
+        "id": "points-def-tight-gap",
+        "gap_threshold": -0.02,
+        "seen_n": 96,
+        "seen_roi": 0.111,
+        "note": "Stricter threshold; reach 100 bets in ~6 weeks"
+      }
+    ]
+  },
+  {
+    "id": "goals-market-monitor",
+    "title": "Goals market: not testable — monitor for reintroduction",
+    "market": "goals",
+    "rule": "No test possible. Hard Rock offered goals only Oct 12–17 in the current season, with zero appearances of goals in other books' feeds. No gap analysis is possible without comparison books. If HR reintroduces the goals market alongside Pinnacle or DK in a future season, apply the same gap framework used for shots and points.",
+    "rationale": "5 days of HR-only goals data (all over-0.5 at +125 to +1750). No comparison book data at all. 2025-26 historical archive has zero goals market data. Cannot run any hypothesis. Action: flag if data/odds shows goals + others for 5+ days.",
+    "seen_n": 0,
+    "seen_roi": null,
+    "seen_clv": null,
+    "need": null,
+    "decision_bar": null,
+    "variants": []
+  }
+]
