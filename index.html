@@ -755,6 +755,23 @@ body.trk-lock{overflow:hidden}
 .phf-chip.on[data-val="hot"]{background:var(--primary);border-color:var(--primary);color:#fff}
 .phf-chip:active{opacity:.7;transform:scale(.97);transition:none}
 @media(prefers-reduced-motion:reduce){.phf-chip{transition:none}}
+.ph-books{display:flex;gap:8px;margin:10px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ph-book-cell{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ph-book-label{font:700 9px/12px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ph-book-line{font:700 15px/18px var(--num);color:var(--fg)}
+.ph-book-line.diff{color:var(--primary)}
+.ph-book-price{font:400 11px/14px var(--num);color:var(--muted)}
+.ph-move-wrap{margin:8px 0 4px}
+.ph-move-label{font:700 10px/14px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ph-move{display:flex;align-items:center;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}
+.ph-move::-webkit-scrollbar{display:none}
+.ph-move-tick{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+.ph-move-line{font:700 11px/14px var(--num);color:var(--fg)}
+.ph-move-time{font:400 9px/12px var(--num);color:var(--muted);white-space:nowrap}
+.ph-move-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.ph-move-dot.up{background:var(--good)}
+.ph-move-dot.dn{background:var(--bad)}
+.ph-move-connector{flex:1;min-width:12px;height:1px;background:var(--line2)}
 </style>
 </head>
 <body>
@@ -813,7 +830,7 @@ var S = {
   newIds: {}, since: null, seenDone: false, key: '', scroll: {},
   allResults: null, resets: null, cutSel: null, openCut: null, recFilters: [],
   hq: null,
-  histGame: null, histPlayer: null, gamelogs: null, histStat: 'pts',
+  histGame: null, histPlayer: null, gamelogs: null, lineTrends: null, histStat: 'pts',
   phfL10: null, phfSzn: null, phfTrend: null
 };
 
@@ -1081,13 +1098,14 @@ function load() {
   var fetches = [settle(getJSON(base + 'slate.json')), settle(getJSON(base + 'record.json')), settle(getJSON(base + 'rules.json')),
                  settle(getJSON(base + 'headshots.json')), settle(getJSON(labUrl))];
   if (S.sport === 'nhl') fetches.push(settle(getJSON(base + 'record/resets.json')));  /* NHL only: NBA has no Record resets yet */
-  if (S.sport === 'nba') fetches.push(settle(getJSON(base + 'gamelogs.json')));  /* NBA only: player game logs for research view */
+  if (S.sport === 'nba') { fetches.push(settle(getJSON(base + 'gamelogs.json'))); fetches.push(settle(getJSON(base + 'line_trends.json'))); }  /* NBA only */
   return Promise.all(fetches)
     .then(function (r) {
       if (r[3].ok) S.heads = r[3].v;
       if (r[4].ok) { S.lab = r[4].v; S.labErr = null; } else if (!S.lab) S.labErr = r[4].kind;
       if (S.sport === 'nhl' && r[5]) S.resets = r[5].ok ? r[5].v : null;
       if (S.sport === 'nba' && r[5]) S.gamelogs = r[5].ok ? r[5].v : null;
+      if (S.sport === 'nba' && r[6]) S.lineTrends = r[6].ok ? r[6].v : null;
       S.busy = false; S.loaded = true;
       if (r[1].ok) { S.record = r[1].v; S.recordErr = null; } else if (!S.record) S.recordErr = r[1].kind;
       if (r[2].ok) S.rules = r[2].v;
@@ -1131,16 +1149,20 @@ function loadAll() {
   return Promise.all(sports.map(function (sp) {
     var base = SPORT_BASES[sp] + 'data/';
     var spFetches = [settle(getJSON(base + 'slate.json')), settle(getJSON(base + 'record.json')), settle(getJSON(SPORT_BASES[sp] + 'config/lab.json'))];
-    if (sp === 'nba') spFetches.push(settle(getJSON(base + 'gamelogs.json')));
+    if (sp === 'nba') { spFetches.push(settle(getJSON(base + 'gamelogs.json'))); spFetches.push(settle(getJSON(base + 'line_trends.json'))); }
     return Promise.all(spFetches)
       .then(function (r) {
         var res = { sport: sp, slate: r[0], record: r[1], lab: r[2] };
         if (sp === 'nba' && r[3]) res.gamelogs = r[3];
+        if (sp === 'nba' && r[4]) res.lineTrends = r[4];
         return res;
       });
   })).then(function (results) {
     S.busy = false; S.loaded = true; S.loadedAt = Date.now(); S.allResults = results;
-    results.forEach(function (r) { if (r.sport === 'nba' && r.gamelogs && r.gamelogs.ok) S.gamelogs = r.gamelogs.v; });
+    results.forEach(function (r) {
+      if (r.sport === 'nba' && r.gamelogs && r.gamelogs.ok) S.gamelogs = r.gamelogs.v;
+      if (r.sport === 'nba' && r.lineTrends && r.lineTrends.ok) S.lineTrends = r.lineTrends.v;
+    });
     var merged = { picks: [], games: [], allSport: true };
     results.forEach(function (r) {
       if (r.slate.ok) {
@@ -1182,7 +1204,7 @@ function setSport(sp) {
   S.months = {}; S.calMonth = null; S.selDay = null;
   S.newIds = {}; S.since = null; S.seenDone = false;
   S.recFilters = [];
-  S.histGame = null; S.histPlayer = null; S.gamelogs = null; S.histStat = 'pts';
+  S.histGame = null; S.histPlayer = null; S.gamelogs = null; S.lineTrends = null; S.histStat = 'pts';
   /* update h1 */
   var h1 = document.getElementById('sport-title');
   if (h1) h1.textContent = sp === 'all' ? 'Hot Prop Homies' : 'HPH · ' + SPORT_LABELS[sp];
@@ -2630,6 +2652,68 @@ function glPickLine(pid, stat) {
   }
   return null;
 }
+function ltPlayerData(pid, stat) {
+  if (!S.lineTrends || !isObj(S.lineTrends.players)) return null;
+  var pd = S.lineTrends.players[str(pid)];
+  return (pd && isObj(pd[stat])) ? pd[stat] : null;
+}
+
+function renderBookComparison(pid, stat) {
+  var bd = ltPlayerData(pid, stat);
+  if (!bd) return null;
+  var BOOK_ORDER = [['hr', 'Hard Rock'], ['pin', 'Pinnacle'], ['dk', 'DraftKings']];
+  var hrLine = null;
+  var hasSome = false;
+  BOOK_ORDER.forEach(function(bk) {
+    var entries = arr(bd[bk[0]]);
+    if (entries.length) { hasSome = true; if (bk[0] === 'hr') hrLine = entries[entries.length - 1].line; }
+  });
+  if (!hasSome) return null;
+  var row = h('div', { class: 'ph-books' });
+  BOOK_ORDER.forEach(function(bk) {
+    var entries = arr(bd[bk[0]]);
+    var last = entries.length ? entries[entries.length - 1] : null;
+    var cell = h('div', { class: 'ph-book-cell' });
+    cell.appendChild(h('div', { class: 'ph-book-label', text: bk[1] }));
+    if (last) {
+      var diff = hrLine != null && bk[0] !== 'hr' && last.line !== hrLine;
+      cell.appendChild(h('div', { class: 'ph-book-line' + (diff ? ' diff' : ''), text: String(last.line) }));
+      if (last.price != null) cell.appendChild(h('div', { class: 'ph-book-price', text: (last.price > 0 ? '+' : '') + last.price }));
+    } else {
+      cell.appendChild(h('div', { class: 'ph-book-line', style: 'color:var(--muted)', text: '—' }));
+    }
+    row.appendChild(cell);
+  });
+  return row;
+}
+
+function renderLineMovement(pid, stat) {
+  var bd = ltPlayerData(pid, stat);
+  if (!bd) return null;
+  var entries = arr(bd['hr']);
+  if (entries.length < 2) return null;
+  var wrap = h('div', { class: 'ph-move-wrap' });
+  wrap.appendChild(h('div', { class: 'ph-move-label', text: 'Line Movement (HR)' }));
+  var row = h('div', { class: 'ph-move' });
+  entries.forEach(function(e, i) {
+    if (i > 0) {
+      var prev = entries[i - 1].line;
+      var dotClass = 'ph-move-dot' + (e.line > prev ? ' up' : e.line < prev ? ' dn' : '');
+      row.appendChild(h('div', { class: 'ph-move-connector' }));
+      row.appendChild(h('div', { class: dotClass }));
+      row.appendChild(h('div', { class: 'ph-move-connector' }));
+    }
+    var ts = str(e.ts);
+    var timePart = ts.length >= 16 ? ts.slice(11, 16) : (e.read || '');
+    var tick = h('div', { class: 'ph-move-tick' });
+    tick.appendChild(h('div', { class: 'ph-move-line', text: String(e.line) }));
+    tick.appendChild(h('div', { class: 'ph-move-time', text: timePart }));
+    row.appendChild(tick);
+  });
+  wrap.appendChild(row);
+  return wrap;
+}
+
 function renderHistPlayer(hp) {
   top('Player Stats', false);
   app.appendChild(h('button', { class: 'ph-back', type: 'button',
@@ -2653,6 +2737,10 @@ function renderHistPlayer(hp) {
   if (l10 && szn && line != null) {
     app.appendChild(h('div', { class: 'ph-rates', text: 'L10: ' + l10.hits + '/' + l10.n + ' · Season: ' + szn.pct + '%' }));
   }
+  var bookRow = renderBookComparison(hp.pid, stat);
+  if (bookRow) app.appendChild(bookRow);
+  var moveChart = renderLineMovement(hp.pid, stat);
+  if (moveChart) app.appendChild(moveChart);
   var chart = phFullChartGl(logs, stat, line);
   if (chart) app.appendChild(chart);
   else app.appendChild(h('p', { class: 'ph-empty', text: 'No ' + stat + ' data yet.' }));
