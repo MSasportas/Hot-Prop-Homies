@@ -1,6 +1,6 @@
 {
  "note": "The page's Lab tab. Matt 2026-11-12: EVERYTHING being tested is listed here, and a tile opens to its picks. Each entry's numbers come live from its summary file (path relative to data/). Remove an entry when its test is closed or goes live.",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "tests": [
   {
    "id": "fast_checks",
@@ -17,20 +17,6 @@
    "why": "Hard Rock copies Pinnacle in 20 to 30 minutes, so wider checks missed most moves.",
    "outcome": "live",
    "paper": false
-  },
-  {
-   "id": "pin_judge",
-   "title": "Pinnacle as the price judge",
-   "rule": "Hard Rock's price is 2%+ better than Pinnacle's fair price on the same line. Tracked on paper only, never the Record or Discord.",
-   "summary": "watch/pin_judge/summary.json",
-   "stats": "total",
-   "need": 50,
-   "discovery": "Discovery Oct 25-27: 6 bets 5-1 +3.18u.",
-   "gate": "Live only at 50 graded, units up, and when Matt says go.",
-   "name": "Pinnacle price check",
-   "plain": "Bet when Hard Rock pays 2%+ more than Pinnacle's fair price",
-   "why": "Pinnacle is the book pros trust most. If Hard Rock pays more, that is a bargain.",
-   "outcome": "matt"
   },
   {
    "id": "threes_judge",
@@ -333,7 +319,7 @@
    "bet": "Tallied as the real bet: the over on the same line at Hard Rock's posted over price, graded on its own result. Skipped when the over has no price or is worse than -200."
   }
  ],
- "retired_count": 3,
+ "retired_count": 4,
  "queued": [
   {
    "id": "R28a_b2b_under",

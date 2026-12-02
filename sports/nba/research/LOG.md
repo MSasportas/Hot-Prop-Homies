@@ -1,4 +1,13 @@
 ## 2026-12-01, Run 41 (Researcher scheduled daily, second run today; BOOK COVERAGE: BOOKS PULL A PLAYER'S PROP, NBA, priorities 1-2)
+
+## 2026-12-02, AH1 (auto; Large unders (4+ pt move, under side))
+Filter: MOVES where Pinnacle move >= 4 pts AND side = under. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 35 nights): n 400 graded 389 195-194 -35.16u ROI -9.0% CLV_pin -2.9% (n 350)
+Discovery FAIR (ev_pin>=0): n 78 graded 75 36-39 -8.12u ROI -10.8% CLV_pin +0.1% (n 67)
+Forward (>=2026-11-10, 21 nights): n 266 graded 259 127-132 -30.07u ROI -11.6% CLV_pin -2.7% (n 232)
+Forward FAIR: n 53 graded 50 21-29 -11.29u ROI -22.6% CLV_pin -0.1% (n 46)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
 Registered before any test: Y41n-a/b/c in HYPOTHESES.md (Run 41). New signal family: a book's decision to stop listing a player (coverage), not a price. Code research/code/run41/nba_y41.py, output nba_y41_results.txt. Stored data only (36 nights Oct 25 - Dec 1), no key. Discovery = nights through 2026-11-30; forward from 2026-12-02 (none yet).
 - Baseline (every HR main-line under at C): n 11954 graded, ROI -4.1% [-5.7, -2.6], CLV_pin -5.5%.
 - Y41n-a DROP-UNDER (>= 2 other books list the player at A, drop him by C, still list others): n 169 graded, 86-83, -8.20u, ROI -4.9% [90% CI -21.3, +10.2], CLV_pin -6.0% (n 63), placebo 0.83. No better than baseline. Points +15.9% (n 45, post hoc, CI spans zero); others negative.
