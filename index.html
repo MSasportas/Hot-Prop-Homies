@@ -4079,6 +4079,7 @@ function renderLab() {
 }
 
 /* ---------- Info: status, how picks are made, the rules, notes ---------- */
+var SETTLED_HELP = 'Early, Injury report clear, Starters confirmed and Locked show how settled a pick is. No new NBA pick is posted while it is Early; one already posted can drop back to Early. Price final means the last price check is done; only injury news can pull it after that.';
 function renderInfoAll() {
   top('Info', false);
   if (!S.allResults) { app.appendChild(h('div', { class: 'stack' }, h('div', { class: 'skel sm' }), h('div', { class: 'skel' }))); return; }
@@ -4100,7 +4101,7 @@ function renderInfoAll() {
   var nt = h('section', { class: 'sec' }, h('div', { class: 'sec-h' }, h('h2', { text: 'On this page' })));
   nt.appendChild(h('ul', { class: 'plain' },
     h('li', { text: 'Picks: every leg for a game that has not started, best first. Tap one for the reason, how settled it is and the Hard Rock button. NEW marks the picks the latest update added.' }),
-    h('li', { text: 'Early, Injury report clear, Starters confirmed and Locked show how settled a pick is. Price final means the last price check is done; only injury news can pull it after that.' }),
+    h('li', { text: SETTLED_HELP }),
     h('li', { text: "TOO LATE: the pick came off the board before game time (injury news, or Hard Rock took the line down). If you already have it at the shown price, keep it; don't bet it now." }),
     h('li', { text: 'A player ruled Out drops off Picks and Live. Hard Rock voids the bet.' }),
     h('li', { text: 'Live: picks whose game has started, with the score and his number so far, read straight from ESPN (NBA.com as backup) every 10 seconds while the Live tab is open.' }),
@@ -4124,7 +4125,7 @@ function renderInfo() {
   var nt = h('section', { class: 'sec' }, h('div', { class: 'sec-h' }, h('h2', { text: 'On this page' })));
   nt.appendChild(h('ul', { class: 'plain' },
     h('li', { text: 'Picks: every leg for a game that has not started, best first. Tap one for the reason, how settled it is and the Hard Rock button. NEW marks the picks the latest update added.' }),
-    h('li', { text: 'Early, Injury report clear, Starters confirmed and Locked show how settled a pick is. Price final means the last price check is done; only injury news can pull it after that.' }),
+    h('li', { text: SETTLED_HELP }),
     h('li', { text: 'TOO LATE: the pick came off the board before game time (injury news, or Hard Rock took the line down). If you already have it at the shown price, keep it; don\u2019t bet it now.' }),
     h('li', { text: 'A player ruled Out drops off Picks and Live. Hard Rock voids the bet.' }),
     h('li', { text: 'Live: picks whose game has started, with the score and his number so far, read straight from ESPN (NBA.com as backup) every 10 seconds while the Live tab is open.' }),

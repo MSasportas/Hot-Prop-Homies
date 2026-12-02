@@ -550,6 +550,7 @@ def step(ctx, odds_doc):
     mine = {i: it for i, it in items.items() if it["slate"] == slate and it["kind"] == "single"}
     open_any = {i: it for i, it in items.items() if it["kind"] == "single" and record.is_open(it)}   # any slate
     paused, _ = safety_paused(items, cfg)
+    blocked_states = cfg["eligibility"]["blocked_states"]  # settled levels no NEW pick goes out at (shown picks are untouched)
     active = common.gap_guard_active(cfg, slate)
     ps = cfg.get("pin_solo") or {}
     solo_on = bool(ps.get("active")) and not ps.get("suspended") and slate >= ps.get("live_from", "9999")
@@ -590,8 +591,11 @@ def step(ctx, odds_doc):
             key = (r["pid"], r["market"], r.get("book", "hardrock"))
             if key in taken:
                 continue                                   # one pick per player per market per BOOK a night (v2.5b)
-            taken.add(key)
             g = ctx.games[r["game_id"]]
+            state = ctx.settled(r["pid"], r["team"], g)
+            if state in blocked_states:
+                continue                                   # not shown, so not taken: a later run can still post it
+            taken.add(key)
             be = odds.break_even(r["price"])
             body = {"rule": "pin_solo", "player": r["name"], "pid": r["pid"], "team": r["team"], "opp": r["opp"], "home": r["home"],
                     "game_id": r["game_id"], "start": g["start"], "market": r["market"], "line": r["line"], "side": r["side"],
@@ -602,7 +606,7 @@ def step(ctx, odds_doc):
                     "others_move": r["others_move"], "n_others": r["n_others"], "n_books": r["n_others"],
                     "ev_vs_pin": r["ev_vs_pin"], "gap_vs_pin": r["gap_vs_pin"],
                     "final_ev": round(abs(r["pin_after"] - r["pin_before"]), 4),
-                    "reason": solo_reason(r), "state": ctx.settled(r["pid"], r["team"], g), "link": r.get("link"),
+                    "reason": solo_reason(r), "state": state, "link": r.get("link"),
                     "window": r["window"], "book": r["book"], "books": r["books"]}
             pid_ = pick_id(slate, r["game_id"], r["pid"], r["line"], r["side"], r["market"], r.get("book", "hardrock"))
             if pid_ in items:
@@ -629,9 +633,11 @@ def step(ctx, odds_doc):
         for r in cands:
             if (r["pid"], r["market"]) in taken:
                 continue                                   # one side per player per market, never a second pick on it tonight
-            taken.add((r["pid"], r["market"]))
             g = ctx.games[r["game_id"]]
             state = ctx.settled(r["pid"], r["team"], g)
+            if state in blocked_states:
+                continue
+            taken.add((r["pid"], r["market"]))
             body = {"player": r["name"], "pid": r["pid"], "team": r["team"], "opp": r["opp"], "home": r["home"],
                     "game_id": r["game_id"], "start": g["start"], "market": r["market"], "line": r["line"], "side": r["side"],
                     "bet": bet_text(r["side"], r["line"], cfg["markets"][r["market"]]["noun"]), "price": r["price"], "price_at": r["at"], "read": r["read"],

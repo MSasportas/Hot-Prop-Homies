@@ -632,6 +632,9 @@ class Run:
 
 def rules_doc(cfg):
     ps, r, c, el, w = cfg["pin_solo"], cfg["reads"], cfg["customer"], cfg["eligibility"], cfg["watch"]["pin_judge"]
+    early = "Early = injury news still open."
+    if "early" in el["blocked_states"]:
+        early += " No new pick is posted while it is Early; one already posted can drop back to Early and stays up."
     return {"version": cfg["version"], "updated": cfg["updated"], "ui": cfg["ui"],
             "safety_units": cfg["safety_pause"]["units"], "lines": [
         "Hard Rock (Florida) prices: player rebounds, points, assists and 3-pointers made, the main line, over or under. "
@@ -646,8 +649,8 @@ def rules_doc(cfg):
         "on the Record (started 2026-10-28; judged at about 150 bets).",
         "A player listed Out or Doubtful is never picked. Questionable or game-time decision waits until he is cleared or "
         "confirmed starting. Needs %d+ games of history." % el["min_history"],
-        "Early = injury news still open. Injury report clear = he and his team's main rotation are cleared. "
-        "Starters confirmed = both teams' starting fives are posted.",
+        "%s Injury report clear = he and his team's main rotation are cleared. "
+        "Starters confirmed = both teams' starting fives are posted." % early,
         "A pick is pulled if he is ruled out or doubtful, or Hard Rock takes the line down. If Hard Rock moves the line after a "
         "pick is shown, the page marks it TOO LATE for anyone who hasn't bet it; it still counts on the Record like any other pick.",
         "One pick per player per market a night. No cap per game or per night. No parlays.",

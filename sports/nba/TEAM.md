@@ -8,7 +8,7 @@ Sister product: Prop Check NHL (sports/nhl/ in the same repo). Both share the sa
 ## 1. The product
 Every NBA game day: every rebounds and 3-pointers made leg that qualifies at a real Hard Rock (`hardrockbet`) price, ranked best first, each with
 the price, our chance vs the price's break-even and a one-line plain reason. The page updates through the day; each pick shows how
-settled it is (Early / Injury report clear / Starters confirmed, then Locked) and pulled picks stay visible with the reason and what it
+settled it is (Early / Injury report clear / Starters confirmed, then Locked; since 2026-12-02 no new pick is posted while Early) and pulled picks stay visible with the reason and what it
 means if Matt already bet. **Page (2026-11-04 redesign, copied from NHL): Ballpark theme, light only, phone first (~380px), six rail tabs Picks · Live · Games · Record · Lab · Info; Hard Rock only for picks, prices and grading; a DraftKings link is a convenience bet-slip link only (see the 2026-11-20 log row).** The Record is the scoreboard. Parlays are not offered (Matt, setup).
 **Tap-to-bet (Matt, 2026-11-02 8:43 PM; since 2026-11-04 the PAGE shows the Hard Rock button only, Discord still sends both):** every OPEN pick (not pulled, started, graded or stale) has a "Hard Rock +115" button that
 fills the Hard Rock slip and a "DraftKings -110" button (DK's own price), on the page and in Discord as masked links. Links come from
@@ -47,9 +47,10 @@ without Matt.
 
 ## 4. Current rules (v2.6, 2026-11-03). Source of truth: `config/rules.json` (`pin_solo`, `watch.pin_judge`)
 
-> **LIVE STATE — v2.6 · 2026-11-03 · replace this block on every rule change, do not annotate**
+> **LIVE STATE — v2.6 · 2026-12-02 · replace this block on every rule change, do not annotate**
 > Markets: rebounds, threes (main line, over/under) · Parlays: off
 > Rule: pin_solo — Pinnacle moves ≥2 pts between back-to-back reads; Hard Rock quotes same line both reads at or better than Pinnacle's fair price (-200..+200, ≤15 min old, one pick per player/market/night). DraftKings adds a second button when it also passes.
+> Early picks blocked (`eligibility.blocked_states` ["early"]): no new pick while injury news is open. Injury report clear and Starters confirmed go out (confirmed starters not required). A blocked bet is not recorded or blacklisted; a posted pick is never pulled for turning Early.
 > Reads: X360, X240, X180, X135, B, X75, X60, C, X30, D · under-avg-skip filter: skip unders where Pinnacle line ≥3% below player's rolling avg
 > Source of truth: `config/rules.json` beats this file on any rule value conflict.
 **LIVE v2.6 (Matt, 2026-11-03 9:46 AM): Hard Rock only makes picks; the other books don't matter; DraftKings adds a button when it
@@ -240,6 +241,7 @@ season backtest (NHL TEAM.md item 20); a single-player model does not beat a ~7%
 ## 8. Rule-change log
 | Date | Change | Why | Sample |
 |---|---|---|---|
+| 2026-12-02 (Matt's approval; Engineer) | **No new pick while its state is Early** (`eligibility.blocked_states` ["early"], gate in `engine.step`). Injury report clear and Starters confirmed still go out. Not on the page, Discord or Record while blocked; not blacklisted; shown picks and the Record untouched; Lab tracks and replay unchanged | Early-state picks are losing live | Live pin_solo graded by state when shown: early 5-12 -7.72u (rebounds + threes only 4-5 -1.55u, small sample); clear 71-53 +11.80u; starters 8-5 +2.96u |
 | 2026-11-30 | Forward-test sample bar lowered 150 → 50 | Aggressive style: strong signal at 50 bets + weekly gate + tight kill gate on live. Matches NHL policy (NHL Sharp approved). | n/a (forward-test config) |
 | 2026-11-30 | Kill points market | n=52, -7.6% ROI; highest-volume market dragging the product; 25-pick gate cleared | DS + NBA Sharp |
 | 2026-11-30 | Kill assists market | n=29, -2.0% overall, last-20 trend -11.9%; market heading wrong direction; 25-pick gate cleared | DS + NBA Sharp |
@@ -261,6 +263,7 @@ season backtest (NHL TEAM.md item 20); a single-player model does not beat a ~7%
 | 2026-10-25 (CEO, setup interview with Matt) | **v1.0.** Customer facts locked (section 1). Gap + Guard copied from NHL v3.3 for rebounds main lines; D read (20 min) added because Matt bets in the last hour; Questionable/GTD rule; parlays off | Setup interview; NHL template | None yet: first slate after the keys arrive |
 
 ## 9. Session log (newest first, one line each)
+- 2026-12-02 (Engineer; Matt approved): no new pick while Early (`eligibility.blocked_states`, section 8). New `tests/test_blocked_states.py` runs without the probe payloads; `tests/world.py` still needs `probe/`, deleted from the repo on 2026-11-30, so those tests error until it is restored.
 - 2026-11-05 ~10 AM (CEO, Matt: tap a Record row to see its picks; no endless pick list): every cut row (market, over/under, edge, settled, price) carries `ids` in record.json and opens on tap to its picks, newest first, grouped by night (older month files load on demand). "Every pick" + "Show older" replaced by "Latest picks" (last 10, dated); older picks are reached by calendar day or a cut row. View only. Tests pass; checked at 360/380/414 + iPhone 13, no sideways scroll or errors.
 - 2026-11-05 8 AM (CEO, Matt: over/under slice on the Record): new cut `side` ("Over vs under") in record.json summary.cuts, after By market; view only, same counted set as the headline. At the time: Over 8-1 +7.88u, Under 18-8 +9.29u. Tests pass.
 - 2026-11-04 ~11:50 PM (CEO, Matt: live polling from the page every 10 s; then too-late picks count): checks first, as NHL did: CORS from GitHub's servers (ESPN pass, cdn.nba.com 403), ESPN full box dump on 3 finished games (PTS sums match team scores; same columns grading uses); official NBA box unreachable from every machine we have. Builder: timer `live` step, scripts/live.py and probe workflows removed; Live tab polls ESPN scoreboard + summaries every 10 s while open and visible, NBA.com backup, "Live scores unavailable" when both fail, "Updated Xs ago", pauses hidden, stops when nothing is live. Too-late picks shown on Live and counted on the Record; safety stop reads the headline set. 92 tests; local sweep 18 fixture sets x 6 tabs x 4 sizes, 0 sideways scroll / page errors. Live-game check on the public site: first run in headless Chrome failed (ESPN blocks headless; the page correctly said "Live scores unavailable"); WebKit + normal Chrome passed on LAL@SAC and MIA@LAC in Q3 (section 5).
