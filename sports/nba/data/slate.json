@@ -27,7 +27,7 @@
   "last_read_at": "2026-12-02T18:00:02-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-02T18:00:02-05:00"
+   "at": "2026-12-02T18:10:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-02T18:00:02-05:00",
+    "at": "2026-12-02T18:10:01-05:00",
     "confirmed": []
    },
    "grade": true
@@ -144,7 +144,7 @@
    "next_check_read": "C",
    "paused": false,
    "injury_clear": {
-    "away": true,
+    "away": false,
     "home": true
    }
   },
@@ -617,8 +617,8 @@
     }
    },
    "id": "2026-12-02:401910077:3112335:points:24.5:under",
-   "state": "clear",
-   "state_label": "Injury report clear",
+   "state": "early",
+   "state_label": "Early",
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-02T17:30:01-05:00",
@@ -718,6 +718,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-02T18:00:02-05:00",
- "status_at": "2026-12-02T18:00:02-05:00"
+ "generated_at": "2026-12-02T18:10:01-05:00",
+ "status_at": "2026-12-02T18:10:01-05:00"
 }
