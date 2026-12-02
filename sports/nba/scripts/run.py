@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 import engine  # noqa: E402
 import espn  # noqa: E402
+import gamelogs  # noqa: E402
 import kill_gate  # noqa: E402
 import lineups  # noqa: E402
 import names  # noqa: E402
@@ -512,6 +513,12 @@ class Run:
     def summ_paused(self):
         return bool(getattr(self, "summ", {}) and self.summ.get("paused"))
 
+    def gamelogs_step(self):
+        """Publish data/gamelogs.json: last-10 game logs for each player on tonight's rosters."""
+        slate_doc = getattr(self, "slate_doc", None) or common.read_json(common.dpath("slate.json"), {}) or {}
+        roster_data = common.read_json(state("rosters.json"), {}) or {}
+        gamelogs.build(slate_doc, self.store, roster_data)
+
     def research(self):
         """Run nightly research scripts once per slate day (non-blocking).
         1. run8_moves.py: re-scores M1-M7 on all stored nights; output saved to data/research/.
@@ -674,6 +681,7 @@ def main(argv):
     r.step("publish", r.publish)
     if "publish" in r.steps and not r.steps["publish"]["ok"]:
         return 1
+    r.step("gamelogs", r.gamelogs_step, soft=True)
     r.step("research", r.research, soft=True)
     sent = 0 if (paused or os.environ.get("PC_DEFER_NOTIFY")) else notify.notify(getattr(r, "slate_doc", None))
     common.log("run done: %s; %d discord message(s)" % (", ".join("%s %s" % (k, "ok" if v.get("ok") else "FAILED")

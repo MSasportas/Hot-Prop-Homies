@@ -739,6 +739,11 @@ body.trk-lock{overflow:hidden}
 .ph-bet-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line2);border-radius:4px;font:600 12px/18px var(--num);color:var(--fg2);margin-top:8px}
 .ph-empty{margin-top:16px;font-size:13px;line-height:18px;color:var(--muted)}
 .ph-no-history{font-size:11px;line-height:15px;color:var(--muted);margin-top:4px;font-style:italic}
+.ph-stat-tabs{display:flex;gap:6px;margin:10px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ph-stat-tab{padding:4px 10px;border-radius:4px;font:600 13px/18px var(--num);background:none;border:1px solid var(--line2);color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph-stat-tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.ph-team-hdr{font:700 11px/16px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;margin-top:4px;border-bottom:1px solid var(--line)}
+.ph-rates{font:600 12px/16px var(--num);color:var(--accent);margin:8px 0 4px}
 </style>
 </head>
 <body>
@@ -797,7 +802,7 @@ var S = {
   newIds: {}, since: null, seenDone: false, key: '', scroll: {},
   allResults: null, resets: null, cutSel: null, openCut: null, recFilters: [],
   hq: null,
-  histGame: null, histPlayer: null
+  histGame: null, histPlayer: null, gamelogs: null, histStat: 'pts'
 };
 
 var app = document.getElementById('app');
@@ -1064,11 +1069,13 @@ function load() {
   var fetches = [settle(getJSON(base + 'slate.json')), settle(getJSON(base + 'record.json')), settle(getJSON(base + 'rules.json')),
                  settle(getJSON(base + 'headshots.json')), settle(getJSON(labUrl))];
   if (S.sport === 'nhl') fetches.push(settle(getJSON(base + 'record/resets.json')));  /* NHL only: NBA has no Record resets yet */
+  if (S.sport === 'nba') fetches.push(settle(getJSON(base + 'gamelogs.json')));  /* NBA only: player game logs for research view */
   return Promise.all(fetches)
     .then(function (r) {
       if (r[3].ok) S.heads = r[3].v;
       if (r[4].ok) { S.lab = r[4].v; S.labErr = null; } else if (!S.lab) S.labErr = r[4].kind;
       if (S.sport === 'nhl' && r[5]) S.resets = r[5].ok ? r[5].v : null;
+      if (S.sport === 'nba' && r[5]) S.gamelogs = r[5].ok ? r[5].v : null;
       S.busy = false; S.loaded = true;
       if (r[1].ok) { S.record = r[1].v; S.recordErr = null; } else if (!S.record) S.recordErr = r[1].kind;
       if (r[2].ok) S.rules = r[2].v;
@@ -1111,10 +1118,17 @@ function loadAll() {
   var sports = ['nba', 'nhl'];
   return Promise.all(sports.map(function (sp) {
     var base = SPORT_BASES[sp] + 'data/';
-    return Promise.all([settle(getJSON(base + 'slate.json')), settle(getJSON(base + 'record.json')), settle(getJSON(SPORT_BASES[sp] + 'config/lab.json'))])
-      .then(function (r) { return { sport: sp, slate: r[0], record: r[1], lab: r[2] }; });
+    var spFetches = [settle(getJSON(base + 'slate.json')), settle(getJSON(base + 'record.json')), settle(getJSON(SPORT_BASES[sp] + 'config/lab.json'))];
+    if (sp === 'nba') spFetches.push(settle(getJSON(base + 'gamelogs.json')));
+    return Promise.all(spFetches)
+      .then(function (r) {
+        var res = { sport: sp, slate: r[0], record: r[1], lab: r[2] };
+        if (sp === 'nba' && r[3]) res.gamelogs = r[3];
+        return res;
+      });
   })).then(function (results) {
     S.busy = false; S.loaded = true; S.loadedAt = Date.now(); S.allResults = results;
+    results.forEach(function (r) { if (r.sport === 'nba' && r.gamelogs && r.gamelogs.ok) S.gamelogs = r.gamelogs.v; });
     var merged = { picks: [], games: [], allSport: true };
     results.forEach(function (r) {
       if (r.slate.ok) {
@@ -1156,7 +1170,7 @@ function setSport(sp) {
   S.months = {}; S.calMonth = null; S.selDay = null;
   S.newIds = {}; S.since = null; S.seenDone = false;
   S.recFilters = [];
-  S.histGame = null; S.histPlayer = null;
+  S.histGame = null; S.histPlayer = null; S.gamelogs = null; S.histStat = 'pts';
   /* update h1 */
   var h1 = document.getElementById('sport-title');
   if (h1) h1.textContent = sp === 'all' ? 'Hot Prop Homies' : 'HPH · ' + SPORT_LABELS[sp];
@@ -2478,157 +2492,207 @@ function renderRecordAll() {
   app.appendChild(h('p', { class: 'note', text: 'Graded at the posted price. Push and void are 0 units.' }));
   app.appendChild(smallFoot());
 }
-/* ---------- Player history helpers ---------- */
+/* ---------- Player research helpers (gamelogs-based) ---------- */
 function fShortDate(d) {
   if (!d) return '';
   var parts = d.split('-');
   if (parts.length < 3) return d;
   return parseInt(parts[1], 10) + '/' + parseInt(parts[2], 10);
 }
-function historyFor(player, market, rec) {
-  var source = rec || S.record;
-  var out = [];
-  arr(source && source.nights).filter(isObj).forEach(function(night) {
-    if (!night.date) return;
-    arr(night.entries).filter(isObj).forEach(function(e) {
-      if (str(e.player) !== str(player) || str(e.market) !== str(market)) return;
-      if (e.result !== 'W' && e.result !== 'L' && e.result !== 'PUSH') return;
-      var parts = str(e.id).split(':');
-      var line = parseFloat(parts[4]);
-      var actual = parseFloat(str(e.actual));
-      if (isNaN(line) || isNaN(actual)) return;
-      out.push({ date: str(night.date), actual: actual, line: line, result: e.result });
-    });
-  });
-  out.sort(function(a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
-  return out;
-}
-function phBarColor(result) {
-  if (result === 'W') return 'var(--good)';
-  if (result === 'L') return 'var(--bad)';
+var GL_STATS = [
+  { key: 'pts', label: 'Pts' },
+  { key: 'reb', label: 'Reb' },
+  { key: 'ast', label: 'Ast' },
+  { key: 'fg3m', label: '3PM' }
+];
+var GL_MARKET = { pts: 'points', reb: 'rebounds', ast: 'assists', fg3m: 'threes' };
+function glBarColor(actual, line) {
+  if (line == null) return 'var(--fg2)';
+  if (actual > line) return 'var(--good)';
+  if (actual < line) return 'var(--bad)';
   return 'var(--muted)';
 }
-function phMiniChart(entries, todayLine) {
-  /* last 5 entries, oldest first */
-  var items = entries.slice(-5);
-  var allVals = items.map(function(e) { return e.actual; }).concat(items.map(function(e) { return e.line; }));
+function l10HitRate(logs, stat, line) {
+  if (line == null) return null;
+  var vals = arr(logs).map(function(l) { return l[stat]; }).filter(function(v) { return v != null; });
+  if (!vals.length) return null;
+  var hits = vals.filter(function(v) { return v > line; }).length;
+  return { hits: hits, n: vals.length, pct: Math.round(hits / vals.length * 100) };
+}
+function seasonHitRate(season, stat, line) {
+  if (line == null || !season) return null;
+  var vals = arr(season[stat]).filter(function(v) { return v != null; });
+  if (!vals.length) return null;
+  var hits = vals.filter(function(v) { return v > line; }).length;
+  return { hits: hits, n: vals.length, pct: Math.round(hits / vals.length * 100) };
+}
+function phMiniChartGl(logs, stat, todayLine) {
+  var items = arr(logs).slice(-5);
+  var allVals = items.map(function(l) { return l[stat]; }).filter(function(v) { return v != null; });
   if (todayLine != null) allVals.push(todayLine);
+  if (!allVals.length) return null;
   var cmax = Math.max.apply(null, allVals) * 1.2;
   if (!cmax) return null;
   var mini = h('div', { class: 'ph-mini' });
-  /* today's line reference */
   if (todayLine != null) {
-    var tlPct = (todayLine / cmax * 100);
+    var tlPct = todayLine / cmax * 100;
     mini.appendChild(h('div', { class: 'ph-mini-tline', style: 'bottom:' + tlPct + '%' }));
   }
-  items.forEach(function(e) {
-    var barPct = Math.max(e.actual / cmax * 100, 2);
-    var tickPct = e.line / cmax * 100;
+  items.forEach(function(l) {
+    var v = l[stat];
+    if (v == null) return;
     var col = h('div', { class: 'ph-mini-col' });
-    col.appendChild(h('div', { class: 'ph-mini-bar', style: 'height:' + barPct + '%;background:' + phBarColor(e.result) }));
-    col.appendChild(h('div', { class: 'ph-mini-tick', style: 'bottom:' + tickPct + '%' }));
+    col.appendChild(h('div', { class: 'ph-mini-bar', style: 'height:' + Math.max(v / cmax * 100, 2) + '%;background:' + glBarColor(v, todayLine) }));
     mini.appendChild(col);
   });
   return mini;
 }
-function phFullChart(entries, todayLine) {
-  /* up to last 10 entries */
-  var items = entries.slice(-10);
-  var allVals = items.map(function(e) { return e.actual; }).concat(items.map(function(e) { return e.line; }));
+function phFullChartGl(logs, stat, todayLine) {
+  var items = arr(logs).slice(-10);
+  var allVals = items.map(function(l) { return l[stat]; }).filter(function(v) { return v != null; });
   if (todayLine != null) allVals.push(todayLine);
+  if (!allVals.length) return null;
   var cmax = Math.ceil(Math.max.apply(null, allVals) * 1.2);
   if (!cmax) return null;
-  var CHART_H = 220;
   var wrap = h('div', { class: 'ph-chart-wrap' });
   var chart = h('div', { class: 'ph-chart' });
-  /* today's line across the full chart */
   if (todayLine != null) {
-    var tlPct = (todayLine / cmax * 100);
+    var tlPct = todayLine / cmax * 100;
     var tline = h('div', { class: 'ph-tline', style: 'bottom:' + tlPct + '%' });
     tline.appendChild(h('span', { class: 'ph-tline-lbl', text: String(todayLine) }));
     chart.appendChild(tline);
   }
-  items.forEach(function(e) {
-    var barPct = Math.max(e.actual / cmax * 100, 1);
-    var tickPct = e.line / cmax * 100;
-    var valPct = e.actual / cmax * 100;
+  items.forEach(function(l) {
+    var v = l[stat];
+    if (v == null) return;
+    var barPct = Math.max(v / cmax * 100, 1);
     var col = h('div', { class: 'ph-col' });
-    col.appendChild(h('div', { class: 'ph-bar', style: 'height:' + barPct + '%;background:' + phBarColor(e.result) }));
-    col.appendChild(h('div', { class: 'ph-tick', style: 'bottom:' + tickPct + '%' }));
-    /* value label: position above bar or at top of bar */
-    var labelBottom = Math.min(valPct + 2, 94);
-    col.appendChild(h('div', { class: 'ph-val', style: 'bottom:' + labelBottom + '%', text: String(e.actual) }));
+    col.appendChild(h('div', { class: 'ph-bar', style: 'height:' + barPct + '%;background:' + glBarColor(v, todayLine) }));
+    var labelBottom = Math.min(v / cmax * 100 + 2, 94);
+    col.appendChild(h('div', { class: 'ph-val', style: 'bottom:' + labelBottom + '%', text: String(v) }));
     chart.appendChild(col);
   });
   wrap.appendChild(chart);
-  /* date labels */
   var dates = h('div', { class: 'ph-dates' });
-  items.forEach(function(e) { dates.appendChild(h('div', { class: 'ph-date', text: fShortDate(e.date) })); });
+  items.forEach(function(l) { dates.appendChild(h('div', { class: 'ph-date', text: fShortDate(l.date) })); });
   wrap.appendChild(dates);
   return wrap;
 }
-function marketLabel(market) {
-  var map = { points: 'Points', rebounds: 'Rebounds', assists: 'Assists', threes: '3-Pointers', shots: 'Shots' };
-  return map[market] || str(market);
+function renderStatTabs() {
+  var bar = h('div', { class: 'ph-stat-tabs' });
+  GL_STATS.forEach(function(s) {
+    bar.appendChild(h('button', { type: 'button', class: 'ph-stat-tab' + (S.histStat === s.key ? ' active' : ''),
+      text: s.label, on: { click: (function(sk) { return function() { S.histStat = sk; rerender(); }; })(s.key) } }));
+  });
+  return bar;
+}
+function glPickLine(pid, stat) {
+  var market = GL_MARKET[stat];
+  if (!market) return null;
+  var slate = S.slate;
+  if (!slate) return null;
+  var picks = arr(slate.picks).filter(isObj);
+  for (var i = 0; i < picks.length; i++) {
+    if (str(picks[i].pid) === str(pid) && str(picks[i].market) === market) return num(picks[i].line);
+  }
+  return null;
 }
 function renderHistPlayer(hp) {
-  var p = hp.pick, hist = hp.hist;
-  var backLabel = str(p.player) + ' · ' + marketLabel(str(p.market));
-  top('Player History', false);
-  /* back button */
+  top('Player Stats', false);
   app.appendChild(h('button', { class: 'ph-back', type: 'button',
     on: { click: function() { S.histPlayer = null; rerender(); } } },
-    icon('left', 16), backLabel));
-  /* bet chip */
-  app.appendChild(h('span', { class: 'ph-bet-chip', text: str(p.bet) + (p.price != null ? ' · ' + odds(p.price) : '') }));
-  if (hist.length < 3) {
-    app.appendChild(h('p', { class: 'ph-empty', text: 'Not enough history yet — need at least 3 past picks for this stat.' }));
-  } else {
-    var chart = phFullChart(hist, num(p.line));
-    if (chart) app.appendChild(chart);
+    icon('left', 16), str(hp.name)));
+  app.appendChild(renderStatTabs());
+  if (!S.gamelogs) {
+    app.appendChild(h('p', { class: 'ph-empty', text: 'Player stats are loading...' }));
+    app.appendChild(smallFoot()); return;
   }
+  var pData = isObj(S.gamelogs.players) ? S.gamelogs.players[str(hp.pid)] : null;
+  if (!pData) {
+    app.appendChild(h('p', { class: 'ph-empty', text: 'No stats on file for this player.' }));
+    app.appendChild(smallFoot()); return;
+  }
+  var stat = S.histStat || 'pts';
+  var logs = arr(pData.logs);
+  var line = glPickLine(hp.pid, stat);
+  var l10 = l10HitRate(logs, stat, line);
+  var szn = seasonHitRate(pData.season, stat, line);
+  if (l10 && szn && line != null) {
+    app.appendChild(h('div', { class: 'ph-rates', text: 'L10: ' + l10.hits + '/' + l10.n + ' · Season: ' + szn.pct + '%' }));
+  }
+  var chart = phFullChartGl(logs, stat, line);
+  if (chart) app.appendChild(chart);
+  else app.appendChild(h('p', { class: 'ph-empty', text: 'No ' + stat + ' data yet.' }));
   app.appendChild(smallFoot());
 }
 function renderHistGame(g) {
-  /* back button */
   var label = (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game';
-  top('Player History', false);
+  top('Player Stats', false);
   app.appendChild(h('button', { class: 'ph-back', type: 'button',
     on: { click: function() { S.histGame = null; S.histPlayer = null; rerender(); } } },
     icon('left', 16), label));
-  /* resolve slate and record for this game's sport (handles All mode) */
+  app.appendChild(renderStatTabs());
   var gSport = str(g.sport) || S.sport;
-  var gSlate = S.slate, gRecord = S.record;
-  if (S.sport === 'all' && gSport && gSport !== 'all' && S.allResults) {
-    arr(S.allResults).forEach(function(r) {
-      if (r.sport === gSport && r.slate && r.slate.ok) { gSlate = r.slate.v; }
-      if (r.sport === gSport && r.record && r.record.ok) { gRecord = r.record.v; }
-    });
-  }
-  if (!gSlate) { app.appendChild(h('p', { class: 'ph-empty', text: 'No data loaded.' })); return; }
-  /* picks for this game */
-  var gid = str(g.id);
-  var gamePicks = arr(gSlate.picks).filter(isObj).filter(function(p) { return str(p.game_id) === gid; });
-  if (!gamePicks.length) {
-    app.appendChild(h('p', { class: 'ph-empty', text: 'No picks tracked for this game.' }));
+  if (gSport === 'nhl') {
+    app.appendChild(h('p', { class: 'ph-empty', text: 'Player stats are NBA-only right now.' }));
     app.appendChild(smallFoot()); return;
   }
-  gamePicks.forEach(function(p) {
-    var hist = historyFor(str(p.player), str(p.market), gRecord);
+  if (!S.gamelogs) {
+    app.appendChild(h('p', { class: 'ph-empty', text: 'Player stats are loading...' }));
+    app.appendChild(smallFoot()); return;
+  }
+  var stat = S.histStat || 'pts';
+  var away = str(g.away), home = str(g.home);
+  var market = GL_MARKET[stat];
+  var pickLines = {};
+  var gid = str(g.id);
+  var gSlate = S.slate;
+  if (S.sport === 'all' && gSport === 'nba' && S.allResults) {
+    arr(S.allResults).forEach(function(r) {
+      if (r.sport === 'nba' && r.slate && r.slate.ok) gSlate = r.slate.v;
+    });
+  }
+  if (gSlate && market) {
+    arr(gSlate.picks).filter(isObj).forEach(function(p) {
+      if (str(p.game_id) === gid && str(p.market) === market) pickLines[str(p.pid)] = num(p.line);
+    });
+  }
+  var allPids = isObj(S.gamelogs.players) ? Object.keys(S.gamelogs.players) : [];
+  var players = allPids.map(function(pid) {
+    return Object.assign({ pid: pid }, S.gamelogs.players[pid]);
+  }).filter(function(p) {
+    return (p.team === away || p.team === home) && arr(p.logs).some(function(l) { return l[stat] != null; });
+  }).sort(function(a, b) {
+    if (a.team !== b.team) return a.team === away ? -1 : 1;
+    var aP = pickLines[a.pid] != null, bP = pickLines[b.pid] != null;
+    if (aP !== bP) return aP ? -1 : 1;
+    return str(a.name) < str(b.name) ? -1 : 1;
+  });
+  if (!players.length) {
+    app.appendChild(h('p', { class: 'ph-empty', text: 'No ' + stat + ' data for this game yet.' }));
+    app.appendChild(smallFoot()); return;
+  }
+  var curTeam = '';
+  players.forEach(function(p) {
+    if (p.team !== curTeam) { curTeam = p.team; app.appendChild(h('div', { class: 'ph-team-hdr', text: str(p.team) })); }
+    var pid = p.pid;
+    var logs = arr(p.logs);
+    var line = pickLines[pid] != null ? pickLines[pid] : null;
+    var l10 = l10HitRate(logs, stat, line);
+    var szn = seasonHitRate(p.season, stat, line);
     var row = h('button', { class: 'ph-player-row', type: 'button',
-      on: { click: (function(pp, hh) { return function() { S.histPlayer = { player: str(pp.player), market: str(pp.market), pick: pp, hist: hh }; rerender(); }; })(p, hist) } });
+      on: { click: (function(pp) { return function() { S.histPlayer = { pid: pp.pid, name: pp.name, team: pp.team, pos: pp.pos }; rerender(); }; })(p) } });
+    var subLabel = '';
+    if (l10 && szn && line != null) subLabel = 'L10: ' + l10.hits + '/' + l10.n + ' · Season: ' + szn.pct + '%';
+    else if (line != null) subLabel = 'Line: ' + line;
+    else if (p.pos) subLabel = str(p.pos);
     row.appendChild(h('div', { class: 'ph-player-top' },
       h('div', null,
-        h('div', { class: 'ph-player-name', text: str(p.player) }),
-        h('div', { class: 'ph-player-market', text: marketLabel(str(p.market)) })),
+        h('div', { class: 'ph-player-name', text: str(p.name) }),
+        subLabel ? h('div', { class: 'ph-player-market', text: subLabel }) : null),
       icon('right', 16)));
-    row.appendChild(h('div', { class: 'ph-bet', text: str(p.bet) + (p.price != null ? ' · ' + odds(p.price) : '') }));
-    if (hist.length >= 3) {
-      var mini = phMiniChart(hist, num(p.line));
-      if (mini) row.appendChild(mini);
-    } else {
-      row.appendChild(h('div', { class: 'ph-no-history', text: 'Not enough history to show chart' }));
-    }
+    var mini = phMiniChartGl(logs, stat, line);
+    if (mini) row.appendChild(mini);
     app.appendChild(row);
   });
   app.appendChild(smallFoot());
@@ -4940,7 +5004,7 @@ function route() {
   if (location.hash === '#tracker' && TK.seg !== 'tracker') { TK.seg = 'tracker'; trkSegSave('tracker'); if (v === S.view) trkRerender(); }
   if (v !== S.view) {
     S.scroll[S.view] = window.scrollY || 0; S.view = v; S.labFilter = null; S.labBucket = null;
-    if (v !== 'games') { S.histGame = null; S.histPlayer = null; }
+    if (v !== 'games') { S.histGame = null; S.histPlayer = null; S.histStat = 'pts'; }
     render(); window.scrollTo(0, S.scroll[v] || 0);
     if (v === 'live' || v === 'lab') liveGo(true); else liveStop();
     if (v === 'live') trkGo(true); else trkStop();
