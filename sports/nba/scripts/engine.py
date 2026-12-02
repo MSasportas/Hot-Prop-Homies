@@ -172,7 +172,7 @@ def evaluate(fetch, ctx):
     """Judge every Hard Rock side, every locked market, on one read. Returns rows (dicts), each with `market` and `why` = None when
     it passes both checks."""
     rows = []
-    for market in ctx.cfg["markets"]:
+    for market in ctx.cfg["customer"]["markets"]:
         rows += evaluate_market(fetch, ctx, market)
     return rows
 
@@ -369,7 +369,7 @@ def solo_moves(a, b, ctx):
         return []
     at_b = common.parse_iso(b["at"])
     rows = []
-    for market in cfg["markets"]:
+    for market in cfg["customer"]["markets"]:
         def book(f, name):
             return odds.pairs(((((f.get("others") or {}).get(name)) or {}).get(market) or {}).get("outcomes"))
         pa, pb = book(a, "pinnacle"), book(b, "pinnacle")
