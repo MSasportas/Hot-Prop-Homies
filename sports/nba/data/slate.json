@@ -22,7 +22,7 @@
   "last_read_at": "2026-12-01T22:00:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-01T22:00:01-05:00"
+   "at": "2026-12-01T22:10:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -30,7 +30,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-01T22:00:01-05:00",
+    "at": "2026-12-01T22:10:01-05:00",
     "confirmed": [
      "ATL",
      "CHI",
@@ -187,8 +187,8 @@
    "start": "2026-12-01T19:30:00-05:00",
    "away": "ATL",
    "home": "MIA",
-   "state": "in",
-   "detail": "51.6 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -253,7 +253,7 @@
    "away": "NYK",
    "home": "CHI",
    "state": "in",
-   "detail": "11:32 - 4th",
+   "detail": "6:46 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -318,7 +318,7 @@
    "away": "TOR",
    "home": "HOU",
    "state": "in",
-   "detail": "8:55 - 3rd",
+   "detail": "4:50 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -383,7 +383,7 @@
    "away": "LAC",
    "home": "PHX",
    "state": "in",
-   "detail": "3:22 - 2nd",
+   "detail": "Halftime",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -917,7 +917,11 @@
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-01T18:50:01-05:00",
-   "result": null,
+   "result": {
+    "result": "W",
+    "actual": "2 points",
+    "units": 0.8333
+   },
    "links": null,
    "rank": null
   }
@@ -935,6 +939,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-01T22:00:01-05:00",
- "status_at": "2026-12-01T22:00:01-05:00"
+ "generated_at": "2026-12-01T22:10:01-05:00",
+ "status_at": "2026-12-01T22:10:01-05:00"
 }
