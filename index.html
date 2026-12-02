@@ -2665,14 +2665,14 @@ function l5HitRate(logs, stat, line) {
   var hits = vals.filter(function(v) { return v > line; }).length;
   return { hits: hits, n: vals.length, pct: Math.round(hits / vals.length * 100) };
 }
-function isTrending(logs, stat, line, dir) {
+function isTrending(logs, season, stat, line, dir) {
   if (line == null) return false;
   var l5 = l5HitRate(logs, stat, line);
-  var szn = l5 && { pct: l5.pct };
-  var allVals = arr(logs).map(function(l) { return l[stat]; }).filter(function(v) { return v != null; });
-  if (!allVals.length || !l5) return false;
-  var sznHits = allVals.filter(function(v) { return v > line; }).length;
-  var sznPct = Math.round(sznHits / allVals.length * 100);
+  if (!l5) return false;
+  var sznVals = arr(season && season[stat]).filter(function(v) { return v != null; });
+  if (!sznVals.length) return false;
+  var sznHits = sznVals.filter(function(v) { return v > line; }).length;
+  var sznPct = Math.round(sznHits / sznVals.length * 100);
   if (dir === 'hot') return l5.pct > sznPct;
   if (dir === 'cold') return l5.pct < sznPct;
   return false;
@@ -2779,7 +2779,7 @@ function renderHistGame(g) {
         var szn = seasonHitRate(p.season, stat, line);
         if (!szn || szn.pct < sznThresh) return false;
       }
-      if (trendDir != null && !isTrending(logs, stat, line, trendDir)) return false;
+      if (trendDir != null && !isTrending(logs, p.season, stat, line, trendDir)) return false;
       return true;
     });
   }
