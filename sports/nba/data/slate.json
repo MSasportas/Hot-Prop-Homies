@@ -5,7 +5,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 6160,
+   "pool_left": 6156,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -18,11 +18,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-01T19:40:00-05:00",
-  "last_read_at": "2026-12-01T19:30:01-05:00",
+  "next_read_at": "2026-12-01T19:45:00-05:00",
+  "last_read_at": "2026-12-01T19:40:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-01T19:30:01-05:00"
+   "at": "2026-12-01T19:40:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -30,7 +30,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-01T19:30:01-05:00",
+    "at": "2026-12-01T19:40:01-05:00",
     "confirmed": [
      "ATL",
      "CLE",
@@ -51,7 +51,7 @@
    "away": "IND",
    "home": "CLE",
    "state": "in",
-   "detail": "2:50 - 1st",
+   "detail": "0.0 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -116,7 +116,7 @@
    "away": "MEM",
    "home": "PHI",
    "state": "in",
-   "detail": "3:07 - 1st",
+   "detail": "11:57 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -251,7 +251,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-01T19:30:01-05:00",
+   "read_at": "2026-12-01T19:40:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -289,12 +289,16 @@
     {
      "read": "X30",
      "at": "2026-12-01T19:30:01-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-01T19:40:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-01T19:30:01-05:00",
-   "final": false,
-   "next_check_at": "2026-12-01T19:40:00-05:00",
-   "next_check_read": "D",
+   "last_check_at": "2026-12-01T19:40:01-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -774,7 +778,7 @@
  ],
  "empty": null,
  "counts": {
-  "lines_read": 826,
+  "lines_read": 824,
   "passing": 10,
   "games": 8
  },
@@ -785,6 +789,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-01T19:30:01-05:00",
- "status_at": "2026-12-01T19:30:01-05:00"
+ "generated_at": "2026-12-01T19:40:01-05:00",
+ "status_at": "2026-12-01T19:40:01-05:00"
 }
