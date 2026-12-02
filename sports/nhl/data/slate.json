@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-01",
- "generated_at": "2026-12-01T20:26:20-05:00",
- "status_at": "2026-12-01T20:26:20-05:00",
+ "generated_at": "2026-12-01T20:30:28-05:00",
+ "status_at": "2026-12-01T20:30:28-05:00",
  "valid_until": "2026-12-02T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-01T20:10:36-05:00",
-  "next_price_read_at": "2026-12-01T20:30:00-05:00",
+  "prices_at": "2026-12-01T20:30:28-05:00",
+  "next_price_read_at": "2026-12-01T20:55:00-05:00",
   "stats_built_at": "2026-12-01T14:02:04-05:00",
   "stats_through": "2026-11-30",
   "lineups_at": "2026-12-01T20:26:20-05:00",
@@ -16,26 +16,26 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-01T20:26:20-05:00",
+   "at": "2026-12-01T20:30:28-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3835,
+   "pulls_left": 3828,
    "keys": 9,
    "game_days_left": 28,
    "days_left": 31,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 114,
-  "flag_reads": 7,
+  "lines_checked": 148,
+  "flag_reads": 9,
   "tier": 4
  },
  "banners": [],
  "empty": {
   "code": "none_qualified",
   "text": "No picks yet today",
-  "sub": "114 lines read, none cleared both checks. 1 had a gap but our model said no. Next read at 8:30 PM."
+  "sub": "148 lines read, none cleared both checks. 1 had a gap but our model said no. Next read at 8:55 PM."
  },
  "games": [
   {
@@ -383,11 +383,15 @@
      {
       "pull": "A",
       "at": "2026-12-01T14:02:04-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-01T20:30:28-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-01T20:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-01T21:15:00-05:00"
     },
     "lineups_at": {
      "away": null,
@@ -424,11 +428,15 @@
      {
       "pull": "A",
       "at": "2026-12-01T14:02:04-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-01T20:30:28-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-01T20:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-01T21:15:00-05:00"
     },
     "lineups_at": {
      "away": null,
