@@ -772,6 +772,26 @@ body.trk-lock{overflow:hidden}
 .ph-move-dot.up{background:var(--good)}
 .ph-move-dot.dn{background:var(--bad)}
 .ph-move-connector{flex:1;min-width:12px;height:1px;background:var(--line2)}
+.phf-btn-wrap{flex:none;display:flex;align-items:center;margin-left:auto}
+.phf-filter-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:44px;padding:0 10px;border-radius:4px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s ease,border-color .1s ease}
+.phf-filter-btn.has-filter{color:var(--accent);border-color:var(--accent)}
+.phf-filter-btn:active{opacity:.7;transform:scale(.97);transition:none}
+.phf-sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.phf-sheet-backdrop.open{opacity:1;pointer-events:auto}
+.phf-sheet{position:fixed;bottom:0;left:0;right:0;z-index:51;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--line2);max-height:85vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s cubic-bezier(0.32,0,0.08,1)}
+.phf-sheet.open{transform:translateY(0)}
+.phf-sheet-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;flex:none;border-bottom:1px solid var(--line)}
+.phf-sheet-title{font:700 10px/14px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);user-select:none}
+.phf-sheet-close{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:-10px -16px -10px 0;color:var(--muted);background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.phf-sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 16px 0;display:flex;flex-direction:column;gap:20px}
+.phf-sheet-sec{display:flex;flex-direction:column;gap:9px}
+.phf-sheet-sec-label{font:700 10px/14px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);user-select:none;pointer-events:none}
+.phf-sheet-chips{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.phf-sheet-actions{display:flex;gap:10px;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));flex:none;border-top:1px solid var(--line)}
+.phf-btn-clear{flex:1;min-height:48px;border-radius:6px;border:1px solid var(--line2);background:none;color:var(--fg2);font:600 15px/20px var(--body);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.phf-btn-apply{flex:1;min-height:48px;border-radius:6px;border:none;background:var(--accent);color:var(--bg);font:600 15px/20px var(--body);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.phf-btn-clear:active,.phf-btn-apply:active{opacity:.7;transform:scale(.98);transition:none}
+@media(prefers-reduced-motion:reduce){.phf-sheet{transition:none}.phf-sheet-backdrop{transition:none}.phf-filter-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -908,7 +928,9 @@ var ICONS = {
   ask: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.6', 'M12 16.6v.3'],
   next: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M8 12h8', 'M13 8.5l3.5 3.5-3.5 3.5'],
   pass: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M8.3 12.3l2.7 2.7 4.7-5.4'],
-  hq: ['M3 3h8v8H3z', 'M13 3h8v8h-8z', 'M3 13h8v8H3z', 'M13 13h8v8h-8z']
+  hq: ['M3 3h8v8H3z', 'M13 3h8v8h-8z', 'M3 13h8v8H3z', 'M13 13h8v8h-8z'],
+  sliders: ['M4 6h16', 'M4 12h16', 'M4 18h16', 'M8 4v4', 'M16 10v4', 'M10 16v4'],
+  x: ['M6 6l12 12', 'M18 6L6 18']
 };
 function icon(name, size, sw) {
   var s = document.createElementNS(SVGNS, 'svg'), d = ICONS[name] || ICONS.info;
@@ -2624,12 +2646,86 @@ function phFullChartGl(logs, stat, todayLine) {
   wrap.appendChild(dates);
   return wrap;
 }
+var _filterSheetEl = null;
+var _filterBackdropEl = null;
+function openFilterSheet() {
+  if (_filterSheetEl) { _filterSheetEl.classList.add('open'); _filterBackdropEl.classList.add('open'); return; }
+  var backdrop = h('div', { class: 'phf-sheet-backdrop', on: { click: closeFilterSheet } });
+  var sheet = h('div', { class: 'phf-sheet' });
+  var hdr = h('div', { class: 'phf-sheet-hdr' });
+  hdr.appendChild(h('span', { class: 'phf-sheet-title', text: 'Filter' }));
+  var closeBtn = h('button', { type: 'button', class: 'phf-sheet-close', on: { click: closeFilterSheet } });
+  closeBtn.appendChild(icon('x', 20));
+  hdr.appendChild(closeBtn);
+  sheet.appendChild(hdr);
+  var body = h('div', { class: 'phf-sheet-body' });
+  function makeSection(label, chips) {
+    var sec = h('div', { class: 'phf-sheet-sec' });
+    sec.appendChild(h('div', { class: 'phf-sheet-sec-label', text: label }));
+    var row = h('div', { class: 'phf-sheet-chips' });
+    chips.forEach(function(c) { row.appendChild(c); });
+    sec.appendChild(row);
+    return sec;
+  }
+  function chip(label, val, cur, setter) {
+    var on = cur === val;
+    var el = h('button', { type: 'button', class: 'phf-chip' + (on ? ' on' : ''), 'data-val': val,
+      text: label, on: { click: function() { setter(on ? null : val); refreshSheet(); } } });
+    return el;
+  }
+  var actions = h('div', { class: 'phf-sheet-actions' });
+  actions.appendChild(h('button', { type: 'button', class: 'phf-btn-clear', text: 'Clear', on: { click: function() { S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; closeFilterSheet(); rerender(); } } }));
+  actions.appendChild(h('button', { type: 'button', class: 'phf-btn-apply', text: 'Apply', on: { click: function() { closeFilterSheet(); rerender(); } } }));
+  function refreshSheet() {
+    body.innerHTML = '';
+    body.appendChild(makeSection('L10 Hit Rate', [
+      chip('50%+', '50', S.phfL10, function(v) { S.phfL10 = v; }),
+      chip('60%+', '60', S.phfL10, function(v) { S.phfL10 = v; }),
+      chip('70%+', '70', S.phfL10, function(v) { S.phfL10 = v; }),
+      chip('80%+', '80', S.phfL10, function(v) { S.phfL10 = v; }),
+      chip('90%+', '90', S.phfL10, function(v) { S.phfL10 = v; }),
+      chip('100%', '100', S.phfL10, function(v) { S.phfL10 = v; }),
+    ]));
+    body.appendChild(makeSection('Season Hit Rate', [
+      chip('50%+', '50', S.phfSzn, function(v) { S.phfSzn = v; }),
+      chip('60%+', '60', S.phfSzn, function(v) { S.phfSzn = v; }),
+      chip('70%+', '70', S.phfSzn, function(v) { S.phfSzn = v; }),
+      chip('80%+', '80', S.phfSzn, function(v) { S.phfSzn = v; }),
+      chip('90%+', '90', S.phfSzn, function(v) { S.phfSzn = v; }),
+      chip('100%', '100', S.phfSzn, function(v) { S.phfSzn = v; }),
+    ]));
+    body.appendChild(makeSection('Trending', [
+      chip('Trending Up', 'up', S.phfTrend, function(v) { S.phfTrend = v; }),
+      chip('Trending Hot', 'hot', S.phfTrend, function(v) { S.phfTrend = v; }),
+    ]));
+  }
+  refreshSheet();
+  sheet.appendChild(body);
+  sheet.appendChild(actions);
+  document.body.appendChild(backdrop);
+  document.body.appendChild(sheet);
+  _filterBackdropEl = backdrop;
+  _filterSheetEl = sheet;
+  requestAnimationFrame(function() { sheet.classList.add('open'); backdrop.classList.add('open'); });
+}
+function closeFilterSheet() {
+  if (!_filterSheetEl) return;
+  _filterSheetEl.classList.remove('open');
+  _filterBackdropEl.classList.remove('open');
+  var s = _filterSheetEl, b = _filterBackdropEl;
+  _filterSheetEl = null; _filterBackdropEl = null;
+  setTimeout(function() { if (s.parentNode) s.parentNode.removeChild(s); if (b.parentNode) b.parentNode.removeChild(b); }, 260);
+}
 function renderStatTabs() {
   var bar = h('div', { class: 'ph-stat-tabs' });
   GL_STATS.forEach(function(s) {
     bar.appendChild(h('button', { type: 'button', class: 'ph-stat-tab' + (S.histStat === s.key ? ' active' : ''),
-      text: s.label, on: { click: (function(sk) { return function() { S.histStat = sk; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); }; })(s.key) } }));
+      text: s.label, on: { click: (function(sk) { return function() { S.histStat = sk; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; closeFilterSheet(); rerender(); }; })(s.key) } }));
   });
+  var hasFilter = S.phfL10 != null || S.phfSzn != null || S.phfTrend != null;
+  var btn = h('button', { type: 'button', class: 'phf-filter-btn' + (hasFilter ? ' has-filter' : ''), on: { click: openFilterSheet } });
+  btn.appendChild(icon('sliders', 16));
+  bar.appendChild(h('div', { class: 'phf-btn-wrap' }, btn));
   return bar;
 }
 function glPickLine(pid, stat) {
@@ -2807,7 +2903,6 @@ function renderHistGame(g) {
     app.appendChild(h('p', { class: 'ph-empty', text: 'Player stats are NBA-only right now.' }));
     app.appendChild(smallFoot()); return;
   }
-  app.appendChild(renderPhFilters());
   if (!S.gamelogs) {
     app.appendChild(h('p', { class: 'ph-empty', text: 'Stats load after tonight\'s first pipeline run.' }));
     app.appendChild(smallFoot()); return;
