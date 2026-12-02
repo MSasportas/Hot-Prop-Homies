@@ -1,10 +1,53 @@
 """gamelogs.py: build data/gamelogs.json for the UI player research feature.
 
 Publishes last 10 non-DNP game logs per player on today's game rosters (pts, reb, ast,
-fg3m, min, opp, date), plus full-season stat arrays for hit-rate math in the frontend.
+fg3m, min, opp, date), plus full-season stat arrays for hit-rate math in the frontend,
+plus today's prop lines per player extracted from the odds file.
 """
 import common
 import stats as stats_mod
+
+
+_MARKET_STAT = {
+    "rebounds": "reb",
+    "points": "pts",
+    "assists": "ast",
+    "threes": "fg3m",
+}
+
+
+def _load_lines(slate_date):
+    """Return {pid: {stat: line}} from today's odds file (most recent fetch per game)."""
+    if not slate_date:
+        return {}
+    path = common.dpath(f"odds/{slate_date}.json")
+    try:
+        data = common.read_json(path)
+    except Exception:
+        return {}
+    fetches = data.get("fetches") or []
+    # Keep only the latest fetch per game_id (highest 'read' timestamp)
+    latest = {}
+    for fetch in fetches:
+        gid = fetch.get("game_id")
+        if not gid:
+            continue
+        if gid not in latest or (fetch.get("read") or "") > (latest[gid].get("read") or ""):
+            latest[gid] = fetch
+    lines = {}
+    for fetch in latest.values():
+        for mkt_name, stat_key in _MARKET_STAT.items():
+            outcomes = (fetch.get("markets") or {}).get(mkt_name, {}).get("outcomes") or []
+            for outcome in outcomes:
+                if outcome.get("side") != "over":
+                    continue
+                pid = str(outcome.get("pid") or "")
+                line = outcome.get("line")
+                if pid and line is not None:
+                    if pid not in lines:
+                        lines[pid] = {}
+                    lines[pid][stat_key] = line
+    return lines
 
 
 def build(slate, store, roster_data):
@@ -35,6 +78,8 @@ def build(slate, store, roster_data):
                     "headshot": p.get("headshot"),
                 }
 
+    today_lines = _load_lines(slate.get("slate"))
+
     out = {}
     for pid, meta in players_meta.items():
         rows = store.player_rows(pid)
@@ -52,6 +97,7 @@ def build(slate, store, roster_data):
             "team": meta["team"],
             "pos": meta["pos"],
             "headshot": meta["headshot"],
+            "lines": today_lines.get(str(pid)) or {},
             "logs": [
                 {
                     "date": r["date"],

@@ -2595,6 +2595,15 @@ function renderStatTabs() {
   return bar;
 }
 function glPickLine(pid, stat) {
+  // Prefer gamelogs lines (covers all players, not just picks)
+  if (S.gamelogs && isObj(S.gamelogs.players)) {
+    var pData = S.gamelogs.players[str(pid)];
+    if (pData && isObj(pData.lines)) {
+      var v = pData.lines[stat];
+      if (v != null) return num(v);
+    }
+  }
+  // Fallback: pick line from slate
   var market = GL_MARKET[stat];
   if (!market) return null;
   var slate = S.slate;
@@ -2660,6 +2669,17 @@ function renderHistGame(g) {
       if (r.sport === 'nba' && r.slate && r.slate.ok) gSlate = r.slate.v;
     });
   }
+  // Seed from gamelogs lines (covers all players, not just picks)
+  if (S.gamelogs && isObj(S.gamelogs.players)) {
+    Object.keys(S.gamelogs.players).forEach(function(pid) {
+      var pData = S.gamelogs.players[pid];
+      if (pData && isObj(pData.lines)) {
+        var v = pData.lines[stat];
+        if (v != null) pickLines[pid] = num(v);
+      }
+    });
+  }
+  // Picks-based lines take precedence (may have more precise/fresher lines)
   if (gSlate && market) {
     arr(gSlate.picks).filter(isObj).forEach(function(p) {
       if (str(p.game_id) === gid && str(p.market) === market) pickLines[str(p.pid)] = num(p.line);
