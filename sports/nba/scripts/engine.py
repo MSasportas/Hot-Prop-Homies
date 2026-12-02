@@ -1,5 +1,5 @@
-"""engine.py: Gap + Guard for Hard Rock rebounds, points and assists (TEAM.md section 4). Evaluates every price read, shows picks, pulls them,
-locks them at tip, grades them, and builds slate.json for the page. The Record (record.py) is written only through here.
+"""engine.py: the pick rules for the Hard Rock markets in config customer.markets (TEAM.md section 4). Evaluates every price read, shows
+picks, pulls them, locks them at tip and grades them. The Record (record.py) is written only through here.
 
 A shown pick is never silently removed: it stays, is pulled with a reason, or locks at tip. Its price is FROZEN at the read
 that made it; that is the price shown, sent and graded.
@@ -169,7 +169,7 @@ def main_lines(hr_pairs):
 
 
 def evaluate(fetch, ctx):
-    """Judge every Hard Rock side, every locked market, on one read. Returns rows (dicts), each with `market` and `why` = None when
+    """Judge every Hard Rock side, every customer market, on one read. Returns rows (dicts), each with `market` and `why` = None when
     it passes both checks."""
     rows = []
     for market in ctx.cfg["customer"]["markets"]:

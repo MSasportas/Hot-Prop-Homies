@@ -889,9 +889,7 @@ var UI_DEFS = {
   all: { stale_after_min: 30, refresh_sec: 120, small_sample_n: 30 }
 };
 var LATEST_N = 5;
-var MARKET_LINE_NBA = 'Hard Rock · Rebounds, points, assists, 3-pointers made · Main line, over or under · No leg worse than -200';
 var MARKET_LINE_NHL = 'Hard Rock · Shots on goal · Main line, over or under · No leg worse than -200';
-var MARKET_LINE = MARKET_LINE_NBA;  /* updated by setSport() */
 var SPORT_BASES = {
   nba: 'sports/nba/',
   nhl: 'sports/nhl/'
@@ -937,7 +935,6 @@ function renderSwitcher() {
   var h1 = document.getElementById('sport-title');
   if (h1 && S.sport !== 'all') h1.textContent = 'HPH · ' + SPORT_LABELS[S.sport];
   if (S.sport !== 'all') document.title = TITLE + ' · ' + SPORT_LABELS[S.sport];
-  MARKET_LINE = S.sport === 'nhl' ? MARKET_LINE_NHL : MARKET_LINE_NBA;
 })();
 
 /* ---------- tiny helpers ---------- */
@@ -1283,7 +1280,6 @@ function setSport(sp) {
   if (!(sp in SPORT_LABELS)) return;
   S.sport = sp;
   try { localStorage.setItem('pc_sport', sp); } catch(e) {}
-  MARKET_LINE = sp === 'nhl' ? MARKET_LINE_NHL : MARKET_LINE_NBA;
   /* reset all data */
   S.slate = null; S.record = null; S.rules = null; S.loaded = false; S.loadErr = false;
   S.fetchFail = false; S.resets = null; S.allResults = null; S.heads = null;
@@ -4138,6 +4134,12 @@ function renderInfo() {
     h('p', { text: (v != null ? 'Rules v' + v + '. ' : '') + 'All times Eastern.' }),
     h('p', { text: 'For adults 21+. Picks are estimates, not guarantees. Bet only what you can afford to lose. Gambling problem? Call 1-800-GAMBLER.' })));
 }
+/* NBA's markets are whatever its rules sheet publishes (config customer.markets): none are named until it loads */
+function marketLine() {
+  if (S.sport === 'nhl') return MARKET_LINE_NHL;
+  var names = arr(S.rules && S.rules.markets).join(', ');
+  return ['Hard Rock', names, 'Main line, over or under', 'No leg worse than -200'].filter(Boolean).join(' · ');
+}
 function rulesBody(body) {
   if (S.sport === 'all') {
     body.appendChild(h('p', { class: 'mu', style: 'margin-top:8px', text: 'Tap NHL or NBA above to see the full rules.' }));
@@ -4145,7 +4147,7 @@ function rulesBody(body) {
   }
   var v = S.rules ? S.rules.version : null, up = S.rules ? S.rules.updated : null;
   body.appendChild(h('div', { class: 'mu', style: 'font-size:12px;margin-top:8px', text: (v != null ? 'Rules v' + v : 'Rules') + (up ? ' · changed ' + fDateShort(up) : '') }));
-  body.appendChild(h('p', { class: 'fixed', text: MARKET_LINE }));
+  body.appendChild(h('p', { class: 'fixed', text: marketLine() }));
   var lines = S.rules ? arr(S.rules.lines).map(function (s) { return noDK(s).replace(/Backstage tab/g, 'Lab tab').replace(/^Behind the scenes \(Lab tab/, 'Tracked on paper (Lab tab'); }).filter(Boolean) : [];
   if (lines.length) {
     var ol = h('ol', { class: 'rules' });

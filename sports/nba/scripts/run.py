@@ -630,12 +630,18 @@ class Run:
         common.write_json(common.dpath("status.json"), st)
 
 
+def and_list(words):
+    """'a', 'a and b', 'a, b and c'."""
+    return " and ".join(x for x in (", ".join(words[:-1]), words[-1]) if x)
+
+
 def rules_doc(cfg):
     ps, r, c, el, w = cfg["pin_solo"], cfg["reads"], cfg["customer"], cfg["eligibility"], cfg["watch"]["pin_judge"]
-    return {"version": cfg["version"], "updated": cfg["updated"], "ui": cfg["ui"],
+    markets = [cfg["markets"][m]["label"] for m in c["markets"]]      # the only markets a pick can be made in
+    return {"version": cfg["version"], "updated": cfg["updated"], "ui": cfg["ui"], "markets": markets,
             "safety_units": cfg["safety_pause"]["units"], "lines": [
-        "Hard Rock (Florida) prices: player rebounds, points, assists and 3-pointers made, the main line, over or under. "
-        "No leg worse than %d." % c["worst_price"],
+        "Hard Rock (Florida) prices: player %s, the main line, over or under. "
+        "No leg worse than %d." % (and_list([m.lower() for m in markets]), c["worst_price"]),
         "The rule: Pinnacle (the sharpest book) moves its odds on a line by %d+ points of chance between two of our price checks, "
         "and Hard Rock quotes that same line on both checks with a price at or better than Pinnacle's fair price (Pinnacle's new "
         "chance with its own margin taken out). We bet the side Pinnacle moved toward. The other books don't matter."

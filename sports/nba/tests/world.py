@@ -52,6 +52,7 @@ class World:
             cfg["gap_guard"]["active"] = True
             cfg["pin_solo"]["active"] = False
             cfg["gap_guard"]["live_from"] = "2026-10-25"
+            cfg["customer"]["markets"] = list(cfg["markets"])     # those tests cover every market the machinery can run
         else:
             cfg["pin_solo"]["live_from"] = "2026-10-25"
             cfg["watch"]["pin_judge"]["from_slate"] = "2026-10-25"
