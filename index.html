@@ -719,6 +719,7 @@ body.trk-lock{overflow:hidden}
 .ph-player-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ph-player-name{font:600 15px/20px var(--cond)}
 .ph-player-market{font:400 13px/18px var(--body);color:var(--muted)}
+.ph-line-num{color:var(--accent);font-weight:700}
 .ph-player-chev{flex:none;color:var(--muted)}
 .ph-bet{font:600 13px/18px var(--num);color:var(--fg2);margin-top:2px}
 .ph-mini{position:relative;height:46px;margin-top:8px;display:flex;align-items:flex-end;gap:2px}
@@ -772,6 +773,49 @@ body.trk-lock{overflow:hidden}
 .ph-move-dot.up{background:var(--good)}
 .ph-move-dot.dn{background:var(--bad)}
 .ph-move-connector{flex:1;min-width:12px;height:1px;background:var(--line2)}
+/* Book selector */
+.ph-book-sel{display:flex;gap:6px;margin:10px 0 6px}
+.ph-book-tab{flex:1;min-height:32px;border-radius:4px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 11px/14px var(--cond);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s,border-color .1s,background .1s}
+.ph-book-tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.ph-book-tab:active{opacity:.7;transition:none}
+/* Over / Under buttons */
+.ph-ou{display:flex;gap:8px;margin:12px 0 4px}
+.ph-ou-btn{flex:1;min-height:44px;border-radius:6px;border:1px solid var(--line2);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:border-color .1s,background .1s}
+.ph-ou-btn:active{opacity:.7;transition:none}
+.ph-ou-lbl{font:700 9px/12px var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.ph-ou-line{font:700 15px/18px var(--num)}
+.ph-ou-price{font:400 11px/14px var(--num);color:var(--muted)}
+.ph-ou-btn.over .ph-ou-lbl{color:var(--good)}
+.ph-ou-btn.under .ph-ou-lbl{color:var(--bad)}
+.ph-ou-btn.in-slip{border-color:var(--accent);background:rgba(23,233,255,.10)}
+.ph-ou-btn.in-slip .ph-ou-lbl{color:var(--accent)}
+/* Floating slip bar */
+.ph-slip-bar{position:fixed;bottom:0;left:0;right:0;z-index:48;background:var(--surface);border-top:1px solid var(--line2);display:flex;align-items:center;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:12px;transform:translateY(100%);transition:transform .22s cubic-bezier(0.32,0,0.08,1)}
+.ph-slip-bar.show{transform:translateY(0)}
+.ph-slip-count{font:700 13px/18px var(--body);color:var(--fg);flex:1}
+.ph-slip-open{min-height:40px;padding:0 16px;border-radius:6px;border:none;background:var(--accent);color:var(--bg);font:600 13px/18px var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+/* Slip sheet */
+.ph-slip-sheet{position:fixed;bottom:0;left:0;right:0;z-index:51;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--line2);max-height:85vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s cubic-bezier(0.32,0,0.08,1)}
+.ph-slip-sheet.open{transform:translateY(0)}
+.ph-slip-sheet-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;flex:none;border-bottom:1px solid var(--line)}
+.ph-slip-sheet-title{font:700 10px/14px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ph-slip-sheet-close{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:-10px -16px -10px 0;color:var(--muted);background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph-slip-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 0}
+.ph-slip-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.ph-slip-row:last-child{border-bottom:none}
+.ph-slip-info{flex:1;min-width:0}
+.ph-slip-name{font:600 13px/18px var(--body);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-slip-detail{font:400 11px/15px var(--body);color:var(--muted);margin-top:1px}
+.ph-slip-side{font:700 11px/14px var(--cond);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px}
+.ph-slip-side.over{background:rgba(34,197,94,.18);color:var(--good)}
+.ph-slip-side.under{background:rgba(244,63,94,.18);color:var(--bad)}
+.ph-slip-rm{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:-10px -10px -10px 0;color:var(--muted);background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph-slip-actions{display:flex;flex-direction:column;gap:8px;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));flex:none;border-top:1px solid var(--line)}
+.ph-slip-build-hr{min-height:48px;border-radius:6px;border:none;background:var(--accent);color:var(--bg);font:600 15px/20px var(--body);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ph-slip-build-dk{min-height:48px;border-radius:6px;border:1px solid var(--line2);background:none;color:var(--fg2);font:600 15px/20px var(--body);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ph-slip-build-hr:active,.ph-slip-build-dk:active{opacity:.7;transform:scale(.98);transition:none}
+.ph-slip-clear{min-height:40px;border-radius:6px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 13px/18px var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){.ph-slip-bar,.ph-slip-sheet{transition:none}}
 .phf-btn-wrap{flex:none;display:flex;align-items:center;margin-left:auto}
 .phf-filter-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:44px;padding:0 10px;border-radius:4px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s ease,border-color .1s ease}
 .phf-filter-btn.has-filter{color:var(--accent);border-color:var(--accent)}
@@ -851,6 +895,7 @@ var S = {
   allResults: null, resets: null, cutSel: null, openCut: null, recFilters: [],
   hq: null,
   histGame: null, histPlayer: null, gamelogs: null, lineTrends: null, histStat: 'pts',
+  histBook: 'hr', betSlip: [],
   phfL10: null, phfSzn: null, phfTrend: null
 };
 
@@ -1310,6 +1355,7 @@ function render() {
     fitNames();
     paintSlipBar();
     trkPaintBar();
+    renderSlipBar();
   } catch (err) {
     clear(app);
     app.appendChild(header(TITLE, null));
@@ -2588,7 +2634,7 @@ function seasonHitRate(season, stat, line) {
   return { hits: hits, n: vals.length, pct: Math.round(hits / vals.length * 100) };
 }
 function phMiniChartGl(logs, stat, todayLine) {
-  var items = arr(logs).slice(-5);
+  var items = arr(logs).slice(-10);
   var allVals = items.map(function(l) { return l[stat]; }).filter(function(v) { return v != null; });
   if (todayLine != null) allVals.push(todayLine);
   if (!allVals.length) return null;
@@ -2806,6 +2852,167 @@ function renderLineMovement(pid, stat) {
   return wrap;
 }
 
+/* ---- Book selector ---- */
+var BOOK_TABS = [['hr','Hard Rock'],['dk','DraftKings'],['pin','Pinnacle']];
+function renderBookSelector() {
+  var row = h('div', { class: 'ph-book-sel' });
+  BOOK_TABS.forEach(function(bt) {
+    row.appendChild(h('button', { type: 'button', class: 'ph-book-tab' + (S.histBook === bt[0] ? ' active' : ''),
+      text: bt[1], on: { click: (function(bk) { return function() { S.histBook = bk; rerender(); }; })(bt[0]) } }));
+  });
+  return row;
+}
+
+/* ---- Bet slip ---- */
+function slipPickKey(pid, stat, side) { return str(pid) + ':' + str(stat) + ':' + str(side); }
+function slipHasKey(key) { return S.betSlip.some(function(p) { return p.key === key; }); }
+function slipAdd(pick) {
+  if (S.betSlip.length >= 20) return;
+  if (!slipHasKey(pick.key)) S.betSlip = S.betSlip.concat([pick]);
+}
+function slipRemove(key) { S.betSlip = S.betSlip.filter(function(p) { return p.key !== key; }); }
+function slipClear() { S.betSlip = []; }
+
+function slipBuildHr() {
+  var HR_SLIP_BASE = 'https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/';
+  var IDS = /^\d+(,\d+)*$/;
+  function hrId(url) { var m = /betslip\/(\d{6,24})(?!\d)/.exec(str(url)); return m ? m[1] : null; }
+  var ids = [];
+  S.betSlip.forEach(function(p) { var id = hrId(p.hrUrl); if (id && ids.indexOf(id) < 0) ids.push(id); });
+  if (!ids.length) return null;
+  var tail = ids.join(',');
+  return IDS.test(tail) ? HR_SLIP_BASE + tail : null;
+}
+
+function slipBuildDk() {
+  var DK = 'https://sportsbook.draftkings.com/';
+  var OUTCOME = /[?&]outcomes=([^&#]*)/;
+  var JOIN = ',';
+  var vals = [];
+  S.betSlip.forEach(function(p) {
+    if (!p.dkUrl) return;
+    var m = OUTCOME.exec(str(p.dkUrl));
+    if (m && m[1] && vals.indexOf(m[1]) < 0) vals.push(m[1]);
+  });
+  if (!vals.length) return null;
+  if (vals.length === 1) { return S.betSlip.find(function(p) { return p.dkUrl; }).dkUrl; }
+  var href = DK + '?outcomes=' + vals.join(JOIN);
+  return href.length <= 1500 ? href : null;
+}
+
+/* Slip sheet DOM (persisted across rerenders) */
+var _slipSheetEl = null, _slipBarEl = null;
+
+function renderSlipBar() {
+  var n = S.betSlip.length;
+  if (!n) {
+    if (_slipBarEl && _slipBarEl.parentNode) { _slipBarEl.classList.remove('show'); }
+    return;
+  }
+  if (!_slipBarEl) {
+    _slipBarEl = h('div', { class: 'ph-slip-bar' });
+    document.body.appendChild(_slipBarEl);
+  }
+  clear(_slipBarEl);
+  _slipBarEl.appendChild(h('span', { class: 'ph-slip-count', text: 'Slip (' + n + ')' }));
+  _slipBarEl.appendChild(h('button', { type: 'button', class: 'ph-slip-open', text: 'View Slip',
+    on: { click: openSlipSheet } }));
+  requestAnimationFrame(function() { if (_slipBarEl) _slipBarEl.classList.add('show'); });
+}
+
+function closeSlipSheet() {
+  if (!_slipSheetEl) return;
+  _slipSheetEl.classList.remove('open');
+  if (_slipSheetEl._backdrop) _slipSheetEl._backdrop.classList.remove('open');
+  var s = _slipSheetEl, b = s._backdrop;
+  _slipSheetEl = null;
+  setTimeout(function() {
+    if (s.parentNode) s.parentNode.removeChild(s);
+    if (b && b.parentNode) b.parentNode.removeChild(b);
+  }, 260);
+}
+
+function openSlipSheet() {
+  if (_slipSheetEl) { _slipSheetEl.classList.add('open'); return; }
+  var backdrop = h('div', { class: 'phf-sheet-backdrop', on: { click: closeSlipSheet } });
+  var sheet = h('div', { class: 'ph-slip-sheet' });
+  sheet._backdrop = backdrop;
+  var hdr = h('div', { class: 'ph-slip-sheet-hdr' });
+  hdr.appendChild(h('span', { class: 'ph-slip-sheet-title', text: 'Bet Slip (' + S.betSlip.length + ')' }));
+  var closeBtn = h('button', { type: 'button', class: 'ph-slip-sheet-close', on: { click: closeSlipSheet } });
+  closeBtn.appendChild(icon('x', 20));
+  hdr.appendChild(closeBtn);
+  sheet.appendChild(hdr);
+  var body = h('div', { class: 'ph-slip-body' });
+  S.betSlip.forEach(function(pick) {
+    var row = h('div', { class: 'ph-slip-row' });
+    var info = h('div', { class: 'ph-slip-info' });
+    info.appendChild(h('div', { class: 'ph-slip-name', text: str(pick.name) }));
+    var statLabel = { pts: 'Points', reb: 'Rebounds', ast: 'Assists', fg3m: '3-Pointers' }[pick.stat] || pick.stat;
+    info.appendChild(h('div', { class: 'ph-slip-detail', text: statLabel + ' · Line: ' + pick.line }));
+    row.appendChild(info);
+    row.appendChild(h('span', { class: 'ph-slip-side ' + str(pick.side), text: str(pick.side).toUpperCase() }));
+    var rmBtn = h('button', { type: 'button', class: 'ph-slip-rm',
+      on: { click: (function(k) { return function() { slipRemove(k); closeSlipSheet(); rerender(); }; })(pick.key) } });
+    rmBtn.appendChild(icon('x', 16));
+    row.appendChild(rmBtn);
+    body.appendChild(row);
+  });
+  if (!S.betSlip.length) {
+    body.appendChild(h('p', { class: 'ph-empty', text: 'No picks in slip.' }));
+  }
+  sheet.appendChild(body);
+  var acts = h('div', { class: 'ph-slip-actions' });
+  var hrHref = slipBuildHr();
+  var dkHref = slipBuildDk();
+  if (hrHref) {
+    var hrA = h('a', { class: 'ph-slip-build-hr', href: hrHref, target: '_blank', rel: 'noopener noreferrer', text: 'Open in Hard Rock (' + S.betSlip.filter(function(p) { return p.hrUrl; }).length + ')' });
+    acts.appendChild(hrA);
+  }
+  if (dkHref) {
+    var dkCount = S.betSlip.filter(function(p) { return p.dkUrl; }).length;
+    var dkA = h('a', { class: 'ph-slip-build-dk', href: dkHref, target: '_blank', rel: 'noopener noreferrer', text: 'Open in DraftKings (' + dkCount + ')' });
+    acts.appendChild(dkA);
+  }
+  acts.appendChild(h('button', { type: 'button', class: 'ph-slip-clear', text: 'Clear All',
+    on: { click: function() { slipClear(); closeSlipSheet(); rerender(); } } }));
+  sheet.appendChild(acts);
+  document.body.appendChild(backdrop);
+  document.body.appendChild(sheet);
+  _slipSheetEl = sheet;
+  requestAnimationFrame(function() { sheet.classList.add('open'); backdrop.classList.add('open'); });
+}
+
+function renderOverUnder(pid, stat, pData) {
+  if (S.histBook === 'pin') return null;
+  var bl = isObj(pData.bet_links) ? (pData.bet_links[stat] || {}) : {};
+  var line = num(isObj(pData.lines) ? pData.lines[stat] : null);
+  if (line == null) return null;
+  var row = h('div', { class: 'ph-ou' });
+  ['over', 'under'].forEach(function(side) {
+    var sideData = isObj(bl[side]) ? bl[side] : {};
+    var hrUrl = sideData.hr || null;
+    var dkUrl = sideData.dk || null;
+    var linkUrl = S.histBook === 'hr' ? hrUrl : dkUrl;
+    var key = slipPickKey(pid, stat, side);
+    var inSlip = slipHasKey(key);
+    var btn = h('button', { type: 'button', class: 'ph-ou-btn ' + side + (inSlip ? ' in-slip' : ''),
+      on: { click: (function(k, s, lU, hU, dU) { return function() {
+        if (slipHasKey(k)) { slipRemove(k); } else {
+          slipAdd({ key: k, pid: str(pid), name: str((pData || {}).name), stat: stat, side: s, line: line, hrUrl: hU, dkUrl: dU });
+        }
+        rerender();
+      }; })(key, side, linkUrl, hrUrl, dkUrl) } });
+    btn.appendChild(h('span', { class: 'ph-ou-lbl', text: side.toUpperCase() }));
+    btn.appendChild(h('span', { class: 'ph-ou-line', text: 'o' + line }));
+    if (linkUrl) {
+      var priceSrc = S.histBook === 'hr' ? (isObj(bl[side]) ? null : null) : null;
+    }
+    row.appendChild(btn);
+  });
+  return row;
+}
+
 function renderHistPlayer(hp) {
   top('Player Stats', false);
   app.appendChild(h('button', { class: 'ph-back', type: 'button',
@@ -2826,17 +3033,21 @@ function renderHistPlayer(hp) {
   var line = glPickLine(hp.pid, stat);
   var l10 = l10HitRate(logs, stat, line);
   var szn = seasonHitRate(pData.season, stat, line);
-  if (l10 && szn && line != null) {
-    app.appendChild(h('div', { class: 'ph-rates', text: 'L10: ' + l10.hits + '/' + l10.n + ' · Season: ' + szn.pct + '%' }));
-  }
+  app.appendChild(renderBookSelector());
   var bookRow = renderBookComparison(hp.pid, stat);
   if (bookRow) app.appendChild(bookRow);
   var moveChart = renderLineMovement(hp.pid, stat);
   if (moveChart) app.appendChild(moveChart);
+  var ouRow = renderOverUnder(hp.pid, stat, pData);
+  if (ouRow) app.appendChild(ouRow);
+  if (l10 && szn && line != null) {
+    app.appendChild(h('div', { class: 'ph-rates', text: 'L10: ' + l10.hits + '/' + l10.n + ' · Season: ' + szn.pct + '%' }));
+  }
   var chart = phFullChartGl(logs, stat, line);
   if (chart) app.appendChild(chart);
   else app.appendChild(h('p', { class: 'ph-empty', text: 'No ' + stat + ' data yet.' }));
   app.appendChild(smallFoot());
+  renderSlipBar();
 }
 function l5HitRate(logs, stat, line) {
   if (line == null) return null;
@@ -2975,15 +3186,18 @@ function renderHistGame(g) {
     var szn = seasonHitRate(p.season, stat, line);
     var row = h('button', { class: 'ph-player-row', type: 'button',
       on: { click: (function(pp) { return function() { S.histPlayer = { pid: pp.pid, name: pp.name, team: pp.team, pos: pp.pos }; rerender(); }; })(p) } });
-    var statLbl = GL_STATS.filter(function(s) { return s.key === stat; }).map(function(s) { return s.label; })[0] || stat;
-    var subLabel = statLbl;
-    if (line != null) subLabel += ' · Line: ' + line;
-    if (l10 && szn && line != null) subLabel += ' · L10: ' + l10.hits + '/' + l10.n + ' · Season: ' + szn.pct + '%';
-    else if (line == null && p.pos) subLabel += ' · ' + str(p.pos);
+    var subEl = h('div', { class: 'ph-player-market' });
+    if (line != null) {
+      subEl.appendChild(h('span', { text: 'Line: ' }));
+      subEl.appendChild(h('span', { class: 'ph-line-num', text: str(line) }));
+      if (szn) subEl.appendChild(h('span', { text: ' · Season: ' + szn.pct + '%' }));
+    } else if (p.pos) {
+      subEl.appendChild(h('span', { text: str(p.pos) }));
+    }
     row.appendChild(h('div', { class: 'ph-player-top' },
       h('div', null,
         h('div', { class: 'ph-player-name', text: str(p.name) }),
-        subLabel ? h('div', { class: 'ph-player-market', text: subLabel }) : null),
+        subEl.firstChild ? subEl : null),
       icon('right', 16)));
     var mini = phMiniChartGl(logs, stat, line);
     if (mini) row.appendChild(mini);
