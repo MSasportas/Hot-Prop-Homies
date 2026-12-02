@@ -418,13 +418,13 @@
     "start": "2026-12-01T21:00:00-05:00",
     "away": "LAC",
     "home": "PHX",
-    "state": "in",
-    "completed": false,
-    "status_name": "STATUS_IN_PROGRESS",
-    "detail": "2:13 - 4th",
+    "state": "post",
+    "completed": true,
+    "status_name": "STATUS_FINAL",
+    "detail": "Final",
     "score": {
-     "LAC": "98",
-     "PHX": "92"
+     "LAC": "104",
+     "PHX": "94"
     }
    },
    {
@@ -435,11 +435,11 @@
     "home": "GS",
     "state": "in",
     "completed": false,
-    "status_name": "STATUS_HALFTIME",
-    "detail": "Halftime",
+    "status_name": "STATUS_IN_PROGRESS",
+    "detail": "7:30 - 3rd",
     "score": {
-     "UTAH": "47",
-     "GS": "60"
+     "UTAH": "60",
+     "GS": "66"
     }
    },
    {
@@ -451,10 +451,10 @@
     "state": "in",
     "completed": false,
     "status_name": "STATUS_IN_PROGRESS",
-    "detail": "6:50 - 1st",
+    "detail": "3:35 - 1st",
     "score": {
-     "MIN": "11",
-     "POR": "11"
+     "MIN": "13",
+     "POR": "19"
     }
    }
   ]
