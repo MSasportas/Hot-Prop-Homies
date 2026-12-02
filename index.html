@@ -2674,7 +2674,7 @@ function openFilterSheet() {
     return el;
   }
   var actions = h('div', { class: 'phf-sheet-actions' });
-  actions.appendChild(h('button', { type: 'button', class: 'phf-btn-clear', text: 'Clear', on: { click: function() { S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; closeFilterSheet(); rerender(); } } }));
+  actions.appendChild(h('button', { type: 'button', class: 'phf-btn-clear', text: 'Clear', on: { click: function() { S.phfL10 = null; S.phfSzn = null; closeFilterSheet(); rerender(); } } }));
   actions.appendChild(h('button', { type: 'button', class: 'phf-btn-apply', text: 'Apply', on: { click: function() { closeFilterSheet(); rerender(); } } }));
   function refreshSheet() {
     body.innerHTML = '';
@@ -2693,10 +2693,6 @@ function openFilterSheet() {
       chip('80%+', '80', S.phfSzn, function(v) { S.phfSzn = v; }),
       chip('90%+', '90', S.phfSzn, function(v) { S.phfSzn = v; }),
       chip('100%', '100', S.phfSzn, function(v) { S.phfSzn = v; }),
-    ]));
-    body.appendChild(makeSection('Trending', [
-      chip('Trending Up', 'up', S.phfTrend, function(v) { S.phfTrend = v; }),
-      chip('Trending Hot', 'hot', S.phfTrend, function(v) { S.phfTrend = v; }),
     ]));
   }
   refreshSheet();
@@ -2722,7 +2718,7 @@ function renderStatTabs() {
     bar.appendChild(h('button', { type: 'button', class: 'ph-stat-tab' + (S.histStat === s.key ? ' active' : ''),
       text: s.label, on: { click: (function(sk) { return function() { S.histStat = sk; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; closeFilterSheet(); rerender(); }; })(s.key) } }));
   });
-  var hasFilter = S.phfL10 != null || S.phfSzn != null || S.phfTrend != null;
+  var hasFilter = S.phfL10 != null || S.phfSzn != null;
   var btn = h('button', { type: 'button', class: 'phf-filter-btn' + (hasFilter ? ' has-filter' : ''), on: { click: openFilterSheet } });
   btn.appendChild(icon('sliders', 16));
   bar.appendChild(h('div', { class: 'phf-btn-wrap' }, btn));
@@ -2950,8 +2946,8 @@ function renderHistGame(g) {
     app.appendChild(smallFoot()); return;
   }
   // Apply hit rate filters
-  var l10Thresh = S.phfL10, sznThresh = S.phfSzn, trendDir = S.phfTrend;
-  if (l10Thresh != null || sznThresh != null || trendDir != null) {
+  var l10Thresh = S.phfL10, sznThresh = S.phfSzn;
+  if (l10Thresh != null || sznThresh != null) {
     players = players.filter(function(p) {
       var logs = arr(p.logs), line = pickLines[p.pid] != null ? pickLines[p.pid] : null;
       if (l10Thresh != null) {
@@ -2962,7 +2958,6 @@ function renderHistGame(g) {
         var szn = seasonHitRate(p.season, stat, line);
         if (!szn || szn.pct < sznThresh) return false;
       }
-      if (trendDir != null && !isTrending(logs, p.season, stat, line, trendDir)) return false;
       return true;
     });
   }
