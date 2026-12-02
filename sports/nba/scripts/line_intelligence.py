@@ -64,15 +64,48 @@ def _extract_lines(fetch):
     return rows
 
 
+def _already_logged(path):
+    """Return set of (game_id, read, book) tuples already written to the history file."""
+    seen = set()
+    if not os.path.exists(path):
+        return seen
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except Exception:
+                continue
+            gid = row.get("game_id") or ""
+            read = row.get("read") or ""
+            book = row.get("book") or ""
+            if gid and read and book:
+                seen.add((gid, read, book))
+    return seen
+
+
 def _append_history(slate_date, rows):
-    """Append rows to data/line_history/YYYY-MM-DD.jsonl."""
+    """Append only new rows to data/line_history/YYYY-MM-DD.jsonl.
+
+    De-dupes on (game_id, read, book) so re-running the pipeline for the same
+    read does not create duplicate entries.
+    """
     if not rows:
         return
     hist_dir = common.dpath("line_history")
     os.makedirs(hist_dir, exist_ok=True)
     path = os.path.join(hist_dir, f"{slate_date}.jsonl")
+    seen = _already_logged(path)
+    new_rows = [
+        r for r in rows
+        if (r.get("game_id") or "", r.get("read") or "", r.get("book") or "") not in seen
+    ]
+    if not new_rows:
+        return
     with open(path, "a", encoding="utf-8") as fh:
-        for row in rows:
+        for row in new_rows:
             fh.write(json.dumps(row, separators=(",", ":")) + "\n")
 
 
