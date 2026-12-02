@@ -25,6 +25,8 @@ def _load_lines(slate_date):
         data = common.read_json(path)
     except Exception:
         return {}
+    if not data:
+        return {}
     fetches = data.get("fetches") or []
     # Keep only the latest fetch per game_id (highest 'read' timestamp)
     latest = {}
