@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 5872,
+   "pool_left": 5840,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-02T17:45:00-05:00",
-  "last_read_at": "2026-12-02T17:30:01-05:00",
+  "next_read_at": "2026-12-02T18:00:00-05:00",
+  "last_read_at": "2026-12-02T17:50:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-02T17:40:01-05:00"
+   "at": "2026-12-02T17:50:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-02T17:40:01-05:00",
+    "at": "2026-12-02T17:50:01-05:00",
     "confirmed": []
    },
    "grade": true
@@ -53,7 +53,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-02T17:30:01-05:00",
+   "read_at": "2026-12-02T17:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -75,12 +75,16 @@
     {
      "read": "B",
      "at": "2026-12-02T17:30:01-05:00"
+    },
+    {
+     "read": "X75",
+     "at": "2026-12-02T17:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-02T17:30:01-05:00",
+   "last_check_at": "2026-12-02T17:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-02T17:45:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-02T18:00:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -98,8 +102,8 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-02T17:30:01-05:00",
-   "picks": 1,
+   "read_at": "2026-12-02T17:50:01-05:00",
+   "picks": 2,
    "checks": [
     {
      "read": "X360",
@@ -120,15 +124,19 @@
     {
      "read": "B",
      "at": "2026-12-02T17:30:01-05:00"
+    },
+    {
+     "read": "X75",
+     "at": "2026-12-02T17:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-02T17:30:01-05:00",
+   "last_check_at": "2026-12-02T17:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-02T17:45:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-02T18:00:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
-    "away": false,
+    "away": true,
     "home": true
    }
   },
@@ -184,7 +192,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-02T17:00:03-05:00",
+   "read_at": "2026-12-02T17:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -198,12 +206,16 @@
     {
      "read": "X180",
      "at": "2026-12-02T17:00:03-05:00"
+    },
+    {
+     "read": "X135",
+     "at": "2026-12-02T17:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-02T17:00:03-05:00",
+   "last_check_at": "2026-12-02T17:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-02T17:45:00-05:00",
-   "next_check_read": "X135",
+   "next_check_at": "2026-12-02T18:30:00-05:00",
+   "next_check_read": "B",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -221,7 +233,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-02T17:00:03-05:00",
+   "read_at": "2026-12-02T17:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -235,12 +247,16 @@
     {
      "read": "X180",
      "at": "2026-12-02T17:00:03-05:00"
+    },
+    {
+     "read": "X135",
+     "at": "2026-12-02T17:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-02T17:00:03-05:00",
+   "last_check_at": "2026-12-02T17:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-02T17:45:00-05:00",
-   "next_check_read": "X135",
+   "next_check_at": "2026-12-02T18:30:00-05:00",
+   "next_check_read": "B",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -258,7 +274,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-02T17:00:03-05:00",
+   "read_at": "2026-12-02T17:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -272,12 +288,16 @@
     {
      "read": "X180",
      "at": "2026-12-02T17:00:03-05:00"
+    },
+    {
+     "read": "X135",
+     "at": "2026-12-02T17:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-02T17:00:03-05:00",
+   "last_check_at": "2026-12-02T17:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-02T17:45:00-05:00",
-   "next_check_read": "X135",
+   "next_check_at": "2026-12-02T18:30:00-05:00",
+   "next_check_read": "B",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -295,7 +315,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-02T17:00:03-05:00",
+   "read_at": "2026-12-02T17:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -309,12 +329,16 @@
     {
      "read": "X180",
      "at": "2026-12-02T17:00:03-05:00"
+    },
+    {
+     "read": "X135",
+     "at": "2026-12-02T17:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-02T17:00:03-05:00",
+   "last_check_at": "2026-12-02T17:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-02T17:45:00-05:00",
-   "next_check_read": "X135",
+   "next_check_at": "2026-12-02T18:30:00-05:00",
+   "next_check_read": "B",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -332,7 +356,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-02T17:00:03-05:00",
+   "read_at": "2026-12-02T17:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -346,12 +370,16 @@
     {
      "read": "X180",
      "at": "2026-12-02T17:00:03-05:00"
+    },
+    {
+     "read": "X135",
+     "at": "2026-12-02T17:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-02T17:00:03-05:00",
+   "last_check_at": "2026-12-02T17:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-02T17:45:00-05:00",
-   "next_check_read": "X135",
+   "next_check_at": "2026-12-02T18:30:00-05:00",
+   "next_check_read": "B",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -369,7 +397,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-02T17:00:03-05:00",
+   "read_at": "2026-12-02T17:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -383,12 +411,16 @@
     {
      "read": "X180",
      "at": "2026-12-02T17:00:03-05:00"
+    },
+    {
+     "read": "X135",
+     "at": "2026-12-02T17:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-02T17:00:03-05:00",
+   "last_check_at": "2026-12-02T17:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-02T17:45:00-05:00",
-   "next_check_read": "X135",
+   "next_check_at": "2026-12-02T18:30:00-05:00",
+   "next_check_read": "B",
    "paused": false,
    "injury_clear": {
     "away": false,
@@ -502,8 +534,8 @@
     }
    },
    "id": "2026-12-02:401910077:3112335:points:24.5:under",
-   "state": "early",
-   "state_label": "Early",
+   "state": "clear",
+   "state_label": "Injury report clear",
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-02T17:30:01-05:00",
@@ -521,12 +553,79 @@
     }
    },
    "rank": 1
+  },
+  {
+   "player": "Tyrese Maxey",
+   "pid": "4431678",
+   "team": "PHI",
+   "opp": "DEN",
+   "home": true,
+   "game_id": "401910077",
+   "start": "2026-12-02T19:00:00-05:00",
+   "bet": "Under 6.5 assists",
+   "market": "assists",
+   "side": "under",
+   "line": 6.5,
+   "price": -115,
+   "price_at": "2026-12-02T17:50:01-05:00",
+   "read": "X75",
+   "p": 0.5419,
+   "p_pct": 54,
+   "breakeven": 0.5349,
+   "breakeven_pct": 53,
+   "market_fair": null,
+   "n_books": 7,
+   "gap_ev": null,
+   "final_ev": 0.0419,
+   "model_p": null,
+   "reason": "Pinnacle moved the under from -115 to -138 (50% to 54%). Hard Rock -115 is 1.3% better than Pinnacle's fair price; DraftKings -115 is 1.3% better than Pinnacle's fair price.",
+   "rule": "pin_solo",
+   "pin_before": 0.5,
+   "pin_after": 0.5419,
+   "pin_price_before": -115,
+   "pin_price_after": -138,
+   "others_move": -0.0,
+   "n_others": 7,
+   "ev_vs_pin": 0.0131,
+   "window": "90 \u2192 75 min",
+   "gap_vs_pin": 0.0449,
+   "book": "hardrock",
+   "books": {
+    "draftkings": {
+     "ev_vs_pin": 0.0131,
+     "price": -115
+    },
+    "hardrock": {
+     "ev_vs_pin": 0.0131,
+     "price": -115
+    }
+   },
+   "id": "2026-12-02:401910077:4431678:assists:6.5:under",
+   "state": "clear",
+   "state_label": "Injury report clear",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-02T17:50:01-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "3192750896834544026",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3192750896834544026",
+     "price": -115
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA394484407%232390472074_13L42648Q1366225196Q20",
+     "price": -115,
+     "qualifies": true
+    }
+   },
+   "rank": 2
   }
  ],
  "empty": null,
  "counts": {
-  "lines_read": 1010,
-  "passing": 5,
+  "lines_read": 1022,
+  "passing": 9,
   "games": 11
  },
  "safety_paused": false,
@@ -536,6 +635,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-02T17:40:01-05:00",
- "status_at": "2026-12-02T17:40:01-05:00"
+ "generated_at": "2026-12-02T17:50:01-05:00",
+ "status_at": "2026-12-02T17:50:01-05:00"
 }
