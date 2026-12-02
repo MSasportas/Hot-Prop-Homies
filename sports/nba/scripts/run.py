@@ -25,6 +25,7 @@ import common  # noqa: E402
 import engine  # noqa: E402
 import espn  # noqa: E402
 import gamelogs  # noqa: E402
+import line_intelligence  # noqa: E402
 import kill_gate  # noqa: E402
 import lineups  # noqa: E402
 import names  # noqa: E402
@@ -519,6 +520,15 @@ class Run:
         roster_data = common.read_json(state("rosters.json"), {}) or {}
         gamelogs.build(slate_doc, self.store, roster_data)
 
+    def line_intelligence_step(self):
+        """Append to line_history/YYYY-MM-DD.jsonl and rebuild line_trends.json."""
+        slate_doc = getattr(self, "slate_doc", None) or common.read_json(common.dpath("slate.json"), {}) or {}
+        slate_date = slate_doc.get("slate")
+        if not slate_date:
+            return
+        odds_data = common.read_json(common.dpath(f"odds/{slate_date}.json"))
+        line_intelligence.build(slate_date, odds_data)
+
     def research(self):
         """Run nightly research scripts once per slate day (non-blocking).
         1. run8_moves.py: re-scores M1-M7 on all stored nights; output saved to data/research/.
@@ -682,6 +692,7 @@ def main(argv):
     if "publish" in r.steps and not r.steps["publish"]["ok"]:
         return 1
     r.step("gamelogs", r.gamelogs_step, soft=True)
+    r.step("line_intelligence", r.line_intelligence_step, soft=True)
     r.step("research", r.research, soft=True)
     sent = 0 if (paused or os.environ.get("PC_DEFER_NOTIFY")) else notify.notify(getattr(r, "slate_doc", None))
     common.log("run done: %s; %d discord message(s)" % (", ".join("%s %s" % (k, "ok" if v.get("ok") else "FAILED")
