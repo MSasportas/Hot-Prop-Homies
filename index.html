@@ -726,6 +726,7 @@ body.trk-lock{overflow:hidden}
 .ph-mini-bar{width:100%;border-radius:2px 2px 0 0}
 .ph-mini-tick{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,0.65);pointer-events:none}
 .ph-mini-tline{position:absolute;left:0;right:0;border-top:1px dashed var(--accent);pointer-events:none}
+.ph-mini-val{position:absolute;width:100%;text-align:center;font:700 9px/11px var(--num);color:var(--fg);pointer-events:none;white-space:nowrap}
 .ph-chart-wrap{position:relative;margin-top:12px}
 .ph-chart{position:relative;height:220px;display:flex;align-items:flex-end;gap:3px}
 .ph-col{position:relative;flex:1;height:100%;display:flex;align-items:flex-end}
@@ -2507,7 +2508,7 @@ var GL_STATS = [
 ];
 var GL_MARKET = { pts: 'points', reb: 'rebounds', ast: 'assists', fg3m: 'threes' };
 function glBarColor(actual, line) {
-  if (line == null) return 'var(--fg2)';
+  if (line == null) return 'var(--accent)';
   if (actual > line) return 'var(--good)';
   if (actual < line) return 'var(--bad)';
   return 'var(--muted)';
@@ -2541,8 +2542,13 @@ function phMiniChartGl(logs, stat, todayLine) {
   items.forEach(function(l) {
     var v = l[stat];
     if (v == null) return;
+    var barPct = Math.max(v / cmax * 100, 2);
     var col = h('div', { class: 'ph-mini-col' });
-    col.appendChild(h('div', { class: 'ph-mini-bar', style: 'height:' + Math.max(v / cmax * 100, 2) + '%;background:' + glBarColor(v, todayLine) }));
+    col.appendChild(h('div', { class: 'ph-mini-bar', style: 'height:' + barPct + '%;background:' + glBarColor(v, todayLine) }));
+    if (todayLine != null) {
+      col.appendChild(h('div', { class: 'ph-mini-tick', style: 'bottom:' + (todayLine / cmax * 100) + '%' }));
+    }
+    col.appendChild(h('div', { class: 'ph-mini-val', style: 'bottom:' + Math.min(barPct + 1, 88) + '%', text: String(v) }));
     mini.appendChild(col);
   });
   return mini;
@@ -2568,8 +2574,10 @@ function phFullChartGl(logs, stat, todayLine) {
     var barPct = Math.max(v / cmax * 100, 1);
     var col = h('div', { class: 'ph-col' });
     col.appendChild(h('div', { class: 'ph-bar', style: 'height:' + barPct + '%;background:' + glBarColor(v, todayLine) }));
-    var labelBottom = Math.min(v / cmax * 100 + 2, 94);
-    col.appendChild(h('div', { class: 'ph-val', style: 'bottom:' + labelBottom + '%', text: String(v) }));
+    if (todayLine != null) {
+      col.appendChild(h('div', { class: 'ph-tick', style: 'bottom:' + (todayLine / cmax * 100) + '%' }));
+    }
+    col.appendChild(h('div', { class: 'ph-val', style: 'bottom:' + Math.min(barPct + 2, 94) + '%', text: String(v) }));
     chart.appendChild(col);
   });
   wrap.appendChild(chart);
@@ -2682,10 +2690,11 @@ function renderHistGame(g) {
     var szn = seasonHitRate(p.season, stat, line);
     var row = h('button', { class: 'ph-player-row', type: 'button',
       on: { click: (function(pp) { return function() { S.histPlayer = { pid: pp.pid, name: pp.name, team: pp.team, pos: pp.pos }; rerender(); }; })(p) } });
-    var subLabel = '';
-    if (l10 && szn && line != null) subLabel = 'L10: ' + l10.hits + '/' + l10.n + ' · Season: ' + szn.pct + '%';
-    else if (line != null) subLabel = 'Line: ' + line;
-    else if (p.pos) subLabel = str(p.pos);
+    var statLbl = GL_STATS.filter(function(s) { return s.key === stat; }).map(function(s) { return s.label; })[0] || stat;
+    var subLabel = statLbl;
+    if (l10 && szn && line != null) subLabel += ' · L10: ' + l10.hits + '/' + l10.n + ' · Season: ' + szn.pct + '%';
+    else if (line != null) subLabel += ' · Line: ' + line;
+    else if (p.pos) subLabel += ' · ' + str(p.pos);
     row.appendChild(h('div', { class: 'ph-player-top' },
       h('div', null,
         h('div', { class: 'ph-player-name', text: str(p.name) }),
