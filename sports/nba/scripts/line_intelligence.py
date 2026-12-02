@@ -65,7 +65,12 @@ def _extract_lines(fetch):
 
 
 def _already_logged(path):
-    """Return set of (game_id, read, book) tuples already written to the history file."""
+    """Return set of (game_id, ts, book) tuples already written to the history file.
+
+    Keyed on the fetch timestamp (`ts` / `at`) so the same fetch is never
+    duplicated, but a later fetch of the same read type (e.g. a second X360)
+    is treated as a new reading and recorded.
+    """
     seen = set()
     if not os.path.exists(path):
         return seen
@@ -79,18 +84,19 @@ def _already_logged(path):
             except Exception:
                 continue
             gid = row.get("game_id") or ""
-            read = row.get("read") or ""
+            ts = row.get("ts") or ""
             book = row.get("book") or ""
-            if gid and read and book:
-                seen.add((gid, read, book))
+            if gid and ts and book:
+                seen.add((gid, ts, book))
     return seen
 
 
 def _append_history(slate_date, rows):
     """Append only new rows to data/line_history/YYYY-MM-DD.jsonl.
 
-    De-dupes on (game_id, read, book) so re-running the pipeline for the same
-    read does not create duplicate entries.
+    De-dupes on (game_id, ts, book) so re-running the pipeline for the same
+    fetch timestamp adds nothing, while a later fetch at a new timestamp is
+    always recorded.
     """
     if not rows:
         return
@@ -100,7 +106,7 @@ def _append_history(slate_date, rows):
     seen = _already_logged(path)
     new_rows = [
         r for r in rows
-        if (r.get("game_id") or "", r.get("read") or "", r.get("book") or "") not in seen
+        if (r.get("game_id") or "", r.get("ts") or "", r.get("book") or "") not in seen
     ]
     if not new_rows:
         return
