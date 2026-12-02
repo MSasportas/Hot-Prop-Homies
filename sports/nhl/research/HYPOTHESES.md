@@ -891,3 +891,11 @@ Markets: shots, points. Reads: early read E = A for shots, B for points (points 
 - Discovery = every stored odds night through 2026-11-30; forward from 2026-12-02. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar to earn a forward test + Lab card: n >= 60 graded, ROI > baseline under ROI by >= 5 pts, 90% CI lower bound > 0.
 Code: sports/nhl/research/code/run41/y41.py.
 Finding (2026-12-01, discovery only): Y41a n 1 graded / Y41b n 2 (untestable, drops too rare); Y41c n 109 graded ROI +2.1% [-11.2, +15.5] vs baseline unders -4.8%. Recommendation: closed, no candidate, no Lab card.
+
+## Run 42 (Researcher, 2026-12-02 daily; registered before any test). GAME-LEVEL HR SHADE + PINNACLE HOLD WIDENING (book comparison + line movement, priorities 1-2)
+Ids Z42a, Z42b. New: every closed gap idea judges one player at a time, where HR's gap is mostly noise. Z42a uses the average HR-vs-consensus gap across a whole game's shots board as a noise-reduced read of HR's systematic shading. Z42b uses a change in Pinnacle's HOLD (not its price) as the signal; hold-as-signal was only tested on HR's own hold (Run 29), never Pinnacle's change.
+- Z42a (shots, read C): per game, main HR line per player (no-vig over closest to 0.5) with >= 3 other books two-sided on the same line; need >= 5 such players. Shade = mean(HR no-vig over - median other books' no-vig over). Trigger |shade| >= 2 pts. shade > 0 (HR overs priced richer than market): bet UNDER on every such player at HR's C price; shade < 0: bet OVER. Mirror (the opposite side) printed as the control.
+- Z42b (shots): same player/line rows; Pinnacle hold at C minus at A >= 3 pts (same line, two-sided both reads). Bet UNDER at HR's C price (hypothesis: widening = uncertainty/news, overs are the public side). Mirror OVER printed. Baseline: all unders on the same rows.
+- Price -200..+200, one bet per player per night, 1u flat, graded from data/shadow (void without TOI). CLV not computable (NHL has no read after C).
+- Discovery = every stored odds night through 2026-12-01; forward from 2026-12-02. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar for a forward test + Lab card: n >= 60 graded, ROI > 0 and CI lower bound > 0. Over/under split post hoc.
+Code: sports/nhl/research/code/run42/z42.py.

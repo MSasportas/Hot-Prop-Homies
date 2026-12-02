@@ -332,3 +332,11 @@ Markets: points, rebounds, assists, threes. Reads: early read E = A; late read C
 - Discovery = every stored odds night through 2026-11-30; forward from 2026-12-02. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar to earn a forward test + Lab card: n >= 60 graded, ROI > baseline under ROI by >= 5 pts, 90% CI lower bound > 0.
 Code: sports/nba/research/code/run41/nba_y41.py.
 Finding (2026-12-01, discovery only): Y41n-a n 169 ROI -4.9% [-21.3, +10.2] CLV_pin -6.0% (baseline unders -4.1%); Y41n-b -9.2%; Y41n-c n 13 (untestable). Recommendation: closed, no candidate, no Lab card.
+
+## Run 42 (Researcher, 2026-12-02 daily; registered before any test). GAME-LEVEL HR SHADE + GAME-WIDE PINNACLE MOVE, LAGGARDS (book comparison + line movement, priorities 1-2)
+Ids Z42na, Z42nb. New: closed gap/move ideas judge one player at a time. Z42na uses the mean HR-vs-consensus gap over a game's whole market board as a noise-reduced read of HR's shading. Z42nb uses a game-wide Pinnacle move (news that hits many players at once) and bets the players Pinnacle has NOT yet moved while HR is also unmoved.
+- Z42na (read C, per game and market among points/rebounds/assists/threes): HR main line per player (no-vig over closest to 0.5) with >= 3 other books two-sided on the same line; need >= 5 such players. Shade = mean(HR no-vig over - median others' no-vig over). Trigger |shade| >= 2 pts. shade > 0: bet UNDER on every such player at HR's C price; shade < 0: bet OVER. Mirror printed as control.
+- Z42nb (A->C, same line at both reads, Pinnacle two-sided both reads): game-market mean Pinnacle no-vig over move D (>= 5 players). Trigger |D| >= 1.5 pts. Laggard = player whose own Pinnacle move toward D's direction is < 0.5 pt AND HR's no-vig moved < 0.5 pt toward it. Bet the side D points to (D > 0: OVER) at HR's C price. Mirror printed.
+- Price -200..+200, first per player/market/night, 1u flat, graded from data/state/box (void DNP). CLV_pin = Pinnacle no-vig at the last later read where one exists.
+- Discovery = every stored odds night through 2026-12-01; forward from 2026-12-02. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar for a forward test + Lab card: n >= 60 graded, ROI > 0 and CI lower bound > 0.
+Code: sports/nba/research/code/run42/nba_z42.py.

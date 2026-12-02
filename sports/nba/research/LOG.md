@@ -1,3 +1,12 @@
+## 2026-12-02, Run 42 (Researcher scheduled daily; GAME-LEVEL HR SHADE + GAME-WIDE PINNACLE MOVE LAGGARDS, NBA, priorities 1-2)
+Registered before any test: Z42na/Z42nb in HYPOTHESES.md (Run 42). Code research/code/run42/nba_z42.py, output nba_z42_results.txt. Stored data only (36 nights Oct 25 - Dec 1), no key. Discovery = all stored nights; forward from 2026-12-02 (none yet).
+- Baseline (every HR main-line under at C, >= 3 other books): n 11960 graded, ROI -4.3% [-5.9, -2.8], CLV_pin -5.5%.
+- Z42na SHADE-FOLLOW: n 0. Across 1,059 game-markets (>= 5 players) the mean HR-minus-consensus no-vig gap ranges -0.5 to +1.3 pts (sd 0.3 pt); the registered 2-pt trigger never fires. UNTESTABLE as registered. Reading: Hard Rock has no game-wide shading vs the consensus in NBA; its gaps are player-level noise. The trigger was not loosened after seeing this.
+- Z42nb LAGGARD-FOLLOW (Pinnacle game-wide move >= 1.5 pts, bet the players Pinnacle and HR have not yet moved, same direction): n 159 graded, 80-79, -11.24u, ROI -7.1% [90% CI -19.3, +5.7], CLV_pin -6.1%, placebo 0.94. Mirror: n 159, 79-80, -7.39u, ROI -4.6% [-18.5, +8.9], CLV_pin -6.2%. Market cells (n 26-53) all CI spans zero or negative; rebounds +14.6% follow / assists +21.6% mirror are post hoc noise.
+**Verdict: FAILED / untestable. Laggards do not catch up (CLV_pin negative, both sides at the hold). No candidate. READY FOR SHARP: no. No Lab card.**
+Forward: auto-scorer's latest entry (AH1, 2026-12-02, Large unders): fwd n 259 graded, ROI -11.6%, CLV_pin -2.7%, BELOW BAR. Nothing clears.
+Next: (1) NBA stored-data move/gap ideas on A/C reads are essentially exhausted; (2) new markets (blocks, steals, combos) or more reads per game day need a CEO proposal (credits are Matt's call).
+
 ## 2026-12-01, Run 41 (Researcher scheduled daily, second run today; BOOK COVERAGE: BOOKS PULL A PLAYER'S PROP, NBA, priorities 1-2)
 
 ## 2026-12-02, AH1 (auto; Large unders (4+ pt move, under side))
