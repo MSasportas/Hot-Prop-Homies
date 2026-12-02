@@ -5,7 +5,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 6064,
+   "pool_left": 6060,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -18,11 +18,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-01T22:40:00-05:00",
-  "last_read_at": "2026-12-01T22:30:03-05:00",
+  "next_read_at": null,
+  "last_read_at": "2026-12-01T22:40:03-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-01T22:30:03-05:00"
+   "at": "2026-12-01T22:40:03-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -30,7 +30,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-01T22:30:03-05:00",
+    "at": "2026-12-01T22:40:03-05:00",
     "confirmed": [
      "ATL",
      "CHI",
@@ -41,6 +41,7 @@
      "LAC",
      "MEM",
      "MIA",
+     "MIN",
      "NY",
      "PHI",
      "PHX",
@@ -113,7 +114,7 @@
    "next_check_read": null,
    "paused": false,
    "injury_clear": {
-    "away": true,
+    "away": false,
     "home": true
    }
   },
@@ -252,8 +253,8 @@
    "start": "2026-12-01T20:00:00-05:00",
    "away": "NYK",
    "home": "CHI",
-   "state": "in",
-   "detail": "1.5 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -318,7 +319,7 @@
    "away": "TOR",
    "home": "HOU",
    "state": "in",
-   "detail": "8:58 - 4th",
+   "detail": "6:25 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -373,7 +374,7 @@
    "next_check_read": null,
    "paused": false,
    "injury_clear": {
-    "away": true,
+    "away": false,
     "home": true
    }
   },
@@ -383,7 +384,7 @@
    "away": "LAC",
    "home": "PHX",
    "state": "in",
-   "detail": "9:57 - 3rd",
+   "detail": "5:53 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -448,7 +449,7 @@
    "away": "UTA",
    "home": "GSW",
    "state": "in",
-   "detail": "2:54 - 1st",
+   "detail": "11:17 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -515,10 +516,10 @@
    "state": "pre",
    "detail": "12/1 - 11:00 PM EST",
    "lineups": {
-    "away": "expected",
+    "away": "confirmed",
     "home": "expected"
    },
-   "read_at": "2026-12-01T22:30:03-05:00",
+   "read_at": "2026-12-01T22:40:03-05:00",
    "picks": 1,
    "checks": [
     {
@@ -556,12 +557,16 @@
     {
      "read": "X30",
      "at": "2026-12-01T22:30:03-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-01T22:40:03-05:00"
     }
    ],
-   "last_check_at": "2026-12-01T22:30:03-05:00",
-   "final": false,
-   "next_check_at": "2026-12-01T22:40:00-05:00",
-   "next_check_read": "D",
+   "last_check_at": "2026-12-01T22:40:03-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -619,7 +624,7 @@
    "id": "2026-12-01:401910074:4431736:points:11.5:under",
    "state": "clear",
    "state_label": "Injury report clear",
-   "price_final": false,
+   "price_final": true,
    "pulled": {
     "at": "2026-12-01T22:00:01-05:00",
     "reason": "Hard Rock took the line down",
@@ -793,7 +798,7 @@
    "id": "2026-12-01:401910074:4397002:points:19.5:under",
    "state": "clear",
    "state_label": "Injury report clear",
-   "price_final": false,
+   "price_final": true,
    "pulled": null,
    "added_at": "2026-12-01T19:00:02-05:00",
    "result": null,
@@ -947,6 +952,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-01T22:30:03-05:00",
- "status_at": "2026-12-01T22:30:03-05:00"
+ "generated_at": "2026-12-01T22:40:03-05:00",
+ "status_at": "2026-12-01T22:40:03-05:00"
 }
