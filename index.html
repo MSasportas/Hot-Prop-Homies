@@ -745,6 +745,16 @@ body.trk-lock{overflow:hidden}
 .ph-stat-tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .ph-team-hdr{font:700 11px/16px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;margin-top:4px;border-bottom:1px solid var(--line)}
 .ph-rates{font:600 12px/16px var(--num);color:var(--accent);margin:8px 0 4px}
+.phf-filter-area{padding:6px 0 8px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.phf-row{display:flex;align-items:center;height:36px;overflow:hidden}
+.phf-label{flex:none;width:44px;font:700 10px/14px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;user-select:none;pointer-events:none}
+.phf-chips{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:5px 14px 5px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;flex:1;min-width:0}
+.phf-chips::-webkit-scrollbar{display:none}
+.phf-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;height:26px;padding:0 9px;border-radius:13px;font:600 11.5px/16px var(--num);border:1px solid var(--line2);color:var(--muted);background:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .1s ease,border-color .1s ease,color .1s ease}
+.phf-chip.on{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+.phf-chip.on[data-val="hot"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.phf-chip:active{opacity:.7;transform:scale(.97);transition:none}
+@media(prefers-reduced-motion:reduce){.phf-chip{transition:none}}
 </style>
 </head>
 <body>
@@ -803,7 +813,8 @@ var S = {
   newIds: {}, since: null, seenDone: false, key: '', scroll: {},
   allResults: null, resets: null, cutSel: null, openCut: null, recFilters: [],
   hq: null,
-  histGame: null, histPlayer: null, gamelogs: null, histStat: 'pts'
+  histGame: null, histPlayer: null, gamelogs: null, histStat: 'pts',
+  phfL10: null, phfSzn: null, phfTrend: null
 };
 
 var app = document.getElementById('app');
@@ -2300,8 +2311,8 @@ function renderGamesAll() {
     var tipLabel = g.sport === 'nhl' ? 'Puck drop ' : 'Tip ';
     var pc = g.id != null ? (pgCountAll[String(g.id)] || 0) : 0;
     var gmA = h('div', { class: 'gm' + (gameStarted(g) ? ' started' : ''), style: 'cursor:pointer', role: 'button', tabindex: '0',
-      on: { click: (function(gg) { return function() { S.histGame = gg; S.histPlayer = null; rerender(); }; })(g),
-            keydown: (function(gg) { return function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.histGame = gg; S.histPlayer = null; rerender(); } }; })(g) } });
+      on: { click: (function(gg) { return function() { S.histGame = gg; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); }; })(g),
+            keydown: (function(gg) { return function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.histGame = gg; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); } }; })(g) } });
     gmA.appendChild(h('div', { class: 'g1' },
       h('span', { class: 'sp-badge ' + g.sport, text: g.sport.toUpperCase(), style: 'margin-left:0' }),
       h('span', { class: 'mt', text: (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game' }),
@@ -2508,9 +2519,15 @@ var GL_STATS = [
 var GL_MARKET = { pts: 'points', reb: 'rebounds', ast: 'assists', fg3m: 'threes' };
 function glBarColor(actual, line) {
   if (line == null) return 'var(--accent)';
+  if (actual > line) return 'rgba(34,197,94,0.72)';
+  if (actual < line) return 'rgba(244,63,94,0.72)';
+  return 'var(--muted)';
+}
+function glLabelColor(actual, line) {
+  if (line == null) return 'var(--accent)';
   if (actual > line) return 'var(--good)';
   if (actual < line) return 'var(--bad)';
-  return 'var(--muted)';
+  return 'var(--fg)';
 }
 function l10HitRate(logs, stat, line) {
   if (line == null) return null;
@@ -2547,7 +2564,7 @@ function phMiniChartGl(logs, stat, todayLine) {
     if (todayLine != null) {
       col.appendChild(h('div', { class: 'ph-mini-tick', style: 'bottom:' + (todayLine / cmax * 100) + '%' }));
     }
-    col.appendChild(h('div', { class: 'ph-mini-val', style: 'bottom:' + Math.min(barPct + 1, 88) + '%', text: String(v) }));
+    col.appendChild(h('div', { class: 'ph-mini-val', style: 'bottom:' + Math.min(barPct + 1, 88) + '%;color:' + glLabelColor(v, todayLine), text: String(v) }));
     mini.appendChild(col);
   });
   return mini;
@@ -2576,7 +2593,7 @@ function phFullChartGl(logs, stat, todayLine) {
     if (todayLine != null) {
       col.appendChild(h('div', { class: 'ph-tick', style: 'bottom:' + (todayLine / cmax * 100) + '%' }));
     }
-    col.appendChild(h('div', { class: 'ph-val', style: 'bottom:' + Math.min(barPct + 2, 94) + '%', text: String(v) }));
+    col.appendChild(h('div', { class: 'ph-val', style: 'bottom:' + Math.min(barPct + 2, 94) + '%;color:' + glLabelColor(v, todayLine), text: String(v) }));
     chart.appendChild(col);
   });
   wrap.appendChild(chart);
@@ -2589,7 +2606,7 @@ function renderStatTabs() {
   var bar = h('div', { class: 'ph-stat-tabs' });
   GL_STATS.forEach(function(s) {
     bar.appendChild(h('button', { type: 'button', class: 'ph-stat-tab' + (S.histStat === s.key ? ' active' : ''),
-      text: s.label, on: { click: (function(sk) { return function() { S.histStat = sk; rerender(); }; })(s.key) } }));
+      text: s.label, on: { click: (function(sk) { return function() { S.histStat = sk; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); }; })(s.key) } }));
   });
   return bar;
 }
@@ -2641,6 +2658,55 @@ function renderHistPlayer(hp) {
   else app.appendChild(h('p', { class: 'ph-empty', text: 'No ' + stat + ' data yet.' }));
   app.appendChild(smallFoot());
 }
+function l5HitRate(logs, stat, line) {
+  if (line == null) return null;
+  var vals = arr(logs).slice(-5).map(function(l) { return l[stat]; }).filter(function(v) { return v != null; });
+  if (!vals.length) return null;
+  var hits = vals.filter(function(v) { return v > line; }).length;
+  return { hits: hits, n: vals.length, pct: Math.round(hits / vals.length * 100) };
+}
+function isTrending(logs, season, stat, line, dir) {
+  if (line == null) return false;
+  var l5 = l5HitRate(logs, stat, line);
+  if (!l5) return false;
+  var sznVals = arr(season && season[stat]).filter(function(v) { return v != null; });
+  if (!sznVals.length) return false;
+  var sznHits = sznVals.filter(function(v) { return v > line; }).length;
+  var sznPct = Math.round(sznHits / sznVals.length * 100);
+  if (dir === 'hot') return l5.pct > sznPct;
+  if (dir === 'cold') return l5.pct < sznPct;
+  return false;
+}
+var PHF_L10_OPTS = [null, 50, 60, 70, 80, 90];
+var PHF_SZN_OPTS = [null, 50, 60, 70, 80, 90];
+var PHF_TREND_OPTS = [null, 'hot', 'cold'];
+function renderPhFilters() {
+  var area = h('div', { class: 'phf-filter-area' });
+  function makeRow(label, opts, stateKey, valLabels) {
+    var row = h('div', { class: 'phf-row', role: 'group', 'aria-label': label + ' filter' });
+    row.appendChild(h('div', { class: 'phf-label', text: label }));
+    var strip = h('div', { class: 'phf-chips' });
+    opts.forEach(function(val, i) {
+      var lbl = valLabels[i];
+      var active = S[stateKey] === val;
+      var chip = h('button', { type: 'button', class: 'phf-chip' + (active && val !== null ? ' on' : ''),
+        'aria-pressed': (S[stateKey] === val ? 'true' : 'false'),
+        'data-val': val === null ? 'all' : String(val),
+        text: lbl,
+        on: { click: (function(v) { return function() {
+          S[stateKey] = (S[stateKey] === v && v !== null) ? null : v;
+          rerender();
+        }; })(val) } });
+      strip.appendChild(chip);
+    });
+    row.appendChild(strip);
+    return row;
+  }
+  area.appendChild(makeRow('L10', PHF_L10_OPTS, 'phfL10', ['All', '50%+', '60%+', '70%+', '80%+', '90%+']));
+  area.appendChild(makeRow('SEA', PHF_SZN_OPTS, 'phfSzn', ['All', '50%+', '60%+', '70%+', '80%+', '90%+']));
+  area.appendChild(makeRow('TRD', PHF_TREND_OPTS, 'phfTrend', ['All', 'Hot', 'Cold']));
+  return area;
+}
 function renderHistGame(g) {
   var label = (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game';
   top('Player Stats', false);
@@ -2653,6 +2719,7 @@ function renderHistGame(g) {
     app.appendChild(h('p', { class: 'ph-empty', text: 'Player stats are NBA-only right now.' }));
     app.appendChild(smallFoot()); return;
   }
+  app.appendChild(renderPhFilters());
   if (!S.gamelogs) {
     app.appendChild(h('p', { class: 'ph-empty', text: 'Stats load after tonight\'s first pipeline run.' }));
     app.appendChild(smallFoot()); return;
@@ -2699,6 +2766,27 @@ function renderHistGame(g) {
     app.appendChild(h('p', { class: 'ph-empty', text: 'No ' + stat + ' data for this game yet.' }));
     app.appendChild(smallFoot()); return;
   }
+  // Apply hit rate filters
+  var l10Thresh = S.phfL10, sznThresh = S.phfSzn, trendDir = S.phfTrend;
+  if (l10Thresh != null || sznThresh != null || trendDir != null) {
+    players = players.filter(function(p) {
+      var logs = arr(p.logs), line = pickLines[p.pid] != null ? pickLines[p.pid] : null;
+      if (l10Thresh != null) {
+        var l10 = l10HitRate(logs, stat, line);
+        if (!l10 || l10.pct < l10Thresh) return false;
+      }
+      if (sznThresh != null) {
+        var szn = seasonHitRate(p.season, stat, line);
+        if (!szn || szn.pct < sznThresh) return false;
+      }
+      if (trendDir != null && !isTrending(logs, p.season, stat, line, trendDir)) return false;
+      return true;
+    });
+  }
+  if (!players.length) {
+    app.appendChild(h('p', { class: 'ph-empty', text: 'No players match these filters.' }));
+    app.appendChild(smallFoot()); return;
+  }
   var curTeam = '';
   players.forEach(function(p) {
     if (p.team !== curTeam) { curTeam = p.team; app.appendChild(h('div', { class: 'ph-team-hdr', text: str(p.team) })); }
@@ -2711,9 +2799,9 @@ function renderHistGame(g) {
       on: { click: (function(pp) { return function() { S.histPlayer = { pid: pp.pid, name: pp.name, team: pp.team, pos: pp.pos }; rerender(); }; })(p) } });
     var statLbl = GL_STATS.filter(function(s) { return s.key === stat; }).map(function(s) { return s.label; })[0] || stat;
     var subLabel = statLbl;
+    if (line != null) subLabel += ' · Line: ' + line;
     if (l10 && szn && line != null) subLabel += ' · L10: ' + l10.hits + '/' + l10.n + ' · Season: ' + szn.pct + '%';
-    else if (line != null) subLabel += ' · Line: ' + line;
-    else if (p.pos) subLabel += ' · ' + str(p.pos);
+    else if (line == null && p.pos) subLabel += ' · ' + str(p.pos);
     row.appendChild(h('div', { class: 'ph-player-top' },
       h('div', null,
         h('div', { class: 'ph-player-name', text: str(p.name) }),
@@ -2751,8 +2839,8 @@ function renderGames() {
   games.forEach(function (g) {
     var pc = g.id != null ? (pgCount[String(g.id)] || 0) : 0;
     var gm = h('div', { class: 'gm' + (gameStarted(g) ? ' started' : ''), style: 'cursor:pointer', role: 'button', tabindex: '0',
-      on: { click: function() { S.histGame = g; S.histPlayer = null; rerender(); },
-            keydown: function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.histGame = g; S.histPlayer = null; rerender(); } } } });
+      on: { click: function() { S.histGame = g; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); },
+            keydown: function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.histGame = g; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); } } } });
     gm.appendChild(h('div', { class: 'g1' },
       h('span', { class: 'mt', text: (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game' }),
       h('span', { class: 'pt', text: fTime(g.start) ? tipLabel + fTime(g.start) : 'time not posted' }),
@@ -5031,7 +5119,7 @@ function route() {
   if (location.hash === '#tracker' && TK.seg !== 'tracker') { TK.seg = 'tracker'; trkSegSave('tracker'); if (v === S.view) trkRerender(); }
   if (v !== S.view) {
     S.scroll[S.view] = window.scrollY || 0; S.view = v; S.labFilter = null; S.labBucket = null;
-    if (v !== 'games') { S.histGame = null; S.histPlayer = null; S.histStat = 'pts'; }
+    if (v !== 'games') { S.histGame = null; S.histPlayer = null; S.histStat = 'pts'; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; }
     render(); window.scrollTo(0, S.scroll[v] || 0);
     if (v === 'live' || v === 'lab') liveGo(true); else liveStop();
     if (v === 'live') trkGo(true); else trkStop();
