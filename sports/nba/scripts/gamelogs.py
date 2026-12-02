@@ -2,8 +2,10 @@
 
 Publishes last 10 non-DNP game logs per player on today's game rosters (pts, reb, ast,
 fg3m, min, opp, date), plus full-season stat arrays for hit-rate math in the frontend,
-plus today's prop lines per player extracted from the odds file.
+plus today's prop lines and bet links (HR + DK, over + under) per player.
 """
+import re
+
 import common
 import stats as stats_mod
 
@@ -15,29 +17,61 @@ _MARKET_STAT = {
     "threes": "fg3m",
 }
 
+_HR_SHARE = "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/"
+_HR_ID = re.compile(r"betslip/(\d{6,24})(?!\d)")
+_DK_PREFIX = "https://sportsbook.draftkings.com/"
+_SAFE_LINK = re.compile(r'^https://[^\s<>"\'\\]{1,500}$')
 
-def _load_lines(slate_date):
-    """Return {pid: {stat: line}} from today's odds file (most recent fetch per game)."""
+
+def _hr_slip(raw_link):
+    """Extract slip URL from a raw HR feed link, or None."""
+    m = _HR_ID.search(raw_link) if isinstance(raw_link, str) else None
+    if not m:
+        return None
+    url = _HR_SHARE + m.group(1)
+    return url if _SAFE_LINK.match(url) else None
+
+
+def _dk_link(raw_link):
+    """Validate and return a DK link, or None."""
+    if not isinstance(raw_link, str):
+        return None
+    return raw_link if (_SAFE_LINK.match(raw_link) and raw_link.startswith(_DK_PREFIX)) else None
+
+
+def _load_lines_and_links(slate_date):
+    """Return ({pid: {stat: line}}, {pid: {stat: {side: {hr|dk: url}}}}).
+
+    Uses the latest fetch per game for lines; uses the latest fetch that has
+    links (non-A reads) for the bet links — same fetch when available.
+    """
     if not slate_date:
-        return {}
+        return {}, {}
     path = common.dpath(f"odds/{slate_date}.json")
     try:
         data = common.read_json(path)
     except Exception:
-        return {}
+        return {}, {}
     if not data:
-        return {}
+        return {}, {}
     fetches = data.get("fetches") or []
-    # Keep only the latest fetch per game_id (highest 'read' timestamp)
-    latest = {}
+    # Latest fetch per game_id for lines; latest fetch with links for bet links
+    latest_line = {}
+    latest_link = {}
     for fetch in fetches:
         gid = fetch.get("game_id")
         if not gid:
             continue
-        if gid not in latest or (fetch.get("read") or "") > (latest[gid].get("read") or ""):
-            latest[gid] = fetch
+        read = fetch.get("read") or ""
+        if gid not in latest_line or read > (latest_line[gid].get("read") or ""):
+            latest_line[gid] = fetch
+        # Only non-A reads carry link fields
+        if read != "A":
+            if gid not in latest_link or read > (latest_link[gid].get("read") or ""):
+                latest_link[gid] = fetch
+
     lines = {}
-    for fetch in latest.values():
+    for fetch in latest_line.values():
         for mkt_name, stat_key in _MARKET_STAT.items():
             outcomes = (fetch.get("markets") or {}).get(mkt_name, {}).get("outcomes") or []
             for outcome in outcomes:
@@ -46,10 +80,32 @@ def _load_lines(slate_date):
                 pid = str(outcome.get("pid") or "")
                 line = outcome.get("line")
                 if pid and line is not None:
-                    if pid not in lines:
-                        lines[pid] = {}
-                    lines[pid][stat_key] = line
-    return lines
+                    lines.setdefault(pid, {})[stat_key] = line
+
+    bet_links = {}
+    for fetch in latest_link.values():
+        for mkt_name, stat_key in _MARKET_STAT.items():
+            hr_outcomes = (fetch.get("markets") or {}).get(mkt_name, {}).get("outcomes") or []
+            dk_outcomes = (((fetch.get("others") or {}).get("draftkings") or {})
+                           .get(mkt_name, {}).get("outcomes") or [])
+            for outcome in hr_outcomes:
+                pid = str(outcome.get("pid") or "")
+                side = outcome.get("side")
+                if not pid or side not in ("over", "under"):
+                    continue
+                url = _hr_slip(outcome.get("link"))
+                if url:
+                    bet_links.setdefault(pid, {}).setdefault(stat_key, {}).setdefault(side, {})["hr"] = url
+            for outcome in dk_outcomes:
+                pid = str(outcome.get("pid") or "")
+                side = outcome.get("side")
+                if not pid or side not in ("over", "under"):
+                    continue
+                url = _dk_link(outcome.get("link"))
+                if url:
+                    bet_links.setdefault(pid, {}).setdefault(stat_key, {}).setdefault(side, {})["dk"] = url
+
+    return lines, bet_links
 
 
 def build(slate, store, roster_data):
@@ -80,7 +136,7 @@ def build(slate, store, roster_data):
                     "headshot": p.get("headshot"),
                 }
 
-    today_lines = _load_lines(slate.get("slate"))
+    today_lines, today_bet_links = _load_lines_and_links(slate.get("slate"))
 
     out = {}
     for pid, meta in players_meta.items():
@@ -94,12 +150,14 @@ def build(slate, store, roster_data):
         def vals(key, src=active):
             return [r[key] for r in src if r.get(key) is not None]
 
+        pid_str = str(pid)
         out[pid] = {
             "name": meta["name"],
             "team": meta["team"],
             "pos": meta["pos"],
             "headshot": meta["headshot"],
-            "lines": today_lines.get(str(pid)) or {},
+            "lines": today_lines.get(pid_str) or {},
+            "bet_links": today_bet_links.get(pid_str) or {},
             "logs": [
                 {
                     "date": r["date"],
