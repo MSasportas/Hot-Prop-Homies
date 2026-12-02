@@ -2604,7 +2604,7 @@ function renderHistPlayer(hp) {
     icon('left', 16), str(hp.name)));
   app.appendChild(renderStatTabs());
   if (!S.gamelogs) {
-    app.appendChild(h('p', { class: 'ph-empty', text: 'Player stats are loading...' }));
+    app.appendChild(h('p', { class: 'ph-empty', text: 'Stats load after tonight\'s first pipeline run.' }));
     app.appendChild(smallFoot()); return;
   }
   var pData = isObj(S.gamelogs.players) ? S.gamelogs.players[str(hp.pid)] : null;
@@ -2638,7 +2638,7 @@ function renderHistGame(g) {
     app.appendChild(smallFoot()); return;
   }
   if (!S.gamelogs) {
-    app.appendChild(h('p', { class: 'ph-empty', text: 'Player stats are loading...' }));
+    app.appendChild(h('p', { class: 'ph-empty', text: 'Stats load after tonight\'s first pipeline run.' }));
     app.appendChild(smallFoot()); return;
   }
   var stat = S.histStat || 'pts';
