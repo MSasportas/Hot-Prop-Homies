@@ -272,7 +272,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 
 /* games */
 .gl{margin-top:4px}
-.gm{padding:12px 0;border-bottom:1px solid var(--line)}
+.gm{padding:10px 0;border-bottom:1px solid var(--line)}
 .gm .g1{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
 .gm .mt{flex:1 0 auto;max-width:100%;font:600 16px/22px var(--cond);letter-spacing:.01em}
 .gm .pt{flex:none;font-size:13px;color:var(--fg2);white-space:nowrap}
@@ -2308,7 +2308,6 @@ function renderGamesAll() {
       h('span', { class: 'pt', text: fTime(g.start) ? tipLabel + fTime(g.start) : 'time not posted' }),
       pc ? h('span', { class: 'gcnt', text: pc + (pc === 1 ? ' pick' : ' picks') }) : null,
       icon('right', 14)));
-    gmA.appendChild(gameChecks(g));
     gl.appendChild(gmA);
   });
   app.appendChild(gl);
@@ -2595,6 +2594,15 @@ function renderStatTabs() {
   return bar;
 }
 function glPickLine(pid, stat) {
+  // Prefer gamelogs lines (covers all players, not just picks)
+  if (S.gamelogs && isObj(S.gamelogs.players)) {
+    var pData = S.gamelogs.players[str(pid)];
+    if (pData && isObj(pData.lines)) {
+      var v = pData.lines[stat];
+      if (v != null) return num(v);
+    }
+  }
+  // Fallback: pick line from slate
   var market = GL_MARKET[stat];
   if (!market) return null;
   var slate = S.slate;
@@ -2660,6 +2668,17 @@ function renderHistGame(g) {
       if (r.sport === 'nba' && r.slate && r.slate.ok) gSlate = r.slate.v;
     });
   }
+  // Seed from gamelogs lines (covers all players, not just picks)
+  if (S.gamelogs && isObj(S.gamelogs.players)) {
+    Object.keys(S.gamelogs.players).forEach(function(pid) {
+      var pData = S.gamelogs.players[pid];
+      if (pData && isObj(pData.lines)) {
+        var v = pData.lines[stat];
+        if (v != null) pickLines[pid] = num(v);
+      }
+    });
+  }
+  // Picks-based lines take precedence (may have more precise/fresher lines)
   if (gSlate && market) {
     arr(gSlate.picks).filter(isObj).forEach(function(p) {
       if (str(p.game_id) === gid && str(p.market) === market) pickLines[str(p.pid)] = num(p.line);
@@ -2739,7 +2758,6 @@ function renderGames() {
       h('span', { class: 'pt', text: fTime(g.start) ? tipLabel + fTime(g.start) : 'time not posted' }),
       pc ? h('span', { class: 'gcnt', text: pc + (pc === 1 ? ' pick' : ' picks') }) : null,
       icon('right', 14)));
-    gm.appendChild(gameChecks(g));
     gl.appendChild(gm);
   });
   app.appendChild(gl);
