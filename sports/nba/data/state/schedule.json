@@ -343,12 +343,12 @@
     "start": "2026-12-01T19:00:00-05:00",
     "away": "IND",
     "home": "CLE",
-    "state": "in",
-    "completed": false,
-    "status_name": "STATUS_IN_PROGRESS",
-    "detail": "1:46 - 4th",
+    "state": "post",
+    "completed": true,
+    "status_name": "STATUS_FINAL",
+    "detail": "Final",
     "score": {
-     "IND": "122",
+     "IND": "124",
      "CLE": "107"
     }
    },
@@ -358,10 +358,10 @@
     "start": "2026-12-01T19:00:00-05:00",
     "away": "MEM",
     "home": "PHI",
-    "state": "in",
-    "completed": false,
-    "status_name": "STATUS_IN_PROGRESS",
-    "detail": "15.1 - 4th",
+    "state": "post",
+    "completed": true,
+    "status_name": "STATUS_FINAL",
+    "detail": "Final",
     "score": {
      "MEM": "97",
      "PHI": "103"
@@ -375,11 +375,11 @@
     "home": "MIA",
     "state": "in",
     "completed": false,
-    "status_name": "STATUS_IN_PROGRESS",
-    "detail": "4:19 - 3rd",
+    "status_name": "STATUS_END_PERIOD",
+    "detail": "End of 3rd",
     "score": {
-     "ATL": "68",
-     "MIA": "76"
+     "ATL": "76",
+     "MIA": "80"
     }
    },
    {
@@ -390,11 +390,11 @@
     "home": "CHI",
     "state": "in",
     "completed": false,
-    "status_name": "STATUS_HALFTIME",
-    "detail": "Halftime",
+    "status_name": "STATUS_IN_PROGRESS",
+    "detail": "9:42 - 3rd",
     "score": {
-     "NY": "68",
-     "CHI": "62"
+     "NY": "72",
+     "CHI": "65"
     }
    },
    {
@@ -406,10 +406,10 @@
     "state": "in",
     "completed": false,
     "status_name": "STATUS_IN_PROGRESS",
-    "detail": "7:33 - 2nd",
+    "detail": "2:35 - 2nd",
     "score": {
-     "TOR": "45",
-     "HOU": "40"
+     "TOR": "57",
+     "HOU": "50"
     }
    },
    {
@@ -421,10 +421,10 @@
     "state": "in",
     "completed": false,
     "status_name": "STATUS_IN_PROGRESS",
-    "detail": "6:10 - 1st",
+    "detail": "2:29 - 1st",
     "score": {
-     "LAC": "19",
-     "PHX": "12"
+     "LAC": "24",
+     "PHX": "21"
     }
    },
    {
