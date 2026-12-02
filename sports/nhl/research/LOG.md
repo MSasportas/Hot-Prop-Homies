@@ -1,3 +1,13 @@
+## 2026-12-02, Run 42 (Researcher scheduled daily; GAME-LEVEL HR SHADE + PINNACLE HOLD WIDENING, priorities 1-2)
+Registered before any test: Z42a/Z42b in HYPOTHESES.md (Run 42). Code research/code/run42/z42.py, output z42_results.txt. Stored data only (49 odds nights Oct 12 - Dec 1), no key. Discovery = all stored nights; forward from 2026-12-02 (none yet).
+- Baseline (HR main-line unders, rows with >= 3 other books): n 4263 graded, ROI -2.6% [90% CI -5.1, -0.2].
+- Z42a SHADE-FOLLOW (game mean of HR-minus-median no-vig over >= 2 pts, bet against the shade on every player): n 862 graded, 456-406, -17.01u, ROI -2.0% [-7.8, +3.5], placebo 0.99. Mirror: n 872, 411-461, -102.94u, ROI -11.8% [-17.6, -6.0].
+- Z42b PINNACLE HOLD WIDENS >= 3 pts A->C: n 0. Pinnacle's hold never moved more than 1.5 pts between A and C on 3,143 matched shots lines (range -1.5 to +1.0 pts, mean 0). UNTESTABLE, hold is effectively constant.
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED / untestable. Z42a follow is no better than the plain under baseline (-2.0% vs -2.6%) and its mirror loses 11.8%: no systematic game-wide HR shading to exploit. Z42b has no events. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward re-score (run_all.sh; scoring ran, lab_export threw the same TypeError at the end, third run in a row, so Lab cards not refreshed): Q1g +6.0% n960 graded p .032 CLV +3.3%; Q1b +5.0% n1125 p .045; Q1h +5.7% n696 p .0665; Q1a +1.9% n1525 p .2085. Q1g/Q1b clear the routine bar (n >= 150, ROI > 0, CI > 0, CLV > 0) but not the registered Q1 bar (n >= 300 AND p < 0.0033, Bonferroni over 15 variants); same standing CEO flag as Run 37, so not marked READY FOR SHARP. No Q1 variant is near p < .0033.
+Next: (1) Engineer: fix fwd/lab_export.py (int() on a list; now 3 runs); (2) game-level and hold-based signals are closed for NHL shots; remaining open lead is still the read-A price (P34a/E35a/H37a), which needs a read-A forward scorer (Engineer).
+
 ## 2026-12-01, Run 41 (Researcher scheduled daily, second run today; BOOK COVERAGE: BOOKS PULL A PLAYER'S PROP, priorities 1-2)
 Registered before any test: Y41a/b/c in HYPOTHESES.md (Run 41). New signal family: a book's decision to stop listing a player (coverage), not a price. Code research/code/run41/y41.py, output y41_results.txt. Stored data only (49 odds nights Oct 12 - Dec 1), no key. Discovery = nights through 2026-11-30; forward from 2026-12-02 (none yet).
 - Baseline (every HR main-line under at C): n 7838 graded, ROI -4.8% [90% CI -7.0, -2.4]. Shots -2.9%, points -7.5%.
