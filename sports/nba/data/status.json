@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-02T23:30:01-05:00",
+ "finished_at": "2026-12-02T23:40:01-05:00",
  "slate": "2026-12-02",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.3
   },
   "rosters": {
    "ok": true,
@@ -29,7 +29,7 @@
   },
   "grade": {
    "ok": true,
-   "sec": 0.3
+   "sec": 0.0
   },
   "kill_gate": {
    "ok": true,
@@ -133,10 +133,10 @@
  "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
- "graded_now": 1,
+ "graded_now": 0,
  "sources": {
   "espn": {
-   "ok": 3,
+   "ok": 2,
    "failed": 0
   },
   "rotowire": {
@@ -153,7 +153,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "47033361295",
-  "iteration": 3,
+  "iteration": 4,
   "chain_link": 178,
   "chain_started_at": "2026-11-27T21:02:07-05:00",
   "run_started_at": "2026-12-02T23:12:16-05:00"
