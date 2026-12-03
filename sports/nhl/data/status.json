@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-03",
- "started_at": "2026-12-03T17:32:02-05:00",
- "status_at": "2026-12-03T17:32:02-05:00",
- "finished_at": "2026-12-03T17:32:05-05:00",
- "last_ok_at": "2026-12-03T17:32:02-05:00",
+ "started_at": "2026-12-03T17:42:20-05:00",
+ "status_at": "2026-12-03T17:42:20-05:00",
+ "finished_at": "2026-12-03T17:42:22-05:00",
+ "last_ok_at": "2026-12-03T17:42:20-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,7 +25,7 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "2 of 2 team pages read"
+   "note": "6 of 6 team pages read"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "5 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 12 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "book_probe",
@@ -55,12 +55,12 @@
   {
    "step": "gapguard",
    "status": "ok",
-   "note": "gap+guard: 2 veto"
+   "note": "gap+guard: nothing new"
   },
   {
    "step": "engine",
    "status": "ok",
-   "note": "4 new event(s), 4 newly shown"
+   "note": "no change"
   },
   {
    "step": "grade",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "177 line read(s) logged"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -99,8 +99,8 @@
   },
   {
    "step": "record",
-   "status": "ok",
-   "note": "record.json"
+   "status": "skipped",
+   "note": "unchanged"
   }
  ],
  "sources": {
@@ -163,17 +163,17 @@
  ],
  "excluded_teams": [],
  "stats_through": "2026-12-02",
- "lineups_at": "2026-12-03T17:32:02-05:00",
+ "lineups_at": "2026-12-03T17:42:20-05:00",
  "lineups_note": "Lineups posted for 11 of 18 teams checked so far.",
  "games_today": 12,
  "record_events": 423,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47218245658",
+  "run_id": "47219939157",
   "iteration": 1,
-  "chain_link": 2530,
+  "chain_link": 2537,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-03T17:31:35-05:00"
+  "run_started_at": "2026-12-03T17:41:21-05:00"
  }
 }
