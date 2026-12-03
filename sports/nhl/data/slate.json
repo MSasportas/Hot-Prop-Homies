@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-03",
- "generated_at": "2026-12-03T18:14:14-05:00",
- "status_at": "2026-12-03T18:14:14-05:00",
+ "generated_at": "2026-12-03T18:17:01-05:00",
+ "status_at": "2026-12-03T18:17:01-05:00",
  "valid_until": "2026-12-04T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-03T18:00:26-05:00",
-  "next_price_read_at": "2026-12-03T18:15:00-05:00",
+  "prices_at": "2026-12-03T18:17:01-05:00",
+  "next_price_read_at": "2026-12-03T18:30:00-05:00",
   "stats_built_at": "2026-12-03T00:55:55-05:00",
   "stats_through": "2026-12-02",
   "lineups_at": "2026-12-03T18:14:14-05:00",
@@ -16,11 +16,11 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-03T18:14:14-05:00",
+   "at": "2026-12-03T18:17:01-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3747,
+   "pulls_left": 3734,
    "keys": 9,
    "game_days_left": 26,
    "days_left": 29,
@@ -62,19 +62,20 @@
      {
       "pull": "B",
       "at": "2026-12-03T17:32:02-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-03T18:17:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-03T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -107,19 +108,20 @@
      {
       "pull": "B",
       "at": "2026-12-03T17:32:02-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-03T18:17:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-03T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-03T16:00:25-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -152,19 +154,20 @@
      {
       "pull": "B",
       "at": "2026-12-03T17:32:02-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-03T18:17:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-03T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-03T16:00:25-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -197,20 +200,21 @@
      {
       "pull": "B",
       "at": "2026-12-03T17:32:02-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-03T18:17:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-03T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-03T16:00:25-05:00",
      "home": "2026-12-03T16:00:25-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 3,
+   "reads_done": true,
+   "picks": 4,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -242,19 +246,20 @@
      {
       "pull": "B",
       "at": "2026-12-03T17:32:02-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-03T18:17:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-03T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": "2026-12-03T16:00:25-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -576,7 +581,7 @@
     }
    ],
    "pulled": null,
-   "price_final": false,
+   "price_final": true,
    "graded": null,
    "rank": 1,
    "tier": "main",
@@ -639,7 +644,7 @@
     }
    ],
    "pulled": null,
-   "price_final": false,
+   "price_final": true,
    "graded": null,
    "rank": 2,
    "tier": "main",
@@ -702,7 +707,7 @@
     }
    ],
    "pulled": null,
-   "price_final": false,
+   "price_final": true,
    "graded": null,
    "rank": 3,
    "tier": "main",
@@ -742,6 +747,69 @@
    "games_this_season": 27
   },
   {
+   "id": "2026-12-03:2026020451:8482157:points:0.5:under",
+   "price": -125,
+   "first_price": -125,
+   "first_price_at": "2026-12-03T18:17:01-05:00",
+   "worst_price": -125,
+   "p": 0.5779,
+   "breakeven": 0.5556,
+   "p_pct": 57,
+   "breakeven_pct": 56,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-03T18:17:01-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-03T18:17:01-05:00",
+     "price": -125
+    }
+   ],
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 4,
+   "tier": "main",
+   "game_id": 2026020451,
+   "player": "W. Cuylle",
+   "player_id": 8482157,
+   "team": "NYR",
+   "opp": "SJS",
+   "home": true,
+   "start": "2026-12-03T19:00:00-05:00",
+   "market": "points",
+   "line": 0.5,
+   "side": "under",
+   "bet": "Under 0.5 points",
+   "price_at": "2026-12-03T18:17:01-05:00",
+   "gap_pct": 3.3,
+   "market_fair_pct": 57.4,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 57.8,
+    "model_pct": 59.4
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "6 other books say 57.4%; Hard Rock's -125 only needs 55.6%. Our model agrees (our blend: 57.8%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/4474122286326219176",
+   "links": {
+    "hardrock": {
+     "id": "4474122286326219176",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4474122286326219176"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 109,
+   "games_this_season": 27
+  },
+  {
    "id": "2026-12-03:2026020451:8478975:points:0.5:over",
    "price": 150,
    "first_price": 150,
@@ -765,9 +833,9 @@
     }
    ],
    "pulled": null,
-   "price_final": false,
+   "price_final": true,
    "graded": null,
-   "rank": 4,
+   "rank": 5,
    "tier": "main",
    "game_id": 2026020451,
    "player": "M. Marchment",
