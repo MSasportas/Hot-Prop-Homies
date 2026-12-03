@@ -1,4 +1,13 @@
 ## 2026-12-02, Run 42 (Researcher scheduled daily; GAME-LEVEL HR SHADE + GAME-WIDE PINNACLE MOVE LAGGARDS, NBA, priorities 1-2)
+
+## 2026-12-03, AH2 (auto; Late + large (last 90 min, move 3+ pts))
+Filter: MOVES where window is 90->45 or 45->20 AND move >= 3 pts. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 20 nights): n 172 graded 172 93-79 -0.47u ROI -0.3% CLV_pin -3.5% (n 108)
+Discovery FAIR (ev_pin>=0): n 28 graded 28 16-12 +2.61u ROI +9.3% CLV_pin -0.3% (n 18)
+Forward (>=2026-11-10, 7 nights): n 60 graded 60 27-33 -10.88u ROI -18.1% CLV_pin -3.2% (n 37)
+Forward FAIR: n 6 graded 6 1-5 -4.23u ROI -70.5% CLV_pin -0.5% (n 5)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered before any test: Z42na/Z42nb in HYPOTHESES.md (Run 42). Code research/code/run42/nba_z42.py, output nba_z42_results.txt. Stored data only (36 nights Oct 25 - Dec 1), no key. Discovery = all stored nights; forward from 2026-12-02 (none yet).
 - Baseline (every HR main-line under at C, >= 3 other books): n 11960 graded, ROI -4.3% [-5.9, -2.8], CLV_pin -5.5%.
 - Z42na SHADE-FOLLOW: n 0. Across 1,059 game-markets (>= 5 players) the mean HR-minus-consensus no-vig gap ranges -0.5 to +1.3 pts (sd 0.3 pt); the registered 2-pt trigger never fires. UNTESTABLE as registered. Reading: Hard Rock has no game-wide shading vs the consensus in NBA; its gaps are player-level noise. The trigger was not loosened after seeing this.
