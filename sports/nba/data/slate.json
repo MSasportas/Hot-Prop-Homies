@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 5592,
+   "pool_left": 5588,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-02T20:40:00-05:00",
-  "last_read_at": "2026-12-02T20:30:03-05:00",
+  "next_read_at": "2026-12-02T21:00:00-05:00",
+  "last_read_at": "2026-12-02T20:40:03-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-02T20:30:03-05:00"
+   "at": "2026-12-02T20:40:03-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-02T20:30:03-05:00",
+    "at": "2026-12-02T20:40:03-05:00",
     "confirmed": [
      "ATL",
      "BKN",
@@ -53,6 +53,7 @@
      "OKC",
      "ORL",
      "PHI",
+     "PHX",
      "SA",
      "TOR"
     ]
@@ -67,7 +68,7 @@
    "away": "MEM",
    "home": "DET",
    "state": "in",
-   "detail": "8:14 - 3rd",
+   "detail": "4:39 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -132,7 +133,7 @@
    "away": "DEN",
    "home": "PHI",
    "state": "in",
-   "detail": "6:31 - 3rd",
+   "detail": "3:18 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -197,7 +198,7 @@
    "away": "CHA",
    "home": "BOS",
    "state": "in",
-   "detail": "4:01 - 2nd",
+   "detail": "Halftime",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -262,7 +263,7 @@
    "away": "ORL",
    "home": "DAL",
    "state": "in",
-   "detail": "2:46 - 1st",
+   "detail": "20.0 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -327,7 +328,7 @@
    "away": "NYK",
    "home": "MIL",
    "state": "in",
-   "detail": "2:31 - 1st",
+   "detail": "9:43 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -392,7 +393,7 @@
    "away": "LAL",
    "home": "NOP",
    "state": "in",
-   "detail": "2:47 - 1st",
+   "detail": "End of 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -457,7 +458,7 @@
    "away": "BKN",
    "home": "OKC",
    "state": "in",
-   "detail": "2:54 - 1st",
+   "detail": "10:41 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -522,7 +523,7 @@
    "away": "IND",
    "home": "ATL",
    "state": "in",
-   "detail": "2:47 - 1st",
+   "detail": "11:11 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -587,7 +588,7 @@
    "away": "TOR",
    "home": "SAS",
    "state": "in",
-   "detail": "4:17 - 1st",
+   "detail": "End of 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -655,9 +656,9 @@
    "detail": "12/2 - 9:00 PM EST",
    "lineups": {
     "away": "expected",
-    "home": "expected"
+    "home": "confirmed"
    },
-   "read_at": "2026-12-02T20:30:03-05:00",
+   "read_at": "2026-12-02T20:40:03-05:00",
    "picks": 1,
    "checks": [
     {
@@ -695,12 +696,16 @@
     {
      "read": "X30",
      "at": "2026-12-02T20:30:03-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-02T20:40:03-05:00"
     }
    ],
-   "last_check_at": "2026-12-02T20:30:03-05:00",
-   "final": false,
-   "next_check_at": "2026-12-02T20:40:00-05:00",
-   "next_check_read": "D",
+   "last_check_at": "2026-12-02T20:40:03-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -799,7 +804,7 @@
    "id": "2026-12-02:401910083:4601023:rebounds:5.5:under",
    "state": "clear",
    "state_label": "Injury report clear",
-   "price_final": false,
+   "price_final": true,
    "pulled": null,
    "added_at": "2026-12-02T18:00:02-05:00",
    "result": null,
@@ -995,6 +1000,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-02T20:30:03-05:00",
- "status_at": "2026-12-02T20:30:03-05:00"
+ "generated_at": "2026-12-02T20:40:03-05:00",
+ "status_at": "2026-12-02T20:40:03-05:00"
 }
