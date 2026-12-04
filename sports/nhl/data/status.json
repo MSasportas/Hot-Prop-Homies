@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-03",
- "started_at": "2026-12-03T19:40:58-05:00",
- "status_at": "2026-12-03T19:40:58-05:00",
- "finished_at": "2026-12-03T19:41:01-05:00",
- "last_ok_at": "2026-12-03T19:40:58-05:00",
+ "started_at": "2026-12-03T19:49:52-05:00",
+ "status_at": "2026-12-03T19:49:52-05:00",
+ "finished_at": "2026-12-03T19:49:54-05:00",
+ "last_ok_at": "2026-12-03T19:49:52-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -29,8 +29,8 @@
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "1 team(s) changed"
   },
   {
    "step": "odds",
@@ -164,17 +164,17 @@
  ],
  "excluded_teams": [],
  "stats_through": "2026-12-02",
- "lineups_at": "2026-12-03T19:40:58-05:00",
+ "lineups_at": "2026-12-03T19:49:52-05:00",
  "lineups_note": "Lineups posted for 20 of 24 teams checked so far.",
  "games_today": 12,
  "record_events": 431,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47237577205",
+  "run_id": "47238291469",
   "iteration": 1,
-  "chain_link": 2605,
+  "chain_link": 2607,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-03T19:40:32-05:00"
+  "run_started_at": "2026-12-03T19:49:13-05:00"
  }
 }
