@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-03",
- "generated_at": "2026-12-03T20:00:08-05:00",
+ "generated_at": "2026-12-03T20:09:18-05:00",
  "games": [
   {
    "game_id": 2026020450,
@@ -8,29 +8,29 @@
    "schedule_state": "OK",
    "period": 2,
    "period_type": "REG",
-   "clock": "19:40",
+   "clock": "13:36",
    "in_intermission": false,
-   "running": true,
+   "running": false,
    "away": {
     "abbrev": "COL",
     "score": 1,
-    "sog": 8
+    "sog": 9
    },
    "home": {
     "abbrev": "DET",
     "score": 0,
-    "sog": 6
+    "sog": 11
    },
-   "updated_at": "2026-12-03T20:00:08-05:00"
+   "updated_at": "2026-12-03T20:09:18-05:00"
   },
   {
    "game_id": 2026020451,
    "state": "LIVE",
    "schedule_state": "OK",
-   "period": 1,
+   "period": 2,
    "period_type": "REG",
-   "clock": "08:53",
-   "in_intermission": true,
+   "clock": "20:00",
+   "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "SJS",
@@ -42,49 +42,49 @@
     "score": 4,
     "sog": 13
    },
-   "updated_at": "2026-12-03T20:00:08-05:00"
+   "updated_at": "2026-12-03T20:09:18-05:00"
   },
   {
    "game_id": 2026020455,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "19:38",
    "in_intermission": false,
-   "running": false,
+   "running": true,
    "away": {
     "abbrev": "BUF",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "CGY",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-03T20:00:08-05:00"
+   "updated_at": "2026-12-03T20:09:18-05:00"
   },
   {
    "game_id": 2026020456,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "19:23",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "WSH",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "EDM",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-03T20:00:08-05:00"
+   "updated_at": "2026-12-03T20:09:18-05:00"
   }
  ],
  "picks": {
@@ -116,12 +116,12 @@
   "2026-12-03:2026020455:8482097:shots:2.5:over": {
    "game_id": 2026020455,
    "market": "shots",
-   "stat": null
+   "stat": 0
   },
   "2026-12-03:2026020456:8479400:shots:1.5:under": {
    "game_id": 2026020456,
    "market": "shots",
-   "stat": null
+   "stat": 0
   }
  }
 }
