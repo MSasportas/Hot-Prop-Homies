@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-03",
- "generated_at": "2026-12-03T19:04:41-05:00",
+ "generated_at": "2026-12-03T19:07:35-05:00",
  "games": [
   {
    "game_id": 2026020450,
@@ -21,28 +21,28 @@
     "score": null,
     "sog": null
    },
-   "updated_at": "2026-12-03T19:04:41-05:00"
+   "updated_at": "2026-12-03T19:07:35-05:00"
   },
   {
    "game_id": 2026020451,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "20:00",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "SJS",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "NYR",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-03T19:04:41-05:00"
+   "updated_at": "2026-12-03T19:07:35-05:00"
   }
  ],
  "picks": {
@@ -54,22 +54,22 @@
   "2026-12-03:2026020451:8476468:points:0.5:under": {
    "game_id": 2026020451,
    "market": "points",
-   "stat": null
+   "stat": 0
   },
   "2026-12-03:2026020451:8478975:points:0.5:over": {
    "game_id": 2026020451,
    "market": "points",
-   "stat": null
+   "stat": 0
   },
   "2026-12-03:2026020451:8482157:points:0.5:under": {
    "game_id": 2026020451,
    "market": "points",
-   "stat": null
+   "stat": 0
   },
   "2026-12-03:2026020451:8485402:points:0.5:over": {
    "game_id": 2026020451,
    "market": "points",
-   "stat": null
+   "stat": 0
   }
  }
 }
