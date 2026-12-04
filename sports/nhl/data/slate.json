@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-03",
- "generated_at": "2026-12-03T20:29:21-05:00",
- "status_at": "2026-12-03T20:29:21-05:00",
+ "generated_at": "2026-12-03T20:32:22-05:00",
+ "status_at": "2026-12-03T20:32:22-05:00",
  "valid_until": "2026-12-04T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-03T19:15:53-05:00",
-  "next_price_read_at": "2026-12-03T20:30:00-05:00",
+  "prices_at": "2026-12-03T20:32:22-05:00",
+  "next_price_read_at": "2026-12-03T21:15:00-05:00",
   "stats_built_at": "2026-12-03T00:55:55-05:00",
   "stats_through": "2026-12-02",
   "lineups_at": "2026-12-03T20:29:21-05:00",
@@ -16,27 +16,23 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-03T20:29:21-05:00",
+   "at": "2026-12-03T20:32:22-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3711,
+   "pulls_left": 3702,
    "keys": 9,
    "game_days_left": 26,
    "days_left": 29,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 152,
-  "flag_reads": 9,
+  "lines_checked": 202,
+  "flag_reads": 12,
   "tier": 4
  },
  "banners": [],
- "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "152 lines read, none cleared both checks. 2 had a gap but our model said no. Today's earlier picks are on the Live tab. Next read at 8:30 PM."
- },
+ "empty": null,
  "games": [
   {
    "id": 2026020448,
@@ -476,11 +472,15 @@
      {
       "pull": "A",
       "at": "2026-12-03T13:00:46-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-03T20:32:22-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-03T20:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-03T21:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-03T19:00:53-05:00",
@@ -489,7 +489,7 @@
    },
    "started": false,
    "reads_done": false,
-   "picks": 0,
+   "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -517,11 +517,15 @@
      {
       "pull": "A",
       "at": "2026-12-03T13:00:46-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-03T20:32:22-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-03T20:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-03T21:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-03T19:00:53-05:00",
@@ -558,11 +562,15 @@
      {
       "pull": "A",
       "at": "2026-12-03T13:00:46-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-03T20:32:22-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-03T20:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-03T21:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-03T19:00:53-05:00",
@@ -577,6 +585,69 @@
   }
  ],
  "picks": [
+  {
+   "id": "2026-12-03:2026020457:8481581:shots:1.5:under",
+   "price": 125,
+   "first_price": 125,
+   "first_price_at": "2026-12-03T20:32:22-05:00",
+   "worst_price": 125,
+   "p": 0.4607,
+   "breakeven": 0.4444,
+   "p_pct": 46,
+   "breakeven_pct": 44,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-03T20:32:22-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-03T20:32:22-05:00",
+     "price": 125
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": 1,
+   "tier": "main",
+   "game_id": 2026020457,
+   "player": "T. Harley",
+   "player_id": 8481581,
+   "team": "DAL",
+   "opp": "SEA",
+   "home": false,
+   "start": "2026-12-03T22:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-03T20:32:22-05:00",
+   "gap_pct": 3.5,
+   "market_fair_pct": 46.0,
+   "n_books": 8,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 46.1,
+    "model_pct": 48.2
+   },
+   "settled": "lineup",
+   "settled_label": "Lineup confirmed",
+   "reason": "8 other books say 46.0%; Hard Rock's +125 only needs 44.4%. Our model agrees (our blend: 46.1%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/8501465036552798613",
+   "links": {
+    "hardrock": {
+     "id": "8501465036552798613",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8501465036552798613"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 97,
+   "games_this_season": 27
+  },
   {
    "id": "2026-12-03:2026020450:8475172:points:0.5:under",
    "price": 120,
