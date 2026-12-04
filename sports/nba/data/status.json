@@ -1,15 +1,15 @@
 {
- "finished_at": "2026-12-04T05:00:01-05:00",
+ "finished_at": "2026-12-04T05:30:01-05:00",
  "slate": "2026-12-04",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 4.8
+   "sec": 0.3
   },
   "rosters": {
    "ok": true,
-   "sec": 0.6
+   "sec": 0.0
   },
   "injuries": {
    "ok": true,
@@ -17,11 +17,11 @@
   },
   "lineups": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.0
   },
   "odds": {
    "ok": true,
-   "sec": 1.6
+   "sec": 0.0
   },
   "engine": {
    "ok": true,
@@ -136,15 +136,15 @@
  "graded_now": 0,
  "sources": {
   "espn": {
-   "ok": 33,
+   "ok": 2,
    "failed": 0
   },
   "rotowire": {
-   "ok": 1,
+   "ok": 0,
    "failed": 0
   },
   "odds": {
-   "ok": 13,
+   "ok": 0,
    "failed": 0
   }
  },
@@ -152,11 +152,11 @@
  "unmatched": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47307736688",
+  "run_id": "47312210738",
   "iteration": 2,
-  "chain_link": 220,
+  "chain_link": 221,
   "chain_started_at": "2026-11-27T21:02:07-05:00",
-  "run_started_at": "2026-12-04T04:35:01-05:00"
+  "run_started_at": "2026-12-04T05:03:47-05:00"
  },
  "thin_streak": 0,
  "thin_alert": false,
