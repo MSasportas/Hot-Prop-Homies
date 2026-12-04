@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-03",
- "generated_at": "2026-12-03T21:52:36-05:00",
- "status_at": "2026-12-03T21:52:36-05:00",
+ "generated_at": "2026-12-03T22:00:05-05:00",
+ "status_at": "2026-12-03T22:00:05-05:00",
  "valid_until": "2026-12-04T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-03T21:52:36-05:00",
+   "at": "2026-12-03T22:00:05-05:00",
    "failed_step": null
   },
   "pool": {
@@ -32,7 +32,11 @@
   "tier": 4
  },
  "banners": [],
- "empty": null,
+ "empty": {
+  "code": "all_started",
+  "text": "Every game has started.",
+  "sub": "Tonight's picks are on the Live tab."
+ },
  "games": [
   {
    "id": 2026020448,
@@ -488,8 +492,8 @@
      "home": "2026-12-03T19:00:53-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 2,
    "excluded_reason": null,
    "excluded_teams": []
@@ -534,8 +538,8 @@
      "home": "2026-12-03T19:00:53-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -580,140 +584,14 @@
      "home": "2026-12-03T19:00:53-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   }
  ],
  "picks": [
-  {
-   "id": "2026-12-03:2026020457:8474586:shots:1.5:under",
-   "price": 145,
-   "first_price": 145,
-   "first_price_at": "2026-12-03T21:15:32-05:00",
-   "worst_price": 145,
-   "p": 0.4319,
-   "breakeven": 0.4082,
-   "p_pct": 43,
-   "breakeven_pct": 41,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-03T21:15:32-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-03T21:15:32-05:00",
-     "price": 145
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020457,
-   "player": "J. Eberle",
-   "player_id": 8474586,
-   "team": "SEA",
-   "opp": "DAL",
-   "home": true,
-   "start": "2026-12-03T22:00:00-05:00",
-   "market": "shots",
-   "line": 1.5,
-   "side": "under",
-   "bet": "Under 1.5 shots on goal",
-   "price_at": "2026-12-03T21:15:32-05:00",
-   "gap_pct": 3.8,
-   "market_fair_pct": 42.4,
-   "n_books": 8,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 43.2,
-    "model_pct": 48.2
-   },
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "8 other books say 42.4%; Hard Rock's +145 only needs 40.8%. Our model agrees (our blend: 43.2%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5887406927840936342",
-   "links": {
-    "hardrock": {
-     "id": "5887406927840936342",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5887406927840936342"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 105,
-   "games_this_season": 25
-  },
-  {
-   "id": "2026-12-03:2026020457:8481581:shots:1.5:under",
-   "price": 125,
-   "first_price": 125,
-   "first_price_at": "2026-12-03T20:32:22-05:00",
-   "worst_price": 125,
-   "p": 0.4607,
-   "breakeven": 0.4444,
-   "p_pct": 46,
-   "breakeven_pct": 44,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-03T20:32:22-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-03T20:32:22-05:00",
-     "price": 125
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 2,
-   "tier": "main",
-   "game_id": 2026020457,
-   "player": "T. Harley",
-   "player_id": 8481581,
-   "team": "DAL",
-   "opp": "SEA",
-   "home": false,
-   "start": "2026-12-03T22:00:00-05:00",
-   "market": "shots",
-   "line": 1.5,
-   "side": "under",
-   "bet": "Under 1.5 shots on goal",
-   "price_at": "2026-12-03T20:32:22-05:00",
-   "gap_pct": 3.5,
-   "market_fair_pct": 46.0,
-   "n_books": 8,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 46.1,
-    "model_pct": 48.2
-   },
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "8 other books say 46.0%; Hard Rock's +125 only needs 44.4%. Our model agrees (our blend: 46.1%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/8501465036552798613",
-   "links": {
-    "hardrock": {
-     "id": "8501465036552798613",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8501465036552798613"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 97,
-   "games_this_season": 27
-  },
   {
    "id": "2026-12-03:2026020450:8475172:points:0.5:under",
    "price": 120,
@@ -1182,6 +1060,140 @@
    "thin": false,
    "games_used": 49,
    "games_this_season": 20
+  },
+  {
+   "id": "2026-12-03:2026020457:8474586:shots:1.5:under",
+   "price": 145,
+   "first_price": 145,
+   "first_price_at": "2026-12-03T21:15:32-05:00",
+   "worst_price": 145,
+   "p": 0.4319,
+   "breakeven": 0.4082,
+   "p_pct": 43,
+   "breakeven_pct": 41,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-03T21:15:32-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-03T22:00:05-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-03T21:15:32-05:00",
+     "price": 145
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020457,
+   "player": "J. Eberle",
+   "player_id": 8474586,
+   "team": "SEA",
+   "opp": "DAL",
+   "home": true,
+   "start": "2026-12-03T22:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-03T21:15:32-05:00",
+   "gap_pct": 3.8,
+   "market_fair_pct": 42.4,
+   "n_books": 8,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 43.2,
+    "model_pct": 48.2
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "8 other books say 42.4%; Hard Rock's +145 only needs 40.8%. Our model agrees (our blend: 43.2%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5887406927840936342",
+   "links": {
+    "hardrock": {
+     "id": "5887406927840936342",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5887406927840936342"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 105,
+   "games_this_season": 25
+  },
+  {
+   "id": "2026-12-03:2026020457:8481581:shots:1.5:under",
+   "price": 125,
+   "first_price": 125,
+   "first_price_at": "2026-12-03T20:32:22-05:00",
+   "worst_price": 125,
+   "p": 0.4607,
+   "breakeven": 0.4444,
+   "p_pct": 46,
+   "breakeven_pct": 44,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-03T20:32:22-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-03T22:00:05-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-03T20:32:22-05:00",
+     "price": 125
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020457,
+   "player": "T. Harley",
+   "player_id": 8481581,
+   "team": "DAL",
+   "opp": "SEA",
+   "home": false,
+   "start": "2026-12-03T22:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-03T20:32:22-05:00",
+   "gap_pct": 3.5,
+   "market_fair_pct": 46.0,
+   "n_books": 8,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 46.1,
+    "model_pct": 48.2
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "8 other books say 46.0%; Hard Rock's +125 only needs 44.4%. Our model agrees (our blend: 46.1%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/8501465036552798613",
+   "links": {
+    "hardrock": {
+     "id": "8501465036552798613",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8501465036552798613"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 97,
+   "games_this_season": 27
   }
  ],
  "parlays": [],
