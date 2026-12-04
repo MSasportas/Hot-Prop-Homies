@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-03",
- "generated_at": "2026-12-03T22:04:50-05:00",
+ "generated_at": "2026-12-03T22:07:23-05:00",
  "games": [
   {
    "game_id": 2026020450,
@@ -42,7 +42,7 @@
     "score": 10,
     "sog": 28
    },
-   "updated_at": "2026-12-03T22:04:50-05:00"
+   "updated_at": "2026-12-03T22:07:23-05:00"
   },
   {
    "game_id": 2026020455,
@@ -50,20 +50,20 @@
    "schedule_state": "OK",
    "period": 3,
    "period_type": "REG",
-   "clock": "15:54",
+   "clock": "13:58",
    "in_intermission": false,
-   "running": true,
+   "running": false,
    "away": {
     "abbrev": "BUF",
     "score": 2,
-    "sog": 17
+    "sog": 18
    },
    "home": {
     "abbrev": "CGY",
     "score": 0,
-    "sog": 28
+    "sog": 30
    },
-   "updated_at": "2026-12-03T22:04:50-05:00"
+   "updated_at": "2026-12-03T22:07:23-05:00"
   },
   {
    "game_id": 2026020456,
@@ -71,7 +71,7 @@
    "schedule_state": "OK",
    "period": 3,
    "period_type": "REG",
-   "clock": "15:15",
+   "clock": "13:18",
    "in_intermission": false,
    "running": true,
    "away": {
@@ -81,31 +81,31 @@
    },
    "home": {
     "abbrev": "EDM",
-    "score": 1,
-    "sog": 21
+    "score": 2,
+    "sog": 23
    },
-   "updated_at": "2026-12-03T22:04:50-05:00"
+   "updated_at": "2026-12-03T22:07:23-05:00"
   },
   {
    "game_id": 2026020457,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "20:00",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "DAL",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "SEA",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-03T22:04:50-05:00"
+   "updated_at": "2026-12-03T22:07:23-05:00"
   }
  ],
  "picks": {
@@ -147,12 +147,12 @@
   "2026-12-03:2026020457:8474586:shots:1.5:under": {
    "game_id": 2026020457,
    "market": "shots",
-   "stat": null
+   "stat": 0
   },
   "2026-12-03:2026020457:8481581:shots:1.5:under": {
    "game_id": 2026020457,
    "market": "shots",
-   "stat": null
+   "stat": 0
   }
  }
 }
