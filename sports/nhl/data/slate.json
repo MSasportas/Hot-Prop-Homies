@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-03",
- "generated_at": "2026-12-03T22:13:38-05:00",
- "status_at": "2026-12-03T22:13:38-05:00",
+ "generated_at": "2026-12-03T22:22:30-05:00",
+ "status_at": "2026-12-03T22:22:30-05:00",
  "valid_until": "2026-12-04T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-03T22:13:38-05:00",
+   "at": "2026-12-03T22:22:30-05:00",
    "failed_step": null
   },
   "pool": {
@@ -692,7 +692,11 @@
    ],
    "pulled": null,
    "price_final": false,
-   "graded": null,
+   "graded": {
+    "result": "L",
+    "actual": "had 5",
+    "units": -1.0
+   },
    "rank": null,
    "tier": "main",
    "game_id": 2026020451,
@@ -759,7 +763,11 @@
    ],
    "pulled": null,
    "price_final": false,
-   "graded": null,
+   "graded": {
+    "result": "W",
+    "actual": "had 1",
+    "units": 1.5
+   },
    "rank": null,
    "tier": "main",
    "game_id": 2026020451,
@@ -826,7 +834,11 @@
    ],
    "pulled": null,
    "price_final": false,
-   "graded": null,
+   "graded": {
+    "result": "L",
+    "actual": "had 3",
+    "units": -1.0
+   },
    "rank": null,
    "tier": "main",
    "game_id": 2026020451,
@@ -893,7 +905,11 @@
    ],
    "pulled": null,
    "price_final": false,
-   "graded": null,
+   "graded": {
+    "result": "L",
+    "actual": "had 0",
+    "units": -1.0
+   },
    "rank": null,
    "tier": "main",
    "game_id": 2026020451,
