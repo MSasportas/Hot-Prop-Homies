@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-03T22:30:01-05:00",
+ "finished_at": "2026-12-03T22:40:01-05:00",
  "slate": "2026-12-03",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.7
+   "sec": 0.4
   },
   "rosters": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.3
   },
   "lineups": {
    "ok": true,
@@ -25,11 +25,11 @@
   },
   "engine": {
    "ok": true,
-   "sec": 1.0
+   "sec": 1.1
   },
   "grade": {
    "ok": true,
-   "sec": 0.0
+   "sec": 0.4
   },
   "kill_gate": {
    "ok": true,
@@ -136,7 +136,7 @@
  "graded_now": 0,
  "sources": {
   "espn": {
-   "ok": 2,
+   "ok": 3,
    "failed": 0
   },
   "rotowire": {
@@ -153,7 +153,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "47255157636",
-  "iteration": 4,
+  "iteration": 5,
   "chain_link": 210,
   "chain_started_at": "2026-11-27T21:02:07-05:00",
   "run_started_at": "2026-12-03T21:55:20-05:00"
