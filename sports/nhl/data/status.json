@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-03",
- "started_at": "2026-12-03T21:15:32-05:00",
- "status_at": "2026-12-03T21:15:32-05:00",
- "finished_at": "2026-12-03T21:15:35-05:00",
- "last_ok_at": "2026-12-03T21:15:32-05:00",
+ "started_at": "2026-12-03T21:20:26-05:00",
+ "status_at": "2026-12-03T21:20:26-05:00",
+ "finished_at": "2026-12-03T21:20:27-05:00",
+ "last_ok_at": "2026-12-03T21:20:26-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "3 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 3 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "book_probe",
@@ -55,12 +55,12 @@
   {
    "step": "gapguard",
    "status": "ok",
-   "note": "gap+guard: 2 close, 1 flag"
+   "note": "gap+guard: nothing new"
   },
   {
    "step": "engine",
    "status": "ok",
-   "note": "1 new event(s), 1 newly shown"
+   "note": "no change"
   },
   {
    "step": "grade",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "110 line read(s) logged"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -94,13 +94,13 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "2 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
-   "status": "ok",
-   "note": "record.json"
+   "status": "skipped",
+   "note": "unchanged"
   }
  ],
  "sources": {
@@ -108,7 +108,7 @@
   "nhl_stats": "ok",
   "odds": "ok",
   "dailyfaceoff": "ok",
-  "dailyfaceoff_goalies": "ok"
+  "dailyfaceoff_goalies": "failed"
  },
  "keys": [
   {
@@ -171,10 +171,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47250085520",
+  "run_id": "47250718666",
   "iteration": 1,
-  "chain_link": 2654,
+  "chain_link": 2657,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-03T21:15:05-05:00"
+  "run_started_at": "2026-12-03T21:20:02-05:00"
  }
 }
