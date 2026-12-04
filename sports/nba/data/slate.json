@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 5468,
+   "pool_left": 5464,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-03T19:15:00-05:00",
-  "last_read_at": "2026-12-03T19:10:01-05:00",
+  "next_read_at": "2026-12-03T19:30:00-05:00",
+  "last_read_at": "2026-12-03T19:20:02-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-03T19:10:01-05:00"
+   "at": "2026-12-03T19:20:02-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,8 +35,9 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-03T19:10:01-05:00",
+    "at": "2026-12-03T19:20:02-05:00",
     "confirmed": [
+     "CLE",
      "MIA",
      "WSH"
     ]
@@ -118,10 +119,10 @@
    "state": "pre",
    "detail": "12/3 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
+    "away": "confirmed",
     "home": "expected"
    },
-   "read_at": "2026-12-03T19:00:02-05:00",
+   "read_at": "2026-12-03T19:20:02-05:00",
    "picks": 0,
    "checks": [
     {
@@ -151,12 +152,16 @@
     {
      "read": "X60",
      "at": "2026-12-03T19:00:02-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-03T19:20:02-05:00"
     }
    ],
-   "last_check_at": "2026-12-03T19:00:02-05:00",
+   "last_check_at": "2026-12-03T19:20:02-05:00",
    "final": false,
-   "next_check_at": "2026-12-03T19:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-03T19:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": false,
@@ -205,7 +210,7 @@
  "empty": {
   "text": "No picks yet today",
   "why": "156 lines read. Pinnacle moved alone on 3, none of them bettable yet.",
-  "next": "2026-12-03T19:15:00-05:00"
+  "next": "2026-12-03T19:30:00-05:00"
  },
  "counts": {
   "lines_read": 156,
@@ -219,6 +224,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-03T19:10:01-05:00",
- "status_at": "2026-12-03T19:10:01-05:00"
+ "generated_at": "2026-12-03T19:20:02-05:00",
+ "status_at": "2026-12-03T19:20:02-05:00"
 }
