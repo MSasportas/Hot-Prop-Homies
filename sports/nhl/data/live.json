@@ -1,27 +1,27 @@
 {
  "slate_date": "2026-12-03",
- "generated_at": "2026-12-03T19:07:35-05:00",
+ "generated_at": "2026-12-03T19:08:47-05:00",
  "games": [
   {
    "game_id": 2026020450,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "20:00",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "COL",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "DET",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-03T19:07:35-05:00"
+   "updated_at": "2026-12-03T19:08:47-05:00"
   },
   {
    "game_id": 2026020451,
@@ -42,14 +42,14 @@
     "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-03T19:07:35-05:00"
+   "updated_at": "2026-12-03T19:08:47-05:00"
   }
  ],
  "picks": {
   "2026-12-03:2026020450:8475172:points:0.5:under": {
    "game_id": 2026020450,
    "market": "points",
-   "stat": null
+   "stat": 0
   },
   "2026-12-03:2026020451:8476468:points:0.5:under": {
    "game_id": 2026020451,
