@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Gap + Guard research log. Every flag here is a pick on the page and in the Record; vetoed and capped rows are research only.",
  "market": "shots",
- "generated_at": "2026-12-03T21:14:35-05:00",
+ "generated_at": "2026-12-03T21:15:32-05:00",
  "slate": "2026-12-03",
  "active": true,
  "window": {
@@ -11,6 +11,40 @@
  },
  "tonight": {
   "flags": [
+   {
+    "id": "2026-12-03:2026020457:8474586:1.5:under",
+    "kind": "flag",
+    "slate": "2026-12-03",
+    "game_id": 2026020457,
+    "player": "J. Eberle",
+    "team": "SEA",
+    "opp": "DAL",
+    "game": "SEA vs DAL",
+    "start": "2026-12-03T22:00:00-05:00",
+    "side": "under",
+    "line": 1.5,
+    "bet": "UNDER 1.5 shots",
+    "price": 145,
+    "gap_pct": 3.8,
+    "final_pct": 5.8,
+    "market_fair_pct": 42.4,
+    "final_p_pct": 43.2,
+    "n_books": 8,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-03T21:15:32-05:00",
+    "read_pull": "C",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": 0.0,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": 42.4,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   },
    {
     "id": "2026-12-03:2026020455:8482097:2.5:over",
     "kind": "flag",
@@ -108,8 +142,8 @@
     "pulled": null,
     "locked": false,
     "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "close_fair_pct": 46.3,
+    "clv_pct": 4.2,
     "result": null,
     "units": null
    }
@@ -779,8 +813,8 @@
   }
  ],
  "nov2": {
-  "gaps_measured": 93,
-  "gaps_logged": 118,
+  "gaps_measured": 94,
+  "gaps_logged": 119,
   "graded_picks": 93,
   "w": 55,
   "l": 38,
@@ -788,15 +822,15 @@
   "units": 19.082468943638357,
   "wins_z": 1.4543660686935431,
   "clv_gaps": {
-   "n": 93,
-   "mean": 0.04955907487590726,
-   "lb80": 0.046563730414795806,
+   "n": 94,
+   "mean": 0.049476539113297545,
+   "lb80": 0.04659899012937182,
    "pos_share": 1.0
   },
   "clv_flags": {
-   "n": 77,
-   "mean": 0.05057275604807175,
-   "lb80": 0.04738020658225454,
+   "n": 78,
+   "mean": 0.050460293960155375,
+   "lb80": 0.047245503188507586,
    "pos_share": 1.0
   },
   "clv_vetoed": {
@@ -805,7 +839,7 @@
    "lb80": 0.04034616717462161,
    "pos_share": 1.0
   },
-  "clv_passed_mean": 0.05057275604807175,
+  "clv_passed_mean": 0.050460293960155375,
   "clv_vetoed_mean": 0.04468073423486567,
   "nights": 40,
   "nights_with_flags": 26,
