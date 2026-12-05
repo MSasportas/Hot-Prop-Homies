@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-05",
- "started_at": "2026-12-05T15:28:05-05:00",
- "status_at": "2026-12-05T15:28:05-05:00",
- "finished_at": "2026-12-05T15:28:07-05:00",
- "last_ok_at": "2026-12-05T15:28:05-05:00",
+ "started_at": "2026-12-05T15:40:07-05:00",
+ "status_at": "2026-12-05T15:40:07-05:00",
+ "finished_at": "2026-12-05T15:40:08-05:00",
+ "last_ok_at": "2026-12-05T15:40:07-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,7 +25,7 @@
   {
    "step": "lineups",
    "status": "skipped",
-   "note": "checked in the last 20 minutes"
+   "note": "no game close enough"
   },
   {
    "step": "lineup_history",
@@ -108,7 +108,7 @@
   "nhl_stats": "ok",
   "odds": "ok",
   "dailyfaceoff": "ok",
-  "dailyfaceoff_goalies": "ok"
+  "dailyfaceoff_goalies": "failed"
  },
  "keys": [
   {
@@ -171,10 +171,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47565465564",
+  "run_id": "47566679063",
   "iteration": 1,
-  "chain_link": 4443,
+  "chain_link": 4452,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-05T15:27:08-05:00"
+  "run_started_at": "2026-12-05T15:39:42-05:00"
  }
 }
