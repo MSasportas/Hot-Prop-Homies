@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-05",
- "started_at": "2026-12-05T18:45:40-05:00",
- "status_at": "2026-12-05T18:45:40-05:00",
- "finished_at": "2026-12-05T18:45:42-05:00",
- "last_ok_at": "2026-12-05T18:45:40-05:00",
+ "started_at": "2026-12-05T18:48:06-05:00",
+ "status_at": "2026-12-05T18:48:06-05:00",
+ "finished_at": "2026-12-05T18:48:09-05:00",
+ "last_ok_at": "2026-12-05T18:48:06-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,12 +25,12 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "2 of 2 team pages read"
+   "note": "8 of 8 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "5 team(s) changed"
   },
   {
    "step": "odds",
@@ -161,22 +161,24 @@
  "lineup_unmatched_names": [
   "Aleksei Kolosov",
   "Anton Silayev",
+  "Dylan Duke",
   "Ilya Nabokov",
+  "Jakob Pelletier",
   "Rory Kerins"
  ],
  "excluded_teams": [],
  "stats_through": "2026-12-04",
- "lineups_at": "2026-12-05T18:45:40-05:00",
- "lineups_note": "Lineups posted for 12 of 20 teams checked so far.",
+ "lineups_at": "2026-12-05T18:48:06-05:00",
+ "lineups_note": "Lineups posted for 16 of 20 teams checked so far.",
  "games_today": 12,
  "record_events": 469,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47584026183",
+  "run_id": "47584276036",
   "iteration": 1,
-  "chain_link": 4564,
+  "chain_link": 4565,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-05T18:44:39-05:00"
+  "run_started_at": "2026-12-05T18:47:28-05:00"
  }
 }
