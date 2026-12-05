@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-05",
- "started_at": "2026-12-05T12:25:07-05:00",
- "status_at": "2026-12-05T12:25:07-05:00",
- "finished_at": "2026-12-05T12:25:09-05:00",
- "last_ok_at": "2026-12-05T12:25:07-05:00",
+ "started_at": "2026-12-05T12:30:17-05:00",
+ "status_at": "2026-12-05T12:30:17-05:00",
+ "finished_at": "2026-12-05T12:30:19-05:00",
+ "last_ok_at": "2026-12-05T12:30:17-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,17 +25,17 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "4 of 4 team pages read"
+   "note": "2 of 2 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "2 team(s) changed"
   },
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "1 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 12 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "34 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -117,7 +117,7 @@
   },
   {
    "n": 2,
-   "left": 127
+   "left": 122
   },
   {
    "n": 3,
@@ -148,32 +148,33 @@
    "left": 500
   }
  ],
- "pool_total": 3617,
+ "pool_total": 3612,
  "allowance": 19.6022,
  "tier": 4,
  "budget_today": 235,
- "budget_used_today": 29,
+ "budget_used_today": 34,
  "prices_state": "ok",
- "prices_at": "2026-12-05T12:15:41-05:00",
- "next_price_read_at": "2026-12-05T12:30:00-05:00",
+ "prices_at": "2026-12-05T12:30:17-05:00",
+ "next_price_read_at": "2026-12-05T13:15:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [
-  "Anton Silayev"
+  "Anton Silayev",
+  "Rory Kerins"
  ],
  "excluded_teams": [],
  "stats_through": "2026-12-04",
- "lineups_at": "2026-12-05T12:25:07-05:00",
- "lineups_note": "Lineups posted for 0 of 8 teams checked so far.",
+ "lineups_at": "2026-12-05T12:30:17-05:00",
+ "lineups_note": "Lineups posted for 1 of 10 teams checked so far.",
  "games_today": 12,
  "record_events": 458,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47547664835",
+  "run_id": "47548089363",
   "iteration": 1,
-  "chain_link": 4323,
+  "chain_link": 4326,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-05T12:24:39-05:00"
+  "run_started_at": "2026-12-05T12:29:13-05:00"
  }
 }
