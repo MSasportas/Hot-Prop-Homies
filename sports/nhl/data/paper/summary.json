@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Gap + Guard research log. Every flag here is a pick on the page and in the Record; vetoed and capped rows are research only.",
  "market": "shots",
- "generated_at": "2026-12-04T19:00:29-05:00",
+ "generated_at": "2026-12-04T19:15:36-05:00",
  "slate": "2026-12-04",
  "active": true,
  "window": {
@@ -37,11 +37,15 @@
     "settled": "Lineup confirmed",
     "frozen_settled": "Lineup confirmed",
     "move30_pct": 1.2,
-    "pulled": null,
+    "pulled": {
+     "reason": "price moved, gap gone",
+     "detail": "gap -10.2% at -115",
+     "at": "2026-12-04T19:15:36-05:00"
+    },
     "locked": false,
-    "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "state": "pulled",
+    "close_fair_pct": 48.0,
+    "clv_pct": 3.3,
     "result": null,
     "units": null
    },
@@ -812,7 +816,7 @@
   }
  ],
  "nov2": {
-  "gaps_measured": 96,
+  "gaps_measured": 97,
   "gaps_logged": 122,
   "graded_picks": 97,
   "w": 57,
@@ -821,15 +825,15 @@
   "units": 19.43246894363836,
   "wins_z": 1.4333372207688841,
   "clv_gaps": {
-   "n": 96,
-   "mean": 0.049046330602858956,
-   "lb80": 0.04621627151433092,
+   "n": 97,
+   "mean": 0.04887611248489312,
+   "lb80": 0.046024546873132,
    "pos_share": 1.0
   },
   "clv_flags": {
-   "n": 80,
-   "mean": 0.04991944987645761,
-   "lb80": 0.046763872567800825,
+   "n": 81,
+   "mean": 0.049704829176256564,
+   "lb80": 0.046597719335363476,
    "pos_share": 1.0
   },
   "clv_vetoed": {
@@ -838,7 +842,7 @@
    "lb80": 0.04034616717462161,
    "pos_share": 1.0
   },
-  "clv_passed_mean": 0.04991944987645761,
+  "clv_passed_mean": 0.049704829176256564,
   "clv_vetoed_mean": 0.04468073423486567,
   "nights": 41,
   "nights_with_flags": 27,
