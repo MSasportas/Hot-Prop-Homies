@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-05",
- "started_at": "2026-12-05T11:43:23-05:00",
- "status_at": "2026-12-05T11:43:23-05:00",
- "finished_at": "2026-12-05T11:43:25-05:00",
- "last_ok_at": "2026-12-05T11:43:23-05:00",
+ "started_at": "2026-12-05T12:00:08-05:00",
+ "status_at": "2026-12-05T12:00:08-05:00",
+ "finished_at": "2026-12-05T12:00:10-05:00",
+ "last_ok_at": "2026-12-05T12:00:08-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,12 +25,12 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "4 of 4 team pages read"
+   "note": "2 of 2 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "2 team(s) changed"
   },
   {
    "step": "odds",
@@ -158,20 +158,22 @@
  "next_price_read_at": "2026-12-05T12:15:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
- "lineup_unmatched_names": [],
+ "lineup_unmatched_names": [
+  "Anton Silayev"
+ ],
  "excluded_teams": [],
  "stats_through": "2026-12-04",
- "lineups_at": "2026-12-05T11:43:23-05:00",
- "lineups_note": "Lineups posted for 0 of 6 teams checked so far.",
+ "lineups_at": "2026-12-05T12:00:08-05:00",
+ "lineups_note": "Lineups posted for 0 of 8 teams checked so far.",
  "games_today": 12,
  "record_events": 458,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47543591320",
+  "run_id": "47545117023",
   "iteration": 1,
-  "chain_link": 4298,
+  "chain_link": 4309,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-05T11:42:50-05:00"
+  "run_started_at": "2026-12-05T11:59:05-05:00"
  }
 }
