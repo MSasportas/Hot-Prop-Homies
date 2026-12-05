@@ -5,7 +5,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 5312,
+   "pool_left": 5304,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -18,11 +18,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-05T18:00:00-05:00",
-  "last_read_at": "2026-12-05T17:20:01-05:00",
+  "next_read_at": "2026-12-05T18:15:00-05:00",
+  "last_read_at": "2026-12-05T18:00:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-05T17:40:01-05:00"
+   "at": "2026-12-05T18:00:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -30,7 +30,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-05T17:40:01-05:00",
+    "at": "2026-12-05T18:00:01-05:00",
     "confirmed": []
    },
    "grade": true
@@ -48,7 +48,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-05T17:20:01-05:00",
+   "read_at": "2026-12-05T18:00:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -66,12 +66,16 @@
     {
      "read": "X135",
      "at": "2026-12-05T17:20:01-05:00"
+    },
+    {
+     "read": "B",
+     "at": "2026-12-05T18:00:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-05T17:20:01-05:00",
+   "last_check_at": "2026-12-05T18:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-05T18:00:00-05:00",
-   "next_check_read": "B",
+   "next_check_at": "2026-12-05T18:15:00-05:00",
+   "next_check_read": "X75",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -89,18 +93,22 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-05T16:00:00-05:00",
-   "picks": 0,
+   "read_at": "2026-12-05T18:00:01-05:00",
+   "picks": 2,
    "checks": [
     {
      "read": "X360",
      "at": "2026-12-05T16:00:00-05:00"
+    },
+    {
+     "read": "X240",
+     "at": "2026-12-05T18:00:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-05T16:00:00-05:00",
+   "last_check_at": "2026-12-05T18:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-05T18:00:00-05:00",
-   "next_check_read": "X240",
+   "next_check_at": "2026-12-05T19:00:00-05:00",
+   "next_check_read": "X180",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -108,15 +116,146 @@
    }
   }
  ],
- "picks": [],
- "empty": {
-  "text": "No picks yet today",
-  "why": "98 lines read. Pinnacle moved alone on 2, none of them bettable yet.",
-  "next": "2026-12-05T18:00:00-05:00"
- },
+ "picks": [
+  {
+   "player": "Sidy Cissoko",
+   "pid": "5081727",
+   "team": "POR",
+   "opp": "MEM",
+   "home": true,
+   "game_id": "401909453",
+   "start": "2026-12-05T22:00:00-05:00",
+   "bet": "Over 1.5 threes",
+   "market": "threes",
+   "side": "over",
+   "line": 1.5,
+   "price": 125,
+   "price_at": "2026-12-05T18:00:01-05:00",
+   "read": "X240",
+   "p": 0.4452,
+   "p_pct": 45,
+   "breakeven": 0.4444,
+   "breakeven_pct": 44,
+   "market_fair": null,
+   "n_books": 5,
+   "gap_ev": null,
+   "final_ev": 0.0593,
+   "model_p": null,
+   "reason": "Pinnacle moved the over from +142 to +110 (39% to 45%). Hard Rock +125 is 0.2% better than Pinnacle's fair price; DraftKings +128 is 1.5% better than Pinnacle's fair price.",
+   "rule": "pin_solo",
+   "pin_before": 0.3859,
+   "pin_after": 0.4452,
+   "pin_price_before": 142,
+   "pin_price_after": 110,
+   "others_move": 0.0176,
+   "n_others": 5,
+   "ev_vs_pin": 0.0016,
+   "window": "360 \u2192 240 min",
+   "gap_vs_pin": 0.0317,
+   "book": "hardrock",
+   "books": {
+    "draftkings": {
+     "ev_vs_pin": 0.015,
+     "price": 128
+    },
+    "hardrock": {
+     "ev_vs_pin": 0.0016,
+     "price": 125
+    }
+   },
+   "id": "2026-12-05:401909453:5081727:threes:1.5:over",
+   "state": "clear",
+   "state_label": "Injury report clear",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-05T18:00:01-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "3677619174280135046",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3677619174280135046",
+     "price": 125
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA394945762%232392295644_13L42648Q11799469575Q20",
+     "price": 128,
+     "qualifies": true
+    }
+   },
+   "rank": 1
+  },
+  {
+   "player": "Ja Morant",
+   "pid": "4279888",
+   "team": "POR",
+   "opp": "MEM",
+   "home": true,
+   "game_id": "401909453",
+   "start": "2026-12-05T22:00:00-05:00",
+   "bet": "Over 1.5 threes",
+   "market": "threes",
+   "side": "over",
+   "line": 1.5,
+   "price": 125,
+   "price_at": "2026-12-05T18:00:01-05:00",
+   "read": "X240",
+   "p": 0.4452,
+   "p_pct": 45,
+   "breakeven": 0.4444,
+   "breakeven_pct": 44,
+   "market_fair": null,
+   "n_books": 6,
+   "gap_ev": null,
+   "final_ev": 0.0388,
+   "model_p": null,
+   "reason": "Pinnacle moved the over from +130 to +110 (41% to 45%). Hard Rock +125 is 0.2% better than Pinnacle's fair price; DraftKings +135 is 4.6% better than Pinnacle's fair price.",
+   "rule": "pin_solo",
+   "pin_before": 0.4064,
+   "pin_after": 0.4452,
+   "pin_price_before": 130,
+   "pin_price_after": 110,
+   "others_move": 0.0091,
+   "n_others": 6,
+   "ev_vs_pin": 0.0016,
+   "window": "360 \u2192 240 min",
+   "gap_vs_pin": 0.0317,
+   "book": "hardrock",
+   "books": {
+    "draftkings": {
+     "ev_vs_pin": 0.0461,
+     "price": 135
+    },
+    "hardrock": {
+     "ev_vs_pin": 0.0016,
+     "price": 125
+    }
+   },
+   "id": "2026-12-05:401909453:4279888:threes:1.5:over",
+   "state": "clear",
+   "state_label": "Injury report clear",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-05T18:00:01-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "170586100000227727",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/170586100000227727",
+     "price": 125
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA394945901%232392294996_13L42648Q11799469575Q20",
+     "price": 135,
+     "qualifies": true
+    }
+   },
+   "rank": 2
+  }
+ ],
+ "empty": null,
  "counts": {
   "lines_read": 98,
-  "passing": 0,
+  "passing": 4,
   "games": 2
  },
  "safety_paused": false,
@@ -126,6 +265,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-05T17:20:01-05:00",
- "status_at": "2026-12-05T17:40:01-05:00"
+ "generated_at": "2026-12-05T18:00:01-05:00",
+ "status_at": "2026-12-05T18:00:01-05:00"
 }
