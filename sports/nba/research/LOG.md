@@ -1,5 +1,14 @@
 ## 2026-12-02, Run 42 (Researcher scheduled daily; GAME-LEVEL HR SHADE + GAME-WIDE PINNACLE MOVE LAGGARDS, NBA, priorities 1-2)
 
+## 2026-12-05, AH4 (auto; Stale HR + FAIR (HR stale, EV >= 0))
+Filter: MOVES where HR price unchanged (stale) AND ev_pin >= 0. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 24 nights): n 54 graded 53 26-27 -2.56u ROI -4.8% CLV_pin -0.3% (n 45)
+Discovery FAIR (ev_pin>=0): n 54 graded 53 26-27 -2.56u ROI -4.8% CLV_pin -0.3% (n 45)
+Forward (>=2026-11-10, 15 nights): n 39 graded 38 15-23 -8.59u ROI -22.6% CLV_pin -0.1% (n 33)
+Forward FAIR: n 39 graded 38 15-23 -8.59u ROI -22.6% CLV_pin -0.1% (n 33)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
+
 ## 2026-12-04, AH3 (auto; Solo + late (solo Pinnacle, last 90 min))
 Filter: MOVES where others < 1 pt AND window is 90->45 or 45->20. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
 Discovery (<2026-11-10, 20 nights): n 140 graded 140 77-63 +2.24u ROI +1.6% CLV_pin -3.3% (n 77)

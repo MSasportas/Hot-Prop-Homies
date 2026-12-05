@@ -1,6 +1,6 @@
 {
- "slate": "2026-12-04",
- "valid_until": "2026-12-05T05:00:00-05:00",
+ "slate": "2026-12-05",
+ "valid_until": "2026-12-06T05:00:00-05:00",
  "banners": [],
  "status": {
   "odds": {
@@ -9,8 +9,8 @@
    "low": false,
    "refused": false,
    "no_keys": false,
-   "days_left": 28,
-   "allowance": 30.324,
+   "days_left": 27,
+   "allowance": 30.169,
    "reads": [
     "A",
     "B",
@@ -18,11 +18,11 @@
     "D"
    ]
   },
-  "next_read_at": null,
-  "last_read_at": "2026-12-04T21:10:01-05:00",
+  "next_read_at": "2026-12-05T11:00:00-05:00",
+  "last_read_at": null,
   "last_run": {
    "ok": true,
-   "at": "2026-12-05T04:30:01-05:00"
+   "at": "2026-12-05T05:00:00-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -30,77 +30,31 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-04T21:30:00-05:00",
-    "confirmed": [
-     "ATL",
-     "DAL",
-     "PHI",
-     "SA"
-    ]
+    "at": "2026-12-05T05:00:00-05:00",
+    "confirmed": []
    },
    "grade": true
   }
  },
  "games": [
   {
-   "id": "401909450",
-   "start": "2026-12-04T19:00:00-05:00",
-   "away": "PHI",
-   "home": "ATL",
-   "state": "post",
-   "detail": "Final",
+   "id": "401909452",
+   "start": "2026-12-05T19:30:00-05:00",
+   "away": "BOS",
+   "home": "DET",
+   "state": "pre",
+   "detail": "12/5 - 7:30 PM EST",
    "lineups": {
-    "away": "confirmed",
-    "home": "confirmed"
+    "away": "expected",
+    "home": "expected"
    },
-   "read_at": "2026-12-04T18:40:00-05:00",
+   "read_at": null,
    "picks": 0,
-   "checks": [
-    {
-     "read": "X360",
-     "at": "2026-12-04T13:00:01-05:00"
-    },
-    {
-     "read": "X240",
-     "at": "2026-12-04T15:00:00-05:00"
-    },
-    {
-     "read": "X180",
-     "at": "2026-12-04T16:00:01-05:00"
-    },
-    {
-     "read": "X135",
-     "at": "2026-12-04T16:50:00-05:00"
-    },
-    {
-     "read": "B",
-     "at": "2026-12-04T17:30:01-05:00"
-    },
-    {
-     "read": "X75",
-     "at": "2026-12-04T17:50:01-05:00"
-    },
-    {
-     "read": "X60",
-     "at": "2026-12-04T18:00:02-05:00"
-    },
-    {
-     "read": "C",
-     "at": "2026-12-04T18:20:01-05:00"
-    },
-    {
-     "read": "X30",
-     "at": "2026-12-04T18:30:02-05:00"
-    },
-    {
-     "read": "D",
-     "at": "2026-12-04T18:40:00-05:00"
-    }
-   ],
-   "last_check_at": "2026-12-04T18:40:00-05:00",
-   "final": true,
-   "next_check_at": null,
-   "next_check_read": null,
+   "checks": [],
+   "last_check_at": null,
+   "final": false,
+   "next_check_at": "2026-12-05T13:30:00-05:00",
+   "next_check_read": "X360",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -108,79 +62,38 @@
    }
   },
   {
-   "id": "401909451",
-   "start": "2026-12-04T21:30:00-05:00",
-   "away": "SAS",
-   "home": "DAL",
-   "state": "post",
-   "detail": "Final",
+   "id": "401909453",
+   "start": "2026-12-05T22:00:00-05:00",
+   "away": "MEM",
+   "home": "POR",
+   "state": "pre",
+   "detail": "12/5 - 10:00 PM EST",
    "lineups": {
-    "away": "confirmed",
-    "home": "confirmed"
+    "away": "expected",
+    "home": "expected"
    },
-   "read_at": "2026-12-04T21:10:01-05:00",
+   "read_at": null,
    "picks": 0,
-   "checks": [
-    {
-     "read": "X360",
-     "at": "2026-12-04T15:30:01-05:00"
-    },
-    {
-     "read": "X240",
-     "at": "2026-12-04T17:30:01-05:00"
-    },
-    {
-     "read": "X180",
-     "at": "2026-12-04T18:30:02-05:00"
-    },
-    {
-     "read": "X135",
-     "at": "2026-12-04T19:20:01-05:00"
-    },
-    {
-     "read": "B",
-     "at": "2026-12-04T20:00:01-05:00"
-    },
-    {
-     "read": "X75",
-     "at": "2026-12-04T20:20:00-05:00"
-    },
-    {
-     "read": "X60",
-     "at": "2026-12-04T20:30:02-05:00"
-    },
-    {
-     "read": "C",
-     "at": "2026-12-04T20:50:01-05:00"
-    },
-    {
-     "read": "X30",
-     "at": "2026-12-04T21:00:02-05:00"
-    },
-    {
-     "read": "D",
-     "at": "2026-12-04T21:10:01-05:00"
-    }
-   ],
-   "last_check_at": "2026-12-04T21:10:01-05:00",
-   "final": true,
-   "next_check_at": null,
-   "next_check_read": null,
+   "checks": [],
+   "last_check_at": null,
+   "final": false,
+   "next_check_at": "2026-12-05T16:00:00-05:00",
+   "next_check_read": "X360",
    "paused": false,
    "injury_clear": {
     "away": true,
-    "home": true
+    "home": false
    }
   }
  ],
  "picks": [],
  "empty": {
-  "text": "No open picks right now",
-  "why": "Every game has started.",
-  "next": null
+  "text": "No picks yet today",
+  "why": "No prices read yet. The first close look is 90 minutes before each tip.",
+  "next": "2026-12-05T11:00:00-05:00"
  },
  "counts": {
-  "lines_read": 102,
+  "lines_read": 0,
   "passing": 0,
   "games": 2
  },
@@ -191,6 +104,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-05T00:24:17-05:00",
- "status_at": "2026-12-05T04:30:01-05:00"
+ "generated_at": "2026-12-05T05:00:00-05:00",
+ "status_at": "2026-12-05T05:00:00-05:00"
 }
