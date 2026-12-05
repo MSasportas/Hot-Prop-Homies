@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Gap + Guard research log. Every flag here is a pick on the page and in the Record; vetoed and capped rows are research only.",
  "market": "shots",
- "generated_at": "2026-12-05T13:51:14-05:00",
+ "generated_at": "2026-12-05T14:00:15-05:00",
  "slate": "2026-12-05",
  "active": true,
  "window": {
@@ -46,7 +46,42 @@
     "units": null
    }
   ],
-  "vetoes": [],
+  "vetoes": [
+   {
+    "id": "2026-12-05:2026020468:8484860:1.5:under",
+    "kind": "veto",
+    "slate": "2026-12-05",
+    "game_id": 2026020468,
+    "player": "M. Gridin",
+    "team": "CGY",
+    "opp": "WSH",
+    "game": "CGY vs WSH",
+    "start": "2026-12-05T15:30:00-05:00",
+    "side": "under",
+    "line": 1.5,
+    "bet": "UNDER 1.5 shots",
+    "price": 125,
+    "gap_pct": 3.9,
+    "final_pct": 1.6,
+    "market_fair_pct": 46.2,
+    "final_p_pct": 45.2,
+    "n_books": 7,
+    "guard": "veto",
+    "cap": null,
+    "flagged_at": "2026-12-05T14:00:15-05:00",
+    "read_pull": "B",
+    "settled": "Goalie confirmed",
+    "frozen_settled": "Goalie confirmed",
+    "move30_pct": -0.4,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": null,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "capped": []
  },
  "nights": [
@@ -851,7 +886,7 @@
  ],
  "nov2": {
   "gaps_measured": 98,
-  "gaps_logged": 124,
+  "gaps_logged": 125,
   "graded_picks": 101,
   "w": 59,
   "l": 42,
