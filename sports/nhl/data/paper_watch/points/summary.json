@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-04T20:24:50-05:00",
+ "generated_at": "2026-12-04T20:30:13-05:00",
  "slate": "2026-12-04",
  "active": true,
  "window": {
@@ -11,7 +11,42 @@
  },
  "tonight": {
   "flags": [],
-  "vetoes": [],
+  "vetoes": [
+   {
+    "id": "2026-12-04:2026020463:8483445:1.5:over",
+    "kind": "veto",
+    "slate": "2026-12-04",
+    "game_id": 2026020463,
+    "player": "C. Gauthier",
+    "team": "ANA",
+    "opp": "SEA",
+    "game": "ANA vs SEA",
+    "start": "2026-12-04T22:00:00-05:00",
+    "side": "over",
+    "line": 1.5,
+    "bet": "OVER 1.5 points",
+    "price": 175,
+    "gap_pct": 4.4,
+    "final_pct": 1.1,
+    "market_fair_pct": 38.0,
+    "final_p_pct": 36.8,
+    "n_books": 5,
+    "guard": "veto",
+    "cap": null,
+    "flagged_at": "2026-12-04T20:30:13-05:00",
+    "read_pull": "B",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": null,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": null,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "capped": []
  },
  "nights": [
@@ -3007,7 +3042,7 @@
  ],
  "nov2": {
   "gaps_measured": 72,
-  "gaps_logged": 83,
+  "gaps_logged": 84,
   "graded_picks": 57,
   "w": 29,
   "l": 28,
