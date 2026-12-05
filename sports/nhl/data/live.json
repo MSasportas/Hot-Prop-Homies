@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-04",
- "generated_at": "2026-12-04T20:06:55-05:00",
+ "generated_at": "2026-12-04T20:08:15-05:00",
  "games": [
   {
    "game_id": 2026020460,
@@ -8,9 +8,9 @@
    "schedule_state": "OK",
    "period": 2,
    "period_type": "REG",
-   "clock": "20:00",
+   "clock": "19:21",
    "in_intermission": false,
-   "running": false,
+   "running": true,
    "away": {
     "abbrev": "SJS",
     "score": 0,
@@ -21,28 +21,28 @@
     "score": 1,
     "sog": 9
    },
-   "updated_at": "2026-12-04T20:06:55-05:00"
+   "updated_at": "2026-12-04T20:08:15-05:00"
   },
   {
    "game_id": 2026020461,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "20:00",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "CHI",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "STL",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-04T20:06:55-05:00"
+   "updated_at": "2026-12-04T20:08:15-05:00"
   }
  ],
  "picks": {
@@ -59,7 +59,7 @@
   "2026-12-04:2026020461:8482077:shots:2.5:over": {
    "game_id": 2026020461,
    "market": "shots",
-   "stat": null
+   "stat": 0
   }
  }
 }
