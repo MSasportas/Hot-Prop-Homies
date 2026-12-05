@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-04",
- "generated_at": "2026-12-04T21:47:52-05:00",
- "status_at": "2026-12-04T21:47:52-05:00",
+ "generated_at": "2026-12-04T22:00:13-05:00",
+ "status_at": "2026-12-04T22:00:13-05:00",
  "valid_until": "2026-12-05T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-04T21:47:52-05:00",
+   "at": "2026-12-04T22:00:13-05:00",
    "failed_step": null
   },
   "pool": {
@@ -32,7 +32,11 @@
   "tier": 4
  },
  "banners": [],
- "empty": null,
+ "empty": {
+  "code": "all_started",
+  "text": "Every game has started.",
+  "sub": "Tonight's picks are on the Live tab."
+ },
  "games": [
   {
    "id": 2026020460,
@@ -212,77 +216,14 @@
      "home": "2026-12-04T19:00:29-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
   }
  ],
  "picks": [
-  {
-   "id": "2026-12-04:2026020463:8478407:shots:1.5:under",
-   "price": 140,
-   "first_price": 140,
-   "first_price_at": "2026-12-04T20:30:13-05:00",
-   "worst_price": 140,
-   "p": 0.431,
-   "breakeven": 0.4167,
-   "p_pct": 43,
-   "breakeven_pct": 42,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-04T20:30:13-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-04T20:30:13-05:00",
-     "price": 140
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020463,
-   "player": "V. Dunn",
-   "player_id": 8478407,
-   "team": "SEA",
-   "opp": "ANA",
-   "home": false,
-   "start": "2026-12-04T22:00:00-05:00",
-   "market": "shots",
-   "line": 1.5,
-   "side": "under",
-   "bet": "Under 1.5 shots on goal",
-   "price_at": "2026-12-04T20:30:13-05:00",
-   "gap_pct": 4.2,
-   "market_fair_pct": 43.4,
-   "n_books": 7,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 43.1,
-    "model_pct": 43.6
-   },
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "7 other books say 43.4%; Hard Rock's +140 only needs 41.7%. Our model agrees (our blend: 43.1%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5680673044358627725",
-   "links": {
-    "hardrock": {
-     "id": "5680673044358627725",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5680673044358627725"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 107,
-   "games_this_season": 26
-  },
   {
    "id": "2026-12-04:2026020461:8482077:shots:2.5:over",
    "price": 115,
@@ -488,6 +429,73 @@
    "thin": false,
    "games_used": 111,
    "games_this_season": 29
+  },
+  {
+   "id": "2026-12-04:2026020463:8478407:shots:1.5:under",
+   "price": 140,
+   "first_price": 140,
+   "first_price_at": "2026-12-04T20:30:13-05:00",
+   "worst_price": 140,
+   "p": 0.431,
+   "breakeven": 0.4167,
+   "p_pct": 43,
+   "breakeven_pct": 42,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-04T20:30:13-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-04T22:00:13-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-04T20:30:13-05:00",
+     "price": 140
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020463,
+   "player": "V. Dunn",
+   "player_id": 8478407,
+   "team": "SEA",
+   "opp": "ANA",
+   "home": false,
+   "start": "2026-12-04T22:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-04T20:30:13-05:00",
+   "gap_pct": 4.2,
+   "market_fair_pct": 43.4,
+   "n_books": 7,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 43.1,
+    "model_pct": 43.6
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "7 other books say 43.4%; Hard Rock's +140 only needs 41.7%. Our model agrees (our blend: 43.1%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5680673044358627725",
+   "links": {
+    "hardrock": {
+     "id": "5680673044358627725",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5680673044358627725"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 107,
+   "games_this_season": 26
   }
  ],
  "parlays": [],

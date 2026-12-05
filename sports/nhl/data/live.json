@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-04",
- "generated_at": "2026-12-04T21:59:07-05:00",
+ "generated_at": "2026-12-04T22:00:13-05:00",
  "games": [
   {
    "game_id": 2026020460,
@@ -21,7 +21,7 @@
     "score": 2,
     "sog": 29
    },
-   "updated_at": "2026-12-04T21:59:07-05:00"
+   "updated_at": "2026-12-04T22:00:13-05:00"
   },
   {
    "game_id": 2026020461,
@@ -29,20 +29,41 @@
    "schedule_state": "OK",
    "period": 3,
    "period_type": "REG",
-   "clock": "18:03",
+   "clock": "17:34",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "CHI",
     "score": 0,
-    "sog": 9
+    "sog": 10
    },
    "home": {
     "abbrev": "STL",
     "score": 2,
     "sog": 29
    },
-   "updated_at": "2026-12-04T21:59:07-05:00"
+   "updated_at": "2026-12-04T22:00:13-05:00"
+  },
+  {
+   "game_id": 2026020463,
+   "state": "PRE",
+   "schedule_state": "OK",
+   "period": null,
+   "period_type": null,
+   "clock": null,
+   "in_intermission": false,
+   "running": false,
+   "away": {
+    "abbrev": "SEA",
+    "score": null,
+    "sog": null
+   },
+   "home": {
+    "abbrev": "ANA",
+    "score": null,
+    "sog": null
+   },
+   "updated_at": "2026-12-04T22:00:13-05:00"
   }
  ],
  "picks": {
@@ -60,6 +81,11 @@
    "game_id": 2026020461,
    "market": "shots",
    "stat": 5
+  },
+  "2026-12-04:2026020463:8478407:shots:1.5:under": {
+   "game_id": 2026020463,
+   "market": "shots",
+   "stat": null
   }
  }
 }
