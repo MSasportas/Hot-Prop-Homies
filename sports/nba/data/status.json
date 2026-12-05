@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-04T22:20:01-05:00",
+ "finished_at": "2026-12-04T22:30:00-05:00",
  "slate": "2026-12-04",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.3
   },
   "rosters": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.7
+   "sec": 0.3
   },
   "lineups": {
    "ok": true,
@@ -21,7 +21,7 @@
   },
   "odds": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.2
   },
   "engine": {
    "ok": true,
@@ -153,7 +153,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "47470001861",
-  "iteration": 4,
+  "iteration": 5,
   "chain_link": 244,
   "chain_started_at": "2026-11-27T21:02:07-05:00",
   "run_started_at": "2026-12-04T21:52:50-05:00"
