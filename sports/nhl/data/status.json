@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-05",
- "started_at": "2026-12-05T06:01:57-05:00",
- "status_at": "2026-12-05T06:01:57-05:00",
- "finished_at": "2026-12-05T06:01:58-05:00",
- "last_ok_at": "2026-12-05T06:01:57-05:00",
+ "started_at": "2026-12-05T06:03:33-05:00",
+ "status_at": "2026-12-05T06:03:33-05:00",
+ "finished_at": "2026-12-05T06:03:34-05:00",
+ "last_ok_at": "2026-12-05T06:03:33-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -94,8 +94,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -165,15 +165,13 @@
  "lineups_note": null,
  "games_today": 12,
  "record_events": 458,
- "odds_notes": [
-  "key 1 refused (401)"
- ],
+ "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47512261544",
+  "run_id": "47512386130",
   "iteration": 1,
-  "chain_link": 4041,
+  "chain_link": 4042,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-05T06:01:14-05:00"
+  "run_started_at": "2026-12-05T06:02:27-05:00"
  }
 }
