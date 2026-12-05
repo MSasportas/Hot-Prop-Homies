@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-05",
- "started_at": "2026-12-05T14:56:45-05:00",
- "status_at": "2026-12-05T14:56:45-05:00",
- "finished_at": "2026-12-05T14:56:47-05:00",
- "last_ok_at": "2026-12-05T14:56:45-05:00",
+ "started_at": "2026-12-05T15:00:02-05:00",
+ "status_at": "2026-12-05T15:00:02-05:00",
+ "finished_at": "2026-12-05T15:00:04-05:00",
+ "last_ok_at": "2026-12-05T15:00:02-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,13 +24,13 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "4 of 4 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
-   "status": "ok",
-   "note": "1 team(s) changed"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "odds",
@@ -60,7 +60,7 @@
   {
    "step": "engine",
    "status": "ok",
-   "note": "no change"
+   "note": "2 new event(s), 0 newly shown"
   },
   {
    "step": "grade",
@@ -69,8 +69,8 @@
   },
   {
    "step": "live",
-   "status": "skipped",
-   "note": "no started game with a pick"
+   "status": "ok",
+   "note": "1 game(s), 1 read this run"
   },
   {
    "step": "shadow",
@@ -95,12 +95,12 @@
   {
    "step": "slate",
    "status": "ok",
-   "note": "2 open pick(s)"
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "record.json"
   }
  ],
  "sources": {
@@ -167,14 +167,14 @@
  "lineups_at": "2026-12-05T14:56:45-05:00",
  "lineups_note": "Lineups posted for 8 of 10 teams checked so far.",
  "games_today": 12,
- "record_events": 462,
+ "record_events": 464,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47562387011",
+  "run_id": "47562708670",
   "iteration": 1,
-  "chain_link": 4421,
+  "chain_link": 4423,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-05T14:56:00-05:00"
+  "run_started_at": "2026-12-05T14:59:30-05:00"
  }
 }

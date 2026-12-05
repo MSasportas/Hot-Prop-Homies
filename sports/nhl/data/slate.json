@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-05",
- "generated_at": "2026-12-05T14:56:45-05:00",
- "status_at": "2026-12-05T14:56:45-05:00",
+ "generated_at": "2026-12-05T15:00:02-05:00",
+ "status_at": "2026-12-05T15:00:02-05:00",
  "valid_until": "2026-12-06T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-05T14:56:45-05:00",
+   "at": "2026-12-05T15:00:02-05:00",
    "failed_step": null
   },
   "pool": {
@@ -32,7 +32,11 @@
   "tier": 4
  },
  "banners": [],
- "empty": null,
+ "empty": {
+  "code": "none_qualified",
+  "text": "No picks yet today",
+  "sub": "78 lines read, none cleared both checks. 1 had a gap but our model said no. Today's earlier picks are on the Live tab. Next read at 5:30 PM."
+ },
  "games": [
   {
    "id": 2026020464,
@@ -212,8 +216,8 @@
      "home": "2026-12-05T14:36:12-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 2,
    "excluded_reason": null,
    "excluded_teams": []
@@ -554,132 +558,6 @@
  ],
  "picks": [
   {
-   "id": "2026-12-05:2026020467:8478414:points:0.5:under",
-   "price": 125,
-   "first_price": 125,
-   "first_price_at": "2026-12-05T13:30:03-05:00",
-   "worst_price": 125,
-   "p": 0.4812,
-   "breakeven": 0.4444,
-   "p_pct": 48,
-   "breakeven_pct": 44,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-05T13:30:03-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-05T13:30:03-05:00",
-     "price": 125
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020467,
-   "player": "T. Meier",
-   "player_id": 8478414,
-   "team": "NJD",
-   "opp": "PIT",
-   "home": false,
-   "start": "2026-12-05T15:00:00-05:00",
-   "market": "points",
-   "line": 0.5,
-   "side": "under",
-   "bet": "Under 0.5 points",
-   "price_at": "2026-12-05T13:30:03-05:00",
-   "gap_pct": 4.7,
-   "market_fair_pct": 46.5,
-   "n_books": 6,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 48.1,
-    "model_pct": 54.4
-   },
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "6 other books say 46.5%; Hard Rock's +125 only needs 44.4%. Our model agrees (our blend: 48.1%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/31079862670328197",
-   "links": {
-    "hardrock": {
-     "id": "31079862670328197",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/31079862670328197"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 106,
-   "games_this_season": 29
-  },
-  {
-   "id": "2026-12-05:2026020467:8481559:shots:3.5:under",
-   "price": -110,
-   "first_price": -110,
-   "first_price_at": "2026-12-05T14:15:06-05:00",
-   "worst_price": -110,
-   "p": 0.5475,
-   "breakeven": 0.5238,
-   "p_pct": 54,
-   "breakeven_pct": 52,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-05T14:15:06-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-05T14:15:06-05:00",
-     "price": -110
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 2,
-   "tier": "main",
-   "game_id": 2026020467,
-   "player": "J. Hughes",
-   "player_id": 8481559,
-   "team": "NJD",
-   "opp": "PIT",
-   "home": false,
-   "start": "2026-12-05T15:00:00-05:00",
-   "market": "shots",
-   "line": 3.5,
-   "side": "under",
-   "bet": "Under 3.5 shots on goal",
-   "price_at": "2026-12-05T14:15:06-05:00",
-   "gap_pct": 4.1,
-   "market_fair_pct": 54.5,
-   "n_books": 8,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 54.8,
-    "model_pct": 57.4
-   },
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "8 other books say 54.5%; Hard Rock's -110 only needs 52.4%. Our model agrees (our blend: 54.8%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/3500821900582584711",
-   "links": {
-    "hardrock": {
-     "id": "3500821900582584711",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3500821900582584711"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 90,
-   "games_this_season": 29
-  },
-  {
    "id": "2026-12-05:2026020467:8477015:shots:1.5:under",
    "price": 120,
    "first_price": 120,
@@ -750,6 +628,140 @@
    "thin": false,
    "games_used": 96,
    "games_this_season": 21
+  },
+  {
+   "id": "2026-12-05:2026020467:8478414:points:0.5:under",
+   "price": 125,
+   "first_price": 125,
+   "first_price_at": "2026-12-05T13:30:03-05:00",
+   "worst_price": 125,
+   "p": 0.4812,
+   "breakeven": 0.4444,
+   "p_pct": 48,
+   "breakeven_pct": 44,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-05T13:30:03-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-05T15:00:02-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-05T13:30:03-05:00",
+     "price": 125
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020467,
+   "player": "T. Meier",
+   "player_id": 8478414,
+   "team": "NJD",
+   "opp": "PIT",
+   "home": false,
+   "start": "2026-12-05T15:00:00-05:00",
+   "market": "points",
+   "line": 0.5,
+   "side": "under",
+   "bet": "Under 0.5 points",
+   "price_at": "2026-12-05T13:30:03-05:00",
+   "gap_pct": 4.7,
+   "market_fair_pct": 46.5,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 48.1,
+    "model_pct": 54.4
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "6 other books say 46.5%; Hard Rock's +125 only needs 44.4%. Our model agrees (our blend: 48.1%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/31079862670328197",
+   "links": {
+    "hardrock": {
+     "id": "31079862670328197",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/31079862670328197"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 106,
+   "games_this_season": 29
+  },
+  {
+   "id": "2026-12-05:2026020467:8481559:shots:3.5:under",
+   "price": -110,
+   "first_price": -110,
+   "first_price_at": "2026-12-05T14:15:06-05:00",
+   "worst_price": -110,
+   "p": 0.5475,
+   "breakeven": 0.5238,
+   "p_pct": 54,
+   "breakeven_pct": 52,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-05T14:15:06-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-05T15:00:02-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-05T14:15:06-05:00",
+     "price": -110
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020467,
+   "player": "J. Hughes",
+   "player_id": 8481559,
+   "team": "NJD",
+   "opp": "PIT",
+   "home": false,
+   "start": "2026-12-05T15:00:00-05:00",
+   "market": "shots",
+   "line": 3.5,
+   "side": "under",
+   "bet": "Under 3.5 shots on goal",
+   "price_at": "2026-12-05T14:15:06-05:00",
+   "gap_pct": 4.1,
+   "market_fair_pct": 54.5,
+   "n_books": 8,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 54.8,
+    "model_pct": 57.4
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "8 other books say 54.5%; Hard Rock's -110 only needs 52.4%. Our model agrees (our blend: 54.8%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/3500821900582584711",
+   "links": {
+    "hardrock": {
+     "id": "3500821900582584711",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3500821900582584711"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 90,
+   "games_this_season": 29
   }
  ],
  "parlays": [],

@@ -1,91 +1,44 @@
 {
- "slate_date": "2026-12-04",
- "generated_at": "2026-12-05T01:19:07-05:00",
+ "slate_date": "2026-12-05",
+ "generated_at": "2026-12-05T15:00:02-05:00",
  "games": [
   {
-   "game_id": 2026020460,
-   "state": "OFF",
+   "game_id": 2026020467,
+   "state": "PRE",
    "schedule_state": "OK",
-   "period": 3,
-   "period_type": "REG",
-   "clock": "00:00",
+   "period": null,
+   "period_type": null,
+   "clock": null,
    "in_intermission": false,
    "running": false,
    "away": {
-    "abbrev": "SJS",
-    "score": 3,
-    "sog": 31
+    "abbrev": "NJD",
+    "score": null,
+    "sog": null
    },
    "home": {
-    "abbrev": "NYI",
-    "score": 2,
-    "sog": 29
+    "abbrev": "PIT",
+    "score": null,
+    "sog": null
    },
-   "updated_at": "2026-12-04T22:19:14-05:00"
-  },
-  {
-   "game_id": 2026020461,
-   "state": "OFF",
-   "schedule_state": "OK",
-   "period": 3,
-   "period_type": "REG",
-   "clock": "00:00",
-   "in_intermission": false,
-   "running": false,
-   "away": {
-    "abbrev": "CHI",
-    "score": 0,
-    "sog": 19
-   },
-   "home": {
-    "abbrev": "STL",
-    "score": 3,
-    "sog": 34
-   },
-   "updated_at": "2026-12-04T23:18:15-05:00"
-  },
-  {
-   "game_id": 2026020463,
-   "state": "OFF",
-   "schedule_state": "OK",
-   "period": 3,
-   "period_type": "REG",
-   "clock": "00:00",
-   "in_intermission": false,
-   "running": false,
-   "away": {
-    "abbrev": "SEA",
-    "score": 4,
-    "sog": 16
-   },
-   "home": {
-    "abbrev": "ANA",
-    "score": 7,
-    "sog": 27
-   },
-   "updated_at": "2026-12-05T01:19:07-05:00"
+   "updated_at": "2026-12-05T15:00:02-05:00"
   }
  ],
  "picks": {
-  "2026-12-04:2026020460:8478975:shots:1.5:under": {
-   "game_id": 2026020460,
+  "2026-12-05:2026020467:8477015:shots:1.5:under": {
+   "game_id": 2026020467,
    "market": "shots",
-   "stat": 4
+   "stat": null
   },
-  "2026-12-04:2026020460:8484801:shots:3.5:over": {
-   "game_id": 2026020460,
-   "market": "shots",
-   "stat": 3
+  "2026-12-05:2026020467:8478414:points:0.5:under": {
+   "game_id": 2026020467,
+   "market": "points",
+   "stat": null
   },
-  "2026-12-04:2026020461:8482077:shots:2.5:over": {
-   "game_id": 2026020461,
+  "2026-12-05:2026020467:8481559:shots:3.5:under": {
+   "game_id": 2026020467,
    "market": "shots",
-   "stat": 5
-  },
-  "2026-12-04:2026020463:8478407:shots:1.5:under": {
-   "game_id": 2026020463,
-   "market": "shots",
-   "stat": 0
+   "stat": null
   }
  }
 }
