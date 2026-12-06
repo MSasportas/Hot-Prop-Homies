@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-05",
- "generated_at": "2026-12-05T18:29:32-05:00",
+ "generated_at": "2026-12-05T19:00:30-05:00",
  "games": [
   {
    "game_id": 2026020467,
@@ -22,6 +22,48 @@
     "sog": 32
    },
    "updated_at": "2026-12-05T18:29:32-05:00"
+  },
+  {
+   "game_id": 2026020469,
+   "state": "PRE",
+   "schedule_state": "OK",
+   "period": null,
+   "period_type": null,
+   "clock": null,
+   "in_intermission": false,
+   "running": false,
+   "away": {
+    "abbrev": "TBL",
+    "score": null,
+    "sog": null
+   },
+   "home": {
+    "abbrev": "OTT",
+    "score": null,
+    "sog": null
+   },
+   "updated_at": "2026-12-05T19:00:30-05:00"
+  },
+  {
+   "game_id": 2026020470,
+   "state": "PRE",
+   "schedule_state": "OK",
+   "period": null,
+   "period_type": null,
+   "clock": null,
+   "in_intermission": false,
+   "running": false,
+   "away": {
+    "abbrev": "COL",
+    "score": null,
+    "sog": null
+   },
+   "home": {
+    "abbrev": "NYR",
+    "score": null,
+    "sog": null
+   },
+   "updated_at": "2026-12-05T19:00:30-05:00"
   }
  ],
  "picks": {
@@ -39,6 +81,16 @@
    "game_id": 2026020467,
    "market": "shots",
    "stat": 5
+  },
+  "2026-12-05:2026020469:8477404:shots:2.5:under": {
+   "game_id": 2026020469,
+   "market": "shots",
+   "stat": null
+  },
+  "2026-12-05:2026020470:8475768:shots:1.5:over": {
+   "game_id": 2026020470,
+   "market": "shots",
+   "stat": null
   }
  }
 }
