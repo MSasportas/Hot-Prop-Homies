@@ -1,3 +1,12 @@
+## 2026-12-06, Run 43 (Researcher scheduled daily; PINNACLE CHALK/DOG CALIBRATION AT HARD ROCK, NBA, priority 2)
+Registered before any test: Z43na/Z43nb in HYPOTHESES.md (Run 43). Code research/code/run43/nba_z43.py, output nba_z43_results.txt. Stored data only (40 nights Oct 25 - Dec 5), no key. Discovery = all stored nights; forward from 2026-12-06 (none yet).
+- Baseline (every HR main-line side at C, Pinnacle two-sided): n 14160 graded, ROI -6.2% [-6.4, -6.0], CLV_pin -6.2%. Overs -9.0%, unders -3.4%.
+- Z43na CHALK (Pinnacle fair >= 0.58): n 736 graded, 446-290, -26.91u, ROI -3.7% [-7.9, +0.6], CLV_pin -4.8%. Over -6.1% (n 228), under -2.6% (n 508).
+- Z43nb DOG (<= 0.42): n 796 graded, 316-480, -57.40u, ROI -7.2% [-13.5, -0.7], CLV_pin -7.1%. Over -8.9%, under -3.3%.
+**Verdict: FAILED. Same shape as NHL: chalk loses less than dogs, neither beats the hold; CLV negative. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward tests: the nightly auto-scorer's latest entry (AH5, 2026-12-06, large solo Pinnacle move) shows forward n 115 graded, 62-53, -1.56u, ROI -1.4%, CLV_pin -3.5%: not near the bar (n >= 150, ROI > 0, CLV > 0). AH2/AH3/AH4 forwards are negative (-18%, -12%, -23%). Nothing READY FOR SHARP.
+Next: (1) NBA price-level and game-level families closed; (2) the market-move filters in the AH series keep showing negative CLV_pin against Pinnacle, so Hard Rock is not lagging in a way that pays after the hold.
+
 ## 2026-12-02, Run 42 (Researcher scheduled daily; GAME-LEVEL HR SHADE + GAME-WIDE PINNACLE MOVE LAGGARDS, NBA, priorities 1-2)
 
 ## 2026-12-06, AH5 (auto; Large solo (4+ pt solo Pinnacle move))

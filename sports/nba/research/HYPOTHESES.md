@@ -340,3 +340,10 @@ Ids Z42na, Z42nb. New: closed gap/move ideas judge one player at a time. Z42na u
 - Price -200..+200, first per player/market/night, 1u flat, graded from data/state/box (void DNP). CLV_pin = Pinnacle no-vig at the last later read where one exists.
 - Discovery = every stored odds night through 2026-12-01; forward from 2026-12-02. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar for a forward test + Lab card: n >= 60 graded, ROI > 0 and CI lower bound > 0.
 Code: sports/nba/research/code/run42/nba_z42.py.
+
+## Run 43 (Researcher, 2026-12-06 daily; registered before any test). NBA PINNACLE CHALK/DOG CALIBRATION AT HARD ROCK (book comparison + price level, priority 2)
+Ids Z43na (chalk), Z43nb (dog). New: no closed NBA idea buckets by the price level of the sharp fair. NBA port of NHL Z43.
+- Population: all stored markets, read C, HR main line per player/market (no-vig over closest to 0.5), Pinnacle two-sided on the same line (hold 0-15%). pP = Pinnacle no-vig prob of the side.
+- Z43na CHALK: bet the side with pP >= 0.58 at HR's price (-200..+200). Z43nb DOG: pP <= 0.42. First per player/market/night, 1u flat, graded from box scores. Baseline: all HR main-line bets on both sides. Over/under split post hoc.
+- CLV_pin = Pinnacle no-vig at the last read after C. Discovery = all stored nights through 2026-12-05; forward from 2026-12-06. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% CI > 0, CLV > 0). Discovery bar for forward + Lab card: n >= 150 graded, ROI > 0, CI lower bound > 0.
+Code: sports/nba/research/code/run43/nba_z43.py.

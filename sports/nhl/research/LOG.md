@@ -1,3 +1,13 @@
+## 2026-12-06, Run 43 (Researcher scheduled daily; PINNACLE CHALK/DOG CALIBRATION AT HARD ROCK, shots, priority 2)
+Registered before any test: Z43a/Z43b in HYPOTHESES.md (Run 43). Code research/code/run43/z43.py, output z43_results.txt. Stored data only (53 odds nights Oct 12 - Dec 5), no key. Discovery = all stored nights; forward from 2026-12-06 (none yet).
+- Baseline (every HR main-line side at C, Pinnacle two-sided): n 7448 graded, ROI -7.5% [90% CI -7.8, -7.1]. Overs -12.4%, unders -2.4%.
+- Z43a CHALK (Pinnacle fair >= 0.58 on the side): n 953 graded, 571-382, -44.54u, ROI -4.7% [-8.7, -0.5]. Over -3.7% (n 328), under -5.2% (n 625).
+- Z43b DOG (<= 0.42): n 975 graded, 392-583, -101.81u, ROI -10.4% [-15.9, -5.1]. Over -9.8%, under -11.6%.
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED. Chalk loses less than dogs (normal favourite-longshot shape) but still loses ~4.7% after the hold; no price bucket beats the hold. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward re-score (run_all.sh, scoring ran; lab_export threw the same TypeError, fourth run in a row): Q1b +5.0% n1232 graded p .0355 CLV +3.4%; Q1g +5.2% n1038 p .0515; Q1h +4.6% n755 p .113; Q1a +1.7% n1680 p .22. Registered Q1 bar (n >= 300, p < 0.0033): none clears. Q1g/Q1b keep drifting down (Q1g +6.0% at Run 42). Not READY FOR SHARP.
+Next: (1) Engineer: fix fwd/lab_export.py (int() on a list; 4 runs now, Lab cards stale); (2) price-level and game-level families are closed; only the read-A price lead remains open.
+
 ## 2026-12-02, Run 42 (Researcher scheduled daily; GAME-LEVEL HR SHADE + PINNACLE HOLD WIDENING, priorities 1-2)
 Registered before any test: Z42a/Z42b in HYPOTHESES.md (Run 42). Code research/code/run42/z42.py, output z42_results.txt. Stored data only (49 odds nights Oct 12 - Dec 1), no key. Discovery = all stored nights; forward from 2026-12-02 (none yet).
 - Baseline (HR main-line unders, rows with >= 3 other books): n 4263 graded, ROI -2.6% [90% CI -5.1, -0.2].

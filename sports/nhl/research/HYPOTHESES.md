@@ -899,3 +899,10 @@ Ids Z42a, Z42b. New: every closed gap idea judges one player at a time, where HR
 - Price -200..+200, one bet per player per night, 1u flat, graded from data/shadow (void without TOI). CLV not computable (NHL has no read after C).
 - Discovery = every stored odds night through 2026-12-01; forward from 2026-12-02. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar for a forward test + Lab card: n >= 60 graded, ROI > 0 and CI lower bound > 0. Over/under split post hoc.
 Code: sports/nhl/research/code/run42/z42.py.
+
+## Run 43 (Researcher, 2026-12-06 daily; registered before any test). PINNACLE CHALK/DOG CALIBRATION AT HARD ROCK (book comparison + price level, priority 2)
+Ids Z43a (chalk), Z43b (dog). New: no closed idea buckets bets by the PRICE LEVEL of the sharp fair (favourite-longshot on props). S3 was moneylines; AA/CC/DP tests are attention or dispersion. Not a re-run of H37a/L36 (those bet an EV gap; this bets a probability bucket regardless of the gap).
+- Population: shots, read C, HR main line per player (no-vig over closest to 0.5), Pinnacle two-sided on the SAME line (hold 0-15%). pP = Pinnacle no-vig prob of the side.
+- Z43a CHALK: bet the side with pP >= 0.58 at HR's price (-200..+200). Z43b DOG: bet the side with pP <= 0.42. First per player/night, 1u flat, graded from data/shadow. Baseline printed: all main-line HR bets at C on both sides. Chalk/dog are mirrors of one line, so they cannot both be the edge; over/under split post hoc.
+- CLV: not computable in NHL (no read after C). Discovery = every stored night through 2026-12-05; forward from 2026-12-06. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar for a forward test + Lab card: n >= 150 graded, ROI > 0, CI lower bound > 0.
+Code: sports/nhl/research/code/run43/z43.py.
