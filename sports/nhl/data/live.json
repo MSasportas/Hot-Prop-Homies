@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-05",
- "generated_at": "2026-12-05T19:05:29-05:00",
+ "generated_at": "2026-12-05T19:06:54-05:00",
  "games": [
   {
    "game_id": 2026020467,
@@ -42,28 +42,28 @@
     "score": null,
     "sog": null
    },
-   "updated_at": "2026-12-05T19:05:29-05:00"
+   "updated_at": "2026-12-05T19:06:54-05:00"
   },
   {
    "game_id": 2026020470,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "20:00",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "COL",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "NYR",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-05T19:05:29-05:00"
+   "updated_at": "2026-12-05T19:06:54-05:00"
   }
  ],
  "picks": {
@@ -90,7 +90,7 @@
   "2026-12-05:2026020470:8475768:shots:1.5:over": {
    "game_id": 2026020470,
    "market": "shots",
-   "stat": null
+   "stat": 0
   }
  }
 }
