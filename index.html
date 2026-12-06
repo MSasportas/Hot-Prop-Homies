@@ -3227,6 +3227,7 @@ function renderHistGame(g) {
     app.appendChild(h('p', { class: 'ph-empty', text: 'No players match these filters.' }));
     app.appendChild(smallFoot()); return;
   }
+  app.appendChild(renderBookSelector());
   // Filter: hide players where selected book has no line for this market
   players = players.filter(function(p) {
     var pData = isObj(S.gamelogs.players) ? S.gamelogs.players[str(p.pid)] : null;
@@ -3240,7 +3241,6 @@ function renderHistGame(g) {
     app.appendChild(h('p', { class: 'ph-empty', text: 'No lines yet for ' + bookLabel + ' ' + (GL_MARKET[stat] || stat) + '.' }));
     app.appendChild(smallFoot()); return;
   }
-  app.appendChild(renderBookSelector());
   var curTeam = '';
   players.forEach(function(p) {
     if (p.team !== curTeam) { curTeam = p.team; app.appendChild(h('div', { class: 'ph-team-hdr', text: str(p.team) })); }
