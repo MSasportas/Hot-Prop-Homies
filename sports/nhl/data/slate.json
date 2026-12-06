@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-06",
- "generated_at": "2026-12-06T18:08:31-05:00",
- "status_at": "2026-12-06T18:08:31-05:00",
+ "generated_at": "2026-12-06T18:15:17-05:00",
+ "status_at": "2026-12-06T18:15:17-05:00",
  "valid_until": "2026-12-07T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-06T17:30:40-05:00",
-  "next_price_read_at": "2026-12-06T18:15:00-05:00",
+  "prices_at": "2026-12-06T18:15:17-05:00",
+  "next_price_read_at": "2026-12-06T18:30:00-05:00",
   "stats_built_at": "2026-12-06T01:19:28-05:00",
   "stats_through": "2026-12-05",
   "lineups_at": "2026-12-06T18:08:31-05:00",
@@ -16,11 +16,11 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-06T18:08:31-05:00",
+   "at": "2026-12-06T18:15:17-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3505,
+   "pulls_left": 3498,
    "keys": 9,
    "game_days_left": 23,
    "days_left": 26,
@@ -154,20 +154,21 @@
      {
       "pull": "B",
       "at": "2026-12-06T17:30:40-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-06T18:15:17-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-06T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-06T16:00:20-05:00",
      "home": "2026-12-06T16:00:20-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 0,
+   "reads_done": true,
+   "picks": 2,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -199,19 +200,20 @@
      {
       "pull": "B",
       "at": "2026-12-06T17:30:40-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-06T18:15:17-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-06T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-06T16:00:20-05:00",
      "home": "2026-12-06T16:00:20-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -301,6 +303,69 @@
  ],
  "picks": [
   {
+   "id": "2026-12-06:2026020478:8480018:shots:2.5:under",
+   "price": -135,
+   "first_price": -135,
+   "first_price_at": "2026-12-06T18:15:17-05:00",
+   "worst_price": -135,
+   "p": 0.6093,
+   "breakeven": 0.5745,
+   "p_pct": 60,
+   "breakeven_pct": 57,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-06T18:15:17-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-06T18:15:17-05:00",
+     "price": -135
+    }
+   ],
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 1,
+   "tier": "main",
+   "game_id": 2026020478,
+   "player": "N. Suzuki",
+   "player_id": 8480018,
+   "team": "MTL",
+   "opp": "OTT",
+   "home": true,
+   "start": "2026-12-06T19:00:00-05:00",
+   "market": "shots",
+   "line": 2.5,
+   "side": "under",
+   "bet": "Under 2.5 shots on goal",
+   "price_at": "2026-12-06T18:15:17-05:00",
+   "gap_pct": 6.0,
+   "market_fair_pct": 60.9,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 60.9,
+    "model_pct": 62.8
+   },
+   "settled": "lineup",
+   "settled_label": "Lineup confirmed",
+   "reason": "6 other books say 60.9%; Hard Rock's -135 only needs 57.4%. Our model agrees (our blend: 60.9%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/222656887229907353",
+   "links": {
+    "hardrock": {
+     "id": "222656887229907353",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/222656887229907353"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 106,
+   "games_this_season": 24
+  },
+  {
    "id": "2026-12-06:2026020479:8476454:points:0.5:under",
    "price": 125,
    "first_price": 125,
@@ -324,9 +389,9 @@
     }
    ],
    "pulled": null,
-   "price_final": false,
+   "price_final": true,
    "graded": null,
-   "rank": 1,
+   "rank": 2,
    "tier": "main",
    "game_id": 2026020479,
    "player": "R. Nugent-Hopkins",
@@ -362,6 +427,69 @@
    "thin": false,
    "games_used": 89,
    "games_this_season": 17
+  },
+  {
+   "id": "2026-12-06:2026020478:8480208:shots:1.5:under",
+   "price": 145,
+   "first_price": 145,
+   "first_price_at": "2026-12-06T18:15:17-05:00",
+   "worst_price": 145,
+   "p": 0.4212,
+   "breakeven": 0.4082,
+   "p_pct": 42,
+   "breakeven_pct": 41,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-06T18:15:17-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-06T18:15:17-05:00",
+     "price": 145
+    }
+   ],
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 3,
+   "tier": "main",
+   "game_id": 2026020478,
+   "player": "D. Batherson",
+   "player_id": 8480208,
+   "team": "OTT",
+   "opp": "MTL",
+   "home": false,
+   "start": "2026-12-06T19:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-06T18:15:17-05:00",
+   "gap_pct": 3.5,
+   "market_fair_pct": 42.2,
+   "n_books": 8,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 42.1,
+    "model_pct": 43.5
+   },
+   "settled": "lineup",
+   "settled_label": "Lineup confirmed",
+   "reason": "8 other books say 42.2%; Hard Rock's +145 only needs 40.8%. Our model agrees (our blend: 42.1%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/1262284713710715283",
+   "links": {
+    "hardrock": {
+     "id": "1262284713710715283",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1262284713710715283"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 110,
+   "games_this_season": 31
   }
  ],
  "parlays": [],
