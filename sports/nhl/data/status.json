@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-05",
- "started_at": "2026-12-05T21:26:50-05:00",
- "status_at": "2026-12-05T21:26:50-05:00",
- "finished_at": "2026-12-05T21:26:52-05:00",
- "last_ok_at": "2026-12-05T21:26:50-05:00",
+ "started_at": "2026-12-05T21:44:52-05:00",
+ "status_at": "2026-12-05T21:44:52-05:00",
+ "finished_at": "2026-12-05T21:45:01-05:00",
+ "last_ok_at": "2026-12-05T21:44:52-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,13 +19,13 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "1 window(s) read, 6 team-games still missing"
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "4 of 4 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -168,7 +168,7 @@
   "Rory Kerins"
  ],
  "excluded_teams": [],
- "stats_through": "2026-12-05",
+ "stats_through": "2026-12-04",
  "lineups_at": "2026-12-05T21:26:50-05:00",
  "lineups_note": "Lineups posted for 19 of 24 teams checked so far.",
  "games_today": 12,
@@ -176,10 +176,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47598179295",
+  "run_id": "47599720827",
   "iteration": 1,
-  "chain_link": 4676,
+  "chain_link": 4688,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-05T21:26:05-05:00"
+  "run_started_at": "2026-12-05T21:44:14-05:00"
  }
 }
