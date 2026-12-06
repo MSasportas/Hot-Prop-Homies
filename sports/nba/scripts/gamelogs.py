@@ -73,6 +73,7 @@ def _load_lines_and_links(slate_date):
     lines = {}
     for fetch in latest_line.values():
         for mkt_name, stat_key in _MARKET_STAT.items():
+            # Hard Rock (main book)
             outcomes = (fetch.get("markets") or {}).get(mkt_name, {}).get("outcomes") or []
             for outcome in outcomes:
                 if outcome.get("side") != "over":
@@ -80,7 +81,27 @@ def _load_lines_and_links(slate_date):
                 pid = str(outcome.get("pid") or "")
                 line = outcome.get("line")
                 if pid and line is not None:
-                    lines.setdefault(pid, {})[stat_key] = line
+                    lines.setdefault(pid, {}).setdefault("hardrock", {})[stat_key] = line
+            # DraftKings
+            dk_outcomes = (((fetch.get("others") or {}).get("draftkings") or {})
+                           .get(mkt_name, {}).get("outcomes") or [])
+            for outcome in dk_outcomes:
+                if outcome.get("side") != "over":
+                    continue
+                pid = str(outcome.get("pid") or "")
+                line = outcome.get("line")
+                if pid and line is not None:
+                    lines.setdefault(pid, {}).setdefault("draftkings", {})[stat_key] = line
+            # Pinnacle
+            pin_outcomes = (((fetch.get("others") or {}).get("pinnacle") or {})
+                            .get(mkt_name, {}).get("outcomes") or [])
+            for outcome in pin_outcomes:
+                if outcome.get("side") != "over":
+                    continue
+                pid = str(outcome.get("pid") or "")
+                line = outcome.get("line")
+                if pid and line is not None:
+                    lines.setdefault(pid, {}).setdefault("pinnacle", {})[stat_key] = line
 
     bet_links = {}
     for fetch in latest_link.values():
@@ -156,6 +177,8 @@ def build(slate, store, roster_data):
             "team": meta["team"],
             "pos": meta["pos"],
             "headshot": meta["headshot"],
+            # TODO: wire in lineup data once confirmed available; starter will be true/false
+            "starter": None,
             "lines": today_lines.get(pid_str) or {},
             "bet_links": today_bet_links.get(pid_str) or {},
             "logs": [
