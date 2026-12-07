@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-06",
- "generated_at": "2026-12-06T18:49:33-05:00",
- "status_at": "2026-12-06T18:49:33-05:00",
+ "generated_at": "2026-12-06T19:01:00-05:00",
+ "status_at": "2026-12-06T19:01:00-05:00",
  "valid_until": "2026-12-07T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-06T18:49:33-05:00",
+   "at": "2026-12-06T19:01:00-05:00",
    "failed_step": null
   },
   "pool": {
@@ -32,7 +32,11 @@
   "tier": 4
  },
  "banners": [],
- "empty": null,
+ "empty": {
+  "code": "none_qualified",
+  "text": "No picks yet today",
+  "sub": "101 lines read, none cleared both checks. 1 had a gap but our model said no. Today's earlier picks are on the Live tab. Next read at 7:15 PM."
+ },
  "games": [
   {
    "id": 2026020476,
@@ -166,8 +170,8 @@
      "home": "2026-12-06T16:00:20-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 2,
    "excluded_reason": null,
    "excluded_teams": []
@@ -212,8 +216,8 @@
      "home": "2026-12-06T16:00:20-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -320,11 +324,15 @@
    "breakeven": 0.5745,
    "p_pct": 60,
    "breakeven_pct": 57,
-   "state": "lineup",
+   "state": "locked",
    "history": [
     {
      "at": "2026-12-06T18:15:17-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-06T19:01:00-05:00",
+     "text": "Locked"
     }
    ],
    "prices": [
@@ -334,9 +342,9 @@
     }
    ],
    "pulled": null,
-   "price_final": true,
+   "price_final": false,
    "graded": null,
-   "rank": 1,
+   "rank": null,
    "tier": "main",
    "game_id": 2026020478,
    "player": "N. Suzuki",
@@ -374,69 +382,6 @@
    "games_this_season": 24
   },
   {
-   "id": "2026-12-06:2026020479:8476454:points:0.5:under",
-   "price": 125,
-   "first_price": 125,
-   "first_price_at": "2026-12-06T17:30:40-05:00",
-   "worst_price": 125,
-   "p": 0.4588,
-   "breakeven": 0.4444,
-   "p_pct": 45,
-   "breakeven_pct": 44,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-06T17:30:40-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-06T17:30:40-05:00",
-     "price": 125
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 2,
-   "tier": "main",
-   "game_id": 2026020479,
-   "player": "R. Nugent-Hopkins",
-   "player_id": 8476454,
-   "team": "EDM",
-   "opp": "CHI",
-   "home": false,
-   "start": "2026-12-06T19:00:00-05:00",
-   "market": "points",
-   "line": 0.5,
-   "side": "under",
-   "bet": "Under 0.5 points",
-   "price_at": "2026-12-06T17:30:40-05:00",
-   "gap_pct": 3.4,
-   "market_fair_pct": 45.9,
-   "n_books": 6,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 45.9,
-    "model_pct": 45.6
-   },
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "6 other books say 45.9%; Hard Rock's +125 only needs 44.4%. Our model agrees (our blend: 45.9%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/4238933719716594052",
-   "links": {
-    "hardrock": {
-     "id": "4238933719716594052",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4238933719716594052"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 89,
-   "games_this_season": 17
-  },
-  {
    "id": "2026-12-06:2026020478:8480208:shots:1.5:under",
    "price": 145,
    "first_price": 145,
@@ -446,11 +391,15 @@
    "breakeven": 0.4082,
    "p_pct": 42,
    "breakeven_pct": 41,
-   "state": "lineup",
+   "state": "locked",
    "history": [
     {
      "at": "2026-12-06T18:15:17-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-06T19:01:00-05:00",
+     "text": "Locked"
     }
    ],
    "prices": [
@@ -460,9 +409,9 @@
     }
    ],
    "pulled": null,
-   "price_final": true,
+   "price_final": false,
    "graded": null,
-   "rank": 3,
+   "rank": null,
    "tier": "main",
    "game_id": 2026020478,
    "player": "D. Batherson",
@@ -498,6 +447,73 @@
    "thin": false,
    "games_used": 110,
    "games_this_season": 31
+  },
+  {
+   "id": "2026-12-06:2026020479:8476454:points:0.5:under",
+   "price": 125,
+   "first_price": 125,
+   "first_price_at": "2026-12-06T17:30:40-05:00",
+   "worst_price": 125,
+   "p": 0.4588,
+   "breakeven": 0.4444,
+   "p_pct": 45,
+   "breakeven_pct": 44,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-06T17:30:40-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-06T19:01:00-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-06T17:30:40-05:00",
+     "price": 125
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020479,
+   "player": "R. Nugent-Hopkins",
+   "player_id": 8476454,
+   "team": "EDM",
+   "opp": "CHI",
+   "home": false,
+   "start": "2026-12-06T19:00:00-05:00",
+   "market": "points",
+   "line": 0.5,
+   "side": "under",
+   "bet": "Under 0.5 points",
+   "price_at": "2026-12-06T17:30:40-05:00",
+   "gap_pct": 3.4,
+   "market_fair_pct": 45.9,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 45.9,
+    "model_pct": 45.6
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "6 other books say 45.9%; Hard Rock's +125 only needs 44.4%. Our model agrees (our blend: 45.9%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/4238933719716594052",
+   "links": {
+    "hardrock": {
+     "id": "4238933719716594052",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4238933719716594052"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 89,
+   "games_this_season": 17
   }
  ],
  "parlays": [],
