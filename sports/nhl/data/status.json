@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-06",
- "started_at": "2026-12-06T23:28:56-05:00",
- "status_at": "2026-12-06T23:28:56-05:00",
- "finished_at": "2026-12-06T23:29:06-05:00",
- "last_ok_at": "2026-12-06T23:28:56-05:00",
+ "started_at": "2026-12-06T23:49:45-05:00",
+ "status_at": "2026-12-06T23:49:45-05:00",
+ "finished_at": "2026-12-06T23:49:46-05:00",
+ "last_ok_at": "2026-12-06T23:49:45-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "ok",
-   "note": "1 window(s) read"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "lineups",
@@ -168,10 +168,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47749434837",
+  "run_id": "47751888035",
   "iteration": 1,
-  "chain_link": 5753,
+  "chain_link": 5768,
   "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-06T23:27:54-05:00"
+  "run_started_at": "2026-12-06T23:49:11-05:00"
  }
 }
