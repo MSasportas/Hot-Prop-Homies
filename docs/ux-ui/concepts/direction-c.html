@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction C — Premium Analytics Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06040F;--surface:#100D22;--raise:#1A1630;--line:#232040;--line2:#302C52;
+  --fg:#F4F1FF;--fg2:#C8C0E4;--muted:#8E8AB0;
+  --accent:#17E9FF;--accent-soft:rgba(23,233,255,.1);
+  --primary:#E8187A;--primary-soft:rgba(232,24,122,.12);--selected-text:#F060A8;
+  --good:#22C55E;--good-soft:rgba(34,197,94,.1);
+  --warn:#FFB800;--warn-soft:rgba(255,184,0,.1);
+  --bad:#F43F5E;--bad-soft:rgba(244,63,94,.12);
+  --gold:#FFD700;--gold-soft:rgba(255,215,0,.1);
+  --head:"Orbitron",Georgia,serif;
+  --num:"IBM Plex Mono",monospace;
+  --body:"IBM Plex Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#030208;color:var(--fg);font:400 14px/20px var(--body);font-variant-numeric:tabular-nums}
+
+.dir-label{position:fixed;top:12px;right:12px;z-index:100;padding:6px 14px;background:var(--gold);color:#000;font:700 12px/16px var(--num);border-radius:20px;letter-spacing:.06em}
+.dir-title{text-align:center;padding:24px 20px 20px;border-bottom:1px solid var(--line)}
+.dir-title h1{font:700 22px/28px var(--head);color:var(--gold)}
+.dir-title p{margin-top:8px;font-size:13px;line-height:19px;color:var(--fg2)}
+
+.demo-row{display:flex;gap:40px;align-items:flex-start;padding:32px 40px;overflow-x:auto;background:#030208;flex-wrap:wrap;justify-content:center}
+.phone-frame{flex:none;width:375px}
+.phone-label{text-align:center;font:600 12px/16px var(--num);color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.phone{width:375px;height:812px;background:var(--bg);border:2px solid var(--line2);border-radius:40px;overflow:hidden;position:relative}
+
+/* DIRECTION C: "PREMIUM ANALYTICS"
+   - Two-panel layout on desktop, single panel on mobile
+   - Each pick card is a "stat card" with chart front-and-center
+   - Confidence score shown prominently per pick
+   - Book comparison always visible (mini 3-book row under line)
+   - Side rail retained but polished: wider (64px), labels visible
+   - Header: sport switcher + date + notification badge
+   - "Bet" action is a primary CTA per card, not a slip pattern
+*/
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:0 16px;min-height:52px;display:flex;align-items:center;gap:10px}
+.logo-mark{font:900 16px/20px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.logo-fire{color:var(--gold)}
+.topbar-right{margin-left:auto;display:flex;gap:6px;align-items:center}
+.sport-seg{display:flex;background:var(--raise);border-radius:6px;padding:2px;gap:2px}
+.seg-opt{padding:4px 10px;border-radius:4px;font:700 11px/15px var(--num);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:0;background:none}
+.seg-opt.active{background:var(--gold);color:#000}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:6px;position:relative}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--primary);border:1.5px solid var(--bg)}
+
+/* Side rail — 64px wide with labels */
+.app-body{display:flex;height:calc(812px - 52px)}
+.rail{width:64px;min-height:100%;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:8px 0;flex:none}
+.rail-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;color:var(--muted);border-left:2px solid transparent;cursor:pointer}
+.rail-tab.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
+.rail-tab .rl{font:600 9px/12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:inherit}
+
+/* Main content area */
+.main{flex:1;min-width:0;overflow-y:auto;padding:0 0 80px}
+
+/* Stat pick card — the centrepiece of Direction C */
+.stat-pick{margin:12px 12px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sp-header{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
+.sp-hs{width:38px;height:38px;border-radius:50%;background:var(--raise);border:1.5px solid var(--line2);flex:none}
+.sp-name{flex:1;min-width:0}
+.sp-name .team{font:400 10px/13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sp-name .name{font:600 16px/20px var(--body);color:var(--fg)}
+.sp-conf{text-align:right;flex:none}
+.sp-conf .pct{font:700 24px/28px var(--num);color:var(--good)}
+.sp-conf .lbl{font:400 10px/13px var(--body);color:var(--muted);text-align:right}
+
+/* Chart section — full-width spark bars */
+.sp-chart{padding:0 14px 2px;background:linear-gradient(var(--surface),rgba(23,233,255,.03))}
+.sp-chart-label{font:600 10px/13px var(--num);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:52px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bar{width:100%;border-radius:3px 3px 0 0}
+.bar.hit{background:var(--good)}
+.bar.miss{background:var(--bad)}
+.bar.today{background:var(--gold)}
+.bar-val{font:600 9px/11px var(--num);color:var(--muted)}
+
+/* Line + books row */
+.sp-line-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line)}
+.sp-bet{font:700 15px/18px var(--num);color:var(--fg)}
+.sp-bet small{font-weight:400;font-size:12px;color:var(--muted);margin-left:4px}
+.sp-books{display:flex;gap:8px}
+.book-cell{text-align:center}
+.book-cell .bk{font:600 10px/12px var(--num);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.book-cell .odds{font:700 13px/16px var(--num)}
+.book-cell .odds.best{color:var(--gold)}
+.book-cell .odds.ok{color:var(--fg2)}
+
+/* CTA row */
+.sp-cta{display:flex;border-top:1px solid var(--line)}
+.sp-cta-btn{flex:1;min-height:48px;border:0;font:700 14px/18px var(--body);letter-spacing:.04em;cursor:pointer}
+.sp-cta-bet{background:var(--gold);color:#000}
+.sp-cta-add{background:var(--surface);color:var(--accent);border-left:1px solid var(--line)}
+.sp-cta-add.in-slip{color:var(--good)}
+
+/* Live card variant */
+.stat-pick.live-pick{border-color:rgba(23,233,255,.25);background:linear-gradient(var(--surface),rgba(23,233,255,.04))}
+.lp-progress{padding:10px 14px 12px;border-top:1px solid var(--line)}
+.lp-label{font:600 10px/13px var(--num);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+.lp-track{height:10px;background:var(--raise);border-radius:5px;border:1px solid var(--line2);position:relative;overflow:hidden}
+.lp-fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--good))}
+.lp-tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold)}
+.lp-tick::after{content:'line';position:absolute;top:-14px;left:50%;transform:translateX(-50%);font:700 8px/10px var(--num);color:var(--gold);letter-spacing:.04em}
+.lp-stats{display:flex;justify-content:space-between;margin-top:6px;font:600 12px/16px var(--num);color:var(--fg2)}
+.lp-stats .cur{color:var(--accent)}
+
+/* Slip floating bar */
+.slip-bar{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(var(--surface),#1A163A);border-top:1px solid rgba(255,215,0,.3);display:flex;align-items:center;gap:10px;padding:10px 14px 12px}
+.slip-txt{flex:1;font:600 13px/17px var(--body);color:var(--fg2)}
+.slip-cnt{background:var(--gold);color:#000;font:700 12px/16px var(--num);border-radius:10px;padding:1px 7px;margin-left:4px}
+.slip-bet-btn{padding:9px 18px;border-radius:7px;background:var(--gold);border:0;color:#000;font:700 14px/18px var(--body)}
+
+/* Confidence legend */
+.conf-legend{padding:8px 12px;background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.2);border-radius:6px;margin:8px 12px;display:flex;align-items:center;gap:10px;font-size:11px;color:var(--fg2)}
+.conf-legend strong{color:var(--gold)}
+
+.arch-block{margin:24px 40px;padding:20px;background:var(--surface);border:1px solid var(--line2);border-radius:10px}
+.arch-block h2{font:400 16px/22px var(--head);margin-bottom:12px}
+.arch-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.arch-row:last-child{border-bottom:0}
+.arch-row .old{color:var(--bad);text-decoration:line-through;min-width:140px}
+.arch-row .arrow{color:var(--muted)}
+.arch-row .new{color:var(--good)}
+
+.concept-notes{padding:32px 40px;background:var(--raise);border-top:1px solid var(--line)}
+.concept-notes h2{font:400 18px/24px var(--head);color:var(--gold);margin-bottom:16px}
+.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.note-card{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.note-card h3{font:700 13px/18px var(--body);color:var(--fg);margin-bottom:6px}
+.note-card p{font-size:12px;line-height:17px;color:var(--fg2)}
+
+.scorecard{margin:16px 40px;padding:20px;background:var(--surface);border-radius:12px;border:1px solid var(--line2)}
+.scorecard h2{font:400 16px/22px var(--head);color:var(--fg);margin-bottom:12px}
+.score-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.score-row:last-child{border-bottom:0}
+.score-row .dim{color:var(--fg2)}
+.score-row .val{font:700 15px/18px var(--num)}
+.score-row .val.up{color:var(--good)}
+.score-row .bar-bg{flex:1;height:4px;background:var(--line);border-radius:2px;margin:0 12px}
+.score-bar{height:100%;border-radius:2px;background:var(--gold)}
+</style>
+</head>
+<body>
+<div class="dir-label">DIRECTION C</div>
+
+<div class="dir-title">
+  <h1>Direction C — Premium Analytics</h1>
+  <p>Every pick is a stat card. L10 bar chart, hit-rate %, and book-comparison always visible — no tap to expand.<br>
+  Confidence score per pick. Live picks show inline progress tracks. Side rail polished to 64px with labels.<br>
+  Inspired by TradingView data density + Robinhood premium card layout.</p>
+</div>
+
+<div class="demo-row">
+
+  <!-- Phone 1: Picks tab with premium stat cards -->
+  <div class="phone-frame">
+    <div class="phone-label">Premium Pick Cards — always-expanded data</div>
+    <div class="phone">
+      <div class="topbar">
+        <span class="logo-mark">HPH<span class="logo-fire">◆</span></span>
+        <div class="topbar-right">
+          <div class="sport-seg">
+            <button class="seg-opt">ALL</button>
+            <button class="seg-opt active">NBA</button>
+            <button class="seg-opt">NHL</button>
+          </div>
+          <button class="icon-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 1 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="app-body">
+        <!-- Side rail — 64px with labels -->
+        <nav class="rail">
+          <div class="rail-tab active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3.8 6.6l1.5 1.5 2.6-3M11 6.8h9M3.8 12.6l1.5 1.5 2.6-3M11 12.8h9M3.8 18.6l1.5 1.5 2.6-3M11 18.8h9"/></svg>
+            <span class="rl">Picks</span>
+          </div>
+          <div class="rail-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="rl">Live</span>
+          </div>
+          <div class="rail-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="14"/><line x1="12" y1="5" x2="12" y2="19"/><circle cx="12" cy="12" r="2.2"/></svg>
+            <span class="rl">Games</span>
+          </div>
+          <div class="rail-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="rl">Record</span>
+          </div>
+          <div class="rail-tab" style="margin-top:auto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            <span class="rl">Info</span>
+          </div>
+        </nav>
+
+        <!-- Main: stat pick cards -->
+        <div class="main">
+          <div class="conf-legend">
+            <span>Confidence</span>
+            <span style="color:var(--good)">▇ 60–100%</span>
+            <span style="color:var(--warn)">▇ 50–59%</span>
+            <span style="margin-left:auto;font:600 11px/13px var(--num)">3 picks · Sun Dec 6</span>
+          </div>
+
+          <!-- Pick card 1: LeBron -->
+          <div class="stat-pick">
+            <div class="sp-header">
+              <div class="sp-hs" style="background:linear-gradient(135deg,#2A1A3C,#5C2A80)"></div>
+              <div class="sp-name">
+                <span class="team">LAL · G · vs OKC</span>
+                <span class="name">LeBron James</span>
+              </div>
+              <div class="sp-conf">
+                <div class="pct">62%</div>
+                <div class="lbl">L10 hit rate</div>
+              </div>
+            </div>
+            <div class="sp-chart">
+              <div class="sp-chart-label">Last 10 — PTS vs 24.5</div>
+              <div class="bars">
+                <div class="bar-wrap"><div class="bar miss" style="height:55%"></div><div class="bar-val">22</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:80%"></div><div class="bar-val">30</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:72%"></div><div class="bar-val">27</div></div>
+                <div class="bar-wrap"><div class="bar miss" style="height:62%"></div><div class="bar-val">24</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:88%"></div><div class="bar-val">34</div></div>
+                <div class="bar-wrap"><div class="bar miss" style="height:60%"></div><div class="bar-val">24</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:68%"></div><div class="bar-val">26</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:78%"></div><div class="bar-val">30</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:84%"></div><div class="bar-val">32</div></div>
+                <div class="bar-wrap"><div class="bar today" style="height:68%"></div><div class="bar-val" style="color:var(--gold)">?</div></div>
+              </div>
+            </div>
+            <div class="sp-line-row">
+              <span class="sp-bet">O 24.5 PTS<small>-115</small></span>
+              <div class="sp-books">
+                <div class="book-cell"><div class="bk">HR</div><div class="odds best">-115</div></div>
+                <div class="book-cell"><div class="bk">DK</div><div class="odds ok">-118</div></div>
+                <div class="book-cell"><div class="bk">PIN</div><div class="odds ok">-112</div></div>
+              </div>
+            </div>
+            <div class="sp-cta">
+              <button class="sp-cta-btn sp-cta-bet">Bet on Hard Rock</button>
+              <button class="sp-cta-btn sp-cta-add in-slip">✓ In Slip</button>
+            </div>
+          </div>
+
+          <!-- Pick card 2: Curry -->
+          <div class="stat-pick">
+            <div class="sp-header">
+              <div class="sp-hs" style="background:linear-gradient(135deg,#3A2A1A,#8B6020)"></div>
+              <div class="sp-name">
+                <span class="team">GSW · G · vs BOS</span>
+                <span class="name">Stephen Curry</span>
+              </div>
+              <div class="sp-conf">
+                <div class="pct">71%</div>
+                <div class="lbl">L10 hit rate</div>
+              </div>
+            </div>
+            <div class="sp-chart">
+              <div class="sp-chart-label">Last 10 — 3PM vs 4.5</div>
+              <div class="bars">
+                <div class="bar-wrap"><div class="bar hit" style="height:80%"></div><div class="bar-val">6</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:70%"></div><div class="bar-val">5</div></div>
+                <div class="bar-wrap"><div class="bar miss" style="height:40%"></div><div class="bar-val">3</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:90%"></div><div class="bar-val">7</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:80%"></div><div class="bar-val">6</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:70%"></div><div class="bar-val">5</div></div>
+                <div class="bar-wrap"><div class="bar miss" style="height:40%"></div><div class="bar-val">3</div></div>
+                <div class="bar-wrap"><div class="bar miss" style="height:28%"></div><div class="bar-val">2</div></div>
+                <div class="bar-wrap"><div class="bar hit" style="height:70%"></div><div class="bar-val">5</div></div>
+                <div class="bar-wrap"><div class="bar today" style="height:60%"></div><div class="bar-val" style="color:var(--gold)">?</div></div>
+              </div>
+            </div>
+            <div class="sp-line-row">
+              <span class="sp-bet">O 4.5 3PM<small>-105</small></span>
+              <div class="sp-books">
+                <div class="book-cell"><div class="bk">HR</div><div class="odds best">-105</div></div>
+                <div class="book-cell"><div class="bk">DK</div><div class="odds ok">-110</div></div>
+                <div class="book-cell"><div class="bk">PIN</div><div class="odds ok">-100</div></div>
+              </div>
+            </div>
+            <div class="sp-cta">
+              <button class="sp-cta-btn sp-cta-bet">Bet on Hard Rock</button>
+              <button class="sp-cta-btn sp-cta-add">+ Add to Slip</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slip bar -->
+      <div class="slip-bar">
+        <span class="slip-txt">Bet slip <span class="slip-cnt">1</span></span>
+        <button class="slip-bet-btn">Bet Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone 2: Live picks with progress tracks -->
+  <div class="phone-frame">
+    <div class="phone-label">Live Tab — inline progress tracks</div>
+    <div class="phone">
+      <div class="topbar">
+        <span class="logo-mark">HPH<span class="logo-fire">◆</span></span>
+        <div style="margin-left:8px;font:400 15px/20px var(--head);color:var(--fg)">Live</div>
+        <div class="topbar-right">
+          <div class="sport-seg">
+            <button class="seg-opt">ALL</button>
+            <button class="seg-opt active">NBA</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-body">
+        <nav class="rail">
+          <div class="rail-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3.8 6.6l1.5 1.5 2.6-3M11 6.8h9M3.8 12.6l1.5 1.5 2.6-3M11 12.8h9M3.8 18.6l1.5 1.5 2.6-3M11 18.8h9"/></svg>
+            <span class="rl">Picks</span>
+          </div>
+          <div class="rail-tab active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="rl">Live</span>
+          </div>
+          <div class="rail-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="14"/><line x1="12" y1="5" x2="12" y2="19"/><circle cx="12" cy="12" r="2.2"/></svg>
+            <span class="rl">Games</span>
+          </div>
+          <div class="rail-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="rl">Record</span>
+          </div>
+          <div class="rail-tab" style="margin-top:auto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>
+            <span class="rl">Info</span>
+          </div>
+        </nav>
+
+        <div class="main">
+          <!-- Live status bar -->
+          <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--raise);border-bottom:1px solid var(--line)">
+            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 1.4s infinite"></span>
+            <span style="font:600 12px/15px var(--num);color:var(--good)">2 live · OTT at MTL · P2 14:32</span>
+          </div>
+
+          <!-- Live pick card 1 -->
+          <div class="stat-pick live-pick" style="margin-top:8px">
+            <div class="sp-header">
+              <div class="sp-hs" style="background:linear-gradient(135deg,#1A3A5C,#2A6DAA)"></div>
+              <div class="sp-name">
+                <span class="team">MTL · C · vs OTT</span>
+                <span class="name">Nick Suzuki</span>
+              </div>
+              <div class="sp-conf">
+                <div class="pct" style="font-size:18px;color:var(--accent)">1 / 2.5</div>
+                <div class="lbl">SOG · need ≤2.5</div>
+              </div>
+            </div>
+            <div class="lp-progress">
+              <div class="lp-label">
+                <span>PROGRESS</span>
+                <span style="color:var(--accent)">P2 · 14:32 left</span>
+              </div>
+              <div class="lp-track">
+                <div class="lp-fill" style="width:40%"></div>
+                <div class="lp-tick" style="left:50%"></div>
+              </div>
+              <div class="lp-stats">
+                <span>Current: <span class="cur">1 SOG</span></span>
+                <span>Line: <span style="color:var(--gold)">U 2.5</span></span>
+                <span>Need: <span style="color:var(--good)">≤ 2 more</span></span>
+              </div>
+            </div>
+            <div class="sp-line-row" style="padding-top:8px;padding-bottom:8px">
+              <span class="sp-bet">U 2.5 SOG<small>-135</small></span>
+              <span style="font:600 11px/14px var(--body);color:var(--good)">✓ On pace</span>
+            </div>
+          </div>
+
+          <!-- Live pick card 2 -->
+          <div class="stat-pick live-pick">
+            <div class="sp-header">
+              <div class="sp-hs" style="background:linear-gradient(135deg,#2A3A1A,#4A6A2A)"></div>
+              <div class="sp-name">
+                <span class="team">OTT · D · vs MTL</span>
+                <span class="name">Thomas Chabot</span>
+              </div>
+              <div class="sp-conf">
+                <div class="pct" style="font-size:18px;color:var(--warn)">1 / 1.5</div>
+                <div class="lbl">Points · need O1.5</div>
+              </div>
+            </div>
+            <div class="lp-progress">
+              <div class="lp-label">
+                <span>PROGRESS</span>
+                <span style="color:var(--accent)">P2 · 14:32 left</span>
+              </div>
+              <div class="lp-track">
+                <div class="lp-fill" style="width:67%;background:linear-gradient(90deg,var(--warn),var(--good))"></div>
+                <div class="lp-tick" style="left:calc(1.5/3*100%)"></div>
+              </div>
+              <div class="lp-stats">
+                <span>Current: <span class="cur" style="color:var(--warn)">1 PTS</span></span>
+                <span>Line: <span style="color:var(--gold)">O 1.5</span></span>
+                <span>Need: <span style="color:var(--warn)">1 more</span></span>
+              </div>
+            </div>
+            <div class="sp-line-row" style="padding-top:8px;padding-bottom:8px">
+              <span class="sp-bet">O 1.5 PTS<small>+112</small></span>
+              <span style="font:600 11px/14px var(--body);color:var(--warn)">⚠ Close · 1 needed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slip-bar">
+        <span class="slip-txt">Watching <span class="slip-cnt">2</span></span>
+        <button class="slip-bet-btn" style="background:var(--accent);color:#000">View All →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="arch-block">
+  <h2>Information Architecture — What Changed from Current</h2>
+  <div class="arch-row"><span class="old">Pick tile (collapsed 2-col)</span><span class="arrow">→</span><span class="new">Premium stat card: L10 chart + confidence % + book comparison always visible — no tap to expand</span></div>
+  <div class="arch-row"><span class="old">Side rail: 52px icon-only, 7 tabs</span><span class="arrow">→</span><span class="new">Side rail: 64px with text labels, 5 tabs (Picks, Live, Games, Record, Info)</span></div>
+  <div class="arch-row"><span class="old">Live tile: minimal text, needs tap</span><span class="arrow">→</span><span class="new">Live card with inline progress track, current/line/needed stats, pace status badge</span></div>
+  <div class="arch-row"><span class="old">Book comparison: buried in expanded tile</span><span class="arrow">→</span><span class="new">Book comparison (HR / DK / PIN odds) on every pick card, best price highlighted in gold</span></div>
+  <div class="arch-row"><span class="old">Mascot hero (100px, always first)</span><span class="arrow">→</span><span class="new">Confidence legend strip (28px): "60–100% = strong", pick count, today's date</span></div>
+  <div class="arch-row"><span class="old">Sport filter: buried in masthead</span><span class="arrow">→</span><span class="new">Sport segmented control always visible in top bar: ALL / NBA / NHL</span></div>
+</div>
+
+<div class="concept-notes">
+  <h2>Direction C — Design Philosophy Notes</h2>
+  <div class="note-grid">
+    <div class="note-card">
+      <h3>Data-First Cards</h3>
+      <p>Every pick shows its L10 chart, confidence hit rate, and book comparison without a tap. This is the "bettors tool" mindset: data visible immediately, not buried behind expand. Increases card height but eliminates the most common interaction (tap-to-expand).</p>
+    </div>
+    <div class="note-card">
+      <h3>Book Comparison Always Visible</h3>
+      <p>The book price row (HR / DK / PIN) under the line is a key bettor signal. Matt bets Hard Rock, but seeing Pinnacle's price tells him if the value is real. Currently requires expanding a tile. Direction C surfaces it on every card automatically.</p>
+    </div>
+    <div class="note-card">
+      <h3>Confidence Score as Primary Metric</h3>
+      <p>The hit rate number (e.g. "62%") is the system's confidence. Making it large and primary — not buried under the name — means Matt immediately knows which picks are strong vs. borderline. A green/yellow/red color signal reinforces it.</p>
+    </div>
+    <div class="note-card">
+      <h3>Live Progress Track</h3>
+      <p>The "U 2.5 SOG, currently at 1" use case is the most anxious moment for a bettor. Direction C gives it a progress track with current/line/needed breakdown. This is the feature most likely to bring Matt back to the page during a game.</p>
+    </div>
+    <div class="note-card">
+      <h3>Polished Side Rail</h3>
+      <p>The side rail structure works — it's a good navigation metaphor for a vertical phone. Direction C keeps it but fixes the two critical issues: adds text labels and reduces to 5 tabs. 64px wide gives enough room for both icon and label without crowding content.</p>
+    </div>
+    <div class="note-card">
+      <h3>Gold Accent for Premium Feel</h3>
+      <p>Swapping the cyan accent (--accent) for gold on the sport selector, best-price highlights, and CTAs creates a "premium analytics" feeling while keeping the Flame Night dark base. The existing --warn token is already gold — this extends its use.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scorecard">
+  <h2>Direction C — Projected Scorecard</h2>
+  <div class="score-row"><span class="dim">Visual Coherence</span><div class="bar-bg"><div class="score-bar" style="width:92%"></div></div><span class="val up">9.2</span></div>
+  <div class="score-row"><span class="dim">Mobile Phone UX</span><div class="bar-bg"><div class="score-bar" style="width:85%"></div></div><span class="val up">8.5</span></div>
+  <div class="score-row"><span class="dim">Information Architecture</span><div class="bar-bg"><div class="score-bar" style="width:85%"></div></div><span class="val up">8.5</span></div>
+  <div class="score-row"><span class="dim">Data Density / Signal</span><div class="bar-bg"><div class="score-bar" style="width:95%"></div></div><span class="val up">9.5</span></div>
+  <div class="score-row"><span class="dim">Component Consistency</span><div class="bar-bg"><div class="score-bar" style="width:90%"></div></div><span class="val up">9.0</span></div>
+  <div class="score-row"><span class="dim">Interaction Design</span><div class="bar-bg"><div class="score-bar" style="width:82%"></div></div><span class="val up">8.2</span></div>
+  <div class="score-row"><span class="dim">Desktop Adaptation</span><div class="bar-bg"><div class="score-bar" style="width:75%"></div></div><span class="val up">7.5</span></div>
+  <div class="score-row"><span class="dim">Accessibility</span><div class="bar-bg"><div class="score-bar" style="width:85%"></div></div><span class="val up">8.5</span></div>
+  <div class="score-row" style="border-top:1px solid var(--line2);padding-top:10px;margin-top:4px"><span class="dim" style="color:var(--fg);font-weight:600">Weighted Score</span><div class="bar-bg"><div class="score-bar" style="width:89%;background:var(--good)"></div></div><span class="val up">8.9 / 10</span></div>
+</div>
+
+<div style="text-align:center;padding:32px;color:var(--muted);font-size:12px">
+  Direction C — Premium Analytics Experience · Hot Prop Homies UX Audit Dec 2026<br>
+  <strong style="color:var(--fg2)">Complexity: Medium · Risk: Low (evolution of existing structure) · Implementation time: 2–3 weeks</strong>
+</div>
+<style>@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}</style>
+</body>
+</html>

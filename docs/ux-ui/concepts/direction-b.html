@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction B — Innovative Reimagination</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090812;--surface:#1A163A;--raise:#221E42;--line:#2E2850;--line2:#3D3666;
+  --fg:#F0EDF8;--fg2:#C0B8E0;--muted:#9490B8;
+  --accent:#17E9FF;--accent-soft:rgba(23,233,255,.12);
+  --primary:#E8187A;--primary-soft:rgba(232,24,122,.15);--selected-text:#F060A8;
+  --good:#22C55E;--good-soft:rgba(34,197,94,.12);
+  --warn:#FFB800;--warn-soft:rgba(255,184,0,.12);
+  --bad:#F43F5E;--bad-soft:rgba(244,63,94,.15);
+  --head:"Orbitron",Georgia,serif;
+  --num:"IBM Plex Mono",monospace;
+  --body:"IBM Plex Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-variant-numeric:tabular-nums}
+
+.dir-label{position:fixed;top:12px;right:12px;z-index:100;padding:6px 14px;background:var(--primary);color:#fff;font:700 12px/16px var(--num);border-radius:20px;letter-spacing:.06em}
+.dir-title{text-align:center;padding:24px 20px 20px;border-bottom:1px solid var(--line)}
+.dir-title h1{font:700 22px/28px var(--head);color:var(--primary)}
+.dir-title p{margin-top:8px;font-size:13px;line-height:19px;color:var(--fg2)}
+
+.demo-row{display:flex;gap:40px;align-items:flex-start;padding:32px 40px;overflow-x:auto;background:var(--bg);flex-wrap:wrap;justify-content:center}
+.phone-frame{flex:none;width:375px}
+.phone-label{text-align:center;font:600 12px/16px var(--num);color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.phone{width:375px;height:812px;background:var(--bg);border:2px solid var(--line2);border-radius:40px;overflow:hidden;position:relative}
+
+/* DIRECTION B: "GAME DAY FEED"
+   - Single vertical feed ordered by game time
+   - No separate Picks/Live tabs — unified
+   - Game headers anchor the feed (like a timeline)
+   - Bottom nav (5 tabs, standard mobile pattern)
+   - Sport toggle in top bar only
+   - No side rail at all
+*/
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:0 16px}
+.topbar-row1{display:flex;align-items:center;gap:10px;min-height:52px}
+.logo-mark{font:900 16px/20px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.logo-fire{color:var(--primary)}
+.topbar-date{font-size:12px;color:var(--muted);margin-left:4px}
+.sport-pill-row{display:flex;gap:6px;padding:6px 0 10px}
+.sport-pill{padding:5px 14px;border-radius:14px;font:600 13px/18px var(--body);color:var(--muted);border:1px solid var(--line2);background:none}
+.sport-pill.active{background:var(--primary-soft);border-color:var(--primary);color:var(--selected-text)}
+.topbar-actions{margin-left:auto;display:flex;gap:4px}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:6px}
+
+/* Feed */
+.feed{padding:0 16px 100px;overflow-y:auto;height:calc(812px - 52px - 50px - 50px)}
+
+/* Game anchor header in feed */
+.game-anchor{display:flex;align-items:center;gap:10px;padding:14px 0 8px;border-bottom:2px solid var(--line2);margin-top:12px}
+.game-anchor:first-child{margin-top:4px}
+.game-matchup{font:700 15px/20px var(--body);color:var(--fg)}
+.game-time{font:600 12px/16px var(--num);color:var(--muted)}
+.game-status{margin-left:auto;padding:3px 8px;border-radius:4px;font:700 11px/15px var(--num);background:var(--accent-soft);color:var(--accent)}
+.game-status.live{background:var(--good-soft);color:var(--good)}
+.game-status.final{background:var(--raise);color:var(--muted)}
+
+/* Pick card in feed — wider than 2-col grid, more readable */
+.feed-pick{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px}
+.fp-top{display:flex;align-items:center;gap:10px}
+.fp-hs{width:34px;height:34px;border-radius:50%;background:var(--raise);border:1px solid var(--line);flex:none}
+.fp-name{flex:1;min-width:0}
+.fp-name .fn{font:500 12px/15px var(--body);color:var(--muted)}
+.fp-name .ln{font:600 16px/20px var(--body)}
+.fp-price{font:700 22px/26px var(--num);flex:none}
+.fp-price.pos{color:var(--good)}
+.fp-row2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:10px}
+.fp-bet{font:600 14px/18px var(--num);color:var(--fg2)}
+.fp-hitrate{font:600 13px/17px var(--body);color:var(--good)}
+.fp-row3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.fp-status{font:600 11px/15px var(--body);letter-spacing:.04em;color:var(--muted)}
+.fp-status.ok{color:var(--good)}
+.fp-add-btn{padding:6px 14px;border-radius:6px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);font:600 13px/18px var(--body)}
+.fp-add-btn.added{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+
+/* Live pick feed card */
+.feed-pick.live-pick{border-color:rgba(23,233,255,.3);background:linear-gradient(var(--surface),rgba(23,233,255,.04))}
+.lp-score-block{display:flex;align-items:center;gap:10px;padding:10px 0 8px;border-top:1px solid var(--line);margin-top:8px}
+.lp-stat{flex:1;text-align:center}
+.lp-stat-num{font:700 24px/28px var(--num);color:var(--accent)}
+.lp-stat-need{font-size:11px;color:var(--muted)}
+.lp-meter{flex:2;height:8px;background:var(--raise);border-radius:4px;border:1px solid var(--line2);position:relative;overflow:hidden}
+.lp-meter-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}
+.lp-meter-tick{position:absolute;top:0;bottom:0;width:2px;background:var(--fg)}
+.lp-time{font:600 11px/14px var(--num);color:var(--muted);text-align:center;flex:1}
+
+/* Bottom nav */
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:60px;background:var(--surface);border-top:1px solid var(--line2);display:flex;padding:0 8px 8px}
+.bnav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);min-height:52px}
+.bnav-tab.active{color:var(--accent)}
+.bnav-tab .lbl{font:600 10px/12px var(--body);letter-spacing:.02em;color:inherit}
+.bnav-cnt{position:absolute;top:-4px;right:-2px;background:var(--primary);color:#fff;font:700 10px/14px var(--num);min-width:16px;padding:0 3px;border-radius:8px;text-align:center}
+
+/* Quick action strip above bottom nav */
+.quick-strip{position:absolute;bottom:60px;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;padding:0 8px;height:50px}
+.qs-btn{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:6px;background:var(--surface);border:1px solid var(--line2);color:var(--fg2);font:600 12px/16px var(--body);white-space:nowrap;margin-right:8px}
+.qs-btn.cta{background:var(--primary);border-color:var(--primary);color:#fff}
+.qs-cnt{background:var(--accent);color:var(--bg);font:700 10px/14px var(--num);border-radius:8px;padding:0 5px;margin-left:4px}
+
+/* Concept notes area */
+.concept-notes{padding:32px 40px;background:var(--raise);border-top:1px solid var(--line)}
+.concept-notes h2{font:400 18px/24px var(--head);color:var(--primary);margin-bottom:16px}
+.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.note-card{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.note-card h3{font:700 13px/18px var(--body);color:var(--fg);margin-bottom:6px}
+.note-card p{font-size:12px;line-height:17px;color:var(--fg2)}
+.arch-block{margin:24px 40px;padding:20px;background:var(--surface);border:1px solid var(--line2);border-radius:10px}
+.arch-block h2{font:400 16px/22px var(--head);margin-bottom:12px}
+.arch-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.arch-row:last-child{border-bottom:0}
+.arch-row .old{color:var(--bad);text-decoration:line-through;min-width:120px}
+.arch-row .arrow{color:var(--muted)}
+.arch-row .new{color:var(--good)}
+
+.scorecard{margin:16px 40px;padding:20px;background:var(--surface);border-radius:12px;border:1px solid var(--line2)}
+.scorecard h2{font:400 16px/22px var(--head);color:var(--fg);margin-bottom:12px}
+.score-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.score-row:last-child{border-bottom:0}
+.score-row .dim{color:var(--fg2)}
+.score-row .val{font:700 15px/18px var(--num)}
+.score-row .val.up{color:var(--good)}
+.score-row .bar-bg{flex:1;height:4px;background:var(--line);border-radius:2px;margin:0 12px}
+.score-bar{height:100%;border-radius:2px;background:var(--primary)}
+</style>
+</head>
+<body>
+<div class="dir-label">DIRECTION B</div>
+
+<div class="dir-title">
+  <h1>Direction B — Game Day Feed</h1>
+  <p>No side rail. No tabs for Picks vs Live. One unified scrollable feed ordered by game time.<br>
+  Bottom navigation (mobile native pattern). Picks and live progress in the same card.<br>
+  Inspired by FotMob game lists + Linear information density.</p>
+</div>
+
+<div class="demo-row">
+
+  <!-- Phone 1: Game day feed with active picks -->
+  <div class="phone-frame">
+    <div class="phone-label">Game Day Feed — Picks + Live merged</div>
+    <div class="phone">
+      <div class="topbar">
+        <div class="topbar-row1">
+          <span class="logo-mark">HPH<span class="logo-fire">◆</span></span>
+          <span class="topbar-date">Sun Dec 6</span>
+          <div class="topbar-actions">
+            <button class="icon-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M17 17l3 3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="sport-pill-row">
+          <button class="sport-pill">All</button>
+          <button class="sport-pill active">NBA</button>
+          <button class="sport-pill">NHL</button>
+        </div>
+      </div>
+
+      <div class="feed">
+
+        <!-- Game 1: In Progress with live picks -->
+        <div class="game-anchor">
+          <span class="game-matchup">OTT at MTL</span>
+          <span class="game-time">7:00 PM</span>
+          <span class="game-status live">● LIVE · P2 14:32</span>
+        </div>
+
+        <!-- Live pick -->
+        <div class="feed-pick live-pick">
+          <div class="fp-top">
+            <div class="fp-hs" style="background:linear-gradient(135deg,#1A3A5C,#2A6DAA)"></div>
+            <div class="fp-name">
+              <span class="fn">N.</span>
+              <span class="ln">Suzuki</span>
+            </div>
+            <span class="fp-price">-135</span>
+          </div>
+          <div class="fp-row2">
+            <span class="fp-bet">U 2.5 Shots on Goal</span>
+            <span class="fp-hitrate">62%</span>
+          </div>
+          <div class="lp-score-block">
+            <div class="lp-stat">
+              <div class="lp-stat-num">1</div>
+              <div class="lp-stat-need">need ≤2</div>
+            </div>
+            <div class="lp-meter">
+              <div class="lp-meter-fill" style="width:40%"></div>
+              <div class="lp-meter-tick" style="left:calc(2.5/5*100%)"></div>
+            </div>
+            <div class="lp-time">P2<br>14:32</div>
+          </div>
+        </div>
+
+        <!-- Game 2: Upcoming -->
+        <div class="game-anchor" style="margin-top:16px">
+          <span class="game-matchup">LAL at OKC</span>
+          <span class="game-time">7:00 PM</span>
+          <span class="game-status">Tip 7:00 PM</span>
+        </div>
+
+        <div class="feed-pick">
+          <div class="fp-top">
+            <div class="fp-hs" style="background:linear-gradient(135deg,#2A1A3C,#5C2A80)"></div>
+            <div class="fp-name">
+              <span class="fn">LeBron</span>
+              <span class="ln">James</span>
+            </div>
+            <span class="fp-price">-115</span>
+          </div>
+          <div class="fp-row2">
+            <span class="fp-bet">O 24.5 PTS</span>
+            <span class="fp-hitrate" style="color:var(--good)">62% over (L10)</span>
+          </div>
+          <div class="fp-row3">
+            <span class="fp-status ok">✓ Lineup locked</span>
+            <button class="fp-add-btn added">✓ In Slip</button>
+          </div>
+        </div>
+
+        <div class="feed-pick">
+          <div class="fp-top">
+            <div class="fp-hs" style="background:linear-gradient(135deg,#1A3A1A,#2A7A3A)"></div>
+            <div class="fp-name">
+              <span class="fn">Anthony</span>
+              <span class="ln">Davis</span>
+            </div>
+            <span class="fp-price">+102</span>
+          </div>
+          <div class="fp-row2">
+            <span class="fp-bet">U 11.5 REB</span>
+            <span class="fp-hitrate" style="color:var(--bad)">58% under</span>
+          </div>
+          <div class="fp-row3">
+            <span class="fp-status ok">✓ Lineup set</span>
+            <button class="fp-add-btn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Game 3 -->
+        <div class="game-anchor" style="margin-top:16px">
+          <span class="game-matchup">GSW at BOS</span>
+          <span class="game-time">9:30 PM</span>
+          <span class="game-status">Tip 9:30 PM</span>
+        </div>
+
+        <div class="feed-pick">
+          <div class="fp-top">
+            <div class="fp-hs" style="background:linear-gradient(135deg,#3A2A1A,#8B6020)"></div>
+            <div class="fp-name">
+              <span class="fn">Stephen</span>
+              <span class="ln">Curry</span>
+            </div>
+            <span class="fp-price">-105</span>
+          </div>
+          <div class="fp-row2">
+            <span class="fp-bet">O 4.5 3PM</span>
+            <span class="fp-hitrate" style="color:var(--good)">71% over (L10)</span>
+          </div>
+          <div class="fp-row3">
+            <span class="fp-status">Early — lineups pending</span>
+            <button class="fp-add-btn">+ Add</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick action strip -->
+      <div class="quick-strip">
+        <button class="qs-btn cta">
+          Bet on Hard Rock
+          <span class="qs-cnt">2</span>
+        </button>
+        <button class="qs-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 7h17v3.2a1.8 1.8 0 0 0 0 3.6V17h-17v-3.2a1.8 1.8 0 0 0 0-3.6z"/></svg>
+          Slip (2)
+        </button>
+        <button class="qs-btn">Record →</button>
+      </div>
+
+      <!-- Bottom nav -->
+      <div class="bottom-nav">
+        <div class="bnav-tab active">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="lbl">Today</span>
+        </div>
+        <div class="bnav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="14"/><line x1="12" y1="5" x2="12" y2="19"/><circle cx="12" cy="12" r="2.2"/></svg>
+          <span class="lbl">Players</span>
+        </div>
+        <div class="bnav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3.8 6.6l1.5 1.5 2.6-3M11 6.8h9M3.8 12.6l1.5 1.5 2.6-3M11 12.8h9M4.2 18.6h3.4M11 18.8h9"/></svg>
+          <span class="lbl">Record</span>
+        </div>
+        <div class="bnav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+          <span class="lbl">More</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone 2: Players view (Games tab evolved) -->
+  <div class="phone-frame">
+    <div class="phone-label">Players Tab — Full-width cards</div>
+    <div class="phone">
+      <div class="topbar" style="border-bottom:1px solid var(--line)">
+        <div class="topbar-row1">
+          <span class="logo-mark">HPH<span class="logo-fire">◆</span></span>
+          <span style="font:400 14px/20px var(--head);color:var(--fg);margin-left:8px">Players</span>
+          <div class="topbar-actions" style="margin-left:auto;display:flex;gap:4px;align-items:center">
+            <div style="display:flex;gap:2px;background:var(--line);border-radius:14px;padding:2px">
+              <button style="padding:4px 10px;border-radius:12px;font:600 12px/16px var(--body);color:var(--muted);border:0;background:none">All</button>
+              <button style="padding:4px 10px;border-radius:12px;font:600 12px/16px var(--body);border:0;background:var(--surface);color:var(--fg)">NBA</button>
+              <button style="padding:4px 10px;border-radius:12px;font:600 12px/16px var(--body);color:var(--muted);border:0;background:none">NHL</button>
+            </div>
+          </div>
+        </div>
+        <!-- Filter bar: horizontal scrollable chips -->
+        <div style="display:flex;gap:6px;padding:8px 0 10px;overflow-x:auto;scrollbar-width:none">
+          <span style="font:700 11px/14px var(--num);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding:0 2px;display:flex;align-items:center">Market:</span>
+          <button style="flex:none;padding:4px 12px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);font:700 12px/16px var(--body)">Pts</button>
+          <button style="flex:none;padding:4px 12px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 12px/16px var(--body)">Reb</button>
+          <button style="flex:none;padding:4px 12px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 12px/16px var(--body)">Ast</button>
+          <button style="flex:none;padding:4px 12px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 12px/16px var(--body)">3PM</button>
+          <button style="flex:none;padding:4px 12px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 12px/16px var(--body)">Pts+Reb</button>
+        </div>
+        <!-- Book selector -->
+        <div style="display:flex;gap:6px;padding-bottom:10px">
+          <button style="flex:1;padding:5px;border-radius:4px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font:700 11px/14px var(--num);letter-spacing:.05em;text-transform:uppercase">HR</button>
+          <button style="flex:1;padding:5px;border-radius:4px;border:1px solid var(--line2);background:none;color:var(--muted);font:700 11px/14px var(--num);letter-spacing:.05em;text-transform:uppercase">DK</button>
+          <button style="flex:1;padding:5px;border-radius:4px;border:1px solid var(--line2);background:none;color:var(--muted);font:700 11px/14px var(--num);letter-spacing:.05em;text-transform:uppercase">PIN</button>
+        </div>
+      </div>
+
+      <!-- Scrollable game sections -->
+      <div style="height:calc(812px - 180px - 60px);overflow-y:auto;padding:0 16px 12px">
+        <!-- Game header -->
+        <div style="display:flex;align-items:center;gap:8px;padding:12px 0 6px;border-bottom:1px solid var(--line2);margin-top:4px">
+          <span style="font:700 13px/18px var(--body);color:var(--fg)">LAL at OKC</span>
+          <span style="font:600 11px/14px var(--num);color:var(--muted)">7:00 PM</span>
+        </div>
+
+        <!-- Full-width player card -->
+        <div style="margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 14px 8px">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1A3A5C,#2A6DAA);border:1px solid var(--line);flex:none"></div>
+            <div style="flex:1;min-width:0">
+              <div style="font:600 16px/20px var(--body);color:var(--fg)">Austin Reaves</div>
+              <div style="font:400 11px/14px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:1px">LAL · G</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font:700 22px/26px var(--num);color:var(--accent)">20.5</div>
+              <div style="font:400 11px/14px var(--body);color:var(--muted)">HR -125</div>
+            </div>
+          </div>
+          <!-- Mini chart row -->
+          <div style="display:flex;align-items:flex-end;gap:3px;padding:4px 14px 8px;height:48px;border-top:1px solid var(--line)">
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:35%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:52%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:70%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:46%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:35%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:52%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:62%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:70%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:46%"></div>
+          </div>
+          <!-- O/U buttons -->
+          <div style="display:flex;border-top:1px solid var(--line)">
+            <button style="flex:1;min-height:44px;border:0;background:var(--good-soft);color:var(--good);font:700 13px/18px var(--body);border-right:1px solid var(--line)">▲ Over 20.5</button>
+            <button style="flex:1;min-height:44px;border:0;background:var(--bad-soft);color:var(--bad);font:700 13px/18px var(--body)">▼ Under 20.5</button>
+          </div>
+        </div>
+
+        <!-- Second player -->
+        <div style="margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 14px 8px">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2A1A3C,#5C2A80);border:1px solid var(--line);flex:none"></div>
+            <div style="flex:1">
+              <div style="font:600 16px/20px var(--body);color:var(--fg)">Luka Doncic</div>
+              <div style="font:400 11px/14px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:1px">LAL · G</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font:700 22px/26px var(--num);color:var(--accent)">32.5</div>
+              <div style="font:400 11px/14px var(--body);color:var(--muted)">HR -110</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:3px;padding:4px 14px 8px;height:48px;border-top:1px solid var(--line)">
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:95%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:35%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:70%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:46%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:62%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:52%"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:70%"></div>
+          </div>
+          <div style="display:flex;border-top:1px solid var(--line)">
+            <button style="flex:1;min-height:44px;border:0;background:none;color:var(--muted);font:700 13px/18px var(--body);border-right:1px solid var(--line)">▲ Over 32.5</button>
+            <button style="flex:1;min-height:44px;border:0;background:none;color:var(--muted);font:700 13px/18px var(--body)">▼ Under 32.5</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom nav -->
+      <div class="bottom-nav">
+        <div class="bnav-tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="lbl">Today</span></div>
+        <div class="bnav-tab active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="14"/><line x1="12" y1="5" x2="12" y2="19"/><circle cx="12" cy="12" r="2.2"/></svg><span class="lbl">Players</span></div>
+        <div class="bnav-tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3.8 6.6l1.5 1.5 2.6-3M11 6.8h9M3.8 12.6l1.5 1.5 2.6-3M11 12.8h9M4.2 18.6h3.4M11 18.8h9"/></svg><span class="lbl">Record</span></div>
+        <div class="bnav-tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><span class="lbl">More</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Architecture changes -->
+<div class="arch-block">
+  <h2>Information Architecture — What Changed</h2>
+  <div class="arch-row"><span class="old">Picks tab (pre-game only)</span><span class="arrow">→</span><span class="new">"Today" feed merges all picks + live progress, ordered by game time</span></div>
+  <div class="arch-row"><span class="old">Live tab (separate)</span><span class="arrow">→</span><span class="new">Live progress shown inline on Today feed cards with mini progress bars</span></div>
+  <div class="arch-row"><span class="old">Games tab (3-level drill-down)</span><span class="arrow">→</span><span class="new">"Players" tab: flat list of all players, persistent filter row, no drill-down required</span></div>
+  <div class="arch-row"><span class="old">Side rail (7 icon-only tabs)</span><span class="arrow">→</span><span class="new">Bottom nav (4 tabs: Today, Players, Record, More) — standard mobile pattern</span></div>
+  <div class="arch-row"><span class="old">Mascot hero block (100px)</span><span class="arrow">→</span><span class="new">Compact wordmark "HPH ◆" in top bar (20px)</span></div>
+  <div class="arch-row"><span class="old">Pick selection → slip bar → HR button (3 taps)</span><span class="arrow">→</span><span class="new">Quick strip above bottom nav: persistent "Bet on Hard Rock (N)" button (1 tap)</span></div>
+</div>
+
+<div class="concept-notes">
+  <h2>Direction B — Design Philosophy Notes</h2>
+  <div class="note-grid">
+    <div class="note-card">
+      <h3>Unified Game Day Feed</h3>
+      <p>Instead of separate Picks and Live tabs, everything lives in one chronological feed. Games anchor the feed. Picks appear under their game. Live picks show inline progress. This matches how Matt thinks: "What's happening tonight?"</p>
+    </div>
+    <div class="note-card">
+      <h3>Bottom Navigation (Mobile Native)</h3>
+      <p>Bottom tabs are the established pattern on iOS and Android. FotMob, Twitter, Instagram all use it. The side rail was a creative choice but costs discoverability. 4 tabs is the ideal: Today, Players, Record, More.</p>
+    </div>
+    <div class="note-card">
+      <h3>Persistent Bet Button</h3>
+      <p>Instead of a hidden slip bar that appears only after selecting picks, the "Bet on Hard Rock" button lives in a persistent quick strip above the bottom nav. Count updates as picks are added. Zero discovery friction.</p>
+    </div>
+    <div class="note-card">
+      <h3>Full-Width Player Cards</h3>
+      <p>At 375px, full-width cards for players (not a 2-column micro-grid) allow larger charts, cleaner O/U buttons, and more data visible. Inspired by sportsbook player prop cards on DraftKings mobile.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scorecard">
+  <h2>Direction B — Projected Scorecard</h2>
+  <div class="score-row"><span class="dim">Visual Coherence</span><div class="bar-bg"><div class="score-bar" style="width:85%"></div></div><span class="val up">8.5</span></div>
+  <div class="score-row"><span class="dim">Mobile Phone UX</span><div class="bar-bg"><div class="score-bar" style="width:92%"></div></div><span class="val up">9.2</span></div>
+  <div class="score-row"><span class="dim">Information Architecture</span><div class="bar-bg"><div class="score-bar" style="width:88%"></div></div><span class="val up">8.8</span></div>
+  <div class="score-row"><span class="dim">Data Density / Signal</span><div class="bar-bg"><div class="score-bar" style="width:80%"></div></div><span class="val up">8.0</span></div>
+  <div class="score-row"><span class="dim">Component Consistency</span><div class="bar-bg"><div class="score-bar" style="width:80%"></div></div><span class="val up">8.0</span></div>
+  <div class="score-row"><span class="dim">Interaction Design</span><div class="bar-bg"><div class="score-bar" style="width:88%"></div></div><span class="val up">8.8</span></div>
+  <div class="score-row"><span class="dim">Desktop Adaptation</span><div class="bar-bg"><div class="score-bar" style="width:60%"></div></div><span class="val">6.0</span></div>
+  <div class="score-row"><span class="dim">Accessibility</span><div class="bar-bg"><div class="score-bar" style="width:80%"></div></div><span class="val up">8.0</span></div>
+  <div class="score-row" style="border-top:1px solid var(--line2);padding-top:10px;margin-top:4px"><span class="dim" style="color:var(--fg);font-weight:600">Weighted Score</span><div class="bar-bg"><div class="score-bar" style="width:86%;background:var(--good)"></div></div><span class="val up">8.6 / 10</span></div>
+</div>
+
+<div style="text-align:center;padding:32px;color:var(--muted);font-size:12px">
+  Direction B — Innovative Reimagination · Hot Prop Homies UX Audit Dec 2026<br>
+  <strong style="color:var(--fg2)">Complexity: Medium–High · Risk: Medium (requires navigation rebuild) · Implementation time: 3–4 weeks</strong>
+</div>
+</body>
+</html>

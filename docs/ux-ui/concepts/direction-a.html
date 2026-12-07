@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction A — Refined Evolution</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090812;--surface:#1A163A;--raise:#221E42;--line:#2E2850;--line2:#3D3666;
+  --fg:#F0EDF8;--fg2:#C0B8E0;--muted:#9490B8;
+  --accent:#17E9FF;--accent-soft:rgba(23,233,255,.12);
+  --primary:#E8187A;--primary-soft:rgba(232,24,122,.15);--selected-text:#F060A8;
+  --good:#22C55E;--good-soft:rgba(34,197,94,.12);
+  --warn:#FFB800;--warn-soft:rgba(255,184,0,.12);
+  --bad:#F43F5E;--bad-soft:rgba(244,63,94,.15);
+  --head:"Orbitron",Georgia,serif;
+  --num:"IBM Plex Mono",monospace;
+  --body:"IBM Plex Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-variant-numeric:tabular-nums}
+
+/* Direction A labels */
+.dir-label{position:fixed;top:12px;right:12px;z-index:100;padding:6px 14px;background:var(--accent);color:var(--bg);font:700 12px/16px var(--num);border-radius:20px;letter-spacing:.06em}
+.dir-title{text-align:center;padding:24px 20px 20px;border-bottom:1px solid var(--line)}
+.dir-title h1{font:700 22px/28px var(--head);color:var(--accent)}
+.dir-title p{margin-top:8px;font-size:13px;line-height:19px;color:var(--fg2)}
+
+/* Phone frame wrapper */
+.demo-row{display:flex;gap:40px;align-items:flex-start;padding:32px 40px;overflow-x:auto;background:var(--bg);flex-wrap:wrap;justify-content:center}
+.phone-frame{flex:none;width:375px}
+.phone-label{text-align:center;font:600 12px/16px var(--num);color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.phone{width:375px;height:812px;background:var(--bg);border:2px solid var(--line2);border-radius:40px;overflow:hidden;position:relative}
+
+/* KEY CHANGES from current:
+   1. No mascot hero above header
+   2. Compact header with integrated sport switcher
+   3. Always-visible rail labels (not just on active)
+   4. Better empty states
+*/
+
+/* Rail — CHANGED: labels always visible, reduced rail width */
+.rail{position:absolute;left:0;top:0;bottom:0;width:56px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:50px 0 20px}
+.rail-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;color:var(--muted);cursor:pointer}
+.rail-tab.active{color:var(--accent)}
+.rail-tab svg{flex:none}
+.rail-tab .lbl{font:600 9px/12px var(--body);letter-spacing:.03em;color:inherit}
+.rail-tab.active .ico-wrap{background:var(--accent-soft);border-radius:7px}
+.ico-wrap{width:34px;height:28px;display:flex;align-items:center;justify-content:center}
+.rail-cnt{position:absolute;top:-4px;right:-2px;background:var(--primary);color:#fff;font:700 10px/14px var(--num);min-width:16px;padding:0 3px;border-radius:8px;text-align:center}
+
+/* Header — CHANGED: compact, integrated, no mascot above */
+.content{position:absolute;left:56px;right:0;top:0;bottom:0;overflow-y:auto}
+.hdr{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:0 14px}
+.hdr-row1{display:flex;align-items:center;gap:8px;min-height:48px}
+.wordmark-sm{font:900 15px/20px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.wordmark-sm .flame{color:var(--primary)}
+.hdr-date{font-size:12px;line-height:16px;color:var(--muted);margin-left:4px}
+.sport-sw{display:flex;gap:2px;background:var(--line);border-radius:20px;padding:2px;margin-left:auto}
+.sport-btn{padding:4px 10px;border-radius:16px;font:600 12px/16px var(--body);color:var(--muted);min-height:32px;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.sport-btn.active{background:var(--surface);color:var(--fg)}
+.status-row{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 0 6px;border-bottom:1px solid var(--line);font-size:12px;color:var(--fg2)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.status-chev{margin-left:auto;color:var(--muted)}
+
+/* Picks section */
+.section{padding:14px 14px 0}
+.sec-head{display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
+.sec-head h2{font:400 15px/20px var(--head);letter-spacing:.01em}
+.sec-head .cnt{font-size:12px;color:var(--muted)}
+.sec-head .select-btn{margin-left:auto;color:var(--accent);font:600 13px/18px var(--body);min-height:32px;display:flex;align-items:center}
+
+/* Picks grid */
+.board{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 10px 9px}
+.tile.open{grid-column:1/-1;border-color:var(--primary);background:var(--primary-soft)}
+.tile-top{display:flex;gap:6px;align-items:center}
+.hs{width:26px;height:26px;border-radius:50%;background:var(--raise);border:1px solid var(--line);flex:none}
+.tile-name .fn{font:500 12px/15px var(--body);color:var(--muted)}
+.tile-name .ln{font:600 15px/19px var(--body)}
+.tile-row2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 6px;margin-top:8px}
+.tile-bet{font:600 13.5px/18px var(--num);color:var(--fg2)}
+.tile-price{font:600 21px/24px var(--num);margin-left:auto}
+.tile-cv{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap}
+.tile-cv b{color:var(--good)}
+.tile-tags{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px;font-size:11px;line-height:15px;color:var(--fg2)}
+.tag{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.tag.ok{color:var(--good)}
+.tag.new{color:var(--warn);font-weight:700}
+
+/* Expanded tile */
+.tile-xp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:19px;color:var(--fg2)}
+.tile-xp b{color:var(--fg)}
+.edge-bar{position:relative;height:14px;margin-top:8px}
+.edge-bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line2);border-radius:1px}
+.edge-fill{position:absolute;top:6px;height:2px;background:var(--good)}
+.edge-tick{position:absolute;top:4px;height:6px;width:1px;background:var(--line2)}
+.edge-dot{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--bg)}
+.bet-btn{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;margin-top:12px;background:var(--primary);color:#fff;border-radius:6px;font:600 15px/20px var(--body);border:0}
+
+/* CHANGE A1: Compact status strip instead of mascot */
+.note-banner{margin:0 -14px;padding:6px 14px;background:var(--accent-soft);border-bottom:1px solid var(--accent);font-size:12px;line-height:16px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.note-banner svg{flex:none}
+
+/* Empty state — IMPROVED */
+.empty-state{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.empty-state h3{font:600 15px/20px var(--body);color:var(--fg)}
+.empty-state p{margin-top:4px;font-size:13px;line-height:18px;color:var(--muted)}
+.empty-games{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.empty-game{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.empty-game:last-child{border-bottom:0}
+.empty-game .teams{color:var(--fg2)}
+.empty-game .time{color:var(--muted);font-size:12px}
+.foot{padding:20px 14px;font-size:12px;line-height:17px;color:var(--muted)}
+
+/* Change notes */
+.changes{background:var(--raise);padding:24px 40px;border-top:1px solid var(--line)}
+.changes h2{font:400 18px/24px var(--head);color:var(--accent);margin-bottom:16px}
+.change-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.change-card{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.change-card h3{font:700 13px/18px var(--body);color:var(--fg);margin-bottom:6px}
+.change-card p{font-size:12px;line-height:17px;color:var(--fg2)}
+.change-card .badge{display:inline-block;padding:1px 8px;border-radius:10px;font:700 10px/14px var(--num);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.badge.fix{background:var(--good-soft);color:var(--good)}
+.badge.improve{background:var(--accent-soft);color:var(--accent)}
+.badge.add{background:var(--primary-soft);color:var(--selected-text)}
+
+/* Scores section */
+.scorecard{margin:16px 40px;padding:20px;background:var(--surface);border-radius:12px;border:1px solid var(--line2)}
+.scorecard h2{font:400 16px/22px var(--head);color:var(--fg);margin-bottom:12px}
+.score-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.score-row:last-child{border-bottom:0}
+.score-row .dim{color:var(--fg2)}
+.score-row .val{font:700 15px/18px var(--num)}
+.score-row .val.up{color:var(--good)}
+.score-row .bar-bg{flex:1;height:4px;background:var(--line);border-radius:2px;margin:0 12px}
+.score-bar{height:100%;border-radius:2px;background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="dir-label">DIRECTION A</div>
+
+<div class="dir-title">
+  <h1>Direction A — Refined Evolution</h1>
+  <p>Flame Night identity preserved. Chrome reduced, navigation clarified, empty states improved.<br>Evolutionary, not revolutionary. Zero risk to the core UX Matt already knows.</p>
+</div>
+
+<div class="demo-row">
+
+  <!-- Phone 1: Picks tab with picks -->
+  <div class="phone-frame">
+    <div class="phone-label">Picks — NBA · Picks loaded</div>
+    <div class="phone">
+      <!-- Rail — labels always visible -->
+      <nav class="rail">
+        <div class="rail-tab active" style="position:relative">
+          <div class="ico-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 7h17v3.2a1.8 1.8 0 0 0 0 3.6V17h-17v-3.2a1.8 1.8 0 0 0 0-3.6z"/>
+              <line x1="14.5" y1="7" x2="14.5" y2="9"/>
+              <line x1="14.5" y1="11" x2="14.5" y2="13"/>
+              <line x1="14.5" y1="15" x2="14.5" y2="17"/>
+            </svg>
+          </div>
+          <span class="lbl" style="color:var(--accent)">Picks</span>
+          <span class="rail-cnt" style="position:absolute;top:6px;left:30px">4</span>
+        </div>
+        <div class="rail-tab">
+          <div class="ico-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12.5h4l2.4-6 4.6 11.5 2.5-5.5H21"/>
+            </svg>
+          </div>
+          <span class="lbl">Live</span>
+        </div>
+        <div class="rail-tab">
+          <div class="ico-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="5" width="17" height="14"/>
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <circle cx="12" cy="12" r="2.2"/>
+            </svg>
+          </div>
+          <span class="lbl">Games</span>
+        </div>
+        <div class="rail-tab">
+          <div class="ico-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.8 6.6l1.5 1.5 2.6-3M11 6.8h9M3.8 12.6l1.5 1.5 2.6-3M11 12.8h9M4.2 18.6h3.4M11 18.8h9"/>
+            </svg>
+          </div>
+          <span class="lbl">Record</span>
+        </div>
+        <div class="rail-tab" style="margin-top:auto">
+          <div class="ico-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="7.6" x2="12" y2="8"/>
+            </svg>
+          </div>
+          <span class="lbl">Info</span>
+        </div>
+      </nav>
+
+      <!-- Content -->
+      <div class="content">
+        <!-- Compact header — no mascot hero above -->
+        <div class="hdr">
+          <div class="hdr-row1">
+            <span class="wordmark-sm">HPH <span class="flame">·</span> NBA</span>
+            <span class="hdr-date">Sun Dec 6</span>
+            <div class="sport-sw">
+              <button class="sport-btn">All</button>
+              <button class="sport-btn active">NBA</button>
+              <button class="sport-btn">NHL</button>
+            </div>
+          </div>
+          <div class="status-row">
+            <span class="live-dot"></span>
+            <span>Updated 9:30 PM</span>
+            <svg class="status-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <h2>Picks</h2>
+            <span class="cnt">4 open</span>
+            <button class="select-btn">Select</button>
+          </div>
+
+          <div class="board">
+            <!-- Pick 1: open/expanded -->
+            <div class="tile open">
+              <div class="tile-top">
+                <div class="hs" style="background:linear-gradient(135deg,#1A3A5C,#2A6DAA)"></div>
+                <div class="tile-name">
+                  <span class="fn">LeBron</span>
+                  <span class="ln" style="color:var(--selected-text)">James</span>
+                </div>
+              </div>
+              <div class="tile-row2">
+                <span class="tile-bet">O 24.5 PTS</span>
+                <span class="tile-price">-115</span>
+              </div>
+              <div class="tile-cv"><b>62%</b> over (13/21)</div>
+              <div class="tile-xp">
+                <div>Edge: <b>+5.4%</b> over break-even at this price</div>
+                <div class="edge-bar">
+                  <div class="edge-bar" style="margin:0">
+                    <div style="position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line2);border-radius:1px"></div>
+                    <div style="position:absolute;left:38%;top:6px;height:2px;width:19%;background:var(--good);border-radius:1px"></div>
+                    <div style="position:absolute;left:38%;top:3px;height:8px;width:1px;background:var(--fg)"></div>
+                    <div style="position:absolute;left:57%;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--bg)"></div>
+                  </div>
+                </div>
+                <button class="bet-btn">Bet on Hard Rock →</button>
+              </div>
+            </div>
+
+            <!-- Pick 2 -->
+            <div class="tile">
+              <div class="tile-top">
+                <div class="hs" style="background:linear-gradient(135deg,#2A1A3C,#5C2A80)"></div>
+                <div class="tile-name">
+                  <span class="fn">Anthony</span>
+                  <span class="ln">Davis</span>
+                </div>
+              </div>
+              <div class="tile-row2">
+                <span class="tile-bet">U 11.5 REB</span>
+                <span class="tile-price" style="color:var(--bad)">+102</span>
+              </div>
+              <div class="tile-cv"><b style="color:var(--bad)">58%</b> under</div>
+              <div class="tile-tags"><span class="tag ok">✓ Lineup set</span></div>
+            </div>
+
+            <!-- Pick 3 -->
+            <div class="tile">
+              <div class="tile-top">
+                <div class="hs" style="background:linear-gradient(135deg,#1A3A1A,#2A7A3A)"></div>
+                <div class="tile-name">
+                  <span class="fn">Stephen</span>
+                  <span class="ln">Curry</span>
+                </div>
+              </div>
+              <div class="tile-row2">
+                <span class="tile-bet">O 4.5 3PM</span>
+                <span class="tile-price">-105</span>
+              </div>
+              <div class="tile-cv"><b>71%</b> over (L10)</div>
+              <div class="tile-tags"><span class="tag new">● NEW</span></div>
+            </div>
+
+            <!-- Pick 4 -->
+            <div class="tile">
+              <div class="tile-top">
+                <div class="hs" style="background:linear-gradient(135deg,#3A1A1A,#8B2A2A)"></div>
+                <div class="tile-name">
+                  <span class="fn">Kevin</span>
+                  <span class="ln">Durant</span>
+                </div>
+              </div>
+              <div class="tile-row2">
+                <span class="tile-bet">O 29.5 PTS</span>
+                <span class="tile-price">-120</span>
+              </div>
+              <div class="tile-cv"><b>60%</b> over</div>
+              <div class="tile-tags"><span class="tag ok">✓ Locked</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot">For adults 21+. Picks are estimates, not guarantees. Gambling problem? Call 1-800-GAMBLER.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone 2: Empty state — IMPROVED -->
+  <div class="phone-frame">
+    <div class="phone-label">Empty State — IMPROVED</div>
+    <div class="phone">
+      <nav class="rail">
+        <div class="rail-tab active">
+          <div class="ico-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h17v3.2a1.8 1.8 0 0 0 0 3.6V17h-17v-3.2a1.8 1.8 0 0 0 0-3.6z"/><line x1="14.5" y1="7" x2="14.5" y2="9"/><line x1="14.5" y1="11" x2="14.5" y2="13"/><line x1="14.5" y1="15" x2="14.5" y2="17"/></svg>
+          </div>
+          <span class="lbl" style="color:var(--accent)">Picks</span>
+        </div>
+        <div class="rail-tab"><div class="ico-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5h4l2.4-6 4.6 11.5 2.5-5.5H21"/></svg></div><span class="lbl">Live</span></div>
+        <div class="rail-tab"><div class="ico-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14"/><line x1="12" y1="5" x2="12" y2="19"/><circle cx="12" cy="12" r="2.2"/></svg></div><span class="lbl">Games</span></div>
+        <div class="rail-tab"><div class="ico-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 6.6l1.5 1.5 2.6-3M11 6.8h9M3.8 12.6l1.5 1.5 2.6-3M11 12.8h9M4.2 18.6h3.4M11 18.8h9"/></svg></div><span class="lbl">Record</span></div>
+        <div class="rail-tab" style="margin-top:auto"><div class="ico-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="7.6" x2="12" y2="8"/></svg></div><span class="lbl">Info</span></div>
+      </nav>
+      <div class="content">
+        <div class="hdr">
+          <div class="hdr-row1">
+            <span class="wordmark-sm">HPH <span class="flame">·</span> NBA</span>
+            <span class="hdr-date">Sun Dec 6</span>
+            <div class="sport-sw"><button class="sport-btn">All</button><button class="sport-btn active">NBA</button><button class="sport-btn">NHL</button></div>
+          </div>
+          <div class="status-row">
+            <span class="live-dot"></span>
+            <span>Updated 9:30 PM</span>
+            <svg class="status-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-head"><h2>Picks</h2><span class="cnt">0 open</span></div>
+          <!-- IMPROVED empty state -->
+          <div class="empty-state" style="margin-top:14px">
+            <h3>Every game has started</h3>
+            <p>No picks posted for tonight's games. Check back tomorrow — picks for Monday's slate post around noon ET.</p>
+            <div class="empty-games">
+              <div style="font:700 11px/14px var(--num);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Tonight's games in progress</div>
+              <div class="empty-game"><span class="teams">LAL at OKC</span><span class="time">7:00 PM · In Progress</span></div>
+              <div class="empty-game"><span class="teams">GSW at BOS</span><span class="time">7:30 PM · In Progress</span></div>
+              <div class="empty-game"><span class="teams">PHX at DAL</span><span class="time">9:30 PM · In Progress</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="foot">For adults 21+.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Changes summary -->
+<div class="changes">
+  <h2>What Changed from Current (Direction A)</h2>
+  <div class="change-grid">
+    <div class="change-card">
+      <span class="badge fix">Fix</span>
+      <h3>Remove mascot hero from initial viewport</h3>
+      <p>The 88px mascot hero block is moved to a compact 24px wordmark inline in the header. Saves 100px of vertical space — the equivalent of 1 full pick tile visible above fold.</p>
+    </div>
+    <div class="change-card">
+      <span class="badge fix">Fix</span>
+      <h3>Always-visible rail labels</h3>
+      <p>Navigation labels (Picks, Live, Games, Record, Info) show at all times, not just on the active tab. 5 tabs instead of 7 — Lab and HQ folded into Info/accessible from Info.</p>
+    </div>
+    <div class="change-card">
+      <span class="badge improve">Improve</span>
+      <h3>Compact integrated header</h3>
+      <p>Sport switcher, wordmark, and date all live in one 48px header row. Status row is a second row (38px). Total header height: 86px vs ~170px current.</p>
+    </div>
+    <div class="change-card">
+      <span class="badge improve">Improve</span>
+      <h3>Meaningful empty state</h3>
+      <p>"No open picks" now shows: reason (games started), when next picks post, and a list of tonight's in-progress games to give Matt something to do.</p>
+    </div>
+    <div class="change-card">
+      <span class="badge fix">Fix</span>
+      <h3>Stat tab scroll indicator</h3>
+      <p>Horizontal chip rows get a right-edge fade-to-transparent gradient so users know to scroll.</p>
+    </div>
+    <div class="change-card">
+      <span class="badge improve">Improve</span>
+      <h3>Desktop: wider content column</h3>
+      <p>At ≥768px, max-width expands from 560px to 720px, and the rail expands to show labels (160px wide). Still single-column but fills the screen better.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Scorecard -->
+<div class="scorecard">
+  <h2>Direction A — Projected Scorecard</h2>
+  <div class="score-row"><span class="dim">Visual Coherence</span><div class="bar-bg"><div class="score-bar" style="width:85%"></div></div><span class="val up">8.5</span></div>
+  <div class="score-row"><span class="dim">Mobile Phone UX</span><div class="bar-bg"><div class="score-bar" style="width:80%"></div></div><span class="val up">8.0</span></div>
+  <div class="score-row"><span class="dim">Information Architecture</span><div class="bar-bg"><div class="score-bar" style="width:75%"></div></div><span class="val up">7.5</span></div>
+  <div class="score-row"><span class="dim">Data Density / Signal</span><div class="bar-bg"><div class="score-bar" style="width:75%"></div></div><span class="val up">7.5</span></div>
+  <div class="score-row"><span class="dim">Component Consistency</span><div class="bar-bg"><div class="score-bar" style="width:85%"></div></div><span class="val up">8.5</span></div>
+  <div class="score-row"><span class="dim">Interaction Design</span><div class="bar-bg"><div class="score-bar" style="width:75%"></div></div><span class="val up">7.5</span></div>
+  <div class="score-row"><span class="dim">Desktop Adaptation</span><div class="bar-bg"><div class="score-bar" style="width:55%"></div></div><span class="val">5.5</span></div>
+  <div class="score-row"><span class="dim">Accessibility</span><div class="bar-bg"><div class="score-bar" style="width:75%"></div></div><span class="val up">7.5</span></div>
+  <div class="score-row" style="border-top:1px solid var(--line2);padding-top:10px;margin-top:4px"><span class="dim" style="color:var(--fg);font-weight:600">Weighted Score</span><div class="bar-bg"><div class="score-bar" style="width:78%;background:var(--good)"></div></div><span class="val up">7.8 / 10</span></div>
+</div>
+
+<div style="text-align:center;padding:32px;color:var(--muted);font-size:12px">
+  Direction A — Refined Evolution · Hot Prop Homies UX Audit Dec 2026<br>
+  <strong style="color:var(--fg2)">Complexity: Low–Medium · Risk: Low · Implementation time: 1–2 weeks</strong>
+</div>
+</body>
+</html>
