@@ -153,7 +153,7 @@ def paid(plan):
 class TestQAV11Plan(unittest.TestCase):
     def test_month_plans(self):
         p6 = odds.make_plan(3000, 225, 7, CFG)
-        self.assertEqual(paid(p6), ["B", "C", "D"])                     # v1.2: 4 markets, the morning A read isn't paid for
+        self.assertEqual(paid(p6), ["C"])                               # 8 markets a read: only C is paid for
         self.assertEqual(p6["spare"], ["A"])                            # v2.4: it runs from spare credits
         p3 = odds.make_plan(1500, 225, 7, CFG)
         self.assertEqual(paid(p3), ["C"])

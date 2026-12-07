@@ -128,14 +128,14 @@ class TestThreesEndToEnd(unittest.TestCase):
 
 class TestPlan4Credits(unittest.TestCase):
     def test_plans(self):
-        self.assertEqual(CFG["ops"]["cost_per_read"], 4)
+        self.assertEqual(CFG["ops"]["cost_per_read"], 8)
         paid = lambda p: [r for r in p["reads"] if r not in p["spare"]]
-        self.assertEqual(paid(odds.make_plan(3000, 225, 7, CFG)), ["B", "C", "D"])
+        self.assertEqual(paid(odds.make_plan(3000, 225, 7, CFG)), ["C"])
         self.assertEqual(paid(odds.make_plan(1500, 225, 7, CFG)), ["C"])
         rest = odds.make_plan(2800, 36, 7, CFG)                        # rest of October
         self.assertEqual(rest["reads"], ["A", "B", "C", "D"])
-        # a full month at 3 reads never overspends 6 keys
-        self.assertLessEqual(225 * 3 * 4, 3000)
+        # a full month at 1 paid read never overspends 6 keys
+        self.assertLessEqual(225 * 1 * 8, 3000)
 
 
 if __name__ == "__main__":

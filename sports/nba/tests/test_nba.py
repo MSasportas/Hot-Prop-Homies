@@ -37,10 +37,10 @@ class TestPrices(unittest.TestCase):
         self.assertAlmostEqual(odds.fair_two_sided(-110, -110), 0.5)
 
     def test_plan_reads(self):
-        # 4 markets = 4 credits a read; 6 keys over ~225 games a month = 13.3 a game -> C, B, D (the morning A read drops)
-        self.assertEqual(odds.active_reads(16.1, CFG), {"A", "B", "C", "D"})
-        self.assertEqual(odds.active_reads(13.3, CFG), {"C", "B", "D"})
-        self.assertEqual(odds.active_reads(8.1, CFG), {"C", "B"})
+        # 8 markets = 8 credits a read; 6 keys over ~225 games a month = 13.3 a game -> C only
+        self.assertEqual(odds.active_reads(16.1, CFG), {"B", "C"})
+        self.assertEqual(odds.active_reads(13.3, CFG), {"C"})
+        self.assertEqual(odds.active_reads(8.1, CFG), {"C"})
         self.assertEqual(odds.active_reads(2.4, CFG), {"C"})
 
     def test_due_reads_latest_type(self):
