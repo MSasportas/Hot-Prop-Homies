@@ -403,9 +403,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .bet-strip-btn{padding:9px 18px;border-radius:7px;background:var(--primary);border:0;color:#fff;font:700 14px/18px var(--body);cursor:pointer;min-height:44px;text-decoration:none;display:flex;align-items:center}
 /* Change 7: desktop two-panel layout */
 @media (min-width:1024px){
-  .panel-left{width:360px;min-width:280px;max-width:420px;border-right:1px solid var(--line);overflow-y:auto;flex-shrink:0;position:sticky;top:0;max-height:100vh}
-  .panel-right{flex:1;overflow-y:auto;padding:24px 32px;min-height:100vh}
-  .wrap.two-panel{max-width:none;display:flex;flex-direction:row;padding:0}
+  #app.wrap{max-width:none}
+  .content-row{display:flex;flex-direction:row;align-items:flex-start;width:100%;gap:24px}
+  .panel-left{flex:1;min-width:0;border-right:1px solid var(--line);overflow-y:auto}
+  .panel-right{width:320px;flex-shrink:0;overflow-y:auto;padding:0 0 24px}
   .panel-left .picks-list{padding-bottom:20px}
   .stat-pick{margin-bottom:8px;border-radius:8px}
   .sp-conf-pct{font-size:20px}
@@ -2027,7 +2028,6 @@ function renderPicks() {
     sec.appendChild(grid);
   }
   if (window.innerWidth >= 1024) {
-    app.classList.add('two-panel');
     var panelL = h('div', { class: 'panel-left' }); panelL.appendChild(sec); panelL.appendChild(smallFoot());
     var panelRInner;
     if (S.betSlip && S.betSlip.length) {
@@ -2043,9 +2043,8 @@ function renderPicks() {
         h('div', { class: 's', text: 'Tap \u201c+ Add to Slip\u201d on any pick to see it here.' }));
     }
     var panelR = h('div', { class: 'panel-right' }, panelRInner);
-    app.appendChild(h('div', { style: 'display:flex;flex:1;align-items:flex-start' }, panelL, panelR));
+    app.appendChild(h('div', { class: 'content-row' }, panelL, panelR));
   } else {
-    app.classList.remove('two-panel');
     app.appendChild(sec);
     app.appendChild(smallFoot());
   }
