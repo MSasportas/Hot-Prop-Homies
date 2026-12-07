@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -39,16 +39,22 @@
   --num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --cond:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  --w:clamp(52px,14.5vw,60px); --h:clamp(50px,7.2vh,58px);
+  --w:64px; --h:clamp(50px,7.2vh,58px);
   --sab:env(safe-area-inset-bottom,0px); --sat:env(safe-area-inset-top,0px); --sal:env(safe-area-inset-left,0px);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 @keyframes flame-pulse{0%,100%{filter:drop-shadow(0 0 8px rgba(232,24,122,.4));}50%{filter:drop-shadow(0 0 18px rgba(232,24,122,.8)) drop-shadow(0 0 32px rgba(23,233,255,.3));}}
-.mascot-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:560px;margin:0 0 0 calc(var(--w) + var(--sal));padding:calc(var(--sat) + 20px) 14px 4px;background:var(--bg)}
-@media (min-width:640px){.mascot-wrap{margin-left:calc(var(--w) + 24px)}}
-.wordmark{font:900 18px/22px var(--head);letter-spacing:.08em;text-transform:uppercase;text-align:center}
-.mascot-hero{display:inline-block;width:88px;animation:flame-pulse 2.4s ease-in-out infinite;}
+/* mascot hero removed — Change 1, Direction C */
+/* Rail brand logo uses flame-pulse keyframe defined above */
+/* Direction C — rail brand logo */
+.rail-brand{display:flex;align-items:center;justify-content:center;height:48px;flex-shrink:0;padding:4px 0}
+.rail-mascot{width:34px;height:auto;display:block;animation:rail-flame 2.4s ease-in-out infinite}
+@keyframes rail-flame{0%,100%{filter:drop-shadow(0 0 5px rgba(232,24,122,.4))}50%{filter:drop-shadow(0 0 12px rgba(232,24,122,.8)) drop-shadow(0 0 20px rgba(23,233,255,.3))}}
+.rail-brand-divider{height:1px;background:var(--line);margin:0 10px;flex-shrink:0}
+/* Direction C — compact header */
+.hdr-wordmark{font:900 15px/20px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);flex-shrink:0}
+.hdr-flame{color:var(--primary)}
 html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:radial-gradient(ellipse at 50% 30%, #110f1f 0%, #090812 70%);color:var(--fg);font:400 14px/20px var(--body);
   font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
@@ -63,11 +69,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .wrap{max-width:560px;margin:0 0 0 calc(var(--w) + var(--sal));padding:0 14px max(calc(28px + var(--sab)),var(--slipH,0px));min-height:100vh}
 @media (min-width:640px){.wrap{margin-left:calc(var(--w) + 24px)}}
 
-/* header */
-.hdr{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 -14px;padding:calc(var(--sat) + 14px) 14px 10px;
-  background:var(--bg);border-bottom:1px solid var(--line)}
+/* header — Direction C compact 48px */
+.hdr{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;min-height:48px;margin:0 -14px;padding:0 14px;padding-top:var(--sat);
+  background:var(--bg);border-bottom:1px solid var(--line);flex-shrink:0}
 .hdr h1{font:400 20px/26px var(--head);letter-spacing:.01em;margin:0;flex:1 0 auto;max-width:100%}
-.hdr .date{font-size:13px;line-height:18px;color:var(--muted);white-space:nowrap}
+.hdr .date{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .hdr h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hdr .sport-sw{margin-left:auto}
 .tag-test{margin:0 -14px;padding:calc(var(--sat) + 3px) 14px 3px;font-size:11px;line-height:16px;color:var(--warn);background:var(--warn-soft);border-bottom:1px solid var(--line)}
@@ -300,17 +306,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .foot{margin-top:28px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;line-height:18px;color:var(--muted)}
 .foot p{margin:6px 0}
 
-/* side rail dock: the page's navigation, pinned to the left edge */
-.tabs{position:fixed;left:0;top:0;bottom:0;z-index:7;width:calc(var(--w) + var(--sal));padding:calc(var(--sat) + 8px) 0 calc(var(--sab) + 8px) var(--sal);
+/* side rail dock — Direction C: 64px, always-labeled */
+.tabs{position:fixed;left:0;top:0;bottom:0;z-index:7;width:calc(var(--w) + var(--sal));padding:0 0 calc(var(--sab)) var(--sal);
   background:var(--surface);border-right:1px solid var(--line)}
 .rail{position:relative;display:flex;flex-direction:column;height:100%}
-.rail .grp{position:relative;display:flex;flex-direction:column}
-.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:var(--w);height:var(--h);color:var(--muted)}
-.tab .ico{display:flex;align-items:center;justify-content:center;width:36px;height:30px;border-radius:7px;transition:background-color .2s,color .2s}
-.tab .cap{font:600 11px/12px var(--cond);letter-spacing:.03em;color:var(--accent);display:none;white-space:nowrap}
-.tab[aria-current="page"]{color:var(--accent)}
-.tab[aria-current="page"] .ico{background:var(--accent-soft)}
-.tab[aria-current="page"] .cap{display:block}
+.rail .grp{position:relative;display:flex;flex-direction:column;flex:1}
+.rail .grp-bottom{margin-top:auto}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:var(--w);min-height:56px;height:auto;color:var(--muted);border-left:2px solid transparent;transition:color .15s,background .15s}
+.tab .ico{display:flex;align-items:center;justify-content:center;width:36px;height:28px;border-radius:7px;transition:background-color .2s,color .2s}
+.tab .cap{font:600 9px/12px var(--cond);letter-spacing:.04em;color:inherit;display:block;white-space:nowrap;text-transform:uppercase}
+.tab[aria-current="page"]{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
+.tab[aria-current="page"] .ico{background:transparent}
 .tab .lbl{position:absolute;left:calc(100% + 6px);top:50%;z-index:2;padding:5px 10px;border-radius:5px;background:var(--raise);border:1px solid var(--line2);
   color:var(--fg);font:600 13px/18px var(--body);white-space:nowrap;pointer-events:none;
   opacity:0;transform:translate(-8px,-50%);transition:opacity .16s ease,transform .2s cubic-bezier(.2,.7,.2,1)}
@@ -332,6 +338,81 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
   .tile.nudge{animation:none}
   .tile.selmode:active{transform:none}
 }
+
+/* ===== Direction C — Premium Analytics ===== */
+/* Change 4: stat pick cards */
+.picks-list{display:flex;flex-direction:column;gap:0;padding:10px 0 100px}
+.stat-pick{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.sp-header{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
+.sp-hs{width:38px;height:38px;border-radius:50%;background:var(--raise);border:1.5px solid var(--line2);flex-shrink:0;overflow:hidden}
+.sp-hs img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:50%}
+.sp-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sp-team{font:400 10px/13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sp-player{font:600 16px/20px var(--body);color:var(--fg);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sp-conf{text-align:right;flex-shrink:0}
+.sp-conf-pct{font:700 24px/28px var(--num);color:var(--good)}
+.sp-conf-pct.warn{color:var(--warn)}
+.sp-conf-pct.bad{color:var(--bad)}
+.sp-conf-lbl{font:400 10px/13px var(--body);color:var(--muted)}
+.sp-chart{padding:0 14px 10px;background:linear-gradient(var(--surface),rgba(23,233,255,.03))}
+.sp-chart-label{font:600 10px/13px var(--num);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between}
+.sp-chart-label span{font-weight:400;color:var(--muted)}
+.sp-chart .ph-mini{height:52px;display:flex;align-items:flex-end;gap:4px;position:relative}
+.sp-chart .ph-mini-col{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.sp-chart .ph-mini-bar{width:100%;border-radius:3px 3px 0 0}
+.sp-chart .ph-mini-tline{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(240,237,248,.3);pointer-events:none}
+.sp-chart .ph-mini-val{position:absolute;font:600 8px/10px var(--num);letter-spacing:.03em}
+.sp-line-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line)}
+.sp-bet{font:700 15px/18px var(--num);color:var(--fg)}
+.sp-bet small{font-weight:400;font-size:12px;color:var(--muted);margin-left:4px}
+.sp-books{display:flex;gap:12px}
+.sp-book{text-align:center}
+.sp-book-name{font:600 10px/12px var(--num);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.sp-book-odds{font:700 13px/16px var(--num);color:var(--fg2)}
+.sp-book-odds.best{color:var(--warn)}
+.sp-cta{display:flex;border-top:1px solid var(--line)}
+.sp-cta-bet{flex:2;min-height:48px;border:0;background:var(--primary);color:#fff;font:700 14px/18px var(--body);letter-spacing:.04em;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.sp-cta-bet:hover{opacity:.88}
+.sp-cta-add{flex:1;min-height:48px;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--accent);font:600 13px/18px var(--body);cursor:pointer}
+.sp-cta-add.in-slip{color:var(--good)}
+/* Change 5: live progress tracks */
+.live-pick{border-color:rgba(23,233,255,.3);background:linear-gradient(var(--surface),rgba(23,233,255,.04))}
+.sp-progress{padding:10px 14px 12px;border-top:1px solid var(--line)}
+.sp-progress-label{display:flex;justify-content:space-between;font:600 10px/13px var(--num);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.sp-progress-time{color:var(--accent)}
+.sp-progress-track{height:10px;background:var(--raise);border-radius:5px;border:1px solid var(--line2);position:relative;overflow:hidden}
+.sp-progress-fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--good))}
+.sp-progress-fill.close{background:linear-gradient(90deg,var(--accent),var(--warn))}
+.sp-progress-fill.off{background:linear-gradient(90deg,var(--accent),var(--bad))}
+.sp-progress-tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(240,237,248,.7)}
+.sp-progress-stats{display:flex;justify-content:space-between;margin-top:6px;font:500 12px/16px var(--num);color:var(--fg2)}
+.sp-cur{color:var(--accent)}
+.sp-line-val{color:var(--warn)}
+.sp-need.good{color:var(--good)}
+.sp-need.close{color:var(--warn)}
+.sp-need.bad{color:var(--bad)}
+.sp-pace-badge{font:600 11px/15px var(--body);letter-spacing:.04em}
+.sp-pace-badge.on-pace{color:var(--good)}
+.sp-pace-badge.close{color:var(--warn)}
+.sp-pace-badge.off{color:var(--bad)}
+/* Change 6: persistent bet strip */
+.bet-strip{position:fixed;bottom:0;left:calc(var(--w) + var(--sal));right:0;height:60px;background:linear-gradient(var(--surface),#1A163A);border-top:1px solid rgba(232,24,122,.3);display:flex;align-items:center;gap:10px;padding:0 14px calc(8px + var(--sab));z-index:50;padding-bottom:calc(8px + var(--sab))}
+.bet-strip.empty{display:none}
+.bet-strip-label{flex:1;font:600 13px/17px var(--body);color:var(--fg2)}
+.bet-strip-cnt{display:inline-block;background:var(--primary);color:#fff;font:700 11px/15px var(--num);border-radius:10px;padding:1px 6px;margin-left:4px}
+.bet-strip-btn{padding:9px 18px;border-radius:7px;background:var(--primary);border:0;color:#fff;font:700 14px/18px var(--body);cursor:pointer;min-height:44px;text-decoration:none;display:flex;align-items:center}
+/* Change 7: desktop two-panel layout */
+@media (min-width:1024px){
+  #app.wrap{max-width:none}
+  .content-row{display:flex;flex-direction:row;align-items:flex-start;width:100%;gap:24px}
+  .panel-left{flex:1;min-width:0;border-right:1px solid var(--line);overflow-y:auto}
+  .panel-right{width:320px;flex-shrink:0;overflow-y:auto;padding:0 0 24px}
+  .panel-left .picks-list{padding-bottom:20px}
+  .stat-pick{margin-bottom:8px;border-radius:8px}
+  .sp-conf-pct{font-size:20px}
+  .sp-chart .ph-mini{height:44px}
+}
+/* ===== /Direction C ===== */
 
 /* record */
 .big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:14px}
@@ -814,7 +895,7 @@ body.trk-lock{overflow:hidden}
 .ph-ou-btn.in-slip{border-color:var(--accent);background:rgba(23,233,255,.10)}
 .ph-ou-btn.in-slip .ph-ou-lbl{color:var(--accent)}
 /* Floating slip bar */
-.ph-slip-bar{position:fixed;bottom:0;left:0;right:0;z-index:48;background:var(--surface);border-top:1px solid var(--line2);display:flex;align-items:center;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:12px;transform:translateY(100%);transition:transform .22s cubic-bezier(0.32,0,0.08,1)}
+.ph-slip-bar{position:fixed;bottom:0;left:calc(var(--w) + var(--sal));right:0;z-index:48;background:var(--surface);border-top:1px solid var(--line2);display:flex;align-items:center;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:12px;transform:translateY(100%);transition:transform .22s cubic-bezier(0.32,0,0.08,1)}
 .ph-slip-bar.show{transform:translateY(0)}
 .ph-slip-count{font:700 13px/18px var(--body);color:var(--fg);flex:1}
 .ph-slip-open{min-height:40px;padding:0 16px;border-radius:6px;border:none;background:var(--accent);color:var(--bg);font:600 13px/18px var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
@@ -863,10 +944,6 @@ body.trk-lock{overflow:hidden}
 </style>
 </head>
 <body>
-<div class="mascot-wrap">
-  <img class="mascot-hero" src="icons/mascot.png" alt="">
-  <div class="wordmark">Hot Prop Homies</div>
-</div>
 <div id="app" class="wrap">
   <div class="hdr"><h1 id="sport-title">Hot Prop Homies</h1></div>
   <p class="mu loading">Loading tonight's picks</p>
@@ -1394,7 +1471,11 @@ if (document.fonts) { document.fonts.ready.then(fitNames); document.fonts.addEve
 
 /* ---------- shared pieces ---------- */
 function header(title, dateText) {
-  var hd = h('header', { class: 'hdr' }, title === TITLE ? h('h1', { class: 'sr', text: title }) : h('h1', { text: title }), dateText ? h('span', { class: 'date', text: dateText }) : null);
+  var isHome = title === TITLE;
+  var hd = h('header', { class: 'hdr' },
+    isHome ? h('span', { class: 'hdr-wordmark' }, 'HPH ', h('span', { class: 'hdr-flame', text: '◆' })) : h('h1', { text: title }),
+    isHome ? h('h1', { class: 'sr', text: title }) : null,
+    dateText ? h('span', { class: 'date', text: dateText }) : null);
   if (!isFixture()) return hd;
   return h('div', { style: 'display:contents' }, h('div', { class: 'tag-test', text: 'Test data. Not real picks.' }), hd);
 }
@@ -1587,44 +1668,122 @@ function latestIds(d) {
   return n < d.open.length ? out : {};
 }
 function isNewPick(id, d, lat) { return !stale() && !expired() && !!(S.newIds[id] || (lat && lat[id])); }
-function pickCard(p, d, lat) {
-  var id = str(p.id), sm = S.slip.on, pickable = sm && slipOK(p), isOpen = !sm && !!S.expanded[id], isNew = isNewPick(id, d, lat);
-  var card = h('div', { class: 'tile pick' + (isOpen ? ' open' : '') + (isNew ? ' isnew' : '') + (sm ? ' selmode' : '') + (sm && !pickable ? ' nosel' : ''),
-    role: sm ? 'checkbox' : 'button', tabindex: sm && !pickable ? null : '0', 'aria-expanded': sm ? null : (isOpen ? 'true' : 'false'), 'data-id': id });
-  var toggle = function () { if (S.expanded[id]) delete S.expanded[id]; else S.expanded[id] = 1; rerender(); };
-  if (!sm) { var ev = toggleBtnKeys(toggle); card.addEventListener('click', ev.click); card.addEventListener('keydown', ev.keydown); }
-  if (pickable) slipTile(card, p);
-  else if (sm) card.setAttribute('aria-disabled', 'true');
-  card.appendChild(tileTop(p, isOpen, pickable ? h('span', { class: 'ck', 'aria-hidden': 'true' }, icon('check', 16, 3)) : null));
-  card.appendChild(tilePrice(p));
-  card.appendChild(chanceVs(p));
-  if (!isOpen) {
-    var pev = evOf(p), pconf = pev >= 0.03 ? 'HIGH' : (pev >= 0.01 ? 'MED' : null);
-    card.appendChild(h('div', { class: 'ft' },
-      isNew ? h('span', { class: 'tagx new', text: 'NEW', title: addedAt(p) != null ? 'Added ' + fStamp(addedAt(p)) : 'New since your last look' }) : null,
-      stateChip(p.state, true, p),
-      p.price_final ? h('span', { class: 'tagx ok' }, icon('check', 12), 'Price final') : null,
-      pconf ? h('span', { class: 'tagx conf', text: pconf }) : null, sportBadge(p)));
-    return card;
+/* Direction C — premium stat pick card (always expanded) */
+var GL_MARKET_REV = { points: 'pts', rebounds: 'reb', assists: 'ast', threes: 'fg3m' };
+function statPickCard(p, d, lat) {
+  var id = str(p.id);
+  var isNew = isNewPick(id, d, lat);
+  var card = h('div', { class: 'stat-pick' + (isNew ? ' isnew' : ''), 'data-id': id });
+  var pid = p.pid != null ? str(p.pid) : null;
+  var glStat = GL_MARKET_REV[str(p.market)] || null;
+  var pData = (pid && S.gamelogs && isObj(S.gamelogs.players)) ? S.gamelogs.players[pid] : null;
+  var logs = pData ? arr(pData.logs) : [];
+  var line = num(p.line);
+  var l10 = (logs.length && glStat && line != null) ? l10HitRate(logs, glStat, line) : null;
+  var hsEl = h('div', { class: 'sp-hs' });
+  var hsUrl = S.heads && pid ? str(S.heads[pid]) : '';
+  if (/^https:\/\/a\.espncdn\.com\/i\/headshots\/nba\/players\/full\/\d+\.png$/.test(hsUrl)) {
+    hsEl.appendChild(h('img', { src: hsUrl, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' }));
   }
-  /* opened: added time, the reason, the full settled track + Price final, the edge meter, game, price read, the bet button */
-  var x = h('div', { class: 'xp' }), pc = pctP(p), be = pctB(p), games = d.games;
-  if (isNew) x.appendChild(h('div', null, h('span', { class: 'tagx new', text: addedAt(p) != null ? 'NEW \u00b7 Added ' + fTime(addedAt(p)) : 'NEW' })));
-  var rsn = noDK(p.reason);
-  if (rsn) x.appendChild(h('div', { text: rsn }));
-  x.appendChild(h('div', { class: 'chips' }, stateChip(p.state, false, p), p.price_final ? h('span', { class: 'tagx ok' }, icon('check', 13), 'Price final') : null, sportBadge(p)));
-  x.appendChild(h('div', null, h('div', { class: 'chance' }, 'We say ', h('b', { text: pc || 'not posted' }), be ? ' · price needs ' + be : ''), chanceBar(p.p, p.breakeven)));
-  var mn = muNodes(p, games, true), tp = toTip(pickStart(p, games), str(p.sport) || S.sport);
-  x.appendChild(h('div', { class: 'meta' }, mn.length ? mn : 'Game time not posted', tp ? ' · ' + tp : ''));
-  var pb = num(p.pin_price_before), pa = num(p.pin_price_after);
-  if (pb != null || pa != null) x.appendChild(h('div', { class: 'meta' }, 'Pinnacle ', h('b', { text: odds(pb) + ' \u2192 ' + odds(pa) }),
-    num(p.ev_vs_pin) != null ? ' · Hard Rock ' + (p.ev_vs_pin >= 0 ? '+' : '') + (Math.round(p.ev_vs_pin * 1000) / 10) + "% vs Pinnacle's fair" : ''));
-  var at = fTime(p.price_at);
-  x.appendChild(h('div', { class: 'meta', text: at ? 'Price read ' + at + ' · bet at this price or better' : 'Read time not posted' }));
-  var br = betRow(p); if (br) x.appendChild(br);
-  card.appendChild(x);
+  var full = str(p.player).trim();
+  var teamStr = str(p.team || '');
+  var oppStr = '';
+  if (d && d.games) {
+    var g = arr(d.games).filter(function(gm) { return isObj(gm) && Array.isArray(gm.teams) && gm.teams.indexOf(teamStr) >= 0; })[0];
+    if (g && Array.isArray(g.teams)) oppStr = g.teams.filter(function(t) { return t !== teamStr; })[0] || '';
+  }
+  var contextStr = [teamStr, str(p.position || ''), oppStr ? 'vs ' + oppStr : ''].filter(Boolean).join(' \u00b7 ');
+  var confPct = l10 ? l10.pct : null;
+  var confCls = confPct == null ? '' : (confPct >= 60 ? '' : (confPct >= 50 ? ' warn' : ' bad'));
+  card.appendChild(h('div', { class: 'sp-header' },
+    hsEl,
+    h('div', { class: 'sp-name' },
+      contextStr ? h('span', { class: 'sp-team', text: contextStr }) : null,
+      h('span', { class: 'sp-player', text: full || 'Player' })),
+    h('div', { class: 'sp-conf' },
+      h('div', { class: 'sp-conf-pct' + confCls, text: confPct != null ? confPct + '%' : '\u2014' }),
+      h('div', { class: 'sp-conf-lbl', text: 'L10 hit rate' }))));
+  if (logs.length && glStat) {
+    var noun = NOUN[str(p.market)] || str(p.market);
+    var sideStr = str(p.side) === 'over' ? 'over' : (str(p.side) === 'under' ? 'under' : '');
+    var hitsStr = l10 ? l10.hits + '/' + l10.n + ' ' + sideStr : '';
+    var miniChart = phMiniChartGl(logs, glStat, line);
+    if (miniChart) {
+      card.appendChild(h('div', { class: 'sp-chart' },
+        h('div', { class: 'sp-chart-label' },
+          'Last 10 \u2014 ' + noun.toUpperCase() + (line != null ? ' vs ' + line : ''),
+          hitsStr ? h('span', { text: hitsStr }) : null),
+        miniChart));
+    }
+  }
+  var hrPrice = num(isObj(p.links) && isObj(p.links.hardrock) ? p.links.hardrock.price : null);
+  if (hrPrice == null) hrPrice = num(p.price);
+  var dkPrice = num(isObj(p.links) && isObj(p.links.draftkings) ? p.links.draftkings.price : null);
+  var pinPrice = num(p.pin_price_before);
+  var prices = [hrPrice, dkPrice, pinPrice].filter(function(x) { return x != null; });
+  var bestPrice = prices.length ? prices.reduce(function(a, b) { return b > a ? b : a; }) : null;
+  card.appendChild(h('div', { class: 'sp-line-row' },
+    h('span', { class: 'sp-bet' }, betShort(p), hrPrice != null ? h('small', { text: odds(hrPrice) }) : null),
+    h('div', { class: 'sp-books' },
+      hrPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'HR' }), h('div', { class: 'sp-book-odds' + (hrPrice === bestPrice ? ' best' : ''), text: odds(hrPrice) })) : null,
+      dkPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'DK' }), h('div', { class: 'sp-book-odds' + (dkPrice === bestPrice ? ' best' : ''), text: odds(dkPrice) })) : null,
+      pinPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'PIN' }), h('div', { class: 'sp-book-odds' + (pinPrice === bestPrice ? ' best' : ''), text: odds(pinPrice) })) : null)));
+  var hr = stale() ? null : hrLink(p);
+  var ctaRow = h('div', { class: 'sp-cta' });
+  if (hr) {
+    var hrBtn = h('a', { class: 'sp-cta-bet', href: hr, target: '_blank', rel: 'noopener noreferrer', text: 'Bet on Hard Rock' });
+    hrBtn.addEventListener('click', function(e) { e.stopPropagation(); });
+    ctaRow.appendChild(hrBtn);
+  } else {
+    ctaRow.appendChild(h('span', { class: 'sp-cta-bet', style: 'opacity:.4;cursor:default', text: 'Not available' }));
+  }
+  if (pid && glStat) {
+    var slipKey2 = slipPickKey(pid, glStat, str(p.side));
+    var inSlip = slipHasKey(slipKey2);
+    var addBtn = h('button', { type: 'button', class: 'sp-cta-add' + (inSlip ? ' in-slip' : ''), text: inSlip ? '\u2713 In Slip' : '+ Add to Slip' });
+    (function(sk, pFull, pStat, pLine, pSide, pHr, pDk) {
+      addBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (slipHasKey(sk)) { slipRemove(sk); } else { slipAdd({ key: sk, name: pFull, stat: pStat, line: pLine, side: pSide, hrUrl: pHr || '', dkUrl: pDk || '' }); }
+        renderSlipBar(); rerender();
+      });
+    })(slipKey2, full, glStat, line, str(p.side), hr || '', (isObj(p.links) && isObj(p.links.draftkings)) ? str(p.links.draftkings.url) : '');
+    ctaRow.appendChild(addBtn);
+  }
+  card.appendChild(ctaRow);
+  var liveSt = liveStat(p); var isFin = pickFinal(p);
+  if (liveSt != null && line != null && !isFin) {
+    var side2 = str(p.side);
+    var paceClass = side2 === 'over' ? (liveSt > line ? 'on-pace' : (liveSt >= line - 2 ? 'close' : 'off')) : (liveSt <= line ? 'on-pace' : (liveSt <= line + 2 ? 'close' : 'off'));
+    var maxV = Math.max(line * 1.4, liveSt + 1); var fillPct = Math.min(100, (liveSt / maxV) * 100); var tickPct = Math.min(100, (line / maxV) * 100);
+    var fillEl2 = h('div', { class: 'sp-progress-fill' + (paceClass === 'close' ? ' close' : (paceClass === 'off' ? ' off' : '')) }); fillEl2.style.width = fillPct + '%';
+    var tickEl2 = h('div', { class: 'sp-progress-tick' }); tickEl2.style.left = tickPct + '%';
+    var lg2 = liveGame(p.game_id); var timeStr2 = lg2 ? liveStatus(lg2, (str(p.sport) || S.sport) === 'nhl') : 'In progress';
+    var needStr2 = paceClass === 'on-pace' ? (side2 === 'over' ? 'Got it' : 'Holding') : (side2 === 'over' ? (Math.ceil(line) + 1 - liveSt) + ' to go' : (liveSt - Math.floor(line)) + ' over');
+    var paceLabel2 = paceClass === 'on-pace' ? '\u2713 On pace' : (paceClass === 'close' ? '\u26a0 Close' : '\u2717 Off pace');
+    card.classList.add('live-pick');
+    card.appendChild(h('div', { class: 'sp-progress' },
+      h('div', { class: 'sp-progress-label' }, h('span', { text: 'LIVE' }), h('span', { class: 'sp-progress-time', text: timeStr2 })),
+      h('div', { class: 'sp-progress-track' }, fillEl2, tickEl2),
+      h('div', { class: 'sp-progress-stats' },
+        h('span', null, h('span', { class: 'sp-cur', text: String(liveSt) }), h('span', { class: 'sp-line-val', text: ' / ' + line })),
+        h('span', { class: 'sp-need ' + (paceClass === 'on-pace' ? 'good' : paceClass), text: needStr2 }),
+        h('span', { class: 'sp-pace-badge ' + paceClass, text: paceLabel2 }))));
+  }
+  var pev = evOf(p), pconf = pev >= 0.03 ? 'HIGH' : (pev >= 0.01 ? 'MED' : null);
+  card.appendChild(h('div', { class: 'ft', style: 'padding:6px 14px 10px;gap:6px' },
+    isNew ? h('span', { class: 'tagx new', text: 'NEW' }) : null,
+    stateChip(p.state, true, p),
+    p.price_final ? h('span', { class: 'tagx ok' }, icon('check', 12), 'Price final') : null,
+    pconf ? h('span', { class: 'tagx conf', text: pconf }) : null,
+    sportBadge(p)));
   return card;
 }
+function pickCard(p, d, lat) {
+  /* Direction C: use premium stat card for NBA; classic tile for NHL */
+  return statPickCard(p, d, lat);
+}
+
 /* Tap to bet: Hard Rock's share link opens the slip with this bet on it. Hard Rock only. Open picks on a fresh page only. */
 var HR_SLIP = 'https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/';
 function slipUrl(u, prefix) { u = str(u); return (u.indexOf(prefix) === 0 && u.length < 600 && !/[\s<>"'\\]/.test(u)) ? u : null; }
@@ -1858,7 +2017,7 @@ function renderPicks() {
     }
     sec.appendChild(emptyCard);
   } else {
-    var grid = h('div', { class: 'board' }), lat = latestIds(d), sawNew = false, divided = false;
+    var grid = h('div', { class: S.sport === 'nba' ? 'picks-list' : 'board' }), lat = latestIds(d), sawNew = false, divided = false;
     d.board.forEach(function (p) {
       if (!p.pulled) {                           /* "Seen earlier" sits before the first older pick that follows a NEW one */
         if (isNewPick(str(p.id), d, lat)) sawNew = true;
@@ -1868,8 +2027,27 @@ function renderPicks() {
     });
     sec.appendChild(grid);
   }
-  app.appendChild(sec);
-  app.appendChild(smallFoot());
+  if (window.innerWidth >= 1024) {
+    var panelL = h('div', { class: 'panel-left' }); panelL.appendChild(sec); panelL.appendChild(smallFoot());
+    var panelRInner;
+    if (S.betSlip && S.betSlip.length) {
+      var slipTitle = h('div', { class: 't', text: 'Bet slip \u00b7 ' + S.betSlip.length + (S.betSlip.length === 1 ? ' pick' : ' picks') });
+      var slipWrap = h('div', { class: 'card', style: 'margin-bottom:8px' }, slipTitle);
+      arr(S.betSlip).forEach(function(it) {
+        slipWrap.appendChild(h('div', { class: 's', style: 'margin-top:4px', text: str(it.name || '') + (it.line ? ' \u00b7 ' + it.line + ' ' + str(it.side || '') : '') }));
+      });
+      panelRInner = slipWrap;
+    } else {
+      panelRInner = h('div', { class: 'card empty', style: 'opacity:.6' },
+        h('div', { class: 't', text: 'Add a pick to build your slip' }),
+        h('div', { class: 's', text: 'Tap \u201c+ Add to Slip\u201d on any pick to see it here.' }));
+    }
+    var panelR = h('div', { class: 'panel-right' }, panelRInner);
+    app.appendChild(h('div', { class: 'content-row' }, panelL, panelR));
+  } else {
+    app.appendChild(sec);
+    app.appendChild(smallFoot());
+  }
 }
 function noSlate(title) {
   app.appendChild(header(title, null));
@@ -2321,11 +2499,9 @@ function liveTile(p, d, o) {
     trackBlock(o.tk, liveStamp(o.result, o.tk), o.result === 'VOID' ? (o.actual || 'Void') : null),
     late || badge ? h('div', { class: 'ft' }, late, badge) : null, gameBlock(gameLine(p, d)));
 }
-function liveRow(p, d, sport) {
-  var r = isObj(p.result) ? p.result : null, fin = pickFinal(p);
-  var tile = liveTile(p, d, { fin: fin, result: r ? str(r.result) : '', actual: r ? str(r.actual) : '', tk: tracker(p, liveStat(p), fin, liveDnp(p)), sport: sport, late: !!p.pulled });
-  tile.setAttribute('data-id', str(p.id));
-  return tile;
+function liveRow(p, d) {
+  /* Direction C: premium stat card on live tab; live progress injected by statPickCard */
+  return statPickCard(p, d, []);
 }
 function renderLive() {
   if (S.sport === 'all') { renderLiveAll(); return; }
@@ -5545,7 +5721,9 @@ function trkInit() {
 /* ---------- side rail dock + routing ---------- */
 /* Side rail dock: built once so the accent bar can slide; each render only updates which item is current and the status
    dot (on Info). Labels slide out on hover (mouse) and keyboard focus; on touch only the current item's caption shows. */
-var RAIL = [['picks', 'Picks', 'ticket'], ['live', 'Live', 'pulse'], ['games', 'Games', 'court'], ['record', 'Record', 'ledger'], ['lab', 'Lab', 'flask'], ['info', 'Info', 'info'], ['hq', 'HQ', 'hq']];
+/* Direction C: Lab and HQ removed from rail; still accessible via ?view=lab / ?view=hq URL */
+var RAIL = [['picks', 'Picks', 'ticket'], ['live', 'Live', 'pulse'], ['games', 'Games', 'court'], ['record', 'Record', 'ledger']];
+var RAIL_BOTTOM = [['info', 'Info', 'info']];
 var rail = { el: null, ind: null, btns: {}, dot: null, at: null };
 function freshLevel() {
   if (!S.loaded) return null;
@@ -5573,10 +5751,19 @@ function buildRail() {
     var b = railBtn(r[1], r[2], { 'data-view': r[0] }, function () { go(r[0]); });
     rail.btns[r[0]] = b; main.appendChild(b);
   });
-  rail.dot = h('span', { class: 'dot', 'aria-hidden': 'true' }); rail.btns.info.appendChild(rail.dot);
   rail.liveDot = h('span', { class: 'dot', 'aria-hidden': 'true' }); rail.liveDot.hidden = true; rail.btns.live.appendChild(rail.liveDot);
   rail.cnt = h('span', { class: 'cnt', 'aria-hidden': 'true' }); rail.cnt.hidden = true; rail.btns.picks.appendChild(rail.cnt);
-  rail.el = h('div', { class: 'rail' }, main);
+  /* Direction C: Info tab pushed to bottom */
+  var bottom = h('div', { class: 'grp grp-bottom' });
+  RAIL_BOTTOM.forEach(function (r) {
+    var b = railBtn(r[1], r[2], { 'data-view': r[0] }, function () { go(r[0]); });
+    rail.btns[r[0]] = b; bottom.appendChild(b);
+  });
+  rail.dot = h('span', { class: 'dot', 'aria-hidden': 'true' }); rail.btns.info.appendChild(rail.dot);
+  /* Direction C: brand logo at top */
+  var brand = h('div', { class: 'rail-brand' }, h('img', { class: 'rail-mascot', src: 'icons/mascot.png', alt: 'HPH' }));
+  var divider = h('div', { class: 'rail-brand-divider' });
+  rail.el = h('div', { class: 'rail' }, brand, divider, main, bottom);
   rail.el.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     var all = Array.prototype.slice.call(rail.el.querySelectorAll('.tab')), i = all.indexOf(document.activeElement);
@@ -5598,7 +5785,7 @@ function placeInd(force) {
 function renderTabs() {
   if (!rail.el) buildRail();
   renderSwitcher();
-  RAIL.forEach(function (r) {
+  RAIL.concat(RAIL_BOTTOM).forEach(function (r) {
     var b = rail.btns[r[0]];
     if (!b) return;
     if (S.view === r[0]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
