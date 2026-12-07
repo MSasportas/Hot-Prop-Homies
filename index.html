@@ -2041,8 +2041,14 @@ function renderPicks() {
     });
     sec.appendChild(grid);
   }
-  app.appendChild(sec);
-  app.appendChild(smallFoot());
+  if (window.innerWidth >= 1024) {
+    var panelL = h('div', { class: 'panel-left' }); panelL.appendChild(sec); panelL.appendChild(smallFoot());
+    var panelR = h('div', { class: 'panel-right' });
+    app.appendChild(h('div', { style: 'display:flex;flex:1;align-items:flex-start' }, panelL, panelR));
+  } else {
+    app.appendChild(sec);
+    app.appendChild(smallFoot());
+  }
 }
 function noSlate(title) {
   app.appendChild(header(title, null));
