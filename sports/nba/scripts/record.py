@@ -204,8 +204,8 @@ def _entry(it, items):
 
 
 def under_fair(sh):
-    """v2.3 (Matt, 2026-10-29): a Pinnacle-rule pick shown while Hard Rock's price was worse than Pinnacle's FAIR price
-    (ev_vs_pin < 0) is still on the Record and in the log exactly as shown, but is not counted in the scoreboard."""
+    """True for a Pinnacle-rule pick shown while Hard Rock's price was worse than Pinnacle's FAIR price (ev_vs_pin < 0, v2.3).
+    A tag for the pick row only: since 2026-12-07 (Matt) these count like every other live pick."""
     ev = sh.get("ev_vs_pin")
     return sh.get("rule") == "pin_solo" and isinstance(ev, (int, float)) and ev < 0
 
@@ -226,24 +226,18 @@ def _pulled(it):
     return {"at": it["pulled"]["at"], "reason": it["pulled"]["reason"], "code": it["pulled"].get("code")} if it["pulled"] else None
 
 
-def withdrawn(e):
-    """A pick our own rule change took down (pulled, code rule_change, 2026-10-28): never shown as a bet, not on the Record view."""
-    return bool(e.get("pulled")) and (e["pulled"] or {}).get("code") == "rule_change"
-
-
 def counts(e):
-    """THE set the Record counts (headline, rows, cuts, calendar, nights; the safety stop reads the same). Since 2026-11-04
-    (Matt): a pick pulled after it was shown (TOO LATE: line moved or taken down, injury news) counts like any other pick,
-    graded at its posted price. Out: picks under Pinnacle's fair price (v2.3) and rule_change withdrawals. A scratch (Out)
-    grades VOID, and voids are 0 units outside W-L."""
-    return e["kind"] == "single" and not e.get("under_fair") and not withdrawn(e)
+    """THE set the Record counts: every live single exactly as posted (headline, rows, cuts, calendar, nights; the safety stop
+    reads the same). Since 2026-12-07 (Matt: "switch headline to live picks") under-fair picks and the Oct 28 rule_change
+    withdrawals are in, replay bets are out (they are shown apart, see replay_view). Since 2026-11-04 a pick pulled after it
+    was shown counts like any other, graded at its posted price. A scratch grades VOID; voids are 0 units outside W-L."""
+    return e["kind"] == "single" and not e.get("replay")
 
 
 def headline_units(items, cfg):
-    """Units of exactly what the Record headline counts (live picks + replay bets), for engine.safety_paused."""
+    """Units of exactly what the Record headline counts (every live single), for engine.safety_paused."""
     live = [_entry(it, items) for it in items.values() if it["kind"] == "single"]
-    rep = [e for es in _replay_entries(cfg).values() for e in es]
-    return round(sum(e["units"] or 0 for e in live + rep if counts(e) and e["result"]), 2)
+    return round(sum(e["units"] or 0 for e in live if counts(e) and e["result"]), 2)
 
 
 def _row(key, label, entries, needed_of):
@@ -259,8 +253,7 @@ def _row(key, label, entries, needed_of):
 
 
 def _replay_entries(cfg):
-    """Replay bets (the same rule run on price checks saved before it went live) as Record entries, tagged replay (Matt, 2026-10-30:
-    the Record tracks the whole strategy, live or not). Read from data/replay/pin_solo.json (scripts/replay.py)."""
+    """Replay bets (the same rule run on price checks saved before it went live) as entries tagged replay. Read from data/replay/pin_solo.json (scripts/replay.py)."""
     doc = common.read_json(common.dpath("replay", "pin_solo.json")) or {}
     out = {}
     for n in doc.get("nights") or []:
@@ -271,28 +264,22 @@ def _replay_entries(cfg):
                 "player": b["player"], "bet": b["bet"], "market": b["market"], "team": b["team"],
                 "game": "%s at %s" % (away, home), "price": b["price"], "first_price": b["price"], "last_price": b["price"],
                 "prices": [], "result": b.get("result"), "actual": b.get("actual"), "units": b.get("units"), "pulled": None,
-                "legs": [], "window": b.get("window"), "replay": True, "under_fair": False, "_at": b.get("at") or ""})
+                "legs": [], "window": b.get("window"), "replay": True, "under_fair": False})
     return out
 
 
-def _merge_replay(nights, cfg):
-    by = {n["date"]: n for n in nights}
-    for d, es in _replay_entries(cfg).items():
-        n = by.get(d)
-        if n is None:
-            n = by[d] = {"date": d, "graded": True, "w": 0, "l": 0, "units": 0.0, "entries": []}
-        n["entries"] = sorted(n["entries"] + [{k: v for k, v in e.items() if k != "_at"} for e in es], key=lambda e: 0)
-        counted = [e for e in n["entries"] if e["kind"] == "single"]
-        n["graded"] = all(e["result"] is not None for e in n["entries"])
-        n["w"] = sum(1 for e in counted if e["result"] == "W")
-        n["l"] = sum(1 for e in counted if e["result"] == "L")
-        n["units"] = round(sum(e["units"] or 0 for e in counted), 2)
-    return [by[d] for d in sorted(by, reverse=True)]
+def replay_view(cfg):
+    """Replay bets as their own section (not posted live, never in the headline): W-L-units plus the bets, newest first."""
+    by_night = _replay_entries(cfg)
+    es = [e for d in sorted(by_night, reverse=True) for e in by_night[d]]
+    row = _row("replay", "Replay", es, lambda e: odds.break_even(e["price"]))
+    return {k: row[k] for k in ("w", "l", "push", "void", "units", "hit_rate")} | {"entries": es}
 
 
 # ---------------------------------------------------------------- cuts and calendar (page views only, Matt 2026-11-04)
 # They count exactly what the headline counts (the same `singles`); a fact a pick lacks keeps it out of that one cut only.
-EDGE_BANDS = [("e0", "0 to 2%", lambda f: 0 <= f["edge"] < 0.02),
+EDGE_BANDS = [("eneg", "Under 0% (below fair price)", lambda f: f["edge"] < 0),
+              ("e0", "0 to 2%", lambda f: 0 <= f["edge"] < 0.02),
               ("e2", "2 to 5%", lambda f: 0.02 <= f["edge"] < 0.05),
               ("e5", "5% or more", lambda f: f["edge"] >= 0.05)]
 SETTLED_BANDS = [("early", "Early", lambda f: f["settled"] == "early"),
@@ -317,22 +304,6 @@ def _side(v):
     return "over" if v.startswith("over") else "under" if v.startswith("under") else None
 
 
-def _replay_facts(cfg):
-    """Replay bets: the edge is Pinnacle's new chance x Hard Rock's payout - 1 (the engine's own ev_vs_pin); no settled level."""
-    doc = common.read_json(common.dpath("replay", "pin_solo.json")) or {}
-    out = {}
-    for n in doc.get("nights") or []:
-        for b in n.get("bets") or []:
-            i = "replay:%s:%s:%s:%s:%s" % (n["date"], b["player"], b["market"], b["line"], b["side"])
-            ev = b.get("ev_vs_pin")
-            if ev is None and isinstance(b.get("pin_after"), (int, float)) and isinstance(b.get("price"), (int, float)):
-                ev = round(odds.ev(b["pin_after"], b["price"]), 4)
-            out[i] = {"market": b.get("market"), "edge": ev, "settled": None,
-                      "price": b["price"] if isinstance(b.get("price"), (int, float)) else None,
-                      "side": _side(b.get("side"))}
-    return out
-
-
 def cuts(rows, need, cfg):
     """rows: [(entry, facts)] for every counted single. -> [{key, label, note, rows}]; a band with nothing graded is left out."""
     labels = {k: m["label"] for k, m in cfg["markets"].items()}
@@ -345,7 +316,7 @@ def cuts(rows, need, cfg):
              lambda f: f.get("side") is not None),
             ("edge", "By edge", "Hard Rock's price vs Pinnacle's fair price, when shown", EDGE_BANDS,
              lambda f: f["edge"] is not None),
-            ("settled", "By how settled when shown", "Replay bets have no settled level, so they are not in this cut",
+            ("settled", "By how settled when shown", None,
              SETTLED_BANDS, lambda f: f["settled"] is not None),
             ("price", "By price", "Hard Rock price as graded", PRICE_BANDS, lambda f: f["price"] is not None)):
         cut_rows = []
@@ -382,11 +353,9 @@ def build_views(events, cfg):
     nights = []
     for d in sorted(by_night, reverse=True):
         its = sorted(by_night[d], key=lambda x: (x["kind"] != "single", x["shown"].get("rank") or 999, x["shown_at"], x["id"]))
-        # v2.3 (Matt, 2026-10-30): the page's Record is the STRATEGY's record: picks at or better than Pinnacle's fair price.
-        # Picks under fair price and rule_change withdrawals are not shown here (they stay in data/record/events.jsonl, untouched).
-        # Since 2026-11-04 (Matt) a pick pulled after it was shown counts like any other pick (`pulled` kept on the entry, no
-        # separate count).
-        entries = [e for e in (_entry(x, items) for x in its) if not withdrawn(e) and not e.get("under_fair")]
+        # Every live pick exactly as shown (Matt, 2026-12-07). `pulled` stays on the entry; a pick pulled after it was shown
+        # counts like any other (2026-11-04).
+        entries = [_entry(x, items) for x in its]
         if not entries:
             continue
         counted = [e for e in entries if counts(e)]
@@ -394,7 +363,6 @@ def build_views(events, cfg):
                        "w": sum(1 for e in counted if e["result"] == "W"),
                        "l": sum(1 for e in counted if e["result"] == "L"),
                        "units": round(sum(e["units"] or 0 for e in counted), 2), "entries": entries})
-    nights = _merge_replay(nights, cfg)
     every = [e for n in nights for e in n["entries"]]
     need = lambda e: odds.break_even(e["price"])
     singles = [e for e in every if counts(e)]
@@ -414,18 +382,18 @@ def build_views(events, cfg):
             sub = [e for e in singles if (e.get("book") or "hardrock") == bk]
             if any(e["result"] for e in sub):
                 rows.append(_row("book:" + bk, "Book " + lab, sub, need))
-    par = [e for e in every if e["kind"] == "parlay" and not withdrawn(e)]
+    par = [e for e in every if e["kind"] == "parlay"]
     if any(e["result"] for e in par):
         rows.append(_row("parlays", "Parlays", par, need))
     head = _row("headline", "Singles", singles, need)
     head.pop("key"); head.pop("label")
     months = {}
-    rf = _replay_facts(cfg)
-    facts = [(e, _facts_live(items[e["id"]], e) if e["id"] in items else rf.get(e["id"])) for e in singles]
+    facts = [(e, _facts_live(items[e["id"]], e)) for e in singles]
     rec = {"generated_at": events[-1]["at"] if events else None,
            "summary": {"headline": head, "rows": rows, "cuts": cuts([x for x in facts if x[1]], need, cfg),
                        "days": days_view(nights)},
            "nights": nights,
+           "replay": replay_view(cfg),
            "older": []}
     return rec, months
 
