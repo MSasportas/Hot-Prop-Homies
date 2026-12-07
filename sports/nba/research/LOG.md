@@ -1,4 +1,13 @@
 ## 2026-12-06, Run 43 (Researcher scheduled daily; PINNACLE CHALK/DOG CALIBRATION AT HARD ROCK, NBA, priority 2)
+
+## 2026-12-07, AH6 (auto; 90->45 window only)
+Filter: MOVES in the 90->45 minute window. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 18 nights): n 157 graded 157 89-68 +5.61u ROI +3.6% CLV_pin -3.9% (n 155)
+Discovery FAIR (ev_pin>=0): n 18 graded 18 9-9 -0.86u ROI -4.8% CLV_pin -0.3% (n 18)
+Forward (>=2026-11-10, 6 nights): n 50 graded 50 28-22 +0.97u ROI +1.9% CLV_pin -3.5% (n 49)
+Forward FAIR: n 5 graded 5 1-4 -3.23u ROI -64.6% CLV_pin -0.5% (n 5)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered before any test: Z43na/Z43nb in HYPOTHESES.md (Run 43). Code research/code/run43/nba_z43.py, output nba_z43_results.txt. Stored data only (40 nights Oct 25 - Dec 5), no key. Discovery = all stored nights; forward from 2026-12-06 (none yet).
 - Baseline (every HR main-line side at C, Pinnacle two-sided): n 14160 graded, ROI -6.2% [-6.4, -6.0], CLV_pin -6.2%. Overs -9.0%, unders -3.4%.
 - Z43na CHALK (Pinnacle fair >= 0.58): n 736 graded, 446-290, -26.91u, ROI -3.7% [-7.9, +0.6], CLV_pin -4.8%. Over -6.1% (n 228), under -2.6% (n 508).
