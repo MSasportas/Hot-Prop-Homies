@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-07T17:20:01-05:00",
+ "finished_at": "2026-12-07T17:30:01-05:00",
  "slate": "2026-12-07",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.3
   },
   "rosters": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.1
   },
   "lineups": {
    "ok": true,
@@ -21,7 +21,7 @@
   },
   "odds": {
    "ok": true,
-   "sec": 0.7
+   "sec": 0.6
   },
   "engine": {
    "ok": true,
@@ -54,7 +54,7 @@
   },
   {
    "n": 4,
-   "left": 448,
+   "left": 444,
    "status": "ok"
   },
   {
@@ -103,7 +103,7 @@
    "status": "ok"
   }
  ],
- "pool_left": 4876,
+ "pool_left": 4872,
  "plan": {
   "allowance": 29.106,
   "reads": [
@@ -129,7 +129,7 @@
   "made_at": "2026-12-07T05:00:01-05:00",
   "cost_per_read": 4
  },
- "spent_today": 72,
+ "spent_today": 76,
  "odds_note": "1 game(s) priced",
  "odds_errors": [],
  "unknown_teams": [],
@@ -153,7 +153,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "47929609962",
-  "iteration": 3,
+  "iteration": 4,
   "chain_link": 2,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
   "run_started_at": "2026-12-07T17:03:42-05:00"
