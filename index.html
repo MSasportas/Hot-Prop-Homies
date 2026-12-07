@@ -1750,6 +1750,25 @@ function statPickCard(p, d, lat) {
     ctaRow.appendChild(addBtn);
   }
   card.appendChild(ctaRow);
+  var liveSt = liveStat(p); var isFin = pickFinal(p);
+  if (liveSt != null && line != null && !isFin) {
+    var side2 = str(p.side);
+    var paceClass = side2 === 'over' ? (liveSt > line ? 'on-pace' : (liveSt >= line - 2 ? 'close' : 'off')) : (liveSt <= line ? 'on-pace' : (liveSt <= line + 2 ? 'close' : 'off'));
+    var maxV = Math.max(line * 1.4, liveSt + 1); var fillPct = Math.min(100, (liveSt / maxV) * 100); var tickPct = Math.min(100, (line / maxV) * 100);
+    var fillEl2 = h('div', { class: 'sp-progress-fill' + (paceClass === 'close' ? ' close' : (paceClass === 'off' ? ' off' : '')) }); fillEl2.style.width = fillPct + '%';
+    var tickEl2 = h('div', { class: 'sp-progress-tick' }); tickEl2.style.left = tickPct + '%';
+    var lg2 = liveGame(p.game_id); var timeStr2 = lg2 ? liveStatus(lg2, (str(p.sport) || S.sport) === 'nhl') : 'In progress';
+    var needStr2 = paceClass === 'on-pace' ? (side2 === 'over' ? 'Got it' : 'Holding') : (side2 === 'over' ? (Math.ceil(line) + 1 - liveSt) + ' to go' : (liveSt - Math.floor(line)) + ' over');
+    var paceLabel2 = paceClass === 'on-pace' ? '\u2713 On pace' : (paceClass === 'close' ? '\u26a0 Close' : '\u2717 Off pace');
+    card.classList.add('live-pick');
+    card.appendChild(h('div', { class: 'sp-progress' },
+      h('div', { class: 'sp-progress-label' }, h('span', { text: 'LIVE' }), h('span', { class: 'sp-progress-time', text: timeStr2 })),
+      h('div', { class: 'sp-progress-track' }, fillEl2, tickEl2),
+      h('div', { class: 'sp-progress-stats' },
+        h('span', null, h('span', { class: 'sp-cur', text: String(liveSt) }), h('span', { class: 'sp-line-val', text: ' / ' + line })),
+        h('span', { class: 'sp-need ' + (paceClass === 'on-pace' ? 'good' : paceClass), text: needStr2 }),
+        h('span', { class: 'sp-pace-badge ' + paceClass, text: paceLabel2 }))));
+  }
   var pev = evOf(p), pconf = pev >= 0.03 ? 'HIGH' : (pev >= 0.01 ? 'MED' : null);
   card.appendChild(h('div', { class: 'ft', style: 'padding:6px 14px 10px;gap:6px' },
     isNew ? h('span', { class: 'tagx new', text: 'NEW' }) : null,
@@ -1761,7 +1780,7 @@ function statPickCard(p, d, lat) {
 }
 function pickCard(p, d, lat) {
   /* Direction C: use premium stat card for NBA; classic tile for NHL */
-  if ((str(p.sport) || S.sport) === 'nba') return statPickCard(p, d, lat);
+  return statPickCard(p, d, lat); /* Direction C: premium card for all sports */
   var id = str(p.id), sm = S.slip.on, pickable = sm && slipOK(p), isOpen = !sm && !!S.expanded[id], isNew = isNewPick(id, d, lat);
   var card = h('div', { class: 'tile pick' + (isOpen ? ' open' : '') + (isNew ? ' isnew' : '') + (sm ? ' selmode' : '') + (sm && !pickable ? ' nosel' : ''),
     role: sm ? 'checkbox' : 'button', tabindex: sm && !pickable ? null : '0', 'aria-expanded': sm ? null : (isOpen ? 'true' : 'false'), 'data-id': id });
@@ -2043,7 +2062,9 @@ function renderPicks() {
   }
   if (window.innerWidth >= 1024) {
     var panelL = h('div', { class: 'panel-left' }); panelL.appendChild(sec); panelL.appendChild(smallFoot());
-    var panelR = h('div', { class: 'panel-right' });
+    var slipItems = S.betSlip && S.betSlip.length;
+    var panelRContent = slipItems ? h('div', { class: 'card', style: 'margin:24px 0' }, h('div', { class: 't', text: 'Bet slip \u00b7 ' + S.betSlip.length + (S.betSlip.length === 1 ? ' pick' : ' picks') })) : h('div', { class: 'card empty', style: 'margin:24px 0;opacity:.5' }, h('div', { class: 't', text: 'Select a pick to see details' }), h('div', { class: 's', text: 'Tap a pick on the left to add it to your slip.' }));
+    var panelR = h('div', { class: 'panel-right' }, panelRContent);
     app.appendChild(h('div', { style: 'display:flex;flex:1;align-items:flex-start' }, panelL, panelR));
   } else {
     app.appendChild(sec);
@@ -2500,11 +2521,9 @@ function liveTile(p, d, o) {
     trackBlock(o.tk, liveStamp(o.result, o.tk), o.result === 'VOID' ? (o.actual || 'Void') : null),
     late || badge ? h('div', { class: 'ft' }, late, badge) : null, gameBlock(gameLine(p, d)));
 }
-function liveRow(p, d, sport) {
-  var r = isObj(p.result) ? p.result : null, fin = pickFinal(p);
-  var tile = liveTile(p, d, { fin: fin, result: r ? str(r.result) : '', actual: r ? str(r.actual) : '', tk: tracker(p, liveStat(p), fin, liveDnp(p)), sport: sport, late: !!p.pulled });
-  tile.setAttribute('data-id', str(p.id));
-  return tile;
+function liveRow(p, d) {
+  /* Direction C: premium stat card on live tab; live progress injected by statPickCard */
+  return statPickCard(p, d, []);
 }
 function renderLive() {
   if (S.sport === 'all') { renderLiveAll(); return; }
