@@ -246,7 +246,9 @@ class Client:
     def event_odds(self, event_id, away, home, slate, read, game_id, links=True):
         """Rebounds prices for one game from Hard Rock + the other books. (payload or None, cost); None = retry later."""
         books = request_books(self.cfg)
-        keys = [m["feed_key"] for m in self.cfg["markets"].values()]
+        ops = self.cfg["ops"]
+        with_combos = read in ops.get("combo_reads", [])
+        keys = [m["feed_key"] for k, m in self.cfg["markets"].items() if with_combos or k not in ops.get("combo_markets", [])]
         if self.pool.fixture:
             js = self._fixture("odds_%s_%s.json" % (away.lower(), home.lower())) or self._fixture("odds_%s.json" % event_id)
             if js is None:

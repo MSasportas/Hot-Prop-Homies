@@ -15,6 +15,10 @@ _MARKET_STAT = {
     "points": "pts",
     "assists": "ast",
     "threes": "fg3m",
+    "points_rebounds": "pr",
+    "points_assists": "pa",
+    "rebounds_assists": "ra",
+    "pra": "pra",
 }
 
 _HR_SHARE = "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/"
