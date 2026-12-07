@@ -4,6 +4,20 @@
  "updated": "2026-12-07",
  "tests": [
   {
+   "id": "q24",
+   "title": "1 PM price",
+   "rule": "Hard Rock 1%+ better than the other books' middle price at the 1 PM price read, graded at the 1 PM price. Counting from Nov 9.",
+   "summary": "research/fwd/q24.json",
+   "base": "root",
+   "stats": "fwd",
+   "need": 300,
+   "gate": "Passes only at 300 graded with a clear profit and beating the close.",
+   "name": "1 PM price",
+   "plain": "Bet shots at the 1 PM price when Hard Rock beats other books by 1%+",
+   "why": "Hard Rock's early price is sometimes better than the market's. We grade at that price.",
+   "outcome": "review"
+  },
+  {
    "id": "fwd_LL3b_loose",
    "title": "Hard Rock 1%+ better, other books disagree",
    "rule": "Shots, research only. Run 24, counting from Nov 9. Full rule: research/HYPOTHESES.md (LL3b).",
