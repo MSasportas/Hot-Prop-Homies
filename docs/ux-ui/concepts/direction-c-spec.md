@@ -165,38 +165,40 @@ Matt approved Direction C (Premium Analytics) on 2026-12-07. One addition reques
 
 ### 3b. Logo placement on rail — NEW
 
-**Decision:** Top of rail, above all nav tabs. A 44px tall block containing the fire diamond mark (◆) at 20px in `--primary`, and "HPH" below it at 9px Orbitron in `--muted`. A 1px divider separates it from the nav tabs. This is the universal pattern for branded side rails (Linear, Slack, Discord). Subtle — small mark, muted text — per Matt's words "even if it's not as prominent."
+**Decision:** Top of rail, above all nav tabs. The existing flame skull mascot PNG (`icons/mascot.png`) displayed at 34px wide, centered in the 64px rail, with a pink flame-pulse glow animation. A 1px divider separates it from the nav tabs. Matt confirmed this is what he wants — the actual mascot mark, not a text symbol.
+
+The image element is the same one already in `index.html` at `.mascot-hero`; this spec reuses it at a smaller size in the rail context.
 
 **HTML (at the very top of `#tabs`/`.rail`, before any tab divs):**
 ```html
 <div class="rail-brand">
-  <span class="rail-brand-mark">◆</span>
-  <span class="rail-brand-name">HPH</span>
+  <img class="rail-mascot" src="icons/mascot.png" alt="HPH">
 </div>
 <div class="rail-brand-divider"></div>
 ```
+
+> **Note:** The `src` path is relative to `index.html` at the repo root. The mascot file already exists at `icons/mascot.png` — do not move or copy it.
 
 **CSS:**
 ```css
 .rail-brand {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  height: 52px;
+  height: 48px;
   flex-shrink: 0;
+  padding: 4px 0;
 }
-.rail-brand-mark {
-  font-size: 20px;
-  line-height: 24px;
-  color: var(--primary);    /* #E8187A */
+.rail-mascot {
+  width: 34px;    /* 32–36px range per spec; 34px sits centered cleanly in 64px rail */
+  height: auto;
+  display: block;
+  animation: rail-flame 2.4s ease-in-out infinite;
 }
-.rail-brand-name {
-  font: 700 9px/11px var(--head);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);      /* #9490B8 */
+@keyframes rail-flame {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(232,24,122,.4)); }
+  50%       { filter: drop-shadow(0 0 12px rgba(232,24,122,.8))
+                       drop-shadow(0 0 20px rgba(23,233,255,.3)); }
 }
 .rail-brand-divider {
   height: 1px;
@@ -206,7 +208,7 @@ Matt approved Direction C (Premium Analytics) on 2026-12-07. One addition reques
 }
 ```
 
-**Result:** Rail top-to-bottom: [52px brand block] [1px divider] [56px Picks] [56px Live] [56px Games] [56px Record] [auto spacer] [56px Info (pushed to bottom)].
+**Result:** Rail top-to-bottom: [48px mascot block] [1px divider] [56px Picks] [56px Live] [56px Games] [56px Record] [auto spacer] [56px Info (pushed to bottom)].
 
 ### 3c. Tabs to keep / remove
 
