@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-07",
- "started_at": "2026-12-07T18:13:52-05:00",
- "status_at": "2026-12-07T18:13:52-05:00",
- "finished_at": "2026-12-07T18:13:53-05:00",
- "last_ok_at": "2026-12-07T18:13:52-05:00",
+ "started_at": "2026-12-07T18:15:22-05:00",
+ "status_at": "2026-12-07T18:15:22-05:00",
+ "finished_at": "2026-12-07T18:15:24-05:00",
+ "last_ok_at": "2026-12-07T18:15:22-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "2 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 3 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "63 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -94,8 +94,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -108,7 +108,7 @@
   "nhl_stats": "ok",
   "odds": "ok",
   "dailyfaceoff": "ok",
-  "dailyfaceoff_goalies": "failed"
+  "dailyfaceoff_goalies": "ok"
  },
  "keys": [
   {
@@ -121,7 +121,7 @@
   },
   {
    "n": 3,
-   "left": 469
+   "left": 462
   },
   {
    "n": 4,
@@ -148,14 +148,14 @@
    "left": 500
   }
  ],
- "pool_total": 3459,
+ "pool_total": 3452,
  "allowance": 20.7381,
  "tier": 4,
  "budget_today": 82,
- "budget_used_today": 25,
+ "budget_used_today": 32,
  "prices_state": "ok",
- "prices_at": "2026-12-07T17:51:06-05:00",
- "next_price_read_at": "2026-12-07T18:15:00-05:00",
+ "prices_at": "2026-12-07T18:15:22-05:00",
+ "next_price_read_at": "2026-12-07T19:30:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [
@@ -173,10 +173,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47942154560",
+  "run_id": "47942322019",
   "iteration": 1,
-  "chain_link": 14,
+  "chain_link": 15,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-07T18:13:25-05:00"
+  "run_started_at": "2026-12-07T18:14:29-05:00"
  }
 }
