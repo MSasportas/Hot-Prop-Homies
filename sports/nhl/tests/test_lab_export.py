@@ -41,7 +41,7 @@ class LabExport(unittest.TestCase):
         bets = [{"date": "2026-11-09", "pl": 1.0}] * 12
         self.write("ll.json", {"LL3b loose": {"bets": bets, "graded": 10, "w": 6, "units": 2.5, "mean_clv": 0.03}})
         doc = self.export()
-        self.assertEqual(doc["LL3b loose"], {"w": 6, "l": 4, "push": 0, "void": 0, "units": 2.5, "pending": 2, "clv": 0.03})
+        self.assertEqual(doc["LL3b loose"], {"w": 6, "l": 4, "push": 0, "void": 0, "units": 2.5, "pending": 2, "clv": 0.03, "nights": 1})
 
     def test_count_valued_bets_still_work(self):
         self.write("mm.json", {"MM4 total": {"bets": 20, "graded": 15, "w": 9, "units": -1.0, "mean_clv": None}})

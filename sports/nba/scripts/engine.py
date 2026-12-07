@@ -553,6 +553,7 @@ def step(ctx, odds_doc):
     active = common.gap_guard_active(cfg, slate)
     ps = cfg.get("pin_solo") or {}
     solo_on = bool(ps.get("active")) and not ps.get("suspended") and slate >= ps.get("live_from", "9999")
+    stopped_markets = set(ps.get("suspended_markets") or [])      # the live leash stopped new picks here (scripts/leash.py)
     skip_prev = set(ps.get("skip_as_prev") or [])
     solo_rows = {}
     for gid, fs in by_game.items():
@@ -575,7 +576,7 @@ def step(ctx, odds_doc):
                 continue                                   # never a new pick from an old read
             now_rows = [r for r in solo_rows.get(gid, []) if r["at"] == b["at"] and r["why"] is None]
             for r in now_rows:
-                if r.get("book", "hardrock") not in pick_books(cfg):
+                if r.get("book", "hardrock") not in pick_books(cfg) or r["market"] in stopped_markets:
                     continue
                 # v2.6: a link book (DraftKings) that passed the same check on the same bet adds its button and price
                 for x in now_rows:

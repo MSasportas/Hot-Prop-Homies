@@ -19,10 +19,16 @@ import json
 import os
 
 import common
-import teams
+import clv_store     # noqa: E402  (shared scripts/ is on sys.path once common is imported)
 import odds
+import pc_stats      # noqa: E402
+import teams
 
 EVENT_TYPES = ("shown", "price", "update", "state", "pulled", "locked", "graded")
+
+
+# The page may say "Beating break-even" only from this many graded bets (CEO, Matt 2026-12-07); NBA is held to 50.
+BEATING_MIN_N = 50
 
 
 class RecordError(Exception):
@@ -241,16 +247,18 @@ def headline_units(items, cfg):
     return round(sum(e["units"] or 0 for e in live if counts(e) and e["result"]), 2)
 
 
-def _row(key, label, entries, needed_of):
+def _row(key, label, entries, needed_of, extras=None):
     w = sum(1 for e in entries if e["result"] == "W")
     l = sum(1 for e in entries if e["result"] == "L")
     need = [needed_of(e) for e in entries if e["result"] in ("W", "L") and e["price"] is not None]
-    return {"key": key, "label": label, "w": w, "l": l,
+    row = {"key": key, "label": label, "w": w, "l": l,
             "push": sum(1 for e in entries if e["result"] == "PUSH"),
             "void": sum(1 for e in entries if e["result"] == "VOID"),
             "units": round(sum(e["units"] or 0 for e in entries if e["result"]), 2),
             "hit_rate": round(w / (w + l), 4) if (w + l) else None,
             "needed": round(sum(need) / len(need), 4) if need else None, "n": w + l}
+    row.update(extras(entries) if extras else {})
+    return row
 
 
 def _replay_entries(cfg):
@@ -324,7 +332,7 @@ def cuts(rows, need, cfg):
         for bk, bl, test in bands:
             sub = [e for e, f in rows if has(f) and test(f)]
             if any(e["result"] in ("W", "L", "PUSH", "VOID") for e in sub):
-                row = _row(bk, bl, sub, need)
+                row = dict(_row(bk, bl, sub, need), exploratory=True)
                 row["ids"] = [e["id"] for e in sub if e.get("id")]          # the page opens a row to these picks (2026-11-05)
                 cut_rows.append(row)
         if cut_rows:
@@ -365,28 +373,32 @@ def build_views(events, cfg):
                        "l": sum(1 for e in counted if e["result"] == "L"),
                        "units": round(sum(e["units"] or 0 for e in counted), 2), "entries": entries})
     every = [e for n in nights for e in n["entries"]]
+    night_of = {e["id"]: n["date"] for n in nights for e in n["entries"]}
+    clv_rows = clv_store.read_rows(common.dpath("clv"))
+    extras = lambda entries: {"ci": pc_stats.roi_interval(pc_stats.ci_bets(entries, night_of), BEATING_MIN_N),
+                              "clv": pc_stats.clv_summary(pc_stats.clv_rows_for(entries, clv_rows))}
     need = lambda e: odds.break_even(e["price"])
     singles = [e for e in every if counts(e)]
     rows = []
     for key in cfg["markets"]:
         sub = [e for e in singles if e.get("market") == key]
         if any(e["result"] for e in sub):
-            rows.append(_row(key, labels[key], sub, need))
+            rows.append(_row(key, labels[key], sub, need, extras))
     wins = sorted({e["window"] for e in singles if e.get("window")}, key=lambda w: (_WIN.index(w) if w in _WIN else 9, w))
     for w in wins:
         sub = [e for e in singles if e.get("window") == w]
         if any(e["result"] for e in sub):
-            rows.append(_row("window:" + w, "Window " + w, sub, need))
+            rows.append(_row("window:" + w, "Window " + w, sub, need, extras))
     # v2.5 (Matt, 2026-11-03): picks can be at Hard Rock or DraftKings; one row per book once a DraftKings pick is graded
     if any(e.get("book") == "draftkings" and e["result"] for e in singles):
         for bk, lab in (("hardrock", "Hard Rock"), ("draftkings", "DraftKings")):
             sub = [e for e in singles if (e.get("book") or "hardrock") == bk]
             if any(e["result"] for e in sub):
-                rows.append(_row("book:" + bk, "Book " + lab, sub, need))
+                rows.append(_row("book:" + bk, "Book " + lab, sub, need, extras))
     par = [e for e in every if e["kind"] == "parlay"]
     if any(e["result"] for e in par):
-        rows.append(_row("parlays", "Parlays", par, need))
-    head = _row("headline", "Singles", singles, need)
+        rows.append(_row("parlays", "Parlays", par, need, extras))
+    head = _row("headline", "Singles", singles, need, extras)
     head.pop("key"); head.pop("label")
     months = {}
     facts = [(e, _facts_live(items[e["id"]], e)) for e in singles]

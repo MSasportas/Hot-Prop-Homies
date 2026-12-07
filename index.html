@@ -419,6 +419,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .big .wl{font:600 38px/46px var(--num);letter-spacing:.01em}
 .big .un{font:600 26px/34px var(--num)}
 .subline{font-size:12px;line-height:17px;color:var(--muted);margin-top:2px}
+.subline.ci b{color:var(--fg2);font-weight:600}
 .hitline{margin-top:10px}
 .hitline .bar{margin-top:4px}
 .tbl{margin-top:8px;font-size:13px;line-height:18px;border-top:1px solid var(--line2)}
@@ -3710,6 +3711,12 @@ function renderRecord() {
     if (few(n)) app.appendChild(h('div', { class: 'chance hitline' }, 'Hit ', h('b', { text: (num(hd.w) || 0) + ' of ' + n }), pctNear(hd.needed) ? ' · needed ' + pctNear(hd.needed) : '', ' · small sample'));
     else app.appendChild(h('div', { class: 'hitline' }, h('div', { class: 'chance' }, 'Hit ', h('b', { text: pctNear(hd.hit_rate) || 'not posted' }),
       pctNear(hd.needed) ? ' · needed ' + pctNear(hd.needed) : ''), chanceBar(hd.hit_rate, hd.needed)));
+    if (!recFilters.length) {
+      [ciLine(hd.ci), clvLine(hd.clv)].forEach(function (x) { if (x) app.appendChild(x); });
+      arr(sum.rows).filter(function (r) { return isObj(r) && str(r.key).indexOf(':') < 0 && r.key !== 'parlays' && isObj(r.ci) && r.ci.shown; }).forEach(function (r) {
+        app.appendChild(h('div', { class: 'subline ci' }, h('b', { text: str(r.label || r.key) + ' ' }), ciText(r.ci)));
+      });
+    }
     /* M3: start date context */
     var allDays = arr(sum.days).filter(isObj).filter(function(dy) { return dy.date; });
     allDays.sort(function(a,b) { return a.date < b.date ? -1 : 1; });
@@ -3799,9 +3806,20 @@ function nightSection(nt, ents) {
   ents.forEach(function (e) { sec.appendChild(entryRow(e)); });
   return sec;
 }
+/* the plain verdict on a row: label, then ROI and its 95% range once there are 30+ bets (never a p-value); "so far" on a good one */
+function ciText(ci) {
+  if (!isObj(ci)) return null;
+  var label = str(ci.label_text) + (ci.label_key === 'beating_breakeven' ? ' so far' : '');
+  if (!ci.shown) return label + ' (' + (num(ci.n) || 0) + ' bets)';
+  return label + ' \u00B7 ROI ' + str(ci.roi_text) + ' (' + str(ci.range_text) + ')';
+}
+function ciLine(ci, cls) { var t = ciText(ci); return t ? h('div', { class: 'subline ci ' + (cls || ''), text: t }) : null; }
+/* how often we beat Hard Rock's own closing price: only once 30+ closes cover half the bets */
+function clvLine(clv) { return isObj(clv) && clv.shown && clv.text ? h('div', { class: 'subline mu', text: str(clv.text) }) : null; }
 /* a compact cut table: label | W-L | units | hit vs what the prices needed on average */
 function cutTable(c, few) {
-  var box = h('section', { class: 'cut' }, h('h3', { text: str(c.label) }), c.note ? h('div', { class: 'cn', text: str(c.note) }) : null);
+  var box = h('section', { class: 'cut' }, h('h3', { text: str(c.label) }), c.note ? h('div', { class: 'cn', text: str(c.note) }) : null,
+    arr(c.rows).some(function (r) { return isObj(r) && r.exploratory; }) ? h('div', { class: 'cn', text: 'Exploratory, many cuts' }) : null);
   var tbl = h('div', { class: 'tbl', role: 'table', 'aria-label': str(c.label) });
   tbl.appendChild(h('div', { class: 'tr th', role: 'row' }, h('span', { role: 'columnheader', text: '' }), h('span', { role: 'columnheader', text: 'W-L' }),
     h('span', { role: 'columnheader', text: 'Units' }), h('span', { role: 'columnheader', text: 'Hit vs needs' })));

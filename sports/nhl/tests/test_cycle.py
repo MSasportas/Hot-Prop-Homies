@@ -31,6 +31,8 @@ class Cycle(unittest.TestCase):
         for d in ("scripts", "config"):
             shutil.copytree(os.path.join(REPO, d), os.path.join(self.runner, d),
                             ignore=shutil.ignore_patterns("__pycache__"))
+        for shared in ("pc_stats.py", "leash.py", "clv_store.py"):      # the runner is a standalone clone: the repo's shared scripts/ sit beside the sport's
+            shutil.copy(os.path.join(REPO, "..", "..", "scripts", shared), os.path.join(self.runner, "scripts"))
         shutil.copy(os.path.join(REPO, ".gitignore"), self.runner)
         os.makedirs(os.path.join(self.runner, "data", "record"))
         shutil.copytree(os.path.join(self.w["data"], "state"), os.path.join(self.runner, "data", "state"))

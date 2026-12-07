@@ -28,6 +28,12 @@ def bet_count(v):
     return len(bets) if isinstance(bets, list) else int(bets or 0)
 
 
+def night_count(v):
+    """Distinct nights with a bet when the scorer wrote its bet list (score_ll.py); None for the scorers that write only a count."""
+    bets = v.get("bets")
+    return len({b["date"] for b in bets if isinstance(b, dict) and b.get("date")}) if isinstance(bets, list) else None
+
+
 def main():
     base = os.path.join("research", "fwd")
     gone = retired_names(os.path.join(base, "lab.json").replace(os.sep, "/"))
@@ -43,6 +49,8 @@ def main():
             g, w = int(v.get("graded") or 0), int(v.get("w") or 0)
             doc[name] = {"w": w, "l": g - w, "push": 0, "void": 0, "units": round(float(v.get("units") or 0), 2),
                          "pending": max(0, bet_count(v) - g), "clv": v.get("mean_clv")}
+            if night_count(v):
+                doc[name]["nights"] = night_count(v)
     doc["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     with open(os.path.join(base, "lab.json"), "w", encoding="utf-8", newline=chr(10)) as fh:
         json.dump(doc, fh, indent=1, sort_keys=True)

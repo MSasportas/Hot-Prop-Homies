@@ -183,16 +183,17 @@ class RecordCuts(unittest.TestCase):
                 n["entries"] = [e for e in n["entries"] if not e.get("pulled")]
                 n.pop("graded", None)
             return doc
+        without_additive = lambda v: json.loads(json.dumps(v), object_hook=lambda d: {x: y for x, y in d.items() if x not in ("ci", "clv")})
         for k in cur:
             if k != "summary":
                 self.assertEqual(plain(rec)[k], plain(cur)[k], k)
         for k in cur["summary"]:
             if k == "cuts":   # cuts gain views over time (side added 2026-11-05); compare the ones the committed file has
                 have = {c["key"] for c in cur["summary"]["cuts"]}
-                strip = lambda cs: [dict(c, rows=[{x: v for x, v in r.items() if x != "ids"} for r in c["rows"]]) for c in cs]
+                strip = lambda cs: [dict(c, rows=[{x: v for x, v in r.items() if x not in ("ids", "exploratory")} for r in c["rows"]]) for c in cs]
                 self.assertEqual(strip([c for c in rec["summary"]["cuts"] if c["key"] in have]), strip(cur["summary"]["cuts"]), k)
-            elif k != "days":
-                self.assertEqual(rec["summary"][k], cur["summary"][k], k)  # headline and rows: same values (no counted pull graded yet)
+            elif k != "days":      # headline and rows: same values (no counted pull graded yet); ci / clv are additive (P1)
+                self.assertEqual(without_additive(rec["summary"][k]), without_additive(cur["summary"][k]), k)
         for m, doc in months.items():
             self.assertEqual(plain(doc), plain(json.load(open(os.path.join(ROOT, "data", "record", "%s.json" % m)))))
         hd = rec["summary"]["headline"]

@@ -16,13 +16,25 @@ def track(**kw):
     return dict({"id": "T1", "title": "T", "rule": "r", "summary": "research/s.json", "stats": "T1", "need": 150}, **kw)
 
 
+GATE = {"min_k": 50, "min_nights": 5, "looks": [50, 75, 100, 125, 150], "late_look_step": 50, "late_look_t_bump": 0.10,
+        "family_alpha": 0.20, "t_floor": 2.0, "k_active_min_bets": 30, "clv_min_mean": 0.010, "clv_min_cover": 0.70,
+        "clv_min_m": 35, "clv_sd_default": 0.057, "clv_sd_floor": 0.04, "clv_sd_cap": 0.08, "roi_z_min": 0.0,
+        "transition_min_roi": 0.05}
+
+
+def close(n, mean, sd=0.057, src="E"):
+    return {"n": n, "mean": mean, "sd": sd, "src": src}
+
+
 def block(w, l, units, **kw):
     return dict({"w": w, "l": l, "push": 0, "void": 0, "pending": 0, "units": units}, **kw)
 
 
 class Evaluate(unittest.TestCase):
     def verdict(self, k, units, need=150, **kw):
-        return lr.evaluate(track(need=need, **kw.pop("track", {})), block(k // 2, k - k // 2, units, **kw))
+        ready_args = {a: kw.pop(a) for a in ("k_active", "check_ready", "nights_seen") if a in kw}
+        return lr.evaluate(track(need=need, **kw.pop("track", {})), block(k // 2, k - k // 2, units, **kw), kw.pop("gate", GATE),
+                           **ready_args)
 
     def test_cutoff_table(self):
         cases = [(30, 30, -9.5, "retire"), (30, 30, -8.0, "keep"), (50, 50, -12.0, "retire"), (50, 50, -10.0, "keep"),
@@ -41,17 +53,20 @@ class Evaluate(unittest.TestCase):
         self.assertEqual(self.verdict(29, -29)["verdict"], "skip")
 
     def test_positive_clv_vetoes_retirement(self):
-        self.assertEqual(self.verdict(150, -25, clv=0.01)["verdict"], "keep")
-        self.assertEqual(self.verdict(150, -25, clv=-0.01)["verdict"], "retire")
+        self.assertEqual(self.verdict(150, -25, clv_close=close(60, 0.01))["verdict"], "keep")
+        self.assertEqual(self.verdict(150, -25, clv_close=close(60, -0.01))["verdict"], "retire")
+
+    def test_a_read_time_clv_never_vetoes_retirement(self):
+        self.assertEqual(self.verdict(150, -25, clv=0.05, clv_flags={"mean": 0.05})["verdict"], "retire")
 
     def test_pending_heavy_and_void_heavy_are_skipped(self):
         self.assertEqual(self.verdict(150, -25, pending=40)["verdict"], "skip")
         self.assertEqual(self.verdict(150, -25, void=90)["reason"], "data_quality")
 
     def test_pass_is_ready_for_sharp(self):
-        self.assertEqual(self.verdict(150, 30)["verdict"], "ready")
-        self.assertEqual(self.verdict(150, 5)["verdict"], "keep")
-        self.assertEqual(self.verdict(150, 5, clv=0.02)["verdict"], "ready")
+        self.assertEqual(self.verdict(150, 30, nights=20)["verdict"], "ready")
+        self.assertEqual(self.verdict(150, 5, nights=20)["verdict"], "keep")
+        self.assertEqual(self.verdict(150, 5, nights=20, clv_close=close(140, 0.02))["verdict"], "ready")
 
     def test_inconclusive_retires_at_twice_need(self):
         self.assertEqual(self.verdict(300, 0)["reason"], lr.CAP)
@@ -63,7 +78,7 @@ class Evaluate(unittest.TestCase):
             self.assertEqual((v["verdict"], v["final"]["units"]), ("retire", -25), direction)
 
     def test_clv_is_not_mirrored(self):
-        self.assertEqual(self.verdict(150, 25, clv=0.03, track={"direction": "fade"})["final"]["clv"], 0.03)
+        self.assertEqual(self.verdict(150, 25, clv_close=close(60, 0.03), track={"direction": "fade"})["final"]["clv"], 0.03)
 
 
 class Pages(unittest.TestCase):
@@ -87,7 +102,7 @@ class Run(unittest.TestCase):
 
     def setup_tracks(self, tests, blocks):
         with open(os.path.join(self.cfg, "lab.json"), "w") as fh:
-            json.dump({"updated": "2026-11-12", "tests": tests}, fh)
+            json.dump({"updated": "2026-11-12", "gate": GATE, "tests": tests}, fh)
         with open(os.path.join(self.root, "sports", "nba", "data", "research", "s.json"), "w") as fh:
             json.dump(blocks, fh)
 
@@ -147,7 +162,7 @@ class Run(unittest.TestCase):
         self.assertEqual(self.lab_ids(), ["fast_checks"])
 
     def test_pass_sets_status_once_and_stays_on_the_lab(self):
-        self.setup_tracks([track()], {"T1": block(90, 60, 30)})
+        self.setup_tracks([track()], {"T1": block(90, 60, 30, nights=20)})
         self.assertEqual([e["event"] for e in self.run_night(0)], ["ready"])
         self.assertEqual(self.run_night(1), [])
         lab = self.read_lab()
@@ -180,7 +195,7 @@ class Run(unittest.TestCase):
 
 class NeverPromotes(unittest.TestCase):
     """The Lab only flags: a passing track waits for the Sharp, in both sports, and only while it still passes."""
-    PASS, FAIL = block(90, 60, 30), block(75, 75, -5)
+    PASS, FAIL = block(90, 60, 30, nights=20), block(75, 75, -5)
     PATCH = {"rules_patch": [{"op": "replace", "path": "/values/min_history", "value": 1}]}
 
     def setUp(self):
@@ -196,7 +211,7 @@ class NeverPromotes(unittest.TestCase):
     def setup_sport(self, sport, tests, blocks, rules=None):
         os.makedirs(self.cfg(sport), exist_ok=True)
         os.makedirs(os.path.join(self.root, "sports", sport, "data", "research"), exist_ok=True)
-        lr.write_json(os.path.join(self.cfg(sport), "lab.json"), {"updated": "2026-11-12", "tests": tests})
+        lr.write_json(os.path.join(self.cfg(sport), "lab.json"), {"updated": "2026-11-12", "gate": GATE, "tests": tests})
         lr.write_json(os.path.join(self.root, "sports", sport, "data", "research", "s.json"), blocks)
         if rules is not None:
             lr.write_json(os.path.join(self.cfg(sport), "rules.json"), rules)
@@ -228,7 +243,7 @@ class NeverPromotes(unittest.TestCase):
                 self.night(sport, day)
             with self.subTest(sport=sport):
                 self.assertEqual([(e["id"], e["has_rules_patch"]) for e in self.pending(sport)], [("T1", True)])
-                self.assertIn("Sharp", self.pending(sport)[0]["note"])
+                self.assertIn("Sharp", self.pending(sport)[0]["next"])
 
     def test_ready_is_not_sticky(self):
         for sport in ("nba", "nhl"):
@@ -265,7 +280,7 @@ class NeverPromotes(unittest.TestCase):
         stamp = (NOW - datetime.timedelta(hours=hours_old)).isoformat()
         self.setup_sport("nhl", [track(status=lr.READY, ready_at="2026-11-30")], {"T1": block(62, 88, -25), "updated_at": stamp})
         if max_age_hours:
-            lr.write_json(os.path.join(self.cfg("nhl"), "lab.json"), {"summary_max_age_hours": max_age_hours, "tests": self.lab("nhl")})
+            lr.write_json(os.path.join(self.cfg("nhl"), "lab.json"), {"summary_max_age_hours": max_age_hours, "gate": GATE, "tests": self.lab("nhl")})
 
     def test_a_summary_stamped_over_a_day_ago_is_not_judged(self):
         self.failing_summary(hours_old=30)
@@ -305,6 +320,134 @@ class NeverPromotes(unittest.TestCase):
         with mock.patch.object(lr, "run", lambda sport, **kw: real_run(sport, self.root, NOW, **kw)), \
                 mock.patch("sys.stderr"):
             self.assertEqual(lr.main(["--sport", "nhl"]), 1)
+
+
+class FastGate(unittest.TestCase):
+    """DS spec P1 2.2: the full bar, the transition path (no closing-line data yet), looks, nights, K."""
+
+    def gate(self, k=50, units=1.0, var0=57.1, m=42, mean=0.021, sd=0.057, k_active=23, nights=10, **kw):
+        w = k // 2 + (1 if units > 0 else 0)
+        b = block(w, k - w, units, var0=var0, nights=nights, clv_close=close(m, mean, sd) if m else None)
+        f = lr.final_stats(track(**kw), b)
+        return lr.fast_gate(track(**kw), f, GATE, k_active)
+
+    def test_golden_vector_passes_at_k23_and_fails_at_k37(self):
+        ok = self.gate(k_active=23)
+        self.assertAlmostEqual(ok["t_clv"], 2.39, places=2)
+        self.assertAlmostEqual(ok["t_req"], 2.38, places=2)
+        self.assertTrue(ok["pass"], ok["reasons"])
+        self.assertEqual(ok["mode"], "full")
+        bad = self.gate(k_active=37)
+        self.assertAlmostEqual(bad["t_req"], 2.55, places=2)
+        self.assertEqual((bad["pass"], bad["reasons"]), (False, ["t_clv"]))
+
+    def test_thin_close_coverage_fails(self):
+        self.assertIn("cover", self.gate(k=70, m=42)["reasons"])
+
+    def test_units_veto(self):
+        self.assertIn("units", self.gate(units=-0.1)["reasons"])
+
+    def test_not_enough_nights_fails(self):
+        self.assertIn("min_nights", self.gate(nights=4)["reasons"])
+        self.assertNotIn("min_nights", self.gate(nights=5)["reasons"])
+
+    def test_under_fifty_bets_fails(self):
+        self.assertIn("min_k", self.gate(k=49)["reasons"])
+
+    def test_a_filter_track_is_never_auto_ready(self):
+        g = self.gate(k_active=23, filter=True)
+        self.assertEqual((g["pass"], g["reasons"]), (False, ["filter_track"]))
+
+    def test_mean_clv_under_one_point_fails(self):
+        self.assertIn("clv_mean", self.gate(mean=0.005)["reasons"])
+
+    def test_no_close_data_goes_to_the_transition_test(self):
+        g = self.gate(k=100, units=30.0, var0=91.0, m=0, k_active=14)
+        self.assertEqual((g["mode"], g["pass"]), ("no_close_data", True))
+        weak = self.gate(k=100, units=4.0, var0=91.0, m=0, k_active=14)
+        self.assertEqual((weak["pass"], weak["reasons"]), (False, ["z_roi", "roi"]))
+
+    def test_transition_still_needs_the_multiplicity_threshold(self):
+        z_enough = self.gate(k=100, units=22.0, var0=91.0, m=0, k_active=37)       # z = 2.31 < t_req(37) = 2.55
+        self.assertIn("z_roi", z_enough["reasons"])
+        self.assertTrue(self.gate(k=100, units=22.0, var0=91.0, m=0, k_active=14)["pass"])
+
+    def test_close_count_under_the_minimum_stays_in_transition(self):
+        self.assertEqual(self.gate(k=100, units=30.0, var0=91.0, m=34, k_active=14)["mode"], "no_close_data")
+        self.assertEqual(self.gate(k=100, units=30.0, var0=91.0, m=35, k_active=14)["mode"], "full")
+
+    def test_late_looks_raise_the_bar_by_a_tenth_each(self):
+        self.assertAlmostEqual(lr.pc_stats.t_required(23, GATE, 150), 2.38, places=2)
+        self.assertAlmostEqual(lr.pc_stats.t_required(23, GATE, 151) - lr.pc_stats.t_required(23, GATE, 150), 0.10, places=6)
+        self.assertAlmostEqual(lr.pc_stats.t_required(23, GATE, 201) - lr.pc_stats.t_required(23, GATE, 150), 0.20, places=6)
+
+    def test_look_schedule(self):
+        looks = [lr.pc_stats.last_look(k, GATE) for k in (49, 50, 74, 75, 149, 150, 199, 200, 260)]
+        self.assertEqual(looks, [None, 50, 50, 75, 125, 150, 150, 200, 250])
+
+    def test_missing_close_block_is_not_ready_on_clv_alone(self):
+        v = lr.evaluate(track(), block(90, 60, 30, nights=20), GATE)
+        self.assertEqual(v["gate"]["mode"], "no_close_data")
+
+
+class FastGateRun(NeverPromotes):
+    """The nightly run: looks hold the last answer, nights come from the run history, K is counted from the sport's tracks."""
+
+    def test_an_unready_track_is_only_rejudged_at_a_new_look(self):
+        weak = block(36, 34, 3.0, nights=20)                          # k = 70: first look 50 fails (units too low)
+        self.setup_sport("nba", [track()], {"T1": weak})
+        self.night("nba", 0)
+        self.setup_sport("nba", self.lab("nba"), {"T1": block(60, 10, 40, nights=20)})   # k = 70: still the 50 look
+        self.assertEqual(self.night("nba", 1), [])
+        self.assertNotIn("status", self.lab("nba")[0])
+        self.setup_sport("nba", self.lab("nba"), {"T1": block(66, 9, 44, nights=20)})    # k = 75: new look
+        self.assertEqual([e["event"] for e in self.night("nba", 2)], ["ready"])
+
+    def test_ready_is_rejudged_every_night_and_clears_the_next_night(self):
+        self.setup_sport("nba", [track()], {"T1": self.PASS})
+        self.assertEqual([e["event"] for e in self.night("nba", 0)], ["ready"])
+        self.setup_sport("nba", self.lab("nba"), {"T1": block(75, 75, 2.0, nights=20)})
+        self.night("nba", 1)
+        self.assertNotIn("status", self.lab("nba")[0])
+        self.assertEqual(self.pending("nba"), [])
+
+    def test_nights_are_counted_from_the_nightly_runs_when_the_summary_has_none(self):
+        self.setup_sport("nba", [track()], {"T1": block(40, 30, 25)})
+        for day in range(5):
+            self.setup_sport("nba", self.lab("nba"), {"T1": block(40 + day, 30, 25 + day)})
+            self.night("nba", day)
+        self.assertNotIn("status", self.lab("nba")[0])
+        self.setup_sport("nba", self.lab("nba"), {"T1": block(46, 30, 31)})
+        self.night("nba", 5)
+        self.assertEqual(self.lab("nba")[0]["status"], lr.READY)
+
+    def test_the_pending_entry_carries_the_exploratory_tag_and_numbers(self):
+        self.setup_sport("nhl", [track()], {"T1": self.PASS})
+        self.night("nhl", 0)
+        e = self.pending("nhl")[0]
+        self.assertEqual(e["note"], lr.NOTE_NO_CLOSE)
+        self.assertEqual((e["k"], e["nights"], e["K"], e["mode"]), (150, 20, 1, "no_close_data"))
+        for key in ("units", "roi", "z_roi", "t_req", "clv_m"):
+            self.assertIn(key, e)
+
+    def test_with_closes_the_tag_is_plain_exploratory(self):
+        self.setup_sport("nhl", [track()], {"T1": block(90, 60, 30, nights=20, clv_close=close(140, 0.03))})
+        self.night("nhl", 0)
+        self.assertEqual(self.pending("nhl")[0]["note"], lr.NOTE_EXPLORATORY)
+
+    def test_a_ready_track_with_an_unreadable_summary_keeps_its_pending_entry(self):
+        self.setup_sport("nba", [track()], {"T1": self.PASS})
+        self.night("nba", 0)
+        self.setup_sport("nba", self.lab("nba"), {})
+        self.night("nba", 1)
+        self.assertEqual([e["id"] for e in self.pending("nba")], ["T1"])
+
+    def test_k_counts_the_sports_tracks_with_enough_bets(self):
+        tests = [track(id="T%d" % i, stats="T%d" % i) for i in range(3)]
+        blocks = {"T0": block(90, 60, 30, nights=20), "T1": block(40, 30, 0), "T2": block(10, 10, 0)}
+        self.setup_sport("nba", tests, blocks)
+        self.night("nba", 0)
+        self.assertEqual(self.pending("nba")[0]["K"], 2)
 
 
 if __name__ == "__main__":

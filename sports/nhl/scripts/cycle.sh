@@ -128,7 +128,7 @@ notify_live() {   # 5. Discord, only after the live page shows this push; then s
 
 # 4. publish
 git add -A data
-for f in config/lab.json config/lab_retired.jsonl config/lab_state.json config/lab_promote_pending.json research/fwd; do   # nightly Lab re-score and retirement
+for f in config/rules.json config/lab.json config/lab_retired.jsonl config/lab_state.json config/lab_promote_pending.json research/fwd; do   # the live leash may suspend a scope in rules.json; nightly Lab re-score and retirement
   if [ -e "$f" ]; then git add "$f"; fi
 done
 if git diff --cached --quiet; then
