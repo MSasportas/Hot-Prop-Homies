@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-06",
- "generated_at": "2026-12-06T19:51:44-05:00",
- "status_at": "2026-12-06T19:51:44-05:00",
+ "generated_at": "2026-12-06T20:00:26-05:00",
+ "status_at": "2026-12-06T20:00:26-05:00",
  "valid_until": "2026-12-07T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-06T19:51:44-05:00",
+   "at": "2026-12-06T20:00:26-05:00",
    "failed_step": null
   },
   "pool": {
@@ -33,9 +33,9 @@
  },
  "banners": [],
  "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "101 lines read, none cleared both checks. 1 had a gap but our model said no. Today's earlier picks are on the Live tab."
+  "code": "all_started",
+  "text": "Every game has started.",
+  "sub": "Tonight's picks are on the Live tab."
  },
  "games": [
   {
@@ -262,8 +262,8 @@
      "home": "2026-12-06T19:45:07-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -308,8 +308,8 @@
      "home": null
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
