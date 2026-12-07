@@ -61,7 +61,11 @@ body{background:#030208;color:var(--fg);font:400 14px/20px var(--body);font-vari
 
 /* Side rail — 64px wide with labels */
 .app-body{display:flex;height:calc(812px - 52px)}
-.rail{width:64px;min-height:100%;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:8px 0;flex:none}
+.rail{width:64px;min-height:100%;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0;flex:none}
+.rail-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;flex-shrink:0}
+.rail-brand-mark{font-size:20px;line-height:24px;color:var(--primary)}
+.rail-brand-name{font:700 9px/11px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rail-brand-div{height:1px;background:var(--line);margin:0 10px;flex-shrink:0}
 .rail-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;color:var(--muted);border-left:2px solid transparent;cursor:pointer}
 .rail-tab.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
 .rail-tab .rl{font:600 9px/12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:inherit}
@@ -201,8 +205,13 @@ body{background:#030208;color:var(--fg);font:400 14px/20px var(--body);font-vari
       </div>
 
       <div class="app-body">
-        <!-- Side rail — 64px with labels -->
+        <!-- Side rail — 64px with labels + brand mark -->
         <nav class="rail">
+          <div class="rail-brand">
+            <span class="rail-brand-mark">◆</span>
+            <span class="rail-brand-name">HPH</span>
+          </div>
+          <div class="rail-brand-div"></div>
           <div class="rail-tab active">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3.8 6.6l1.5 1.5 2.6-3M11 6.8h9M3.8 12.6l1.5 1.5 2.6-3M11 12.8h9M3.8 18.6l1.5 1.5 2.6-3M11 18.8h9"/></svg>
             <span class="rl">Picks</span>
@@ -361,6 +370,11 @@ body{background:#030208;color:var(--fg);font:400 14px/20px var(--body);font-vari
 
       <div class="app-body">
         <nav class="rail">
+          <div class="rail-brand">
+            <span class="rail-brand-mark">◆</span>
+            <span class="rail-brand-name">HPH</span>
+          </div>
+          <div class="rail-brand-div"></div>
           <div class="rail-tab">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3.8 6.6l1.5 1.5 2.6-3M11 6.8h9M3.8 12.6l1.5 1.5 2.6-3M11 12.8h9M3.8 18.6l1.5 1.5 2.6-3M11 18.8h9"/></svg>
             <span class="rl">Picks</span>
