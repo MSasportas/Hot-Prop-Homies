@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import lab_retire as lr  # noqa: E402
@@ -175,6 +176,125 @@ class Run(unittest.TestCase):
         self.run_night(1)
         self.assertEqual(lr.retired_stats(self.cfg, "research/s.json"), {"T1"})
         self.assertEqual(lr.retired_stats(self.cfg, "research/other.json"), set())
+
+
+class NeverPromotes(unittest.TestCase):
+    """The Lab only flags: a passing track waits for the Sharp, in both sports, and only while it still passes."""
+    PASS, FAIL = block(90, 60, 30), block(75, 75, -5)
+    PATCH = {"rules_patch": [{"op": "replace", "path": "/values/min_history", "value": 1}]}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def cfg(self, sport):
+        return os.path.join(self.root, "sports", sport, "config")
+
+    def setup_sport(self, sport, tests, blocks, rules=None):
+        os.makedirs(self.cfg(sport), exist_ok=True)
+        os.makedirs(os.path.join(self.root, "sports", sport, "data", "research"), exist_ok=True)
+        lr.write_json(os.path.join(self.cfg(sport), "lab.json"), {"updated": "2026-11-12", "tests": tests})
+        lr.write_json(os.path.join(self.root, "sports", sport, "data", "research", "s.json"), blocks)
+        if rules is not None:
+            lr.write_json(os.path.join(self.cfg(sport), "rules.json"), rules)
+
+    def lab(self, sport):
+        return lr.read_json(os.path.join(self.cfg(sport), "lab.json"))["tests"]
+
+    def pending(self, sport):
+        return lr.read_json(os.path.join(self.cfg(sport), lr.PENDING_FILE))
+
+    def night(self, sport, day, stale=None):
+        return lr.run(sport, self.root, NOW + datetime.timedelta(days=day), stale=stale)
+
+    def test_a_passing_track_never_applies_its_rules_patch_or_leaves_the_lab(self):
+        rules = {"values": {"min_history": 10}}
+        for sport in ("nba", "nhl"):
+            self.setup_sport(sport, [track(promote=self.PATCH)], {"T1": self.PASS}, rules)
+            for day in (0, 1, 8, 15, 40):
+                self.night(sport, day)
+            with self.subTest(sport=sport):
+                self.assertEqual(lr.read_json(os.path.join(self.cfg(sport), "rules.json")), rules)
+                self.assertEqual([(t["id"], t["status"]) for t in self.lab(sport)], [("T1", lr.READY)])
+                self.assertEqual([e["event"] for e in lr.archive_events(os.path.join(self.cfg(sport), "lab_retired.jsonl"))], ["ready"])
+
+    def test_a_passing_track_gets_one_pending_entry_in_both_sports(self):
+        for sport in ("nba", "nhl"):
+            self.setup_sport(sport, [track(promote=self.PATCH)], {"T1": self.PASS})
+            for day in (0, 1, 2):
+                self.night(sport, day)
+            with self.subTest(sport=sport):
+                self.assertEqual([(e["id"], e["has_rules_patch"]) for e in self.pending(sport)], [("T1", True)])
+                self.assertIn("Sharp", self.pending(sport)[0]["note"])
+
+    def test_ready_is_not_sticky(self):
+        for sport in ("nba", "nhl"):
+            self.setup_sport(sport, [track()], {"T1": self.PASS})
+            self.night(sport, 0)
+            self.setup_sport(sport, self.lab(sport), {"T1": self.FAIL})
+            events = self.night(sport, 1)
+            with self.subTest(sport=sport):
+                self.assertEqual(events, [])
+                self.assertNotIn("status", self.lab(sport)[0])
+                self.assertNotIn("ready_at", self.lab(sport)[0])
+                self.assertEqual(self.pending(sport), [])
+
+    def test_a_track_that_never_passed_but_carries_a_stale_ready_flag_is_cleared(self):
+        self.setup_sport("nhl", [track(status=lr.READY, ready_at="2026-11-30", need=300)], {"T1": block(70, 76, 14.4)})
+        self.night("nhl", 0)
+        self.assertNotIn("status", self.lab("nhl")[0])
+
+    def test_dead_tracks_still_retire_on_the_two_night_streak(self):
+        self.setup_sport("nba", [track()], {"T1": block(62, 88, -25)})
+        self.night("nba", 0)
+        self.assertEqual([e["event"] for e in self.night("nba", 1)], ["retired"])
+
+    def test_the_ping_says_ready_for_sharp_review(self):
+        self.setup_sport("nba", [track()], {"T1": self.PASS})
+        with mock.patch.dict(os.environ, {"DISCORD_WEBHOOK_URL": "https://example.invalid/hook"}), \
+                mock.patch.object(lr, "_discord_ping") as ping:
+            self.night("nba", 0)
+        message = ping.call_args[0][1]
+        self.assertIn("ready for Sharp review", message)
+        self.assertNotIn("now live", message)
+
+    def failing_summary(self, hours_old, max_age_hours=24):
+        stamp = (NOW - datetime.timedelta(hours=hours_old)).isoformat()
+        self.setup_sport("nhl", [track(status=lr.READY, ready_at="2026-11-30")], {"T1": block(62, 88, -25), "updated_at": stamp})
+        if max_age_hours:
+            lr.write_json(os.path.join(self.cfg("nhl"), "lab.json"), {"summary_max_age_hours": max_age_hours, "tests": self.lab("nhl")})
+
+    def test_a_summary_stamped_over_a_day_ago_is_not_judged(self):
+        self.failing_summary(hours_old=30)
+        stale = []
+        for day in (0, 1, 2):
+            self.night("nhl", day, stale=stale)
+        self.assertEqual(stale, ["T1"] * 3)
+        self.assertEqual(self.lab("nhl")[0]["status"], lr.READY)
+        self.assertEqual(lr.archive_events(os.path.join(self.cfg("nhl"), "lab_retired.jsonl")), [])
+
+    def test_a_fresh_summary_is_judged(self):
+        self.failing_summary(hours_old=6)
+        stale = []
+        self.night("nhl", 0, stale=stale)
+        self.assertEqual(stale, [])
+        self.assertNotIn("status", self.lab("nhl")[0])
+
+    def test_without_a_limit_in_lab_json_no_summary_is_stale(self):
+        self.failing_summary(hours_old=300, max_age_hours=None)
+        stale = []
+        self.night("nhl", 0, stale=stale)
+        self.assertEqual(stale, [])
+
+    def test_main_exits_nonzero_when_a_summary_is_stale(self):
+        self.failing_summary(hours_old=300)
+        real_run = lr.run
+        with mock.patch.object(lr, "run", lambda sport, **kw: real_run(sport, self.root, NOW, **kw)), \
+                mock.patch("sys.stderr"):
+            self.assertEqual(lr.main(["--sport", "nhl"]), 1)
 
 
 if __name__ == "__main__":

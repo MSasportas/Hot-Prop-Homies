@@ -1,75 +1,39 @@
 {
- "LL3a tight": {
-  "clv": 0.03,
-  "l": 96,
-  "pending": 8,
-  "push": 0,
-  "units": 1.01,
-  "void": 0,
-  "w": 97
- },
  "LL3b loose": {
-  "clv": 0.0287,
-  "l": 46,
+  "clv": 0.028,
+  "l": 67,
   "pending": 0,
   "push": 0,
-  "units": 18.24,
+  "units": 14.43,
   "void": 0,
-  "w": 62
- },
- "LL4a fade": {
-  "clv": -0.0663,
-  "l": 113,
-  "pending": 10,
-  "push": 0,
-  "units": 7.84,
-  "void": 0,
-  "w": 135
- },
- "LL5 exch": {
-  "clv": 0.0181,
-  "l": 173,
-  "pending": 6,
-  "push": 0,
-  "units": 8.65,
-  "void": 0,
-  "w": 195
- },
- "LL6 line": {
-  "clv": -0.0211,
-  "l": 72,
-  "pending": 5,
-  "push": 0,
-  "units": -10.25,
-  "void": 0,
-  "w": 112
+  "w": 79
  },
  "MM2a split": {
-  "clv": -0.0197,
-  "l": 13,
-  "pending": 0,
+  "clv": -0.022,
+  "l": 16,
+  "pending": 2,
   "push": 0,
-  "units": -5.01,
+  "units": -4.31,
+  "void": 0,
+  "w": 13
+ },
+ "MM2b split 2%": {
+  "clv": -0.0099,
+  "l": 11,
+  "pending": 1,
+  "push": 0,
+  "units": -2.25,
   "void": 0,
   "w": 9
  },
- "MM2b split 2%": {
-  "clv": -0.0052,
-  "l": 8,
+ "MM3a persist": {
+  "clv": 0.0319,
+  "l": 88,
   "pending": 0,
   "push": 0,
-  "units": -2.32,
+  "units": 8.67,
   "void": 0,
-  "w": 6
- },
- "MM3a persist": {
-  "clv": 0.0331,
-  "l": 68,
-  "pending": 4,
-  "push": 0,
-  "units": 7.38,
-  "void": 0,
-  "w": 73
+  "w": 94
  },
  "MM3b confirm": {
   "clv": 0.0543,
@@ -81,65 +45,56 @@
   "w": 1
  },
  "MM4 total": {
-  "clv": -0.0949,
-  "l": 22,
-  "pending": 0,
+  "clv": -0.0884,
+  "l": 30,
+  "pending": 1,
   "push": 0,
-  "units": -5.61,
+  "units": -12.44,
   "void": 0,
-  "w": 19
- },
- "MM5a follow": {
-  "clv": -0.092,
-  "l": 70,
-  "pending": 6,
-  "push": 0,
-  "units": -23.27,
-  "void": 0,
-  "w": 35
+  "w": 21
  },
  "MM5b fade": {
-  "clv": -0.0686,
-  "l": 33,
-  "pending": 6,
+  "clv": -0.0678,
+  "l": 52,
+  "pending": 1,
   "push": 0,
-  "units": 3.07,
+  "units": -5.98,
   "void": 0,
-  "w": 64
+  "w": 82
  },
  "NN2fa follow market": {
-  "clv": -0.0881,
-  "l": 24,
-  "pending": 15,
+  "clv": -0.0865,
+  "l": 37,
+  "pending": 0,
   "push": 0,
-  "units": -13.02,
+  "units": -9.51,
   "void": 0,
-  "w": 13
+  "w": 30
  },
  "NN2fb follow HR": {
-  "clv": -0.0651,
-  "l": 13,
-  "pending": 15,
+  "clv": -0.0614,
+  "l": 30,
+  "pending": 0,
   "push": 0,
-  "units": 7.26,
+  "units": 1.78,
   "void": 0,
-  "w": 24
+  "w": 37
  },
  "NN4 exch steam": {
-  "clv": -0.0152,
-  "l": 5,
-  "pending": 1,
+  "clv": -0.0141,
+  "l": 11,
+  "pending": 0,
   "push": 0,
-  "units": -2.92,
+  "units": -7.68,
   "void": 0,
-  "w": 3
+  "w": 5
  },
  "NN5 market moves": {
-  "clv": 0.029,
-  "l": 3,
-  "pending": 1,
+  "clv": 0.0256,
+  "l": 5,
+  "pending": 0,
   "push": 0,
-  "units": -1.06,
+  "units": -3.06,
   "void": 0,
   "w": 2
  },
@@ -154,24 +109,24 @@
  },
  "R28a points gap": {
   "clv": 0.0416,
-  "l": 2,
-  "pending": 1,
+  "l": 3,
+  "pending": 0,
   "push": 0,
-  "units": -1.09,
+  "units": -2.09,
   "void": 0,
   "w": 1
  },
  "R28c rest mirror": {
-  "clv": -0.0968,
-  "l": 535,
-  "pending": 94,
+  "clv": -0.0975,
+  "l": 878,
+  "pending": 74,
   "push": 0,
-  "units": -120.18,
+  "units": -211.51,
   "void": 0,
-  "w": 478
+  "w": 770
  },
  "active": true,
  "note": "Research only: forward tests, never picks. Updated by the daily Researcher run.",
- "updated_at": "2026-11-30T23:45:54+00:00",
+ "updated_at": "2026-12-07T22:17:55+00:00",
  "version": 1
 }

@@ -240,6 +240,7 @@ season backtest (NHL TEAM.md item 20); a single-player model does not beat a ~7%
 ## 8. Rule-change log
 | Date | Change | Why | Sample |
 |---|---|---|---|
+| 2026-12-07 | Forward-test sample bars restored: NBA tests back to their pre-2026-11-30 values (150 for most; under_avg_skip 40, LVA2 30, DM3 50, fast_checks 100). Lab auto-promotion disabled: a passing track is only flagged "ready for Sharp review" and listed in `config/lab_promote_pending.json`; only the Sharp promotes, by hand. | CEO, from audit: bar was lowered with no sample; auto-promotion disabled | n/a |
 | 2026-11-30 | Forward-test sample bar lowered 150 → 50 | Aggressive style: strong signal at 50 bets + weekly gate + tight kill gate on live. Matches NHL policy (NHL Sharp approved). | n/a (forward-test config) |
 | 2026-11-30 | Kill points market | n=52, -7.6% ROI; highest-volume market dragging the product; 25-pick gate cleared | DS + NBA Sharp |
 | 2026-11-30 | Kill assists market | n=29, -2.0% overall, last-20 trend -11.9%; market heading wrong direction; 25-pick gate cleared | DS + NBA Sharp |

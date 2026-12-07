@@ -1,5 +1,6 @@
 """lab_export.py: research/fwd/lab.json for the page's Lab tab (Matt 2026-11-12: everything being tested shows in the Lab).
 Reads the forward scorers' own files (ll.json, mm.json, nn.json, r28.json) and writes one totals block per variant. Research only.
+`updated_at` is stamped on every successful export: lab_retire.py refuses a file older than a day.
 Tests auto-retired by scripts/lab_retire.py are skipped. Run from sports/nhl (run_all.sh does): python3 research/code/fwd/lab_export.py
 """
 import datetime
@@ -21,6 +22,12 @@ def retired_names(summary):
         return set()
 
 
+def bet_count(v):
+    """Bets placed by one variant. score_ll.py writes `bets` as the list of its {date, pl} records; the other scorers write the count."""
+    bets = v.get("bets")
+    return len(bets) if isinstance(bets, list) else int(bets or 0)
+
+
 def main():
     base = os.path.join("research", "fwd")
     gone = retired_names(os.path.join(base, "lab.json").replace(os.sep, "/"))
@@ -35,17 +42,11 @@ def main():
                 continue
             g, w = int(v.get("graded") or 0), int(v.get("w") or 0)
             doc[name] = {"w": w, "l": g - w, "push": 0, "void": 0, "units": round(float(v.get("units") or 0), 2),
-                         "pending": max(0, int(v.get("bets") or 0) - g), "clv": v.get("mean_clv")}
-    path = os.path.join(base, "lab.json")
-    try:
-        old = json.load(open(path, encoding="utf-8"))
-    except (OSError, ValueError):
-        old = None
-    if old is None or {k: v for k, v in old.items() if k != "updated_at"} != doc:
-        doc["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-        with open(path, "w", encoding="utf-8", newline=chr(10)) as fh:
-            json.dump(doc, fh, indent=1, sort_keys=True)
-            fh.write(chr(10))
+                         "pending": max(0, bet_count(v) - g), "clv": v.get("mean_clv")}
+    doc["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    with open(os.path.join(base, "lab.json"), "w", encoding="utf-8", newline=chr(10)) as fh:
+        json.dump(doc, fh, indent=1, sort_keys=True)
+        fh.write(chr(10))
 
 
 if __name__ == "__main__":
