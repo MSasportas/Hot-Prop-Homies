@@ -283,6 +283,16 @@ class NeverPromotes(unittest.TestCase):
         self.assertEqual(stale, [])
         self.assertNotIn("status", self.lab("nhl")[0])
 
+    def test_a_summary_with_no_stamp_is_stale_when_a_limit_is_set(self):
+        self.failing_summary(hours_old=1)
+        path = os.path.join(self.root, "sports", "nhl", "data", "research", "s.json")
+        doc = lr.read_json(path)
+        del doc["updated_at"]
+        lr.write_json(path, doc)
+        stale = []
+        self.night("nhl", 0, stale=stale)
+        self.assertEqual(stale, ["T1"])
+
     def test_without_a_limit_in_lab_json_no_summary_is_stale(self):
         self.failing_summary(hours_old=300, max_age_hours=None)
         stale = []

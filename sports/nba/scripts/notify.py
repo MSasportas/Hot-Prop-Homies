@@ -240,7 +240,7 @@ def build_new(slate, st, now):
 def build_pulled(slate, st, now):
     items = []
     for p in slate.get("picks", []):
-        if p.get("pulled") and p["id"] in st["picks"] and p["id"] not in st["pulled"] \
+        if p.get("pulled") and p["pulled"].get("code") != "rule_change" and p["id"] in st["picks"] and p["id"] not in st["pulled"] \
                 and common.parse_iso(p["start"]) > now:
             line = "%s %s %s (%s)" % (p["player"], _bet(p), common.fmt_price(p["price"]), p["pulled"]["reason"])
             if p["pulled"].get("if_bet"):

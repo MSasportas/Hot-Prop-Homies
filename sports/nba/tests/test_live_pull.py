@@ -157,16 +157,20 @@ class Page(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_live_shows_started_too_late_and_hides_scratches(self):
         h = self.html
-        src = "".join(re.search(r"\nfunction %s\([\s\S]*?\n}\n" % n, h).group(0) for n in ("isScratch", "counted"))
+        src = "".join(re.search(r"\nfunction %s\([\s\S]*?\n}\n" % n, h).group(0) for n in ("isScratch", "counted", "isWithdrawn"))
         js = ("function isObj(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)} function str(v){return v==null?'':String(v)}"
               "function num(v){return typeof v==='number'&&isFinite(v)?v:null}" + src +
               "var t=function(c,r){return {pulled:{code:c,reason:r},rule:'pin_solo',ev_vs_pin:0.02}};"
               "console.log(JSON.stringify([counted(t('line_gone','x'))&&!isScratch(t('line_gone','x')),"
               "counted(t('status','Now listed questionable'))&&!isScratch(t('status','Now listed questionable')),"
-              "isScratch(t('out','Now listed out')), counted(t('rule_change','x')),"
-              "counted({rule:'pin_solo',ev_vs_pin:-0.01}), counted({rule:'pin_solo',ev_vs_pin:0.01})]))")
+              "isScratch(t('out','Now listed out')), counted(t('rule_change','x')), isWithdrawn(t('rule_change','x')),"
+              "counted({rule:'pin_solo',ev_vs_pin:-0.01}), counted({rule:'pin_solo',ev_vs_pin:0.01}),"
+              "counted({counted:false})]))")
         out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
-        self.assertEqual(json.loads(out.stdout), [True, True, True, False, False, True], out.stderr)
+        # Matt, 2026-12-07: the Record headlines every live pick as posted, so Live shows exactly what it counts: pulled, rule_change
+        # withdrawals (shown then pulled, Oct 28) and under-fair picks are on Live; scratches stay hidden. Live reads the
+        # `counted` flag record.py writes into the feed; only a pick flagged counted:false is dropped.
+        self.assertEqual(json.loads(out.stdout), [True, True, True, True, True, True, True, False], out.stderr)
 
 
 if __name__ == "__main__":

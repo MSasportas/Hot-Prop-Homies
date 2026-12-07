@@ -228,9 +228,10 @@ def _pulled(it):
 
 def counts(e):
     """THE set the Record counts: every live single exactly as posted (headline, rows, cuts, calendar, nights; the safety stop
-    reads the same). Since 2026-12-07 (Matt: "switch headline to live picks") under-fair picks and the Oct 28 rule_change
-    withdrawals are in, replay bets are out (they are shown apart, see replay_view). Since 2026-11-04 a pick pulled after it
-    was shown counts like any other, graded at its posted price. A scratch grades VOID; voids are 0 units outside W-L."""
+    reads the same). The slate feed ships this verdict as `counted` on each pick and the page's Live tab reads it, never
+    re-derives it. Since 2026-12-07 (Matt: "switch headline to live picks") under-fair picks and the Oct 28 rule_change
+    withdrawals are in; replay bets are out (shown apart, see replay_view). Since 2026-11-04 a pick pulled after it was shown
+    counts like any other, graded at its posted price. A scratch grades VOID; voids are 0 units outside W-L."""
     return e["kind"] == "single" and not e.get("replay")
 
 

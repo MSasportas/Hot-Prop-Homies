@@ -1219,19 +1219,21 @@ function isScratch(p) {
   if (isObj(pl) && pl.code) return pl.code === 'out';
   return /^now listed out$/i.test(str(isObj(pl) ? pl.reason : pl).trim());
 }
-/* The Record counts every live pick as posted (Matt, 2026-12-07), under-fair included. Since 2026-11-04 a pick pulled after it
-   was shown (TOO LATE on Picks) counts like any other pick and is on Live once its game starts; a scratch (Out) is dropped
-   above, and rule_change withdrawals never reach the slate. */
-function counted(p) { return !(isObj(p.pulled) && p.pulled.code === 'rule_change'); }
+/* Whether the Record counts a pick is decided once, in record.py, and shipped as p.counted (Matt, 2026-12-07: every live pick as
+   posted, pulled and rule_change withdrawals included). A counted pick is on Live once its game starts; a scratch (Out) is dropped
+   above. A rule_change withdrawal never sits on Picks (Tonight), only on Live after the game starts. */
+function counted(p) { return p.counted !== false; }
+function isWithdrawn(p) { return isObj(p.pulled) && p.pulled.code === 'rule_change'; }
 function evOf(p) { var d = payout(p.price), pn = num(p.p); return (d == null || pn == null) ? -1 : pn * (1 + d) - 1; }
 function split() { /* board (open + too late, not started) / started (Live) / scratched */
   var games = gameMap(), out = { games: games, open: [], late: [], started: [], pulled: [], scratched: [] };
   var picks = arr(S.slate && S.slate.picks).filter(isObj), i, p;
   for (i = 0; i < picks.length; i++) {
     p = picks[i];
-    if (p.pulled) out.pulled.push(p);
+    if (p.pulled && !isWithdrawn(p)) out.pulled.push(p);
     if (isScratch(p)) { out.scratched.push(p); continue; }
     if (hasStarted(p, games)) { if (counted(p)) out.started.push(p); }
+    else if (isWithdrawn(p)) continue;
     else if (p.pulled) out.late.push(p);
     else out.open.push(p);
   }

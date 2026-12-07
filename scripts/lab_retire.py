@@ -6,7 +6,7 @@ Writes lab.json (retired tracks leave tests[]), config/lab_retired.jsonl (append
 config/lab_promote_pending.json (the Sharp's review queue).
 It never touches live rules or the Record and never promotes: a track that passes TODAY gets status "ready_for_sharp"
 and a pending entry, and keeps both only while it still passes. Only the Sharp promotes, by hand.
-When lab.json sets `summary_max_age_hours`, a summary file whose `updated_at` is older than that is not judged from (exit status 1, so
+When lab.json sets `summary_max_age_hours`, a summary file whose `updated_at` is older than that, or missing, is not judged from (exit status 1, so
 the cycle reports it). Only for summaries re-stamped on every refresh.
 """
 import argparse
@@ -141,12 +141,12 @@ def read_block(sport_dir, track):
 
 
 def summary_is_stale(sport_dir, track, now, max_age_hours):
-    """True when the track's summary file carries an `updated_at` older than `max_age_hours` (or one that cannot be read).
-    A file with no stamp is never stale."""
+    """True when the track's summary file has no `updated_at`, one that cannot be read, or one older than `max_age_hours`.
+    Writers stamp every run, so a missing stamp means the writer did not run: stale, not skipped."""
     base = sport_dir if track.get("base") == "root" else os.path.join(sport_dir, "data")
     doc = read_json(os.path.join(base, track["summary"]))
     if not isinstance(doc, dict) or "updated_at" not in doc:
-        return False
+        return True
     try:
         stamp = datetime.datetime.fromisoformat(str(doc["updated_at"]))
     except ValueError:
