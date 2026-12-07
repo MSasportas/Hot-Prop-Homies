@@ -43,6 +43,18 @@ class TestPrices(unittest.TestCase):
         self.assertEqual(odds.active_reads(8.1, CFG), {"C", "B"})
         self.assertEqual(odds.active_reads(2.4, CFG), {"C"})
 
+    def test_combo_markets_ride_only_on_combo_reads(self):
+        asked = {}
+        client = odds.Client.__new__(odds.Client)
+        client.cfg = CFG
+        client.pool = type("Pool", (), {"fixture": None})()
+        client._get = lambda path, params, need, *a: asked.update(read=a[1], markets=params["markets"].split(",")) or (None, 0)
+        combo_keys = {CFG["markets"][k]["feed_key"] for k in CFG["ops"]["combo_markets"]}
+        base_keys = {m["feed_key"] for m in CFG["markets"].values()} - combo_keys
+        for read, want in (("B", base_keys), ("C", base_keys | combo_keys), ("D", base_keys)):
+            client.event_odds("e", "LAL", "UTAH", "2026-10-25", read, "1", links=False)
+            self.assertEqual(set(asked["markets"]), want, read)
+
     def test_due_reads_latest_type(self):
         g = {"id": "1", "start": "2026-10-25T19:00:00-04:00", "away": "LAL", "home": "UTAH"}
         now = common.parse_iso("2026-10-25T18:16:00-04:00")
