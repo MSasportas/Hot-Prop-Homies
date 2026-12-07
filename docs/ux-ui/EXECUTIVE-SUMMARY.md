@@ -4,6 +4,20 @@
 
 ---
 
+## View the Mockups
+
+Open each file in a browser to see the full visual for each direction:
+
+| Direction | File | Score | Risk | Time |
+|---|---|---|---|---|
+| **A — Refined Evolution** | [concepts/direction-a.html](concepts/direction-a.html) | 7.8 | Low | 1–2 wks |
+| **B — Game Day Feed** | [concepts/direction-b.html](concepts/direction-b.html) | 8.6 | High | 3–4 wks |
+| **C — Premium Analytics ★** | [concepts/direction-c.html](concepts/direction-c.html) | **8.9** | Low–Med | **2–3 wks** |
+
+★ Recommended direction
+
+---
+
 ## Baseline Score: 6.3 / 10
 
 The app works. It delivers picks to Matt. The fundamental structure — dark theme, Orbitron headings, pick tiles, side rail — is sound. But it's leaving 2–3 points of usability score on the table, most of it on the phone.

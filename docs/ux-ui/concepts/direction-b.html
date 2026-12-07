@@ -21,6 +21,12 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-variant-numeric:tabular-nums}
 
+/* Phone status bar */
+.pstatus{height:44px;display:flex;align-items:center;padding:0 20px 0 24px;flex:none;background:var(--bg);position:relative;z-index:20}
+.pst-notch{position:absolute;left:50%;transform:translateX(-50%);top:10px;width:118px;height:34px;background:#000;border-radius:20px;z-index:21}
+.pst-time{font:600 15px/18px var(--num);letter-spacing:.02em;position:relative;z-index:22}
+.pst-icons{display:flex;align-items:center;gap:5px;position:relative;z-index:22;color:var(--fg)}
+
 .dir-label{position:fixed;top:12px;right:12px;z-index:100;padding:6px 14px;background:var(--primary);color:#fff;font:700 12px/16px var(--num);border-radius:20px;letter-spacing:.06em}
 .dir-title{text-align:center;padding:24px 20px 20px;border-bottom:1px solid var(--line)}
 .dir-title h1{font:700 22px/28px var(--head);color:var(--primary)}
@@ -53,7 +59,12 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
 .icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:6px}
 
 /* Feed */
-.feed{padding:0 16px 100px;overflow-y:auto;height:calc(812px - 52px - 50px - 50px)}
+.feed{padding:0 16px 100px;overflow-y:auto;height:calc(812px - 44px - 52px - 50px - 50px)}
+
+/* Prop line marker on bar charts */
+.chart-wrap{position:relative;display:flex;align-items:flex-end;gap:3px;height:48px}
+.chart-line{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(240,237,248,.3);pointer-events:none;z-index:2}
+.chart-bar{flex:1;border-radius:2px 2px 0 0;position:relative;z-index:1}
 
 /* Game anchor header in feed */
 .game-anchor{display:flex;align-items:center;gap:10px;padding:14px 0 8px;border-bottom:2px solid var(--line2);margin-top:12px}
@@ -148,6 +159,16 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
   <div class="phone-frame">
     <div class="phone-label">Game Day Feed — Picks + Live merged</div>
     <div class="phone">
+      <div class="pstatus">
+        <div class="pst-notch"></div>
+        <span class="pst-time">9:41</span>
+        <div style="flex:1"></div>
+        <div class="pst-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11"><rect x="0" y="7" width="3" height="4" rx=".5" fill="currentColor"/><rect x="4.5" y="4.5" width="3" height="6.5" rx=".5" fill="currentColor"/><rect x="9" y="2" width="3" height="9" rx=".5" fill="currentColor"/><rect x="13.5" y="0" width="2.5" height="11" rx=".5" fill="currentColor" opacity=".3"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.4" d="M1 4C3.5 1.5 11.5 1.5 14 4"/><path stroke-width="1.4" d="M3.2 6.2C4.9 4.5 10.1 4.5 11.8 6.2"/><circle cx="7.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="2" stroke="currentColor" stroke-width="1" fill="none"/><rect x="21" y="3.5" width="2.5" height="4" rx="1" fill="currentColor" opacity=".4"/><rect x="1.5" y="1.5" width="16" height="8" rx="1.2" fill="currentColor"/></svg>
+        </div>
+      </div>
       <div class="topbar">
         <div class="topbar-row1">
           <span class="logo-mark">HPH<span class="logo-fire">◆</span></span>
@@ -313,6 +334,16 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
   <div class="phone-frame">
     <div class="phone-label">Players Tab — Full-width cards</div>
     <div class="phone">
+      <div class="pstatus">
+        <div class="pst-notch"></div>
+        <span class="pst-time">9:41</span>
+        <div style="flex:1"></div>
+        <div class="pst-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11"><rect x="0" y="7" width="3" height="4" rx=".5" fill="currentColor"/><rect x="4.5" y="4.5" width="3" height="6.5" rx=".5" fill="currentColor"/><rect x="9" y="2" width="3" height="9" rx=".5" fill="currentColor"/><rect x="13.5" y="0" width="2.5" height="11" rx=".5" fill="currentColor" opacity=".3"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.4" d="M1 4C3.5 1.5 11.5 1.5 14 4"/><path stroke-width="1.4" d="M3.2 6.2C4.9 4.5 10.1 4.5 11.8 6.2"/><circle cx="7.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="2" stroke="currentColor" stroke-width="1" fill="none"/><rect x="21" y="3.5" width="2.5" height="4" rx="1" fill="currentColor" opacity=".4"/><rect x="1.5" y="1.5" width="16" height="8" rx="1.2" fill="currentColor"/></svg>
+        </div>
+      </div>
       <div class="topbar" style="border-bottom:1px solid var(--line)">
         <div class="topbar-row1">
           <span class="logo-mark">HPH<span class="logo-fire">◆</span></span>
@@ -363,18 +394,20 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
               <div style="font:400 11px/14px var(--body);color:var(--muted)">HR -125</div>
             </div>
           </div>
-          <!-- Mini chart row -->
-          <div style="display:flex;align-items:flex-end;gap:3px;padding:4px 14px 8px;height:48px;border-top:1px solid var(--line)">
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:35%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:52%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:70%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:46%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:35%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:52%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:62%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:70%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:46%"></div>
+          <!-- Mini chart row: 20.5 PTS — line at ~63% (20.5 / ~32 max) -->
+          <div style="position:relative;display:flex;align-items:flex-end;gap:3px;padding:4px 14px 8px;height:52px;border-top:1px solid var(--line)">
+            <div style="position:absolute;left:14px;right:14px;bottom:calc(63% + 8px);border-top:1.5px dashed rgba(240,237,248,.35);z-index:2;pointer-events:none"></div>
+            <div style="position:absolute;left:14px;bottom:calc(63% + 11px);font:700 8px/10px var(--num);color:rgba(240,237,248,.4);letter-spacing:.04em;z-index:3">20.5</div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:38%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:55%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:72%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:50%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:38%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:90%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:55%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:65%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:72%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:50%;position:relative;z-index:1"></div>
           </div>
           <!-- O/U buttons -->
           <div style="display:flex;border-top:1px solid var(--line)">
@@ -396,17 +429,20 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
               <div style="font:400 11px/14px var(--body);color:var(--muted)">HR -110</div>
             </div>
           </div>
-          <div style="display:flex;align-items:flex-end;gap:3px;padding:4px 14px 8px;height:48px;border-top:1px solid var(--line)">
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:95%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:35%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:70%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:46%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:62%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:52%"></div>
-            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:70%"></div>
+          <!-- Luka chart: 32.5 PTS — line at ~65% (32.5 / ~50 max) -->
+          <div style="position:relative;display:flex;align-items:flex-end;gap:3px;padding:4px 14px 8px;height:52px;border-top:1px solid var(--line)">
+            <div style="position:absolute;left:14px;right:14px;bottom:calc(65% + 8px);border-top:1.5px dashed rgba(240,237,248,.35);z-index:2;pointer-events:none"></div>
+            <div style="position:absolute;left:14px;bottom:calc(65% + 11px);font:700 8px/10px var(--num);color:rgba(240,237,248,.4);letter-spacing:.04em;z-index:3">32.5</div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:96%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:38%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:72%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:50%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:65%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:88%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--bad);height:55%;position:relative;z-index:1"></div>
+            <div style="flex:1;border-radius:2px 2px 0 0;background:var(--good);height:72%;position:relative;z-index:1"></div>
           </div>
           <div style="display:flex;border-top:1px solid var(--line)">
             <button style="flex:1;min-height:44px;border:0;background:none;color:var(--muted);font:700 13px/18px var(--body);border-right:1px solid var(--line)">▲ Over 32.5</button>

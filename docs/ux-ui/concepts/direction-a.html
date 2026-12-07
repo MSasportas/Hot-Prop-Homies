@@ -21,6 +21,12 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-variant-numeric:tabular-nums}
 
+/* Phone status bar */
+.pstatus{height:44px;display:flex;align-items:center;padding:0 20px 0 24px;flex:none;background:var(--bg);position:relative;z-index:20}
+.pst-notch{position:absolute;left:50%;transform:translateX(-50%);top:10px;width:118px;height:34px;background:#000;border-radius:20px;z-index:21}
+.pst-time{font:600 15px/18px var(--num);letter-spacing:.02em;position:relative;z-index:22}
+.pst-icons{display:flex;align-items:center;gap:5px;position:relative;z-index:22;color:var(--fg)}
+
 /* Direction A labels */
 .dir-label{position:fixed;top:12px;right:12px;z-index:100;padding:6px 14px;background:var(--accent);color:var(--bg);font:700 12px/16px var(--num);border-radius:20px;letter-spacing:.06em}
 .dir-title{text-align:center;padding:24px 20px 20px;border-bottom:1px solid var(--line)}
@@ -40,8 +46,20 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
    4. Better empty states
 */
 
+/* L10 mini chart in tiles */
+.minichart{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.mc-label{font:600 10px/13px var(--num);color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.mc-bars{display:flex;align-items:flex-end;gap:3px;height:44px;position:relative}
+.mc-line{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(240,237,248,.35);z-index:1}
+.mc-bar{flex:1;border-radius:2px 2px 0 0;position:relative;z-index:2}
+.mc-bar.h{background:var(--good)}
+.mc-bar.m{background:var(--bad)}
+.mc-bar.t{background:var(--warn)}
+.mc-vals{display:flex;gap:3px;margin-top:2px}
+.mc-vals span{flex:1;font:500 8px/10px var(--num);color:var(--muted);text-align:center}
+
 /* Rail — CHANGED: labels always visible, reduced rail width */
-.rail{position:absolute;left:0;top:0;bottom:0;width:56px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:50px 0 20px}
+.rail{position:absolute;left:0;top:44px;bottom:0;width:56px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:50px 0 20px}
 .rail-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;color:var(--muted);cursor:pointer}
 .rail-tab.active{color:var(--accent)}
 .rail-tab svg{flex:none}
@@ -51,7 +69,7 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
 .rail-cnt{position:absolute;top:-4px;right:-2px;background:var(--primary);color:#fff;font:700 10px/14px var(--num);min-width:16px;padding:0 3px;border-radius:8px;text-align:center}
 
 /* Header — CHANGED: compact, integrated, no mascot above */
-.content{position:absolute;left:56px;right:0;top:0;bottom:0;overflow-y:auto}
+.content{position:absolute;left:56px;right:0;top:44px;bottom:0;overflow-y:auto}
 .hdr{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:0 14px}
 .hdr-row1{display:flex;align-items:center;gap:8px;min-height:48px}
 .wordmark-sm{font:900 15px/20px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
@@ -152,6 +170,17 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
   <div class="phone-frame">
     <div class="phone-label">Picks — NBA · Picks loaded</div>
     <div class="phone">
+      <!-- Status bar -->
+      <div class="pstatus">
+        <div class="pst-notch"></div>
+        <span class="pst-time">9:41</span>
+        <div style="flex:1"></div>
+        <div class="pst-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11"><rect x="0" y="7" width="3" height="4" rx=".5" fill="currentColor"/><rect x="4.5" y="4.5" width="3" height="6.5" rx=".5" fill="currentColor"/><rect x="9" y="2" width="3" height="9" rx=".5" fill="currentColor"/><rect x="13.5" y="0" width="2.5" height="11" rx=".5" fill="currentColor" opacity=".3"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.4" d="M1 4C3.5 1.5 11.5 1.5 14 4"/><path stroke-width="1.4" d="M3.2 6.2C4.9 4.5 10.1 4.5 11.8 6.2"/><circle cx="7.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="2" stroke="currentColor" stroke-width="1" fill="none"/><rect x="21" y="3.5" width="2.5" height="4" rx="1" fill="currentColor" opacity=".4"/><rect x="1.5" y="1.5" width="16" height="8" rx="1.2" fill="currentColor"/></svg>
+        </div>
+      </div>
       <!-- Rail — labels always visible -->
       <nav class="rail">
         <div class="rail-tab active" style="position:relative">
@@ -245,14 +274,25 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
               </div>
               <div class="tile-cv"><b>62%</b> over (13/21)</div>
               <div class="tile-xp">
-                <div>Edge: <b>+5.4%</b> over break-even at this price</div>
-                <div class="edge-bar">
-                  <div class="edge-bar" style="margin:0">
-                    <div style="position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line2);border-radius:1px"></div>
-                    <div style="position:absolute;left:38%;top:6px;height:2px;width:19%;background:var(--good);border-radius:1px"></div>
-                    <div style="position:absolute;left:38%;top:3px;height:8px;width:1px;background:var(--fg)"></div>
-                    <div style="position:absolute;left:57%;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--bg)"></div>
+                <div>Edge: <b>+5.4%</b> · HR -115 · PIN -112 · DK -118</div>
+                <!-- L10 bar chart -->
+                <div class="minichart">
+                  <div class="mc-label">Last 10 — PTS vs 24.5</div>
+                  <div class="mc-bars">
+                    <!-- line at ~65% = 24.5 relative to max ~38 -->
+                    <div class="mc-line" style="bottom:65%"></div>
+                    <div class="mc-bar m" style="height:58%"></div>
+                    <div class="mc-bar h" style="height:79%"></div>
+                    <div class="mc-bar h" style="height:71%"></div>
+                    <div class="mc-bar m" style="height:63%"></div>
+                    <div class="mc-bar h" style="height:89%"></div>
+                    <div class="mc-bar m" style="height:63%"></div>
+                    <div class="mc-bar h" style="height:68%"></div>
+                    <div class="mc-bar h" style="height:79%"></div>
+                    <div class="mc-bar h" style="height:84%"></div>
+                    <div class="mc-bar t" style="height:68%"></div>
                   </div>
+                  <div class="mc-vals"><span>22</span><span>30</span><span>27</span><span>24</span><span>34</span><span>24</span><span>26</span><span>30</span><span>32</span><span>?</span></div>
                 </div>
                 <button class="bet-btn">Bet on Hard Rock →</button>
               </div>
@@ -320,6 +360,16 @@ body{background:var(--bg);color:var(--fg);font:400 14px/20px var(--body);font-va
   <div class="phone-frame">
     <div class="phone-label">Empty State — IMPROVED</div>
     <div class="phone">
+      <div class="pstatus">
+        <div class="pst-notch"></div>
+        <span class="pst-time">9:41</span>
+        <div style="flex:1"></div>
+        <div class="pst-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11"><rect x="0" y="7" width="3" height="4" rx=".5" fill="currentColor"/><rect x="4.5" y="4.5" width="3" height="6.5" rx=".5" fill="currentColor"/><rect x="9" y="2" width="3" height="9" rx=".5" fill="currentColor"/><rect x="13.5" y="0" width="2.5" height="11" rx=".5" fill="currentColor" opacity=".3"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.4" d="M1 4C3.5 1.5 11.5 1.5 14 4"/><path stroke-width="1.4" d="M3.2 6.2C4.9 4.5 10.1 4.5 11.8 6.2"/><circle cx="7.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="2" stroke="currentColor" stroke-width="1" fill="none"/><rect x="21" y="3.5" width="2.5" height="4" rx="1" fill="currentColor" opacity=".4"/><rect x="1.5" y="1.5" width="16" height="8" rx="1.2" fill="currentColor"/></svg>
+        </div>
+      </div>
       <nav class="rail">
         <div class="rail-tab active">
           <div class="ico-wrap">
