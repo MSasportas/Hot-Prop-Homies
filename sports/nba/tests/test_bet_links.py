@@ -92,10 +92,10 @@ class SpareRead(unittest.TestCase):
 
     def test_plan_adds_a_from_spare(self):
         cfg = self.cfg()
-        p = odds.make_plan(2768, 196, 14, cfg)            # 14.1 credits a game: C paid, A from spare
-        self.assertEqual(p["reads"], ["A", "C"])
+        p = odds.make_plan(2768, 196, 14, cfg)            # 14.1 credits a game: B, C, D paid, A from spare
+        self.assertEqual(p["reads"], ["A", "B", "C", "D"])
         self.assertEqual(p["spare"], ["A"])
-        p = odds.make_plan(7000, 196, 14, cfg)            # 35.7 a game: A is paid for, not spare
+        p = odds.make_plan(4000, 196, 14, cfg)            # 20 a game: A is paid for, not spare
         self.assertEqual(p["spare"], [])
 
     def test_world_runs_11am_read_regardless_of_credits(self):
