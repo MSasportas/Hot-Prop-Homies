@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-07",
- "started_at": "2026-12-07T17:51:06-05:00",
- "status_at": "2026-12-07T17:51:06-05:00",
- "finished_at": "2026-12-07T17:51:15-05:00",
- "last_ok_at": "2026-12-07T17:51:06-05:00",
+ "started_at": "2026-12-07T17:54:10-05:00",
+ "status_at": "2026-12-07T17:54:10-05:00",
+ "finished_at": "2026-12-07T17:54:11-05:00",
+ "last_ok_at": "2026-12-07T17:54:10-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,23 +19,23 @@
   },
   {
    "step": "stats",
-   "status": "ok",
-   "note": "1 window(s) read"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "4 of 4 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
-   "status": "ok",
-   "note": "4 team(s) changed"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "odds",
    "status": "ok",
-   "note": "2 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 3 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "book_probe",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "63 line read(s) logged; 32 graded"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -89,13 +89,13 @@
   },
   {
    "step": "lab_retire",
-   "status": "warn",
-   "note": "lab_retire exit 1: lab_retire: nhl STALE summaries, 1 tracks not judged: q24\n"
+   "status": "ok",
+   "note": ""
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "0 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
@@ -168,15 +168,13 @@
  "lineups_note": "Lineups posted for 6 of 6 teams checked so far.",
  "games_today": 4,
  "record_events": 482,
- "odds_notes": [
-  "key 1 refused (401)"
- ],
+ "odds_notes": [],
  "runner": {
-  "event": "push",
-  "run_id": "47938282439",
+  "event": "workflow_dispatch",
+  "run_id": "47938778790",
   "iteration": 1,
-  "chain_link": 0,
+  "chain_link": 1,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-07T17:50:32-05:00"
+  "run_started_at": "2026-12-07T17:53:32-05:00"
  }
 }
