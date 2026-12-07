@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-07",
- "started_at": "2026-12-07T13:56:29-05:00",
- "status_at": "2026-12-07T13:56:29-05:00",
- "finished_at": "2026-12-07T13:56:31-05:00",
- "last_ok_at": "2026-12-07T13:56:29-05:00",
+ "started_at": "2026-12-07T17:51:06-05:00",
+ "status_at": "2026-12-07T17:51:06-05:00",
+ "finished_at": "2026-12-07T17:51:15-05:00",
+ "last_ok_at": "2026-12-07T17:51:06-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,23 +19,23 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "1 window(s) read"
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "no game close enough"
+   "status": "ok",
+   "note": "4 of 4 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "4 team(s) changed"
   },
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "2 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 3 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "63 line read(s) logged; 32 graded"
   },
   {
    "step": "gg_grade",
@@ -89,13 +89,13 @@
   },
   {
    "step": "lab_retire",
-   "status": "ok",
-   "note": ""
+   "status": "warn",
+   "note": "lab_retire exit 1: lab_retire: nhl STALE summaries, 1 tracks not judged: q24\n"
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -121,7 +121,7 @@
   },
   {
    "n": 3,
-   "left": 476
+   "left": 469
   },
   {
    "n": 4,
@@ -148,30 +148,35 @@
    "left": 500
   }
  ],
- "pool_total": 3466,
+ "pool_total": 3459,
  "allowance": 20.7381,
  "tier": 4,
  "budget_today": 82,
- "budget_used_today": 18,
+ "budget_used_today": 25,
  "prices_state": "ok",
- "prices_at": "2026-12-07T12:16:12-05:00",
- "next_price_read_at": "2026-12-07T17:30:00-05:00",
+ "prices_at": "2026-12-07T17:51:06-05:00",
+ "next_price_read_at": "2026-12-07T18:15:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
- "lineup_unmatched_names": [],
+ "lineup_unmatched_names": [
+  "Riley Tufte",
+  "Tristan Allard"
+ ],
  "excluded_teams": [],
- "stats_through": "2026-12-06",
- "lineups_at": "2026-12-07T12:49:01-05:00",
- "lineups_note": "Lineups posted for 2 of 2 teams checked so far.",
+ "stats_through": "2026-12-07",
+ "lineups_at": "2026-12-07T17:51:06-05:00",
+ "lineups_note": "Lineups posted for 6 of 6 teams checked so far.",
  "games_today": 4,
  "record_events": 482,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
-  "event": "workflow_dispatch",
-  "run_id": "47896364203",
+  "event": "push",
+  "run_id": "47938282439",
   "iteration": 1,
-  "chain_link": 6315,
-  "chain_started_at": "2026-11-26T22:20:31-05:00",
-  "run_started_at": "2026-12-07T13:55:48-05:00"
+  "chain_link": 0,
+  "chain_started_at": "2026-12-07T17:50:32-05:00",
+  "run_started_at": "2026-12-07T17:50:32-05:00"
  }
 }
