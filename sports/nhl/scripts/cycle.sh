@@ -104,9 +104,11 @@ fi
 }
 
 # 3c. Lab: re-score the forward tests (research/code/fwd/run_lab.sh) so the Lab summaries are current, then retire dead tests
-#     (scripts/lab_retire.py at the repo root; once a day, it skips a repeat run). Neither stops the cycle.
-if [ -f research/code/fwd/run_lab.sh ]; then PC_PYTHON="$PY" sh research/code/fwd/run_lab.sh >/dev/null || say "Lab re-score failed; carrying on"; fi
-if [ -f ../../scripts/lab_retire.py ]; then "$PY" -I ../../scripts/lab_retire.py --sport nhl || say "Lab retirement failed; carrying on"; fi
+#     (scripts/lab_retire.py at the repo root; never promotes; it refuses a Lab file over 24h old). Neither stops the cycle.
+if [ -f research/code/fwd/run_lab.sh ]; then
+  lab_out=$(PC_PYTHON="$PY" sh research/code/fwd/run_lab.sh 2>&1) || say "Lab re-score FAILED, research/fwd/lab.json is going stale: $(printf '%s' "$lab_out" | tail -n 3 | tr '\n' ' '); carrying on"
+fi
+if [ -f ../../scripts/lab_retire.py ]; then "$PY" -I ../../scripts/lab_retire.py --sport nhl || say "Lab retirement failed or refused a stale Lab file; carrying on"; fi
 
 notify_live() {   # 5. Discord, only after the live page shows this push; then save who was pinged
   [ -n "${CYCLE_RUN_CMD:-}" ] && return 0          # tests: no real pings
@@ -126,7 +128,7 @@ notify_live() {   # 5. Discord, only after the live page shows this push; then s
 
 # 4. publish
 git add -A data
-for f in config/lab.json config/lab_retired.jsonl config/lab_state.json research/fwd; do   # nightly Lab re-score and retirement
+for f in config/lab.json config/lab_retired.jsonl config/lab_state.json config/lab_promote_pending.json research/fwd; do   # nightly Lab re-score and retirement
   if [ -e "$f" ]; then git add "$f"; fi
 done
 if git diff --cached --quiet; then

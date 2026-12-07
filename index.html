@@ -1219,19 +1219,21 @@ function isScratch(p) {
   if (isObj(pl) && pl.code) return pl.code === 'out';
   return /^now listed out$/i.test(str(isObj(pl) ? pl.reason : pl).trim());
 }
-/* The Record counts what the strategy showed: not under Pinnacle's fair price (v2.3). Since 2026-11-04 (Matt) a pick pulled
-   after it was shown (TOO LATE on Picks) counts like any other pick and is on Live once its game starts; a scratch (Out) is
-   dropped above, and rule_change withdrawals never reach the slate. */
-function counted(p) { return !(isObj(p.pulled) && p.pulled.code === 'rule_change') && !(str(p.rule) === 'pin_solo' && num(p.ev_vs_pin) != null && p.ev_vs_pin < 0); }
+/* Whether the Record counts a pick is decided once, in record.py, and shipped as p.counted (Matt, 2026-12-07: every live pick as
+   posted, pulled and rule_change withdrawals included). A counted pick is on Live once its game starts; a scratch (Out) is dropped
+   above. A rule_change withdrawal never sits on Picks (Tonight), only on Live after the game starts. */
+function counted(p) { return p.counted !== false; }
+function isWithdrawn(p) { return isObj(p.pulled) && p.pulled.code === 'rule_change'; }
 function evOf(p) { var d = payout(p.price), pn = num(p.p); return (d == null || pn == null) ? -1 : pn * (1 + d) - 1; }
 function split() { /* board (open + too late, not started) / started (Live) / scratched */
   var games = gameMap(), out = { games: games, open: [], late: [], started: [], pulled: [], scratched: [] };
   var picks = arr(S.slate && S.slate.picks).filter(isObj), i, p;
   for (i = 0; i < picks.length; i++) {
     p = picks[i];
-    if (p.pulled) out.pulled.push(p);
+    if (p.pulled && !isWithdrawn(p)) out.pulled.push(p);
     if (isScratch(p)) { out.scratched.push(p); continue; }
     if (hasStarted(p, games)) { if (counted(p)) out.started.push(p); }
+    else if (isWithdrawn(p)) continue;
     else if (p.pulled) out.late.push(p);
     else out.open.push(p);
   }
@@ -3773,7 +3775,16 @@ function renderRecord() {
     app.appendChild(lbox);
     if (latest.length > LATEST_N) app.appendChild(h('p', { class: 'note', style: 'margin-top:6px', text: 'Older: tap a day on the calendar or a table row.' }));
   }
-  app.appendChild(h('p', { class: 'note', text: 'Graded at the posted price. Push and void are 0 units. REPLAY = same rule run on saved price checks. TOO LATE picks count like any other.' }));
+  var rp = isObj(S.record.replay) ? S.record.replay : null;
+  if (rp && arr(rp.entries).length && !recFilters.length) {
+    var rtail = (num(rp.w) || 0) + '-' + (num(rp.l) || 0) + (units(rp.units, 2) ? ' \u00B7 ' + units(rp.units, 2) : '');
+    app.appendChild(h('div', { class: 'sec-h', style: 'margin-top:24px' }, h('h2', { text: 'Replay \u2014 not posted live' }), h('span', { class: 'mu', text: rtail })));
+    app.appendChild(h('p', { class: 'note', style: 'margin-top:6px', text: 'The same rule run on price checks saved before it went live. Not in the Record above.' }));
+    var rbox = h('section', { class: 'night' });
+    arr(rp.entries).filter(isObj).forEach(function (e) { rbox.appendChild(entryRow(e, true)); });
+    app.appendChild(rbox);
+  }
+  app.appendChild(h('p', { class: 'note', text: 'Every live pick, graded at the posted price. Push and void are 0 units. TOO LATE picks count like any other.' }));
   app.appendChild(smallFoot());
 }
 function allNights() {
@@ -3906,7 +3917,7 @@ function entryRow(e, withDate) {
   var tag = h('span', { class: 'tg ' + (res && known[res] ? res : 'none'), text: res || '–' });
   if (!res) tag.setAttribute('aria-label', 'Awaiting result');
   var l2 = [odds(e.price)];
-  if (withDate && e.id) { var dm = /^(\d{4}-\d{2}-\d{2})/.exec(str(e.id)); if (dm) l2.unshift(fDateShort(dm[1])); }
+  if (withDate && e.id) { var dm = /^(?:replay:)?(\d{4}-\d{2}-\d{2})/.exec(str(e.id)); if (dm) l2.unshift(fDateShort(dm[1])); }
   if (e.game) l2.push(str(e.game));
   if (e.window) l2.push(str(e.window));
   if (!res) l2.push('Awaiting result');
@@ -4443,7 +4454,7 @@ function renderInfoAll() {
     h('li', { text: 'A player ruled Out drops off Picks and Live. Hard Rock voids the bet.' }),
     h('li', { text: 'Live: picks whose game has started, with the score and his number so far, read straight from ESPN (NBA.com as backup) every 10 seconds while the Live tab is open.' }),
     h('li', { text: 'Games: our checks on each game (price checks, injury report, starters) and when the next one runs.' }),
-    h('li', { text: "Record: the strategy's results. REPLAY bets are the same rule run on price checks saved before it went live (Oct 25-27)." }),
+    h('li', { text: "Record: every live pick, graded at the price shown. Replay bets (Oct 25-27) were never posted live, so they sit apart." }),
     h('li', { text: 'New picks stop by themselves if the Record falls to ' + safetyFall() + '; the page says so at the top.' }),
     h('li', { text: 'Parlays are not offered.' })));
   app.appendChild(nt);
@@ -4467,7 +4478,7 @@ function renderInfo() {
     h('li', { text: 'A player ruled Out drops off Picks and Live. Hard Rock voids the bet.' }),
     h('li', { text: 'Live: picks whose game has started, with the score and his number so far, read straight from ESPN (NBA.com as backup) every 10 seconds while the Live tab is open.' }),
     h('li', { text: 'Games: our checks on each game (price checks, injury report, starters) and when the next one runs.' }),
-    h('li', { text: 'Record: the strategy\u2019s results. REPLAY bets are the same rule run on price checks saved before it went live (Oct 25-27).' }),
+    h('li', { text: 'Record: every live pick, graded at the price shown. Replay bets (Oct 25-27) were never posted live, so they sit apart.' }),
     h('li', { text: 'New picks stop by themselves if the Record falls to ' + safetyFall() + '; the page says so at the top.' }),
     h('li', { text: 'Parlays are not offered.' })));
   app.appendChild(nt);

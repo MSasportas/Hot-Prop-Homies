@@ -1,5 +1,6 @@
-"""2026-11-04 (Matt, 11:12 PM): a pick pulled after it was shown (TOO LATE) counts on the Record like any other pick; rule_change
-withdrawals and under-fair picks stay out; the -10u safety stop reads the same set. The Live tab polls the feeds from the browser
+"""2026-11-04 (Matt, 11:12 PM): a pick pulled after it was shown (TOO LATE) counts on the Record like any other pick.
+2026-12-07 (Matt): the Record headline is every live pick as posted (under-fair and rule_change withdrawals included); replay
+bets are a separate section, never in the totals; the -10u safety stop reads the same set. The Live tab polls the feeds from the browser
 (no timer step, no data/live.json) and shows started too-late picks, never scratches.
 Run: python -m unittest discover -s tests"""
 import hashlib
@@ -65,21 +66,21 @@ class RecordCountsPulled(Base):
         raw = "".join(json.dumps(e) + "\n" for e in ev)
         rec, _ = record.build_views(ev, CFG)
         hd = rec["summary"]["headline"]
-        self.assertEqual((hd["w"], hd["l"], hd["void"], hd["units"]), (2, 1, 1, 0.82))
+        self.assertEqual((hd["w"], hd["l"], hd["void"], hd["units"]), (3, 2, 1, 0.73))
         rows = {r["key"]: r for r in rec["summary"]["rows"]}
         self.assertNotIn("pulled", rows)                                 # no separate row
-        self.assertEqual((rows["rebounds"]["w"], rows["assists"]["l"], rows["points"]["w"]), (1, 1, 1))
-        self.assertEqual(rows["window:90 → 45 min"]["n"], 3)
+        self.assertEqual((rows["rebounds"]["w"], rows["assists"]["l"], rows["points"]["w"]), (1, 1, 2))
+        self.assertEqual(rows["window:90 → 45 min"]["n"], 5)
         day = rec["summary"]["days"][0]
-        self.assertEqual((day["w"], day["l"], day["units"]), (2, 1, 0.82))
+        self.assertEqual((day["w"], day["l"], day["units"]), (3, 2, 0.73))
         n = rec["nights"][0]
-        self.assertEqual((n["w"], n["l"], n["units"]), (2, 1, 0.82))
+        self.assertEqual((n["w"], n["l"], n["units"]), (3, 2, 0.73))
         listed = {e["id"]: e for e in n["entries"]}
-        self.assertEqual(set(listed), {ids["plain"], ids["gone"], ids["ques"], ids["scr"]})
+        self.assertEqual(set(listed), set(ids.values()))
         self.assertEqual(listed[ids["gone"]]["pulled"]["code"], "line_gone")
         self.assertEqual(listed[ids["gone"]]["price"], -110)           # graded at the posted price
         mk = next(c for c in rec["summary"]["cuts"] if c["key"] == "market")
-        self.assertEqual(sum(r["w"] + r["l"] for r in mk["rows"]), 3)
+        self.assertEqual(sum(r["w"] + r["l"] for r in mk["rows"]), 5)
         self.assertEqual("".join(json.dumps(e) + "\n" for e in ev), raw)   # views only: events not touched
 
     def test_safety_stop_reads_the_same_set(self):
@@ -88,16 +89,32 @@ class RecordCountsPulled(Base):
         paused, units = engine.safety_paused(record.fold(ev), CFG)
         self.assertEqual(units, rec["summary"]["headline"]["units"])
         self.assertFalse(paused)
-        # ten counted too-late losses trip it; ten rule_change or under-fair losses do not
+        # ten too-late losses trip it, and so do ten rule_change or under-fair losses: the stop reads the headline's set
         more = []
         for k in range(11):
             i, e = ev_pick("tl%d" % k); more += [e, pulled(i, "line_gone", "Hard Rock took the line down"), graded(i, "L")]
         self.assertTrue(engine.safety_paused(record.fold(ev + more), CFG)[0])
-        more = []
-        for k in range(11):
-            i, e = ev_pick("rc%d" % k); more += [e, pulled(i, "rule_change", "Rule change"), graded(i, "L")]
-            j, e2 = ev_pick("uf%d" % k, ev=-0.02); more += [e2, graded(j, "L")]
-        self.assertFalse(engine.safety_paused(record.fold(ev + more), CFG)[0])
+        for tag, make in (("rc", lambda i, e: [e, pulled(i, "rule_change", "Rule change"), graded(i, "L")]),
+                          ("uf", lambda i, e: [e, graded(i, "L")])):
+            more = []
+            for k in range(11):
+                i, e = ev_pick("%s%d" % (tag, k), ev=-0.02); more += make(i, e)
+            self.assertTrue(engine.safety_paused(record.fold(ev + more), CFG)[0], tag)
+
+    def test_replay_is_apart_from_the_headline_and_the_safety_stop(self):
+        ev, _ = self.world()
+        base, _ = record.build_views(ev, CFG)
+        os.makedirs(os.path.join(self.tmp, "replay"))
+        bet = {"player": "R", "team": "NY", "opp": "BOS", "home": False, "market": "points", "line": 10.5, "side": "over",
+               "bet": "Over 10.5", "price": -110, "result": "L", "units": -1.0, "window": "90 → 45 min"}
+        json.dump({"nights": [{"date": "2026-10-27", "bets": [bet]}]}, open(os.path.join(self.tmp, "replay", "pin_solo.json"), "w"))
+        rec, _ = record.build_views(ev, CFG)
+        self.assertEqual(rec["summary"]["headline"], base["summary"]["headline"])
+        self.assertEqual(rec["nights"], base["nights"])
+        self.assertEqual(rec["summary"]["days"], base["summary"]["days"])
+        self.assertEqual({k: rec["replay"][k] for k in ("w", "l", "units")}, {"w": 0, "l": 1, "units": -1.0})
+        self.assertTrue(all(e["replay"] for e in rec["replay"]["entries"]))
+        self.assertEqual(engine.safety_paused(record.fold(ev), CFG)[1], base["summary"]["headline"]["units"])
 
     def test_real_log_untouched_and_safety_matches_headline(self):
         shutil.copytree(os.path.join(ROOT, "data", "replay"), os.path.join(self.tmp, "replay"))
@@ -140,16 +157,20 @@ class Page(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_live_shows_started_too_late_and_hides_scratches(self):
         h = self.html
-        src = "".join(re.search(r"\nfunction %s\([\s\S]*?\n}\n" % n, h).group(0) for n in ("isScratch", "counted"))
+        src = "".join(re.search(r"\nfunction %s\([\s\S]*?\n}\n" % n, h).group(0) for n in ("isScratch", "counted", "isWithdrawn"))
         js = ("function isObj(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)} function str(v){return v==null?'':String(v)}"
               "function num(v){return typeof v==='number'&&isFinite(v)?v:null}" + src +
               "var t=function(c,r){return {pulled:{code:c,reason:r},rule:'pin_solo',ev_vs_pin:0.02}};"
               "console.log(JSON.stringify([counted(t('line_gone','x'))&&!isScratch(t('line_gone','x')),"
               "counted(t('status','Now listed questionable'))&&!isScratch(t('status','Now listed questionable')),"
-              "isScratch(t('out','Now listed out')), counted(t('rule_change','x')),"
-              "counted({rule:'pin_solo',ev_vs_pin:-0.01}), counted({rule:'pin_solo',ev_vs_pin:0.01})]))")
+              "isScratch(t('out','Now listed out')), counted(t('rule_change','x')), isWithdrawn(t('rule_change','x')),"
+              "counted({rule:'pin_solo',ev_vs_pin:-0.01}), counted({rule:'pin_solo',ev_vs_pin:0.01}),"
+              "counted({counted:false})]))")
         out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
-        self.assertEqual(json.loads(out.stdout), [True, True, True, False, False, True], out.stderr)
+        # Matt, 2026-12-07: the Record headlines every live pick as posted, so Live shows exactly what it counts: pulled, rule_change
+        # withdrawals (shown then pulled, Oct 28) and under-fair picks are on Live; scratches stay hidden. Live reads the
+        # `counted` flag record.py writes into the feed; only a pick flagged counted:false is dropped.
+        self.assertEqual(json.loads(out.stdout), [True, True, True, True, True, True, True, False], out.stderr)
 
 
 if __name__ == "__main__":

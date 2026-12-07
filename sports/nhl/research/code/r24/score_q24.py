@@ -70,8 +70,9 @@ open(os.path.join(ROOT, "research/fwd/q24.md"), "w").write("\n".join(out) + "\n"
 # Lab tab summary (config/lab.json entry "q24", base root): same shape the page reads for every Lab card
 g = [b for b in fwd if b.get("pl") is not None]
 clv = [b["clv"] for b in g if b.get("clv") is not None]
+now = datetime.now().astimezone().isoformat(timespec="seconds")
 lab = {"version": 1, "active": True, "note": "Research only: 1 PM read bets, never picks. Updated by the daily Researcher run.",
-       "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"), "from": START,
+       "generated_at": now, "updated_at": now, "from": START,       # updated_at is the stamp scripts/lab_retire.py's freshness check reads
        "fwd": {"w": sum(1 for b in g if b["pl"] > 0), "l": sum(1 for b in g if b["pl"] < 0), "push": sum(1 for b in g if b["pl"] == 0),
                "void": len(fwd) - len(g), "units": round(sum(b["pl"] for b in g), 3),
                "clv_flags": {"n": len(clv), "mean": round(sum(clv) / len(clv), 4) if clv else None},

@@ -296,8 +296,6 @@ class Run:
         picks = []
         for it in sorted([x for x in items.values() if x["slate"] == self.slate and x["kind"] == "single"],
                          key=lambda x: (-(x["shown"].get("final_ev") or 0), x["id"])):
-            if it["pulled"] and it["pulled"].get("code") == "rule_change":
-                continue                                   # taken down by a rule change: on the Record (pulled), not on Tonight
             sh, gr = it["shown"], it["graded"]
             p = {k: sh.get(k) for k in ("player", "pid", "team", "opp", "home", "game_id", "start", "bet", "market", "side", "line",
                                         "price", "price_at", "read", "p", "p_pct", "breakeven", "breakeven_pct",
@@ -305,6 +303,7 @@ class Run:
                                         "pin_before", "pin_after", "pin_price_before", "pin_price_after", "others_move",
                                         "n_others", "ev_vs_pin", "window", "gap_vs_pin", "book", "books")}
             p["id"] = it["id"]
+            p["counted"] = record.counts(record._entry(it, items))     # the Record's own verdict; the page never re-derives it
             p["window"] = record.window_of(sh)
             p["team"], p["opp"] = teams.show(sh["team"]), teams.show(sh["opp"])
             st = "locked" if it["locked_at"] else it["state"]
