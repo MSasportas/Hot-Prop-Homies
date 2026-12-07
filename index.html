@@ -1780,43 +1780,9 @@ function statPickCard(p, d, lat) {
 }
 function pickCard(p, d, lat) {
   /* Direction C: use premium stat card for NBA; classic tile for NHL */
-  return statPickCard(p, d, lat); /* Direction C: premium card for all sports */
-  var id = str(p.id), sm = S.slip.on, pickable = sm && slipOK(p), isOpen = !sm && !!S.expanded[id], isNew = isNewPick(id, d, lat);
-  var card = h('div', { class: 'tile pick' + (isOpen ? ' open' : '') + (isNew ? ' isnew' : '') + (sm ? ' selmode' : '') + (sm && !pickable ? ' nosel' : ''),
-    role: sm ? 'checkbox' : 'button', tabindex: sm && !pickable ? null : '0', 'aria-expanded': sm ? null : (isOpen ? 'true' : 'false'), 'data-id': id });
-  var toggle = function () { if (S.expanded[id]) delete S.expanded[id]; else S.expanded[id] = 1; rerender(); };
-  if (!sm) { var ev = toggleBtnKeys(toggle); card.addEventListener('click', ev.click); card.addEventListener('keydown', ev.keydown); }
-  if (pickable) slipTile(card, p);
-  else if (sm) card.setAttribute('aria-disabled', 'true');
-  card.appendChild(tileTop(p, isOpen, pickable ? h('span', { class: 'ck', 'aria-hidden': 'true' }, icon('check', 16, 3)) : null));
-  card.appendChild(tilePrice(p));
-  card.appendChild(chanceVs(p));
-  if (!isOpen) {
-    var pev = evOf(p), pconf = pev >= 0.03 ? 'HIGH' : (pev >= 0.01 ? 'MED' : null);
-    card.appendChild(h('div', { class: 'ft' },
-      isNew ? h('span', { class: 'tagx new', text: 'NEW', title: addedAt(p) != null ? 'Added ' + fStamp(addedAt(p)) : 'New since your last look' }) : null,
-      stateChip(p.state, true, p),
-      p.price_final ? h('span', { class: 'tagx ok' }, icon('check', 12), 'Price final') : null,
-      pconf ? h('span', { class: 'tagx conf', text: pconf }) : null, sportBadge(p)));
-    return card;
-  }
-  var x = h('div', { class: 'xp' }), pc = pctP(p), be = pctB(p), games = d.games;
-  if (isNew) x.appendChild(h('div', null, h('span', { class: 'tagx new', text: addedAt(p) != null ? 'NEW \u00b7 Added ' + fTime(addedAt(p)) : 'NEW' })));
-  var rsn = noDK(p.reason);
-  if (rsn) x.appendChild(h('div', { text: rsn }));
-  x.appendChild(h('div', { class: 'chips' }, stateChip(p.state, false, p), p.price_final ? h('span', { class: 'tagx ok' }, icon('check', 13), 'Price final') : null, sportBadge(p)));
-  x.appendChild(h('div', null, h('div', { class: 'chance' }, 'We say ', h('b', { text: pc || 'not posted' }), be ? ' \u00b7 price needs ' + be : ''), chanceBar(p.p, p.breakeven)));
-  var mn = muNodes(p, games, true), tp = toTip(pickStart(p, games), str(p.sport) || S.sport);
-  x.appendChild(h('div', { class: 'meta' }, mn.length ? mn : 'Game time not posted', tp ? ' \u00b7 ' + tp : ''));
-  var pb = num(p.pin_price_before), pa = num(p.pin_price_after);
-  if (pb != null || pa != null) x.appendChild(h('div', { class: 'meta' }, 'Pinnacle ', h('b', { text: odds(pb) + ' \u2192 ' + odds(pa) }),
-    num(p.ev_vs_pin) != null ? ' \u00b7 Hard Rock ' + (p.ev_vs_pin >= 0 ? '+' : '') + (Math.round(p.ev_vs_pin * 1000) / 10) + "% vs Pinnacle's fair" : ''));
-  var at = fTime(p.price_at);
-  x.appendChild(h('div', { class: 'meta', text: at ? 'Price read ' + at + ' \u00b7 bet at this price or better' : 'Read time not posted' }));
-  var br = betRow(p); if (br) x.appendChild(br);
-  card.appendChild(x);
-  return card;
+  return statPickCard(p, d, lat);
 }
+
 /* Tap to bet: Hard Rock's share link opens the slip with this bet on it. Hard Rock only. Open picks on a fresh page only. */
 var HR_SLIP = 'https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/';
 function slipUrl(u, prefix) { u = str(u); return (u.indexOf(prefix) === 0 && u.length < 600 && !/[\s<>"'\\]/.test(u)) ? u : null; }
@@ -2061,12 +2027,25 @@ function renderPicks() {
     sec.appendChild(grid);
   }
   if (window.innerWidth >= 1024) {
+    app.classList.add('two-panel');
     var panelL = h('div', { class: 'panel-left' }); panelL.appendChild(sec); panelL.appendChild(smallFoot());
-    var slipItems = S.betSlip && S.betSlip.length;
-    var panelRContent = slipItems ? h('div', { class: 'card', style: 'margin:24px 0' }, h('div', { class: 't', text: 'Bet slip \u00b7 ' + S.betSlip.length + (S.betSlip.length === 1 ? ' pick' : ' picks') })) : h('div', { class: 'card empty', style: 'margin:24px 0;opacity:.5' }, h('div', { class: 't', text: 'Select a pick to see details' }), h('div', { class: 's', text: 'Tap a pick on the left to add it to your slip.' }));
-    var panelR = h('div', { class: 'panel-right' }, panelRContent);
+    var panelRInner;
+    if (S.betSlip && S.betSlip.length) {
+      var slipTitle = h('div', { class: 't', text: 'Bet slip \u00b7 ' + S.betSlip.length + (S.betSlip.length === 1 ? ' pick' : ' picks') });
+      var slipWrap = h('div', { class: 'card', style: 'margin-bottom:8px' }, slipTitle);
+      arr(S.betSlip).forEach(function(it) {
+        slipWrap.appendChild(h('div', { class: 's', style: 'margin-top:4px', text: str(it.name || '') + (it.line ? ' \u00b7 ' + it.line + ' ' + str(it.side || '') : '') }));
+      });
+      panelRInner = slipWrap;
+    } else {
+      panelRInner = h('div', { class: 'card empty', style: 'opacity:.6' },
+        h('div', { class: 't', text: 'Add a pick to build your slip' }),
+        h('div', { class: 's', text: 'Tap \u201c+ Add to Slip\u201d on any pick to see it here.' }));
+    }
+    var panelR = h('div', { class: 'panel-right' }, panelRInner);
     app.appendChild(h('div', { style: 'display:flex;flex:1;align-items:flex-start' }, panelL, panelR));
   } else {
+    app.classList.remove('two-panel');
     app.appendChild(sec);
     app.appendChild(smallFoot());
   }
