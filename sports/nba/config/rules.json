@@ -134,7 +134,7 @@
   ],
   "event_match_hours": 6,
   "pool_low_allowance": 2,
-  "cost_per_read": 4,
+  "cost_per_read": 8,
   "injuries_every_min": 10,
   "lineups_window_min": 180
  },
@@ -166,6 +166,34 @@
    "noun": "threes",
    "short": "threes",
    "label": "3-pointers made"
+  },
+  "points_rebounds": {
+   "feed_key": "player_points_rebounds",
+   "stat": "pr",
+   "noun": "pts+reb",
+   "short": "PR",
+   "label": "Pts + Reb"
+  },
+  "points_assists": {
+   "feed_key": "player_points_assists",
+   "stat": "pa",
+   "noun": "pts+ast",
+   "short": "PA",
+   "label": "Pts + Ast"
+  },
+  "rebounds_assists": {
+   "feed_key": "player_rebounds_assists",
+   "stat": "ra",
+   "noun": "reb+ast",
+   "short": "RA",
+   "label": "Reb + Ast"
+  },
+  "pra": {
+   "feed_key": "player_points_rebounds_assists",
+   "stat": "pra",
+   "noun": "PRA",
+   "short": "PRA",
+   "label": "PRA"
   }
  },
  "ui": {

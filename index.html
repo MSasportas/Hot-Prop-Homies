@@ -802,8 +802,15 @@ body.trk-lock{overflow:hidden}
 .ph-player-market{font:400 13px/18px var(--body);color:var(--muted)}
 .ph-line-num{color:var(--accent);font-weight:700}
 /* Player list card redesign */
-.ph-pcard{display:flex;flex-direction:column;min-width:0;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:var(--surface);margin-bottom:8px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s}
+.ph-pcard{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:var(--surface);margin-bottom:8px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s}
 .ph-pcard:active{opacity:.82}
+.ph-pcard.dir-over{--dir:var(--good)}
+.ph-pcard.dir-under{--dir:var(--bad)}
+.ph-pcard.lean{--dir-op:.6}
+.ph-pcard[class*=dir-]::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dir);opacity:var(--dir-op,1)}
+.ph-pcard-head{display:flex;align-items:center;gap:6px;min-width:0}
+.ph-pcard-dir{flex:none;padding:0 6px;border:1px solid var(--dir);border-radius:3px;font:700 10px/16px var(--cond);letter-spacing:.06em;color:var(--dir);opacity:var(--dir-op,1)}
+.ph-pcard-l10{margin-top:2px;font:700 13px/18px var(--num);color:var(--dir,var(--fg2))}
 .ph-pcard.in-slip{border-color:rgba(23,233,255,.30)}
 .ph-pcard-main{display:flex;align-items:flex-start;padding:10px 12px 6px;gap:8px}
 .ph-pcard-info{flex:1;min-width:0}
@@ -821,10 +828,10 @@ body.trk-lock{overflow:hidden}
 .ph-pcard-btn.in-slip.under::after{background:rgba(244,63,94,.18)}
 .ph-pcard-line-hero{font:700 21px/26px var(--num);color:var(--accent);margin:3px 0 2px}
 .ph-pcard-pin-line{padding:12px 14px 8px;font:700 24px/28px var(--num);color:var(--accent)}
-.ph-pcard-szn{font:400 11px/16px var(--body);color:var(--muted);margin-top:2px}
+.ph-pcard-szn{font:400 11px/16px var(--body);color:var(--muted)}
 .ph-pcard-chart .ph-mini{margin-top:0;height:40px}
 .ph-pcard-starter{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:middle}
-@media(prefers-reduced-motion:reduce){.ph-pcard{transition:none}}
+@media(prefers-reduced-motion:reduce){.ph-pcard,.ph-pcard-btn,.ph-pcard-btn::after,.ph-book-tab,.ph-ou-btn,.ph-fade::after{transition:none}}
 .ph-player-chev{flex:none;color:var(--muted)}
 .ph-bet{font:600 13px/18px var(--num);color:var(--fg2);margin-top:2px}
 .ph-mini{position:relative;height:46px;margin-top:8px;display:flex;align-items:flex-end;gap:2px}
@@ -846,10 +853,24 @@ body.trk-lock{overflow:hidden}
 .ph-bet-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line2);border-radius:4px;font:600 12px/18px var(--num);color:var(--fg2);margin-top:8px}
 .ph-empty{margin-top:16px;font-size:13px;line-height:18px;color:var(--muted)}
 .ph-no-history{font-size:11px;line-height:15px;color:var(--muted);margin-top:4px;font-style:italic}
-.ph-stat-tabs{display:flex;gap:6px;margin:10px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.ph-stat-tab{padding:4px 10px;border-radius:4px;font:600 13px/18px var(--num);background:none;border:1px solid var(--line2);color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph-fade{position:relative}
+.ph-fade::after{content:'';position:absolute;top:0;right:0;bottom:0;width:20px;background:linear-gradient(to right,transparent,var(--bg));pointer-events:none;transition:opacity .15s}
+.ph-fade.at-end::after{opacity:0}
+.ph-stat-wrap{margin:10px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ph-stat-wrap::after{bottom:10px}
+.ph-stat-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ph-stat-tab{flex:none;height:32px;padding:0 12px;border-radius:16px;font:600 13px/18px var(--num);background:none;border:1px solid var(--line2);color:var(--fg2);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .ph-stat-tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.ph-game-strip{margin:0 -14px}
+.ph-game-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ph-game-chip{flex:none;height:28px;padding:0 10px;border-radius:14px;font:600 11px/26px var(--num);white-space:nowrap;border:1px solid var(--line2);color:var(--muted);background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph-game-chip.active{border:1.5px solid var(--accent);color:var(--accent);background:rgba(23,233,255,.08);line-height:25px}
+.ph-edge-toggle{display:flex;gap:6px;margin-top:10px}
+.ph-edge-chip{height:28px;padding:0 12px;border-radius:14px;font:600 11px/26px var(--cond);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line2);color:var(--fg2);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph-edge-chip.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.ph-edge-empty{padding:16px 0;text-align:center;font:400 13px/18px var(--body);color:var(--muted)}
 .ph-team-hdr{font:700 11px/16px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;margin-top:4px;border-bottom:1px solid var(--line)}
+.ph-edge-toggle+.ph-team-hdr{margin-top:6px}
 .ph-rates{font:600 12px/16px var(--num);color:var(--accent);margin:8px 0 4px}
 .phf-filter-area{padding:6px 0 8px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .phf-row{display:flex;align-items:center;height:36px;overflow:hidden}
@@ -879,8 +900,10 @@ body.trk-lock{overflow:hidden}
 .ph-move-dot.dn{background:var(--bad)}
 .ph-move-connector{flex:1;min-width:12px;height:1px;background:var(--line2)}
 /* Book selector */
-.ph-book-sel{display:flex;gap:6px;margin:10px 0 6px}
-.ph-book-tab{flex:1;min-height:32px;border-radius:4px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 11px/14px var(--cond);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s,border-color .1s,background .1s;display:flex;align-items:center;justify-content:center;text-align:center}
+.ph-book-lbl{margin-top:10px;font:700 10px/14px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ph-book-sel{display:flex;gap:6px;margin:6px 0}
+.ph-book-tab{flex:1;min-height:44px;flex-direction:column;gap:3px;border-radius:4px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 11px/14px var(--cond);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s,border-color .1s,background .1s;display:flex;align-items:center;justify-content:center;text-align:center}
+.ph-book-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.5}
 .ph-book-tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .ph-book-tab:active{opacity:.7;transition:none}
 /* Over / Under buttons */
@@ -994,7 +1017,7 @@ var S = {
   allResults: null, resets: null, cutSel: null, openCut: null, recFilters: [],
   hq: null,
   histGame: null, histPlayer: null, gamelogs: null, lineTrends: null, histStat: 'pts',
-  histBook: 'hr', betSlip: [],
+  histBook: 'hr', histEdgeAll: {}, betSlip: [],
   phfL10: null, phfSzn: null, phfTrend: null
 };
 
@@ -2570,6 +2593,7 @@ function gameChecks(g) {
   return ul;
 }
 function renderGamesAll() {
+  if (!S.histGame && S.allResults) S.histGame = defaultNbaGame();
   if (S.histPlayer) { renderHistPlayer(S.histPlayer); return; }
   if (S.histGame) { renderHistGame(S.histGame); return; }
   top('Games', true);
@@ -2597,8 +2621,8 @@ function renderGamesAll() {
     var tipLabel = g.sport === 'nhl' ? 'Puck drop ' : 'Tip ';
     var pc = g.id != null ? (pgCountAll[String(g.id)] || 0) : 0;
     var gmA = h('div', { class: 'gm' + (gameStarted(g) ? ' started' : ''), style: 'cursor:pointer', role: 'button', tabindex: '0',
-      on: { click: (function(gg) { return function() { S.histGame = gg; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); }; })(g),
-            keydown: (function(gg) { return function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.histGame = gg; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); } }; })(g) } });
+      on: { click: function() { openHistGame(g); },
+            keydown: function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openHistGame(g); } } } });
     gmA.appendChild(h('div', { class: 'g1' },
       h('span', { class: 'sp-badge ' + g.sport, text: g.sport.toUpperCase(), style: 'margin-left:0' }),
       h('span', { class: 'mt', text: (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game' }),
@@ -2843,6 +2867,47 @@ function seasonHitRate(season, stat, line) {
   var hits = vals.filter(function(v) { return v > line; }).length;
   return { hits: hits, n: vals.length, pct: Math.round(hits / vals.length * 100) };
 }
+var L10_GAMES = 10;
+var L10_NEUTRAL = L10_GAMES / 2;
+var EDGE_MIN_STRENGTH = 2;
+var EDGE_STRONG_COUNT = 8;
+var EDGE_LEAN_COUNT = 6;
+/* Last-10 games at or over the line. Null when the player has fewer than ten games or no line. */
+function l10Edge(logs, stat, line) {
+  if (line == null) return null;
+  var vals = arr(logs).slice(-L10_GAMES).map(function(l) { return getStatVal(l, stat); }).filter(function(v) { return v != null; });
+  if (vals.length < L10_GAMES) return null;
+  var count = vals.filter(function(v) { return v >= line; }).length;
+  return { count: count, strength: Math.abs(count - L10_NEUTRAL) };
+}
+function edgeDirection(count) {
+  if (count >= EDGE_STRONG_COUNT) return { side: 'over', lean: false, label: 'OVER' };
+  if (count >= EDGE_LEAN_COUNT) return { side: 'over', lean: true, label: 'LEAN O' };
+  if (L10_GAMES - count >= EDGE_STRONG_COUNT) return { side: 'under', lean: false, label: 'UNDER' };
+  if (L10_GAMES - count >= EDGE_LEAN_COUNT) return { side: 'under', lean: true, label: 'LEAN U' };
+  return null;
+}
+function edgeSznDeviation(szn) { return szn ? Math.abs(szn.pct - 50) : 0; }
+var GL_FEED_STAT = { pts_reb: 'pr', pts_ast: 'pa', reb_ast: 'ra', pra: 'pra' };
+/* One book's line for a stat from gamelogs lines: the book's own combo line when posted, else the sum of the parts. */
+function glBookLine(bLines, stat) {
+  var feed = GL_FEED_STAT[stat];
+  if (feed && bLines[feed] != null) return num(bLines[feed]);
+  var parts = GL_COMBO[stat];
+  if (!parts) return bLines[stat] != null ? num(bLines[stat]) : null;
+  var total = 0;
+  for (var i = 0; i < parts.length; i++) { if (bLines[parts[i]] == null) return null; total += num(bLines[parts[i]]); }
+  return total;
+}
+/* Scroll row with a right-edge fade that clears at the end; centres the active chip. */
+function fadeScroller(wrap, scroller, activeEl) {
+  function sync() { wrap.classList.toggle('at-end', scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1); }
+  scroller.addEventListener('scroll', sync);
+  requestAnimationFrame(function() {
+    if (activeEl) scroller.scrollLeft = activeEl.offsetLeft - (scroller.clientWidth - activeEl.offsetWidth) / 2;
+    sync();
+  });
+}
 function phMiniChartGl(logs, stat, todayLine) {
   var items = arr(logs).slice(-10);
   var allVals = items.map(function(l) { return getStatVal(l, stat); }).filter(function(v) { return v != null; });
@@ -2970,15 +3035,20 @@ function closeFilterSheet() {
 }
 function renderStatTabs() {
   var bar = h('div', { class: 'ph-stat-tabs' });
+  var activeTab = null;
   GL_STATS.forEach(function(s) {
-    bar.appendChild(h('button', { type: 'button', class: 'ph-stat-tab' + (S.histStat === s.key ? ' active' : ''),
-      text: s.label, on: { click: (function(sk) { return function() { S.histStat = sk; closeFilterSheet(); rerender(); }; })(s.key) } }));
+    var tab = h('button', { type: 'button', class: 'ph-stat-tab' + (S.histStat === s.key ? ' active' : ''),
+      text: s.label, on: { click: (function(sk) { return function() { S.histStat = sk; closeFilterSheet(); rerender(); }; })(s.key) } });
+    if (S.histStat === s.key) activeTab = tab;
+    bar.appendChild(tab);
   });
   var hasFilter = S.phfL10 != null || S.phfSzn != null;
   var btn = h('button', { type: 'button', class: 'phf-filter-btn' + (hasFilter ? ' has-filter' : ''), on: { click: openFilterSheet } });
   btn.appendChild(icon('sliders', 16));
   bar.appendChild(h('div', { class: 'phf-btn-wrap' }, btn));
-  return bar;
+  var wrap = h('div', { class: 'ph-fade ph-stat-wrap' }, bar);
+  fadeScroller(wrap, bar, activeTab);
+  return wrap;
 }
 function glPickLine(pid, stat) {
   var comboParts = GL_COMBO[stat];
@@ -3069,14 +3139,18 @@ function renderLineMovement(pid, stat) {
 }
 
 /* ---- Book selector ---- */
-var BOOK_TABS = [['hr','Hard Rock'],['dk','DraftKings'],['pin','Pinnacle']];
+var HR_BOOK = 'hr';
+var BOOK_TABS = [[HR_BOOK,'Hard Rock'],['dk','DraftKings'],['pin','Pinnacle']];
 function renderBookSelector() {
   var row = h('div', { class: 'ph-book-sel' });
   BOOK_TABS.forEach(function(bt) {
-    row.appendChild(h('button', { type: 'button', class: 'ph-book-tab' + (S.histBook === bt[0] ? ' active' : ''),
-      text: bt[1], on: { click: (function(bk) { return function() { S.histBook = bk; rerender(); }; })(bt[0]) } }));
+    var tab = h('button', { type: 'button', class: 'ph-book-tab' + (S.histBook === bt[0] ? ' active' : ''),
+      on: { click: (function(bk) { return function() { S.histBook = bk; rerender(); }; })(bt[0]) } });
+    if (bt[0] === HR_BOOK && S.histBook !== HR_BOOK) tab.appendChild(h('span', { class: 'ph-book-dot', 'aria-hidden': 'true' }));
+    tab.appendChild(h('span', { text: bt[1] }));
+    row.appendChild(tab);
   });
-  return row;
+  return h('div', null, h('div', { class: 'ph-book-lbl', text: 'Showing lines from' }), row);
 }
 
 /* ---- Bet slip ---- */
@@ -3316,14 +3390,50 @@ function renderPhFilters() {
   area.appendChild(makeRow('TRD', PHF_TREND_OPTS, 'phfTrend', ['All', 'Hot', 'Cold']));
   return area;
 }
+function openHistGame(g) {
+  S.histGame = g; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null;
+  rerender();
+}
+function slateGames(slate) {
+  return arr(slate && slate.games).filter(isObj).slice().sort(function (a, b) { return (ms(a.start) || 0) - (ms(b.start) || 0); });
+}
+/* The NBA slate, whether the page is on NBA or on All (player stats are NBA-only). */
+function nbaSlate() {
+  if (S.sport === 'nba') return S.slate;
+  var slate = null;
+  arr(S.allResults).forEach(function(r) { if (r.sport === 'nba' && r.slate && r.slate.ok) slate = r.slate.v; });
+  return slate;
+}
+function nbaGames() {
+  return slateGames(nbaSlate()).map(function(g) { return Object.assign({}, g, { sport: 'nba' }); });
+}
+function renderGameStrip(active) {
+  var chips = h('div', { class: 'ph-game-chips' });
+  var activeChip = null;
+  nbaGames().forEach(function(g) {
+    var isActive = str(g.id) === str(active.id);
+    var chip = h('button', { type: 'button', class: 'ph-game-chip' + (isActive ? ' active' : ''), 'aria-pressed': isActive ? 'true' : 'false',
+      text: (g.away && g.home) ? str(g.away).toUpperCase() + ' · ' + str(g.home).toUpperCase() : 'GAME',
+      on: { click: function() { openHistGame(g); } } });
+    if (isActive) activeChip = chip;
+    chips.appendChild(chip);
+  });
+  var strip = h('div', { class: 'ph-fade ph-game-strip' }, chips);
+  fadeScroller(strip, chips, activeChip);
+  return strip;
+}
 function renderHistGame(g) {
-  var label = (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game';
-  top('Player Stats', false);
-  app.appendChild(h('button', { class: 'ph-back', type: 'button',
-    on: { click: function() { S.histGame = null; S.histPlayer = null; rerender(); } } },
-    icon('left', 16), label));
-  app.appendChild(renderStatTabs());
   var gSport = str(g.sport) || S.sport;
+  top('Player Stats', false);
+  if (gSport === 'nba') {
+    app.appendChild(renderGameStrip(g));
+  } else {
+    var label = (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game';
+    app.appendChild(h('button', { class: 'ph-back', type: 'button',
+      on: { click: function() { S.histGame = null; S.histPlayer = null; rerender(); } } },
+      icon('left', 16), label));
+  }
+  app.appendChild(renderStatTabs());
   if (gSport === 'nhl') {
     app.appendChild(h('p', { class: 'ph-empty', text: 'Player stats are NBA-only right now.' }));
     app.appendChild(smallFoot()); return;
@@ -3339,12 +3449,7 @@ function renderHistGame(g) {
   var bookKey = GL_BOOK_KEY[book] || 'hardrock';
   var pickLines = {};
   var gid = str(g.id);
-  var gSlate = S.slate;
-  if (S.sport === 'all' && gSport === 'nba' && S.allResults) {
-    arr(S.allResults).forEach(function(r) {
-      if (r.sport === 'nba' && r.slate && r.slate.ok) gSlate = r.slate.v;
-    });
-  }
+  var gSlate = (S.sport === 'all' && gSport === 'nba' && nbaSlate()) || S.slate;
   // Seed from gamelogs lines for selected book (covers all players, not just picks)
   var glCombo = GL_COMBO[stat];
   if (S.gamelogs && isObj(S.gamelogs.players)) {
@@ -3352,14 +3457,8 @@ function renderHistGame(g) {
       var pData = S.gamelogs.players[pid];
       var bLines = pData && isObj(pData.lines) ? pData.lines[bookKey] : null;
       if (!isObj(bLines)) return;
-      if (glCombo) {
-        var cTotal = 0, cOk = true;
-        glCombo.forEach(function(part) { var v = bLines[part]; if (v == null) { cOk = false; } else { cTotal += num(v); } });
-        if (cOk) pickLines[pid] = cTotal;
-      } else {
-        var v = bLines[stat];
-        if (v != null) pickLines[pid] = num(v);
-      }
+      var bookLine = glBookLine(bLines, stat);
+      if (bookLine != null) pickLines[pid] = bookLine;
     });
   }
   // Picks-based lines take precedence (may have more precise/fresher lines)
@@ -3372,7 +3471,7 @@ function renderHistGame(g) {
   var players = allPids.map(function(pid) {
     return Object.assign({ pid: pid }, S.gamelogs.players[pid]);
   }).filter(function(p) {
-    return (p.team === away || p.team === home) && arr(p.logs).some(function(l) { return l[stat] != null; });
+    return (p.team === away || p.team === home) && arr(p.logs).some(function(l) { return getStatVal(l, stat) != null; });
   }).sort(function(a, b) {
     if (a.team !== b.team) return a.team === away ? -1 : 1;
     var aP = pickLines[a.pid] != null, bP = pickLines[b.pid] != null;
@@ -3408,113 +3507,116 @@ function renderHistGame(g) {
   players = players.filter(function(p) {
     var pData = isObj(S.gamelogs.players) ? S.gamelogs.players[str(p.pid)] : null;
     var bLines = pData && isObj(pData.lines) ? pData.lines[bookKey] : null;
-    if (!isObj(bLines)) return false;
-    if (glCombo) return glCombo.every(function(part) { return bLines[part] != null; });
-    return bLines[stat] != null;
+    return isObj(bLines) && glBookLine(bLines, stat) != null;
   });
   if (!players.length) {
     var bookLabel = { hr: 'Hard Rock', dk: 'DraftKings', pin: 'Pinnacle' }[book] || book.toUpperCase();
     app.appendChild(h('p', { class: 'ph-empty', text: 'No lines yet for ' + bookLabel + ' ' + (GL_MARKET[stat] || stat) + '.' }));
     app.appendChild(smallFoot()); return;
   }
-  var curTeam = '';
-  players.forEach(function(p) {
-    if (p.team !== curTeam) { curTeam = p.team; app.appendChild(h('div', { class: 'ph-team-hdr', text: str(p.team) })); }
-    var pid = p.pid;
-    var logs = arr(p.logs);
-    var line = (function() {
-      if (glCombo) {
-        if (S.lineTrends && isObj(S.lineTrends.players)) {
-          var pd2 = S.lineTrends.players[str(pid)];
-          if (pd2) {
-            var cTotal = 0, cOk = true;
-            glCombo.forEach(function(part) {
-              var ents2 = isObj(pd2[part]) ? arr(pd2[part][book]) : [];
-              if (ents2.length) { cTotal += ents2[ents2.length - 1].line; } else { cOk = false; }
-            });
-            if (cOk) return cTotal;
-          }
-        }
-        return pickLines[pid] != null ? pickLines[pid] : null;
-      }
-      if (S.lineTrends && isObj(S.lineTrends.players)) {
-        var pd = S.lineTrends.players[str(pid)];
-        if (pd && isObj(pd[stat]) && arr(pd[stat][book]).length) {
-          var ents = arr(pd[stat][book]);
-          return ents[ents.length - 1].line;
-        }
-      }
-      return pickLines[pid] != null ? pickLines[pid] : null;
-    })();
-    var l10 = l10HitRate(logs, stat, line);
-    var szn = seasonHitRate(p.season, stat, line);
-    var pData = isObj(S.gamelogs.players) ? S.gamelogs.players[pid] : null;
-    var overKey = slipPickKey(pid, stat, 'over');
-    var underKey = slipPickKey(pid, stat, 'under');
-    var anyInSlip = slipHasKey(overKey) || slipHasKey(underKey);
-    var card = h('div', {
-      class: 'ph-pcard' + (anyInSlip ? ' in-slip' : ''),
-      tabindex: '0', role: 'button',
-      on: {
-        click: (function(pp) { return function(e) {
-          if (e.target.tagName === 'BUTTON') return;
-          S.histPlayer = { pid: pp.pid, name: pp.name, team: pp.team, pos: pp.pos }; rerender();
-        }; })(p),
-        keydown: (function(pp) { return function(e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.histPlayer = { pid: pp.pid, name: pp.name, team: pp.team, pos: pp.pos }; rerender(); }
-        }; })(p)
-      }
-    });
-    var badge = str(p.team) + (p.pos ? ' · ' + str(p.pos) : '');
-    var mainRow = h('div', { class: 'ph-pcard-main' });
-    var infoCol = h('div', { class: 'ph-pcard-info' });
-    var nameEl = h('div', { class: 'ph-pcard-name' });
-    nameEl.appendChild(h('span', { text: str(p.name) }));
-    if (p.starter === true) { nameEl.appendChild(h('span', { class: 'ph-pcard-starter', 'aria-label': 'Starter' })); }
-    infoCol.appendChild(nameEl);
-    infoCol.appendChild(h('div', { class: 'ph-pcard-badge', text: badge }));
-    if (line != null) infoCol.appendChild(h('div', { class: 'ph-pcard-line-hero', text: str(line) }));
-    if (szn) infoCol.appendChild(h('div', { class: 'ph-pcard-szn', text: 'Season ' + szn.pct + '%' }));
-    mainRow.appendChild(infoCol);
-    if (line != null && !glCombo && book !== 'pin') {
-      var bl = isObj(pData && pData.bet_links) ? (pData.bet_links[stat] || {}) : {};
-      var underData = isObj(bl['under']) ? bl['under'] : {};
-      var overData = isObj(bl['over']) ? bl['over'] : {};
-      var underInSlip = slipHasKey(underKey);
-      var overInSlip = slipHasKey(overKey);
-      var actCol = h('div', { class: 'ph-pcard-actions' });
-      var overBtn = h('button', { type: 'button', class: 'ph-pcard-btn over' + (overInSlip ? ' in-slip' : ''), 'aria-label': 'Over', text: '+',
-        on: { click: (function(k, hU, dU) { return function(e) {
-          e.stopPropagation();
-          if (slipHasKey(k)) { slipRemove(k); } else { slipAdd({ key: k, pid: str(pid), name: str(p.name), stat: stat, side: 'over', line: line, hrUrl: hU, dkUrl: dU }); }
-          rerender();
-        }; })(overKey, overData.hr||null, overData.dk||null) }
-      });
-      var underBtn = h('button', { type: 'button', class: 'ph-pcard-btn under' + (underInSlip ? ' in-slip' : ''), 'aria-label': 'Under', text: '−',
-        on: { click: (function(k, hU, dU) { return function(e) {
-          e.stopPropagation();
-          if (slipHasKey(k)) { slipRemove(k); } else { slipAdd({ key: k, pid: str(pid), name: str(p.name), stat: stat, side: 'under', line: line, hrUrl: hU, dkUrl: dU }); }
-          rerender();
-        }; })(underKey, underData.hr||null, underData.dk||null) }
-      });
-      actCol.appendChild(overBtn);
-      actCol.appendChild(underBtn);
-      mainRow.appendChild(actCol);
-    }
-    card.appendChild(mainRow);
-    var mini = phMiniChartGl(logs, stat, line);
-    if (mini) {
-      var chartWrap = h('div', { class: 'ph-pcard-chart' });
-      chartWrap.appendChild(mini);
-      card.appendChild(chartWrap);
-    }
-    app.appendChild(card);
+  var rows = players.map(function(p) {
+    var line = histCardLine(p.pid, stat, book, pickLines);
+    return { p: p, line: line, edge: l10Edge(p.logs, stat, line), szn: seasonHitRate(p.season, stat, line) };
   });
+  rows.sort(function(a, b) {
+    if (a.p.team !== b.p.team) return a.p.team === away ? -1 : 1;
+    var dStrength = (b.edge ? b.edge.strength : 0) - (a.edge ? a.edge.strength : 0);
+    return dStrength || edgeSznDeviation(b.szn) - edgeSznDeviation(a.szn);
+  });
+  var curTeam = null, teamRows = [];
+  function flushTeam() { if (curTeam !== null) renderHistTeam(curTeam, teamRows, stat, book, !!glCombo); }
+  rows.forEach(function(r) {
+    if (r.p.team !== curTeam) { flushTeam(); curTeam = r.p.team; teamRows = []; }
+    teamRows.push(r);
+  });
+  flushTeam();
   app.appendChild(smallFoot());
 }
+/* Today's line for one player at the selected book. Combos use the book's own combo line from pickLines. */
+function histCardLine(pid, stat, book, pickLines) {
+  if (!GL_COMBO[stat] && S.lineTrends && isObj(S.lineTrends.players)) {
+    var pd = S.lineTrends.players[str(pid)];
+    if (pd && isObj(pd[stat]) && arr(pd[stat][book]).length) {
+      var ents = arr(pd[stat][book]);
+      return ents[ents.length - 1].line;
+    }
+  }
+  return pickLines[pid] != null ? pickLines[pid] : null;
+}
+function renderHistTeam(team, rows, stat, book, isCombo) {
+  var showAll = S.histEdgeAll[team] === true;
+  var toggle = h('div', { class: 'ph-edge-toggle', role: 'group', 'aria-label': str(team) + ' view' });
+  [['Edge', false], ['All', true]].forEach(function(m) {
+    toggle.appendChild(h('button', { type: 'button', class: 'ph-edge-chip' + (showAll === m[1] ? ' active' : ''),
+      'aria-pressed': showAll === m[1] ? 'true' : 'false', text: m[0],
+      on: { click: function() { S.histEdgeAll[team] = m[1]; rerender(); } } }));
+  });
+  app.appendChild(toggle);
+  app.appendChild(h('div', { class: 'ph-team-hdr', text: str(team) }));
+  var shown = showAll ? rows : rows.filter(function(r) { return r.edge && r.edge.strength >= EDGE_MIN_STRENGTH; });
+  if (!shown.length) { app.appendChild(h('p', { class: 'ph-edge-empty', text: 'No strong edge plays for this game.' })); return; }
+  shown.forEach(function(r) { app.appendChild(renderHistCard(r, stat, book, isCombo)); });
+}
+function renderHistCard(r, stat, book, isCombo) {
+  var p = r.p, pid = p.pid, line = r.line, szn = r.szn, logs = arr(p.logs);
+  var dir = r.edge ? edgeDirection(r.edge.count) : null;
+  var pData = isObj(S.gamelogs.players) ? S.gamelogs.players[pid] : null;
+  var overKey = slipPickKey(pid, stat, 'over');
+  var underKey = slipPickKey(pid, stat, 'under');
+  var anyInSlip = slipHasKey(overKey) || slipHasKey(underKey);
+  function openPlayer() { S.histPlayer = { pid: p.pid, name: p.name, team: p.team, pos: p.pos }; rerender(); }
+  var card = h('div', {
+    class: 'ph-pcard' + (anyInSlip ? ' in-slip' : '') + (dir ? ' dir-' + dir.side + (dir.lean ? ' lean' : '') : ''),
+    tabindex: '0', role: 'button',
+    on: {
+      click: function(e) { if (e.target.tagName !== 'BUTTON') openPlayer(); },
+      keydown: function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlayer(); } }
+    }
+  });
+  var badge = str(p.team) + (p.pos ? ' · ' + str(p.pos) : '');
+  var mainRow = h('div', { class: 'ph-pcard-main' });
+  var infoCol = h('div', { class: 'ph-pcard-info' });
+  var nameEl = h('div', { class: 'ph-pcard-head' });
+  nameEl.appendChild(h('span', { class: 'ph-pcard-name', text: str(p.name) }));
+  if (p.starter === true) { nameEl.appendChild(h('span', { class: 'ph-pcard-starter', 'aria-label': 'Starter' })); }
+  if (dir) nameEl.appendChild(h('span', { class: 'ph-pcard-dir', text: dir.label }));
+  infoCol.appendChild(nameEl);
+  infoCol.appendChild(h('div', { class: 'ph-pcard-badge', text: badge }));
+  if (line != null) infoCol.appendChild(h('div', { class: 'ph-pcard-line-hero', text: str(line) }));
+  if (r.edge) {
+    var overRate = dir && dir.side === 'under' ? L10_GAMES - r.edge.count : r.edge.count;
+    infoCol.appendChild(h('div', { class: 'ph-pcard-l10', text: overRate + '/' + L10_GAMES + (dir && dir.side === 'under' ? ' under' : ' over') }));
+  }
+  if (szn) infoCol.appendChild(h('div', { class: 'ph-pcard-szn', text: 'Season: ' + szn.pct + '% over' }));
+  mainRow.appendChild(infoCol);
+  if (line != null && !isCombo && book !== 'pin') {
+    var bl = isObj(pData && pData.bet_links) ? (pData.bet_links[stat] || {}) : {};
+    var actCol = h('div', { class: 'ph-pcard-actions' });
+    [['over', overKey, '+', 'Over'], ['under', underKey, '\u2212', 'Under']].forEach(function(sd) {
+      var sideData = isObj(bl[sd[0]]) ? bl[sd[0]] : {};
+      actCol.appendChild(h('button', { type: 'button', class: 'ph-pcard-btn ' + sd[0] + (slipHasKey(sd[1]) ? ' in-slip' : ''), 'aria-label': sd[3], text: sd[2],
+        on: { click: function(e) {
+          e.stopPropagation();
+          if (slipHasKey(sd[1])) { slipRemove(sd[1]); } else { slipAdd({ key: sd[1], pid: str(pid), name: str(p.name), stat: stat, side: sd[0], line: line, hrUrl: sideData.hr || null, dkUrl: sideData.dk || null }); }
+          rerender();
+        } } }));
+    });
+    mainRow.appendChild(actCol);
+  }
+  card.appendChild(mainRow);
+  var mini = phMiniChartGl(logs, stat, line);
+  if (mini) card.appendChild(h('div', { class: 'ph-pcard-chart' }, mini));
+  return card;
+}
 
+/* The Games tab opens straight on an NBA game: the next one to start, else the last. */
+function defaultNbaGame() {
+  var games = nbaGames();
+  return games.filter(function(g) { return !gameStarted(g); })[0] || games[games.length - 1] || null;
+}
 function renderGames() {
   if (S.sport === 'all') { renderGamesAll(); return; }
+  if (S.sport === 'nba' && !S.histGame && S.slate && !expired()) S.histGame = defaultNbaGame();
   /* history drill-in */
   if (S.histPlayer) { renderHistPlayer(S.histPlayer); return; }
   if (S.histGame) { renderHistGame(S.histGame); return; }
@@ -3526,7 +3628,7 @@ function renderGames() {
       h('div', { class: 's', text: 'The first update of the day lists them.' })));
     app.appendChild(smallFoot()); return;
   }
-  var games = arr(S.slate.games).filter(isObj).slice().sort(function (a, b) { return (ms(a.start) || 0) - (ms(b.start) || 0); });
+  var games = slateGames(S.slate);
   if (!games.length) {
     app.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: 'No ' + (S.sport === 'nhl' ? 'NHL' : 'NBA') + ' games today.' })));
     app.appendChild(smallFoot()); return;
@@ -3538,8 +3640,8 @@ function renderGames() {
   games.forEach(function (g) {
     var pc = g.id != null ? (pgCount[String(g.id)] || 0) : 0;
     var gm = h('div', { class: 'gm' + (gameStarted(g) ? ' started' : ''), style: 'cursor:pointer', role: 'button', tabindex: '0',
-      on: { click: function() { S.histGame = g; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); },
-            keydown: function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.histGame = g; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; rerender(); } } } });
+      on: { click: function() { openHistGame(g); },
+            keydown: function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openHistGame(g); } } } });
     gm.appendChild(h('div', { class: 'g1' },
       h('span', { class: 'mt', text: (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game' }),
       h('span', { class: 'pt', text: fTime(g.start) ? tipLabel + fTime(g.start) : 'time not posted' }),
