@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-07",
- "started_at": "2026-12-07T22:16:30-05:00",
- "status_at": "2026-12-07T22:16:30-05:00",
- "finished_at": "2026-12-07T22:16:31-05:00",
- "last_ok_at": "2026-12-07T22:16:30-05:00",
+ "started_at": "2026-12-07T22:36:56-05:00",
+ "status_at": "2026-12-07T22:36:56-05:00",
+ "finished_at": "2026-12-07T22:36:57-05:00",
+ "last_ok_at": "2026-12-07T22:36:56-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -20,7 +20,7 @@
   {
    "step": "stats",
    "status": "skipped",
-   "note": "waiting to retry"
+   "note": "1 team-games held"
   },
   {
    "step": "lineups",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "37 graded"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -173,10 +173,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47977390035",
+  "run_id": "47980100860",
   "iteration": 1,
-  "chain_link": 168,
+  "chain_link": 182,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-07T22:15:47-05:00"
+  "run_started_at": "2026-12-07T22:36:23-05:00"
  }
 }
