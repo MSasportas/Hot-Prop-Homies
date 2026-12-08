@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-07",
- "generated_at": "2026-12-07T19:24:41-05:00",
- "status_at": "2026-12-07T19:24:41-05:00",
+ "generated_at": "2026-12-07T19:30:57-05:00",
+ "status_at": "2026-12-07T19:30:57-05:00",
  "valid_until": "2026-12-08T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-07T18:15:22-05:00",
-  "next_price_read_at": "2026-12-07T19:30:00-05:00",
+  "prices_at": "2026-12-07T19:30:57-05:00",
+  "next_price_read_at": "2026-12-07T20:15:00-05:00",
   "stats_built_at": "2026-12-07T17:51:06-05:00",
   "stats_through": "2026-12-07",
   "lineups_at": "2026-12-07T19:24:41-05:00",
@@ -16,27 +16,23 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-07T19:24:41-05:00",
+   "at": "2026-12-07T19:30:57-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3452,
+   "pulls_left": 3447,
    "keys": 9,
    "game_days_left": 22,
    "days_left": 25,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 44,
-  "flag_reads": 3,
+  "lines_checked": 59,
+  "flag_reads": 4,
   "tier": 4
  },
  "banners": [],
- "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "44 lines read, none cleared both checks. Next read at 7:30 PM."
- },
+ "empty": null,
  "games": [
   {
    "id": 2026020482,
@@ -200,11 +196,15 @@
      {
       "pull": "A",
       "at": "2026-12-07T10:00:21-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-07T19:30:57-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-07T19:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-07T20:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-07T18:01:23-05:00",
@@ -213,12 +213,139 @@
    },
    "started": false,
    "reads_done": false,
-   "picks": 0,
+   "picks": 2,
    "excluded_reason": null,
    "excluded_teams": []
   }
  ],
- "picks": [],
+ "picks": [
+  {
+   "id": "2026-12-07:2026020485:8476880:shots:1.5:under",
+   "price": 130,
+   "first_price": 130,
+   "first_price_at": "2026-12-07T19:30:57-05:00",
+   "worst_price": 130,
+   "p": 0.4549,
+   "breakeven": 0.4348,
+   "p_pct": 45,
+   "breakeven_pct": 43,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-07T19:30:57-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-07T19:30:57-05:00",
+     "price": 130
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": 1,
+   "tier": "main",
+   "game_id": 2026020485,
+   "player": "T. Wilson",
+   "player_id": 8476880,
+   "team": "WSH",
+   "opp": "VAN",
+   "home": false,
+   "start": "2026-12-07T21:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-07T19:30:57-05:00",
+   "gap_pct": 5.6,
+   "market_fair_pct": 45.9,
+   "n_books": 7,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 45.5,
+    "model_pct": 45.6
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "7 other books say 45.9%; Hard Rock's +130 only needs 43.5%. Our model agrees (our blend: 45.5%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5009373810032509355",
+   "links": {
+    "hardrock": {
+     "id": "5009373810032509355",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5009373810032509355"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 99,
+   "games_this_season": 27
+  },
+  {
+   "id": "2026-12-07:2026020485:8481656:points:0.5:over",
+   "price": 100,
+   "first_price": 100,
+   "first_price_at": "2026-12-07T19:30:57-05:00",
+   "worst_price": 100,
+   "p": 0.5193,
+   "breakeven": 0.5,
+   "p_pct": 51,
+   "breakeven_pct": 50,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-07T19:30:57-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-07T19:30:57-05:00",
+     "price": 100
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": 2,
+   "tier": "main",
+   "game_id": 2026020485,
+   "player": "A. Protas",
+   "player_id": 8481656,
+   "team": "WSH",
+   "opp": "VAN",
+   "home": false,
+   "start": "2026-12-07T21:00:00-05:00",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "bet": "Over 0.5 points",
+   "price_at": "2026-12-07T19:30:57-05:00",
+   "gap_pct": 3.8,
+   "market_fair_pct": 51.9,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 51.9,
+    "model_pct": 52.1
+   },
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "6 other books say 51.9%; Hard Rock's +100 only needs 50.0%. Our model agrees (our blend: 51.9%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/7130393312663568808",
+   "links": {
+    "hardrock": {
+     "id": "7130393312663568808",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7130393312663568808"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 103,
+   "games_this_season": 27
+  }
+ ],
  "parlays": [],
  "parlays_note": "Parlays are not offered: there is no evidence for them yet."
 }
