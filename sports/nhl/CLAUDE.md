@@ -1,5 +1,7 @@
 # CLAUDE.md: Prop Check NHL
 
+
+Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page change is designed and checked at phone width (380px primary, 320–430px range) before desktop, and Discord posts are written to read well on a phone.
 This folder is the NHL subfolder (sports/nhl/) of the Hot-Prop-Homies repo (MSasportas/Hot-Prop-Homies). Claude Code reads this file at the start of every session.
 
 ## Start of every session (do this before anything else)

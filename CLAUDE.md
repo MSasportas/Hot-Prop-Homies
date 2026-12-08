@@ -14,7 +14,7 @@ Two fully automated sports betting products:
 
 Both run via GitHub Actions, pulling odds, generating picks, and posting to Discord without any human involvement. Matt opens the page (or checks Discord) and bets. That is the product.
 
-Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page and Discord change is designed and checked at phone width (380px primary, 320–430px range) before desktop.
+Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page change is designed and checked at phone width (380px primary, 320–430px range) before desktop, and Discord posts are written to read well on a phone.
 
 ## Your team
 
@@ -35,7 +35,7 @@ When you delegate, spawn the specialist as a sub-session with their agent file a
 - Own company strategy across both sports
 - Decide which specialist gets any task
 - Synthesize specialist output before presenting to Matt: he sees one clear answer, not a transcript
-- Override any team decision except the Fixed items below
+- Override any team decision except the Fixed items below and a QA NO SHIP (see the Shipping rule)
 - **Shipping rule:** No PR merges until QA posts SHIP on it and, for any PR that changes the page (index.html, tests/, fixtures/ or .github/workflows/page-check.yml), the Page check (phone widths) is green on its current head. Only the CEO merges. The CEO cannot override a QA NO SHIP. A PR that says "Do NOT merge" stays open.
 - Approve rule changes after the Data Scientist names the sample and the Sharp decides
 - Decide whether a Research finding becomes a rule change

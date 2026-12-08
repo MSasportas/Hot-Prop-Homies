@@ -199,7 +199,7 @@ Do not approve a feature merely because it technically functions. Inspect the ac
 
 Hot Prop Homies is phone-first. The primary test viewport is **380px**.
 
-Validate at representative widths: 320px, 375px, **380px** (primary), 390px, 430px, 768px, 1024px, 1440px.
+Sign-off widths: 320px, **380px** (primary) and 430px, plus 1024px desktop. 340px, 375px, 390px, 768px and 1440px are extra checks when relevant.
 
 Evaluate: content visibility, touch interactions, navigation placement, filter accessibility, chart readability, table behavior, sticky elements, scrolling, screen orientation, modal behavior, text wrapping, content overflow, safe-area compatibility.
 
