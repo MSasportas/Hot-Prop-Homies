@@ -6,6 +6,8 @@ import os
 import threading
 import unittest
 
+from browser_guard import launch_chromium, require_playwright
+
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
@@ -14,6 +16,8 @@ except ImportError:
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CHECK_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tile_check.js")
 PHONE_WIDTHS = (320, 380, 430)
+SMALLEST_PHONE = 320
+MIN_NAME_TO_NUMBER_GAP_PX = 6
 RENDER_MS = 700
 FULL_WIDTH_SHARE = 0.9  # a card spans at least this much of its list: one column, not two squeezed side by side
 LOAD_ERROR_TEXTS = ("couldn't be read", "Can't load the picks")
@@ -61,7 +65,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-@unittest.skipUnless(sync_playwright, "playwright not installed")
+@require_playwright(sync_playwright)
 class PickCards(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -69,12 +73,7 @@ class PickCards(unittest.TestCase):
         cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.play = sync_playwright().start()
-        try:
-            cls.browser = cls.play.chromium.launch()
-        except Exception as err:
-            cls.play.stop()
-            cls.server.shutdown()
-            raise unittest.SkipTest("chromium not available: %s" % str(err).splitlines()[0])
+        cls.browser = launch_chromium(cls.play, cls.server)
         with open(CHECK_JS, encoding="utf-8") as fh:
             cls.check = fh.read()
 
@@ -204,6 +203,26 @@ class PickCards(unittest.TestCase):
         self.assertTrue(page.locator(".slipbar.show").count() == 1)
         cards.nth(0).click()
         self.assertEqual(cards.nth(0).get_attribute("aria-checked"), "false")
+        ctx.close()
+
+    def test_select_mode_keeps_the_name_clear_of_the_number_on_the_smallest_phone(self):
+        ctx, page = self.open_picks("open-picks-nhl", "nhl", SMALLEST_PHONE)
+        page.click(".selbtn")
+        page.wait_for_timeout(RENDER_MS)
+        self.assertEqual(page.locator(".stat-pick .ck").count(), page.locator(".stat-pick").count())
+        for card in page.locator(".stat-pick").all():
+            name = card.locator(".sp-player").bounding_box()
+            number = card.locator(".sp-conf").bounding_box()
+            gap = number["x"] - (name["x"] + name["width"])
+            self.assertGreaterEqual(gap, MIN_NAME_TO_NUMBER_GAP_PX, "%s: %.1fpx between name and number" % (card.locator(".sp-player").inner_text(), gap))
+        ctx.close()
+
+    def test_nhl_cards_name_the_opponent_from_the_pick_when_the_slate_has_no_game_teams(self):
+        ctx, page = self.open_picks("open-picks-nhl", "nhl", 380)
+        want = expected_picks("open-picks-nhl", "nhl")
+        for card in page.locator(".stat-pick").all():
+            pick = want[card.get_attribute("data-id")][0]
+            self.assertTrue(card.locator(".sp-team").inner_text().upper().endswith("VS " + pick["opp"]), pick["player"])
         ctx.close()
 
 

@@ -6,6 +6,7 @@ import re
 import threading
 import unittest
 
+from browser_guard import launch_chromium, require_playwright
 from page_js import page_source
 
 try:
@@ -51,7 +52,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-@unittest.skipUnless(sync_playwright, "playwright not installed")
+@require_playwright(sync_playwright)
 class EveryTileFits(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -59,12 +60,7 @@ class EveryTileFits(unittest.TestCase):
         cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.play = sync_playwright().start()
-        try:
-            cls.browser = cls.play.chromium.launch()
-        except Exception as err:
-            cls.play.stop()
-            cls.server.shutdown()
-            raise unittest.SkipTest("chromium not available: %s" % str(err).splitlines()[0])
+        cls.browser = launch_chromium(cls.play, cls.server)
         with open(CHECK_JS, encoding="utf-8") as fh:
             cls.check = fh.read()
 
