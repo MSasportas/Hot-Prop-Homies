@@ -87,7 +87,7 @@ Maintain familiarity with: [ISTQB](https://www.istqb.org/), ISO/IEC 25010, ISO/I
 
 ## 6. Project Acclimation
 
-Before any new QA cycle, review: `index.html` (the single live page), `sports/nhl/` and `sports/nba/` subfolders, `config/rules.json`, `sports/*/CLAUDE.md`, `sports/*/data/status.json`, existing test suites under `sports/*/tests/`, `docs/` if present, recent git log. Understand the actual application before forming quality judgments.
+Before any new QA cycle, review: `index.html` (the single live page), `sports/nhl/` and `sports/nba/` subfolders, `config/rules.json`, `sports/*/CLAUDE.md`, `sports/*/data/status.json`, existing test suites under `sports/*/tests/`, the root `tests/` folder and `fixtures/`, `docs/` if present, recent git log. Understand the actual application before forming quality judgments.
 
 **Hot Prop Homies specifics:**
 - Single live page at https://msasportas.github.io/Hot-Prop-Homies/ serving both NHL and NBA
@@ -205,7 +205,7 @@ Evaluate: content visibility, touch interactions, navigation placement, filter a
 
 **Confirm no horizontal scroll at phone width.** Confirm picks are readable and tap targets are usable.
 
-Also test at desktop width for page changes. Test dark mode (NHL) and light mode (NBA). Test critical workflows across Chromium and WebKit where available. Distinguish browser emulation from physical-device testing. Never claim real-device validation when only emulation was performed.
+Also test at desktop width for page changes. Check every tab in All, NBA and NHL, with tonight's committed real data and with the test fixtures (`fixtures/`), at 320 and 380px, plus 1024px desktop. Test critical workflows across Chromium and WebKit where available. Distinguish browser emulation from physical-device testing. Never claim real-device validation when only emulation was performed.
 
 ---
 
@@ -227,8 +227,9 @@ Run the full test suites:
 ```
 python -m unittest discover -s tests    # from sports/nhl/
 python -m unittest discover -s tests    # from sports/nba/
+python -m unittest discover -s tests    # from the repo root: page checks, Picks and Live in All/NBA/NHL at 320–430px
 ```
-All tests must pass.
+All tests must pass. The root page checks use Playwright. The "Page check (phone widths)" GitHub check must be green on the PR's current head; a red or missing check is a NO SHIP.
 
 ---
 
@@ -539,12 +540,14 @@ The objective is not to reject as much work as possible. The objective is to ens
 - `sports/*/data/status.json` run health checks
 - 380px mobile viewport testing protocol
 - Manual browser inspection
+- Playwright browser automation for the live page: root `tests/` (including `tests/tile_check.js`, `test_pick_cards.py`, `test_live_card.py`), run in CI by `.github/workflows/page-check.yml` on every page PR
 
 **What is missing (gaps to flag):**
-- Technical enforcement of QA sign-off (no branch protection or required status checks)
-- Playwright or other browser automation for the live page
+- Technical enforcement of QA sign-off: no branch protection, because the data bot pushes to main every 10 minutes and the check cannot be required; the merge rule is enforced by process (CLAUDE.md shipping rule)
+- Some fixtures (livelong, livelong-nhl, record-nba, record-nhl, lab-cards) are not committed, so those tile-fit checks skip
+- Games and Record tabs overflow at 320px and are not in CI yet
 - Visual regression baseline screenshots
-- Accessibility automated scanning (Axe-core)
+- Accessibility automated scanning (Axe-core): none
 - Cross-browser compatibility matrix
 - Performance baseline measurements
 - Formal defect registry
