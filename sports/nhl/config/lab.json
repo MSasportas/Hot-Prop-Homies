@@ -28,7 +28,7 @@
   },
   "night_z_min": 1.0
  },
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "tests": [
   {
    "id": "q24",
@@ -44,7 +44,30 @@
    "why": "Hard Rock's early price is sometimes better than the market's. We grade at that price.",
    "outcome": "review",
    "status": "ready_for_sharp",
-   "ready_at": "2026-12-07"
+   "ready_at": "2026-12-07",
+   "ci": {
+    "n": 322,
+    "min_n": 30,
+    "shown": true,
+    "roi": 0.056474,
+    "roi_text": "+6%",
+    "range_text": "-5% to +17%",
+    "units_range_text": "-17u to +53u",
+    "label_key": "too_early",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.055698,
+    "se_iid": 0.055698,
+    "se_cluster": 0.049497,
+    "clusters": 19,
+    "crit": 1.96,
+    "lo95": -0.052692,
+    "hi95": 0.16564,
+    "lo80": -0.014905,
+    "hi80": 0.127854,
+    "hit_wilson_lo95": 0.4827,
+    "hit_wilson_hi95": 0.591
+   }
   },
   {
    "id": "fwd_LL3b_loose",
@@ -114,20 +137,6 @@
    "name": "Gap still there at 45 min",
    "plain": "Bet when a price gap is still there 45 minutes before the game",
    "why": "Checking again later filters out gaps that close fast.",
-   "outcome": "review"
-  },
-  {
-   "id": "fwd_MM4_total",
-   "title": "Game total moved, props didn't",
-   "rule": "Shots, research only. Run 25, counting from Nov 10. Full rule: research/HYPOTHESES.md (MM4).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "MM4 total",
-   "need": 300,
-   "gate": "Passes only at 300 graded with a clear profit and beating the close.",
-   "name": "Game total moved",
-   "plain": "Bet shots when the game total moved but player prices did not",
-   "why": "If the game's expected scoring changed, a player's price may be behind.",
    "outcome": "review"
   },
   {
@@ -230,7 +239,7 @@
    "outcome": "review"
   }
  ],
- "retired_count": 12,
+ "retired_count": 13,
  "queued": [
   {
    "id": "fwd_R28c_rest_mirror",

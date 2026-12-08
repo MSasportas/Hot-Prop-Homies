@@ -9,7 +9,46 @@
    "units": 12.05,
    "hit_rate": 0.5063,
    "needed": 0.4736,
-   "n": 158
+   "n": 158,
+   "ci": {
+    "n": 158,
+    "min_n": 30,
+    "shown": true,
+    "roi": 0.076287,
+    "roi_text": "+8%",
+    "range_text": "about -13% to +28%",
+    "units_range_text": "-20u to +44u",
+    "label_key": "too_early",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.103127,
+    "se_iid": 0.086146,
+    "se_cluster": 0.103127,
+    "clusters": 38,
+    "crit": 1.96,
+    "lo95": -0.125839,
+    "hi95": 0.278412,
+    "lo80": -0.055876,
+    "hi80": 0.20845,
+    "hit_wilson_lo95": 0.4292,
+    "hit_wilson_hi95": 0.5832
+   },
+   "clv": {
+    "n": 0,
+    "bets": 158,
+    "coverage": 0.0,
+    "hr_move_mean": null,
+    "hr_beat_share": null,
+    "pin_mean": null,
+    "pin_lo95": null,
+    "pin_hi95": null,
+    "src_mix": {},
+    "text": null,
+    "shown": false,
+    "status_counts": {
+     "no_close_missing": 158
+    }
+   }
   },
   "rows": [
    {
@@ -22,7 +61,46 @@
     "units": 7.99,
     "hit_rate": 0.5164,
     "needed": 0.4841,
-    "n": 122
+    "n": 122,
+    "ci": {
+     "n": 122,
+     "min_n": 30,
+     "shown": true,
+     "roi": 0.065452,
+     "roi_text": "+7%",
+     "range_text": "about -13% to +26%",
+     "units_range_text": "-16u to +32u",
+     "label_key": "too_early",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.100439,
+     "se_iid": 0.094683,
+     "se_cluster": 0.100439,
+     "clusters": 34,
+     "crit": 1.96,
+     "lo95": -0.131405,
+     "hi95": 0.262308,
+     "lo80": -0.063266,
+     "hi80": 0.194169,
+     "hit_wilson_lo95": 0.4286,
+     "hit_wilson_hi95": 0.6032
+    },
+    "clv": {
+     "n": 0,
+     "bets": 122,
+     "coverage": 0.0,
+     "hr_move_mean": null,
+     "hr_beat_share": null,
+     "pin_mean": null,
+     "pin_lo95": null,
+     "pin_hi95": null,
+     "src_mix": {},
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "no_close_missing": 122
+     }
+    }
    },
    {
     "key": "points",
@@ -34,7 +112,46 @@
     "units": 4.07,
     "hit_rate": 0.4722,
     "needed": 0.438,
-    "n": 36
+    "n": 36,
+    "ci": {
+     "n": 36,
+     "min_n": 30,
+     "shown": true,
+     "roi": 0.113006,
+     "roi_text": "+11%",
+     "range_text": "about -33% to +56%",
+     "units_range_text": "-12u to +20u",
+     "label_key": "too_early",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.219622,
+     "se_iid": 0.202535,
+     "se_cluster": 0.219622,
+     "clusters": 13,
+     "crit": 2.0301,
+     "lo95": -0.332851,
+     "hi95": 0.558862,
+     "lo80": -0.173867,
+     "hi80": 0.399879,
+     "hit_wilson_lo95": 0.3199,
+     "hit_wilson_hi95": 0.6299
+    },
+    "clv": {
+     "n": 0,
+     "bets": 36,
+     "coverage": 0.0,
+     "hr_move_mean": null,
+     "hr_beat_share": null,
+     "pin_mean": null,
+     "pin_lo95": null,
+     "pin_hi95": null,
+     "src_mix": {},
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "no_close_missing": 36
+     }
+    }
    }
   ],
   "cuts": [
@@ -53,7 +170,8 @@
       "units": -4.89,
       "hit_rate": 0.2727,
       "needed": 0.4975,
-      "n": 11
+      "n": 11,
+      "exploratory": true
      },
      {
       "key": "over_2.5",
@@ -65,7 +183,8 @@
       "units": -0.03,
       "hit_rate": 0.4615,
       "needed": 0.4612,
-      "n": 13
+      "n": 13,
+      "exploratory": true
      },
      {
       "key": "over_3.5",
@@ -77,7 +196,8 @@
       "units": 0.35,
       "hit_rate": 0.5,
       "needed": 0.44,
-      "n": 2
+      "n": 2,
+      "exploratory": true
      },
      {
       "key": "under_1.5",
@@ -89,7 +209,8 @@
       "units": 1.64,
       "hit_rate": 0.4833,
       "needed": 0.4697,
-      "n": 60
+      "n": 60,
+      "exploratory": true
      },
      {
       "key": "under_2.5",
@@ -101,7 +222,8 @@
       "units": 10.67,
       "hit_rate": 0.6765,
       "needed": 0.5164,
-      "n": 34
+      "n": 34,
+      "exploratory": true
      },
      {
       "key": "under_3.5",
@@ -113,7 +235,8 @@
       "units": 0.25,
       "hit_rate": 0.5,
       "needed": 0.4841,
-      "n": 2
+      "n": 2,
+      "exploratory": true
      }
     ]
    },
@@ -132,7 +255,8 @@
       "units": 7.95,
       "hit_rate": 0.5319,
       "needed": 0.4583,
-      "n": 47
+      "n": 47,
+      "exploratory": true
      },
      {
       "key": "edge_2_3",
@@ -144,7 +268,8 @@
       "units": -7.55,
       "hit_rate": 0.4286,
       "needed": 0.485,
-      "n": 63
+      "n": 63,
+      "exploratory": true
      },
      {
       "key": "edge_3_4",
@@ -156,7 +281,8 @@
       "units": 5.58,
       "hit_rate": 0.5429,
       "needed": 0.4764,
-      "n": 35
+      "n": 35,
+      "exploratory": true
      },
      {
       "key": "edge_4",
@@ -168,7 +294,8 @@
       "units": 6.07,
       "hit_rate": 0.6923,
       "needed": 0.4654,
-      "n": 13
+      "n": 13,
+      "exploratory": true
      }
     ]
    },
@@ -187,7 +314,8 @@
       "units": 0.87,
       "hit_rate": 0.5,
       "needed": 0.4833,
-      "n": 38
+      "n": 38,
+      "exploratory": true
      },
      {
       "key": "lineup",
@@ -199,7 +327,8 @@
       "units": 11.18,
       "hit_rate": 0.5083,
       "needed": 0.4705,
-      "n": 120
+      "n": 120,
+      "exploratory": true
      }
     ]
    },
@@ -218,7 +347,8 @@
       "units": 0.1,
       "hit_rate": 0.6667,
       "needed": 0.6382,
-      "n": 3
+      "n": 3,
+      "exploratory": true
      },
      {
       "key": "fav",
@@ -230,7 +360,8 @@
       "units": -0.94,
       "hit_rate": 0.5263,
       "needed": 0.5397,
-      "n": 38
+      "n": 38,
+      "exploratory": true
      },
      {
       "key": "plus",
@@ -242,7 +373,8 @@
       "units": 12.9,
       "hit_rate": 0.4957,
       "needed": 0.4479,
-      "n": 117
+      "n": 117,
+      "exploratory": true
      }
     ]
    }
