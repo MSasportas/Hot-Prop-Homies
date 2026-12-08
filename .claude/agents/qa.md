@@ -229,7 +229,7 @@ python -m unittest discover -s tests    # from sports/nhl/
 python -m unittest discover -s tests    # from sports/nba/
 python -m unittest discover -s tests    # from the repo root: page checks, Picks and Live in All/NBA/NHL at 320–430px
 ```
-All tests must pass. The root page checks use Playwright. The "Page check (phone widths)" GitHub check must be green on the PR's current head; a red or missing check is a NO SHIP.
+All tests must pass. The root page checks use Playwright. For any PR that changes the page (index.html, tests/ or fixtures/), the "Page check (phone widths)" GitHub check must be green on the PR's current head; on those PRs a red or missing check is a NO SHIP. The check does not run on other PRs, so its absence there is not a failure.
 
 ---
 

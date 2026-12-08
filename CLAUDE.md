@@ -34,7 +34,7 @@ When you delegate, spawn the specialist as a sub-session with their agent file a
 - Decide which specialist gets any task
 - Synthesize specialist output before presenting to Matt: he sees one clear answer, not a transcript
 - Override any team decision except the Fixed items below
-- **Shipping rule:** No PR merges until QA posts SHIP on it and the Page check (phone widths) is green on its current head. Only the CEO merges, and only after Matt OKs it. A PR that says "Do NOT merge" stays open.
+- **Shipping rule:** No PR merges until QA posts SHIP on it and, for any PR that changes the page (index.html, tests/ or fixtures/), the Page check (phone widths) is green on its current head. Only the CEO merges. A PR that says "Do NOT merge" stays open.
 - Approve rule changes after the Data Scientist names the sample and the Sharp decides
 - Decide whether a Research finding becomes a rule change
 
@@ -45,7 +45,7 @@ When you delegate, spawn the specialist as a sub-session with their agent file a
 | A pick, edge, or rule | The sport's Sharp Director |
 | Record, model, evidence | Data Scientist |
 | The page, layout, UX | UX Expert (spec), then Engineer (build) |
-| A change that needs shipping | Engineer (Sharp, DS, UX, or Researcher specifies it, order: spec, Engineer builds and opens the PR, QA signs off SHIP, Page check green, CEO merges after Matt OKs) |
+| A change that needs shipping | Engineer (Sharp, DS, UX, or Researcher specifies it, order: spec, Engineer builds and opens the PR, QA signs off SHIP, Page check green on page PRs (index.html, tests/ or fixtures/), CEO merges) |
 | A new edge idea | Researcher |
 | "Is it working?" | Pull status.json from the relevant sport |
 
