@@ -215,7 +215,21 @@ def _entry(it, items):
             "first_price": first_price(it), "last_price": last_price(it),
             "prices": [{"price": p["price"], "at": p["at"]} for p in it["prices"]],
             "result": (g or {}).get("result"), "actual": (g or {}).get("actual_text"),
-            "units": (g or {}).get("units"), "pulled": _pulled(it), "legs": []}
+            "units": (g or {}).get("units"), "pulled": _pulled(it), "legs": [], **_rule_tag(sh)}
+
+
+DEFAULT_RULE = "gap_guard"                       # a pick shown without a rule tag is the original rule's
+RULE_LABEL = {"gap_guard": "Gap + Guard", "q24": "q24 1 PM price"}      # the Record's "by rule" rows, in this order
+
+
+def _rule_tag(sh):
+    """{"rule": id} for a pick another live rule made; the original rule's entries keep the shape they always had."""
+    rule = sh.get("rule")
+    return {"rule": rule} if rule and rule != DEFAULT_RULE else {}
+
+
+def rule_of(entry):
+    return entry.get("rule", DEFAULT_RULE)
 
 
 def _pulled(it):
@@ -310,6 +324,11 @@ def build_views(events, cfg):
         sub = [e for e in singles if e.get("market") == key]
         if any(e["result"] for e in sub):
             rows.append(_row(key, labels[key], sub, need, extras))
+    # Matt 2026-12-07: a second live rule (q24) posts too; one row per rule once more than one has graded picks, so the Record cuts by rule
+    ruled = [r for r in RULE_LABEL if any(rule_of(e) == r and e["result"] for e in singles)]
+    if len(ruled) > 1:
+        for r in ruled:
+            rows.append(_row("rule:" + r, "Rule " + RULE_LABEL[r], [e for e in singles if rule_of(e) == r], need, extras))
     par = [e for e in every if e["kind"] == "parlay" and not e["pulled"]]
     if any(e["result"] for e in par):
         rows.append(_row("parlays", "Parlays", par, need, extras))

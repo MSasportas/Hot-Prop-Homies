@@ -206,7 +206,7 @@ def _entry(it, items):
             "result": (g or {}).get("result"), "actual": (g or {}).get("actual_text"),
             "units": (g or {}).get("units"), "pulled": _pulled(it), "legs": [], "window": window_of(sh),
             "book": sh.get("book") or "hardrock",
-            "under_fair": under_fair(sh)}
+            "under_fair": under_fair(sh), **_rule_tag(sh)}
 
 
 def under_fair(sh):
@@ -214,6 +214,20 @@ def under_fair(sh):
     A tag for the pick row only: since 2026-12-07 (Matt) these count like every other live pick."""
     ev = sh.get("ev_vs_pin")
     return sh.get("rule") == "pin_solo" and isinstance(ev, (int, float)) and ev < 0
+
+
+DEFAULT_RULE = "pin_solo"                       # a pick shown without a rule tag is the original rule's
+RULE_LABEL = {"pin_solo": "Pinnacle moves", "np1": "NP1 pro books vs casual"}      # the Record's "by rule" rows, in this order
+
+
+def _rule_tag(sh):
+    """{"rule": id} for a pick another live rule made; the original rule's entries keep the shape they always had."""
+    rule = sh.get("rule")
+    return {"rule": rule} if rule and rule != DEFAULT_RULE else {}
+
+
+def rule_of(entry):
+    return entry.get("rule", DEFAULT_RULE)
 
 
 _WIN = ["11 AM → 90 min", "90 → 45 min", "45 → 20 min"]
@@ -389,6 +403,11 @@ def build_views(events, cfg):
         sub = [e for e in singles if e.get("window") == w]
         if any(e["result"] for e in sub):
             rows.append(_row("window:" + w, "Window " + w, sub, need, extras))
+    # Matt 2026-12-07: a second live rule (NP1) posts too; one row per rule once more than one has graded picks, so the Record cuts by rule
+    ruled = [r for r in RULE_LABEL if any(rule_of(e) == r and e["result"] for e in singles)]
+    if len(ruled) > 1:
+        for r in ruled:
+            rows.append(_row("rule:" + r, "Rule " + RULE_LABEL[r], [e for e in singles if rule_of(e) == r], need, extras))
     # v2.5 (Matt, 2026-11-03): picks can be at Hard Rock or DraftKings; one row per book once a DraftKings pick is graded
     if any(e.get("book") == "draftkings" and e["result"] for e in singles):
         for bk, lab in (("hardrock", "Hard Rock"), ("draftkings", "DraftKings")):

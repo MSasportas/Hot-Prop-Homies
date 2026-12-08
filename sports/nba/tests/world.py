@@ -1,5 +1,6 @@
 """tests/world.py: a fake world for end-to-end runs. Real ESPN / Rotowire payloads saved by the setup probe on 2026-10-25
-(probe/), plus a made-up odds feed. Nothing touches the network: every client reads PC_*_FIXTURE_DIR."""
+(tests/fixtures/*.gz, committed so a clean checkout runs), plus a made-up odds feed. Nothing touches the network: every client reads PC_*_FIXTURE_DIR."""
+import gzip
 import json
 import os
 import shutil
@@ -9,7 +10,24 @@ import tempfile
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROBE = os.path.join(ROOT, "probe")
+FIXTURES = os.path.join(ROOT, "tests", "fixtures")
+
+
+def fixture_bytes(name):
+    """The probe payload `name` (gzipped in tests/fixtures/), decompressed."""
+    with gzip.open(os.path.join(FIXTURES, name + ".gz")) as f:
+        return f.read()
+
+
+def fixture_json(name):
+    return json.loads(fixture_bytes(name))
+
+
+def install_fixture(name, dest):
+    with open(dest, "wb") as f:
+        f.write(fixture_bytes(name))
+
+
 GAMES = {  # 2026-10-25 slate from the probe scoreboard
     "401909861": ("Los Angeles Lakers", "Utah Jazz", "2026-10-25T21:00:00Z"),
     "401909862": ("Indiana Pacers", "Brooklyn Nets", "2026-10-25T22:00:00Z"),
@@ -63,10 +81,10 @@ class World:
         self.odds = os.path.join(self.tmp, "odds")
         for d in (self.data, self.espn, self.odds):
             os.makedirs(d)
-        shutil.copy(os.path.join(PROBE, "scoreboard_today.json"), os.path.join(self.espn, "scoreboard_20261025.json"))
-        shutil.copy(os.path.join(PROBE, "injuries.json"), os.path.join(self.espn, "injuries.json"))
-        shutil.copy(os.path.join(PROBE, "rotowire_lineups.html"), os.path.join(self.espn, "rotowire_lineups.html"))
-        shutil.copy(os.path.join(PROBE, "roster_bos.json"), os.path.join(self.espn, "roster_BOS.json"))
+        install_fixture("scoreboard_today.json", os.path.join(self.espn, "scoreboard_20261025.json"))
+        install_fixture("injuries.json", os.path.join(self.espn, "injuries.json"))
+        install_fixture("rotowire_lineups.html", os.path.join(self.espn, "rotowire_lineups.html"))
+        install_fixture("roster_bos.json", os.path.join(self.espn, "roster_BOS.json"))
         self.write_espn("scoreboard_20261024.json", {"events": []})
         self.write_odds("events.json", [{"id": "ev%s" % gid, "sport_key": "basketball_nba", "commence_time": t,
                                           "away_team": a, "home_team": h} for gid, (a, h, t) in GAMES.items()])

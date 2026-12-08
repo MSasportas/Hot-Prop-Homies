@@ -5,6 +5,7 @@ import json
 import os
 import threading
 import unittest
+from datetime import datetime
 
 from browser_guard import launch_chromium, require_playwright
 
@@ -41,23 +42,31 @@ def data_dirs(fixture, sport):
     return [os.path.join("sports", sp, "data") for sp in SPORT_FILES[sport]]
 
 
+def page_clock(fixture, sport):
+    """The moment the page is told it is: the committed slate's write time for real data, none for a fixture."""
+    if fixture:
+        return None
+    return read_json("sports", SPORT_FILES[sport][0], "data", "slate.json")["generated_at"]
+
+
 def expected_picks(fixture, sport):
-    """pick id -> (pick, headshots of its sport) for every pick the case should show."""
+    """pick id -> (pick, headshots of its sport) for every pick the case should show: not pulled, and its game not yet started at the page's clock."""
+    clock = page_clock(fixture, sport)
+    now = datetime.fromisoformat(clock) if clock else None
     out = {}
     for folder in data_dirs(fixture, sport):
         heads = read_json(folder, "headshots.json")
         for pick in read_json(folder, "slate.json")["picks"]:
-            if not pick.get("pulled"):
+            started = now and pick.get("start") and datetime.fromisoformat(pick["start"]) <= now
+            if not pick.get("pulled") and not started:
                 out[str(pick["id"])] = (pick, heads)
     return out
 
 
 def now_param(fixture, sport):
     """Real data goes stale overnight; the page is told it is the moment the committed slate was written."""
-    if fixture:
-        return ""
-    stamp = read_json("sports", SPORT_FILES[sport][0], "data", "slate.json")["generated_at"]
-    return "&now=" + stamp.replace("+", "%2B")
+    clock = page_clock(fixture, sport)
+    return "&now=" + clock.replace("+", "%2B") if clock else ""
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
