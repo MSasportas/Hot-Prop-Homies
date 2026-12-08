@@ -3,6 +3,7 @@ import json
 import os
 import sys
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -45,6 +46,31 @@ class TestPinSoloMatchesResearch(unittest.TestCase):
         b = fetch("B", "2026-10-28T17:30:00-04:00", 7.5, -130, +110)
         rows = [r for r in engine.solo_moves(a, b, Ctx()) if r["why"] is None]
         self.assertEqual(rows, [])
+
+
+class TestUnderAvgSkipIsOff(unittest.TestCase):
+    """CEO under Matt's removal order, 2026-12-08: the unders the filter skipped went 30-15 (+12.99u), so they post again."""
+    A = fetch("A", "2026-10-28T11:00:00-04:00", 7.5, -115, -105)
+    B = fetch("B", "2026-10-28T17:30:00-04:00", 7.5, +110, -130)
+    LOW_LINE_AVG = 10.0                          # the 7.5 line is 25% below it: far past the 3% threshold
+
+    def under_rows(self, cfg):
+        ctx = Ctx()
+        ctx.cfg, ctx.store, ctx.slate, ctx.season_start = cfg, None, "2026-10-28", "2026-10-01"
+        with mock.patch.object(engine, "rolling_season_avg", return_value=self.LOW_LINE_AVG):
+            return [r for r in engine.solo_moves(self.A, self.B, ctx) if r["side"] == "under" and r["book"] == "hardrock"]
+
+    def test_the_shipped_rules_leave_the_filter_off(self):
+        self.assertFalse(CFG["pin_solo"]["under_avg_skip"]["active"])
+
+    def test_an_under_far_below_the_average_is_no_longer_skipped(self):
+        rows = self.under_rows(CFG)
+        self.assertEqual([(r["line"], r["why"]) for r in rows], [(7.5, None)])
+
+    def test_the_same_under_is_skipped_when_the_filter_is_switched_on(self):
+        cfg = json.loads(json.dumps(CFG))
+        cfg["pin_solo"]["under_avg_skip"]["active"] = True
+        self.assertIn("under-avg-skip", self.under_rows(cfg)[0]["why"])
 
 
 if __name__ == "__main__":
