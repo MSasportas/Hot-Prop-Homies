@@ -11,7 +11,7 @@ sys.path.insert(0, HERE)
 
 import common  # noqa: E402
 import odds  # noqa: E402
-from world import World, book, BOOKS, GAMES  # noqa: E402
+from world import World, book, BOOKS, GAMES, fixture_json  # noqa: E402
 
 HR = [("Luka Doncic", 7.5, -135, 105)]
 MKT = [("Luka Doncic", 7.5, 105, -125)]
@@ -19,7 +19,7 @@ PICK = "2026-10-25:401909861:3945274:rebounds:7.5:under"
 
 
 def final_summary(w, reb=6):
-    s = json.load(open(os.path.join(ROOT, "probe", "summary_final.json")))
+    s = fixture_json("summary_final.json")
     s["header"]["id"] = "401909861"
     s["header"]["competitions"][0]["date"] = "2026-10-25T21:00Z"
     m = {"CHA": "UTAH", "MIA": "LAL"}

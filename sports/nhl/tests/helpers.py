@@ -33,6 +33,7 @@ def made_up_slate_config(root):
     c = json.loads(slurp(common.CONFIG_PATH, "r"))
     c["ops"]["gap_guard"]["live_from"] = "2026-10-01"
     c["ops"]["gap_guard"]["thresholds"]["require_lineup_confirmed"] = False      # the made-up lineups are never posted
+    c["ops"]["q24"]["live_from"] = "2999-01-01"           # off for every test except the ones that switch it on (test_q24.py)
     for tr in c["ops"]["gap_guard"].get("watch") or []:
         tr["from_slate"] = "2999-01-01"                      # off for every test except the ones that switch it on
     path = os.path.join(root, "rules_made_up_slate.json")

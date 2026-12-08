@@ -6,7 +6,8 @@ import leash  # noqa: E402
 import odds  # noqa: E402
 import record  # noqa: E402
 
-ENV = {"common": common, "record": record, "odds": odds, "rule_path": "/pin_solo", "default_market": "rebounds"}
+ENV = {"common": common, "record": record, "odds": odds, "rule_path": "/pin_solo", "default_market": "rebounds",
+       "default_rule": "pin_solo"}
 
 
 def check(sport, rule_id, now, sport_dir=None):

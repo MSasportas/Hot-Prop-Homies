@@ -17,7 +17,7 @@ import common  # noqa: E402
 import espn  # noqa: E402
 import record  # noqa: E402
 import run  # noqa: E402
-from world import World  # noqa: E402
+from world import World, install_fixture  # noqa: E402
 
 CFG = json.load(open(os.path.join(ROOT, "config", "rules.json")))
 SLATE = "2026-11-04"
@@ -84,7 +84,7 @@ class SummaryCache(Env):
 
 class Headshots(Env):
     def test_roster_keeps_espn_link_and_merge_keeps_old(self):
-        shutil.copy(os.path.join(ROOT, "probe", "roster_bos.json"), os.path.join(self.espn_dir, "roster_BOS.json"))
+        install_fixture("roster_bos.json", os.path.join(self.espn_dir, "roster_BOS.json"))
         r = espn.roster("BOS")
         self.assertTrue(r)
         p0 = r[0]
@@ -102,7 +102,7 @@ class Headshots(Env):
     def test_written_by_the_run(self):
         w = World(rule="pin_solo")
         self.addCleanup(w.close)
-        shutil.copy(os.path.join(ROOT, "probe", "roster_bos.json"), os.path.join(w.espn, "roster_LAL.json"))   # a team playing that day
+        install_fixture("roster_bos.json", os.path.join(w.espn, "roster_LAL.json"))   # a team playing that day
         self.assertEqual(w.run("2026-10-25T15:31:00-04:00").returncode, 0)
         hs = w.read("headshots.json")
         self.assertTrue(hs)

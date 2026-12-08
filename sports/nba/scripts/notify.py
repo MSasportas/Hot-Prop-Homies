@@ -161,9 +161,18 @@ def _game(p):
     return ""
 
 
+PROBATION_TAGS = {"np1": "NP1"}
+
+
+def _probation(p):
+    """A short flag on a pick from a rule still on probation, so Matt knows it is new."""
+    tag = PROBATION_TAGS.get(p.get("rule"))
+    return "Probation: %s" % tag if tag else ""
+
+
 def pick_line(p):
     """One pick as a short Discord block: the bet on top, then when and how settled, then the numbers."""
-    when = " · ".join(x for x in (_game(p), _t(p["start"]), _state_label(p), "✅ Price final" if p.get("price_final") else "") if x)
+    when = " · ".join(x for x in (_game(p), _t(p["start"]), _state_label(p), "✅ Price final" if p.get("price_final") else "", _probation(p)) if x)
     gap = 100 * p["gap_ev"] if isinstance(p.get("gap_ev"), (int, float)) else None
     gap_txt = ("Gap %+.1f%% vs market" % gap) if isinstance(gap, (int, float)) else "Gap vs market"
     if p.get("rule") == "pin_solo":
@@ -181,6 +190,9 @@ def pick_line(p):
                     t += " (%+.1f%% vs Pinnacle's fair)" % (100 * v["ev_vs_pin"])
                 bits.append(t)
         nums += "\n" + " · ".join(bits)
+    elif p.get("rule") == "np1":
+        nums = "Pro books %s%%, casual books %s%%, price needs %s%%" % (
+            round(100 * p["p"]), round(100 * p["soft_fair"]), p["breakeven_pct"])
     else:
         nums = "%s, we say %s%%, price needs %s%%" % (gap_txt, p["p_pct"], p["breakeven_pct"])
     lines = ["**%s %s  %s**" % (p["player"], _bet(p), common.fmt_price(p["price"])) +

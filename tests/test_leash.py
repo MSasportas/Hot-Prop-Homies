@@ -420,5 +420,58 @@ class Closes(LeashCase):
         self.assertEqual(self.check()["scopes"]["gap_guard:*"]["clv_closes"], 0)
 
 
+class RuleScopes(LeashCase):
+    """A second live rule (NP1 / q24) has its own scope: it counts only its own picks, trips alone and writes its own flag."""
+    NEW = {"id": "np1:*", "markets": "*", "rule": "np1", "rule_path": "/np1", "live_from": "2026-12-08", "probation": True}
+
+    def setUp(self):
+        super().setUp()
+        self.write_cfg(SCOPES + [self.NEW])
+        with open(self.rules_path, "w") as fh:
+            json.dump({"ops": {"gap_guard": {"active": True}}, "np1": {"active": True}}, fh)
+        self.env = dict(self.env, default_rule="gap_guard")
+
+    def new_rule_losses(self, n, start=0):
+        for i in range(start, start + n):
+            self.record.add(i, "2026-12-08", "shots", "L", at="2026-12-08T22:%02d:00-05:00" % i, rule="np1")
+
+    def test_each_scope_counts_only_its_own_rules_picks(self):
+        self.losses(3, slate="2026-12-08")
+        self.new_rule_losses(2, start=10)
+        sc = self.check()["scopes"]
+        self.assertEqual((sc["gap_guard:*"]["n"], sc["np1:*"]["n"]), (3, 2))
+
+    def test_the_new_rule_trips_alone_on_probation_and_sets_only_its_own_flag(self):
+        self.losses(5, slate="2026-12-08")
+        self.new_rule_losses(10, start=10)
+        r = self.check()
+        self.assertEqual(r["suspended_scopes"], ["np1:*"])
+        rules = self.common.read_json(self.rules_path)
+        self.assertTrue(rules["np1"]["suspended"])
+        self.assertNotIn("suspended", rules["ops"]["gap_guard"])
+        self.assertTrue(any("np1:*" in t for t in self.posts))
+
+    def test_the_new_rule_is_not_counted_before_its_live_from_and_reads_as_probation(self):
+        self.record.add(1, "2026-12-07", "shots", "L", rule="np1")
+        r = self.check()
+        self.assertEqual(r["scopes"]["np1:*"]["n"], 0)
+        self.assertEqual(r["scopes"]["np1:*"]["status"], leash.PROBATION)
+        self.assertEqual(r["probation_lines"], ["NP1: first 50 bets on a short leash (0 so far)."])
+
+    def test_the_original_scope_stays_the_headline_scope(self):
+        self.losses(2, slate="2026-12-08")
+        self.assertEqual(self.check()["n"], 2)
+
+    def test_restore_clears_the_new_rules_own_flag(self):
+        self.new_rule_losses(10)
+        self.check()
+        self.assertTrue(leash.restore("NHL", "np1:*", NOW, self.root, self.env))
+        self.assertFalse(self.common.read_json(self.rules_path)["np1"]["suspended"])
+
+    def test_label_of_a_new_rules_scope(self):
+        self.assertEqual((leash.scope_label("np1:*"), leash.scope_label("q24:*")), ("NP1", "Q24"))
+
+
+
 if __name__ == "__main__":
     unittest.main()

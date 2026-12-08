@@ -15,9 +15,9 @@ class LeashWiring(unittest.TestCase):
     def cfg(self):
         return json.load(open(os.path.join(NBA, "config", "leash.json")))
 
-    def test_the_rule_and_the_four_markets_each_have_a_scope(self):
+    def test_the_rule_its_four_markets_and_np1_each_have_a_scope(self):
         self.assertEqual([s["id"] for s in self.cfg()["scopes"]],
-                         ["pin_solo:*", "pin_solo:rebounds", "pin_solo:points", "pin_solo:assists", "pin_solo:threes"])
+                         ["pin_solo:*", "pin_solo:rebounds", "pin_solo:points", "pin_solo:assists", "pin_solo:threes", "np1:*"])
 
     def test_nba_leash_numbers_match_the_approved_proposal(self):
         u = self.cfg()["units"]
