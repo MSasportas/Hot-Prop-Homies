@@ -379,26 +379,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .sp-cta-bet:hover{opacity:.88}
 .sp-cta-add{flex:1;min-height:48px;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--accent);font:600 13px/18px var(--body);cursor:pointer}
 .sp-cta-add.in-slip{color:var(--good)}
-/* Change 5: live progress tracks */
-.live-pick{border-color:rgba(23,233,255,.3);background:linear-gradient(var(--surface),rgba(23,233,255,.04))}
-.sp-progress{padding:10px 14px 12px;border-top:1px solid var(--line)}
-.sp-progress-label{display:flex;justify-content:space-between;font:600 10px/13px var(--num);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-.sp-progress-time{color:var(--accent)}
-.sp-progress-track{height:10px;background:var(--raise);border-radius:5px;border:1px solid var(--line2);position:relative;overflow:hidden}
-.sp-progress-fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--good))}
-.sp-progress-fill.close{background:linear-gradient(90deg,var(--accent),var(--warn))}
-.sp-progress-fill.off{background:linear-gradient(90deg,var(--accent),var(--bad))}
-.sp-progress-tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(240,237,248,.7)}
-.sp-progress-stats{display:flex;justify-content:space-between;margin-top:6px;font:500 12px/16px var(--num);color:var(--fg2)}
-.sp-cur{color:var(--accent)}
-.sp-line-val{color:var(--warn)}
-.sp-need.good{color:var(--good)}
-.sp-need.close{color:var(--warn)}
-.sp-need.bad{color:var(--bad)}
-.sp-pace-badge{font:600 11px/15px var(--body);letter-spacing:.04em}
-.sp-pace-badge.on-pace{color:var(--good)}
-.sp-pace-badge.close{color:var(--warn)}
-.sp-pace-badge.off{color:var(--bad)}
+/* Live card: a Direction C card whose content is the game in progress (score, his number so far, stamp). No bet buttons, no chance block. */
+.live-card .sp-line-row{align-items:baseline;gap:10px}
+.live-card .sp-bet{min-width:0;overflow-wrap:anywhere}
+.live-card .sp-price{font:700 13px/16px var(--num);color:var(--fg2);flex:none}
+.live-card .lvg,.live-card .trk2{padding:10px 14px 12px;margin:0;border-top:1px solid var(--line)}
+.live-card .ft{padding-top:0}
+.live-card.fin .sp-player,.live-card.fin .sp-bet{color:var(--fg2)}
 /* Change 6: persistent bet strip */
 .bet-strip{position:fixed;bottom:0;left:calc(var(--w) + var(--sal));right:0;height:60px;background:linear-gradient(var(--surface),#1A163A);border-top:1px solid rgba(232,24,122,.3);display:flex;align-items:center;gap:10px;padding:0 14px calc(8px + var(--sab));z-index:50;padding-bottom:calc(8px + var(--sab))}
 .bet-strip.empty{display:none}
@@ -1719,6 +1706,29 @@ function confBlock(p, l10) {
   return h('div', { class: 'sp-conf' }, h('div', { class: 'sp-conf-pct', text: chance }), h('div', { class: 'sp-conf-lbl', text: 'Our chance' }),
     need ? h('div', { class: 'sp-conf-need', text: 'needs ' + need }) : null);
 }
+/* The head of a stat card (Picks and Live): photo (none when there is no link), "TEAM · POS · vs OPP", the full name. lead/trail sit before/after. */
+function cardHeader(p, d, lead, trail) {
+  var photo = headshot(p, ''), hsEl = null;
+  if (photo) {
+    hsEl = h('div', { class: 'sp-hs' }, photo);
+    photo.addEventListener('error', function () { if (hsEl.parentNode) hsEl.parentNode.removeChild(hsEl); });
+  }
+  var teamStr = str(p.team || ''), oppStr = '';
+  if (d && d.games) {
+    var g = arr(d.games).filter(function(gm) { return isObj(gm) && Array.isArray(gm.teams) && gm.teams.indexOf(teamStr) >= 0; })[0];
+    if (g && Array.isArray(g.teams)) oppStr = g.teams.filter(function(t) { return t !== teamStr; })[0] || '';
+  }
+  if (!oppStr) oppStr = str(p.opp || '');  /* NHL slates carry no games[].teams; the pick names its opponent */
+  var contextStr = [teamStr, str(p.position || ''), oppStr ? 'vs ' + oppStr : ''].filter(Boolean).join(' · ');
+  return h('div', { class: 'sp-header' }, lead, hsEl,
+    h('div', { class: 'sp-name' },
+      contextStr ? h('span', { class: 'sp-team', text: contextStr }) : null,
+      h('span', { class: 'sp-player', text: str(p.player).trim() || 'Player' })),
+    trail);
+}
+function probationTag(p) {
+  return Object.prototype.hasOwnProperty.call(PROBATION_RULES, str(p.rule)) ? h('div', { class: 'sp-rule', text: 'Probation · ' + PROBATION_RULES[str(p.rule)] }) : null;
+}
 function statPickCard(p, d, lat) {
   var id = str(p.id);
   var isNew = isNewPick(id, d, lat);
@@ -1729,20 +1739,7 @@ function statPickCard(p, d, lat) {
   var logs = pData ? arr(pData.logs) : [];
   var line = num(p.line);
   var l10 = (logs.length && glStat && line != null) ? l10HitRate(logs, glStat, line) : null;
-  var photo = headshot(p, ''), hsEl = null;
-  if (photo) {
-    hsEl = h('div', { class: 'sp-hs' }, photo);
-    photo.addEventListener('error', function () { if (hsEl.parentNode) hsEl.parentNode.removeChild(hsEl); });
-  }
   var full = str(p.player).trim();
-  var teamStr = str(p.team || '');
-  var oppStr = '';
-  if (d && d.games) {
-    var g = arr(d.games).filter(function(gm) { return isObj(gm) && Array.isArray(gm.teams) && gm.teams.indexOf(teamStr) >= 0; })[0];
-    if (g && Array.isArray(g.teams)) oppStr = g.teams.filter(function(t) { return t !== teamStr; })[0] || '';
-  }
-  if (!oppStr) oppStr = str(p.opp || '');  /* NHL slates carry no games[].teams; the pick names its opponent */
-  var contextStr = [teamStr, str(p.position || ''), oppStr ? 'vs ' + oppStr : ''].filter(Boolean).join(' \u00b7 ');
   var sm = S.slip.on, pickable = sm && slipOK(p);
   if (sm) card.classList.add('selmode');
   if (sm && !pickable) card.classList.add('nosel');
@@ -1750,16 +1747,9 @@ function statPickCard(p, d, lat) {
     card.setAttribute('role', 'checkbox');
     if (pickable) { card.setAttribute('tabindex', '0'); slipTile(card, p); } else card.setAttribute('aria-disabled', 'true');
   }
-  card.appendChild(h('div', { class: 'sp-header' },
-    pickable ? h('span', { class: 'ck', 'aria-hidden': 'true' }, icon('check', 16, 3)) : null,
-    hsEl,
-    h('div', { class: 'sp-name' },
-      contextStr ? h('span', { class: 'sp-team', text: contextStr }) : null,
-      h('span', { class: 'sp-player', text: full || 'Player' })),
-    confBlock(p, l10)));
-  if (Object.prototype.hasOwnProperty.call(PROBATION_RULES, str(p.rule))) {
-    card.appendChild(h('div', { class: 'sp-rule', text: 'Probation \u00b7 ' + PROBATION_RULES[str(p.rule)] }));
-  }
+  card.appendChild(cardHeader(p, d, pickable ? h('span', { class: 'ck', 'aria-hidden': 'true' }, icon('check', 16, 3)) : null, confBlock(p, l10)));
+  var rule = probationTag(p);
+  if (rule) card.appendChild(rule);
   if (logs.length && glStat) {
     var noun = NOUN[str(p.market)] || str(p.market);
     var sideStr = str(p.side) === 'over' ? 'over' : (str(p.side) === 'under' ? 'under' : '');
@@ -1808,25 +1798,6 @@ function statPickCard(p, d, lat) {
     ctaRow.appendChild(addBtn);
   }
   if (!sm) card.appendChild(ctaRow);  /* select mode: the whole card is the checkbox, so no buttons inside it */
-  var liveSt = liveStat(p); var isFin = pickFinal(p);
-  if (liveSt != null && line != null && !isFin) {
-    var side2 = str(p.side);
-    var paceClass = side2 === 'over' ? (liveSt > line ? 'on-pace' : (liveSt >= line - 2 ? 'close' : 'off')) : (liveSt <= line ? 'on-pace' : (liveSt <= line + 2 ? 'close' : 'off'));
-    var maxV = Math.max(line * 1.4, liveSt + 1); var fillPct = Math.min(100, (liveSt / maxV) * 100); var tickPct = Math.min(100, (line / maxV) * 100);
-    var fillEl2 = h('div', { class: 'sp-progress-fill' + (paceClass === 'close' ? ' close' : (paceClass === 'off' ? ' off' : '')) }); fillEl2.style.width = fillPct + '%';
-    var tickEl2 = h('div', { class: 'sp-progress-tick' }); tickEl2.style.left = tickPct + '%';
-    var lg2 = liveGame(p.game_id); var timeStr2 = lg2 ? liveStatus(lg2, (str(p.sport) || S.sport) === 'nhl') : 'In progress';
-    var needStr2 = paceClass === 'on-pace' ? (side2 === 'over' ? 'Got it' : 'Holding') : (side2 === 'over' ? (Math.ceil(line) + 1 - liveSt) + ' to go' : (liveSt - Math.floor(line)) + ' over');
-    var paceLabel2 = paceClass === 'on-pace' ? '\u2713 On pace' : (paceClass === 'close' ? '\u26a0 Close' : '\u2717 Off pace');
-    card.classList.add('live-pick');
-    card.appendChild(h('div', { class: 'sp-progress' },
-      h('div', { class: 'sp-progress-label' }, h('span', { text: 'LIVE' }), h('span', { class: 'sp-progress-time', text: timeStr2 })),
-      h('div', { class: 'sp-progress-track' }, fillEl2, tickEl2),
-      h('div', { class: 'sp-progress-stats' },
-        h('span', null, h('span', { class: 'sp-cur', text: String(liveSt) }), h('span', { class: 'sp-line-val', text: ' / ' + line })),
-        h('span', { class: 'sp-need ' + (paceClass === 'on-pace' ? 'good' : paceClass), text: needStr2 }),
-        h('span', { class: 'sp-pace-badge ' + paceClass, text: paceLabel2 }))));
-  }
   var pev = evOf(p), pconf = pev >= 0.03 ? 'HIGH' : (pev >= 0.01 ? 'MED' : null);
   card.appendChild(h('div', { class: 'ft' },
     isNew ? h('span', { class: 'tagx new', text: 'NEW' }) : null,
@@ -2382,6 +2353,15 @@ function liveAfter(pl) {
   L.stopped = true;                                           /* no game in progress: stop; wake at the next tip with a pick */
   if (pl.wake != null) L.wake = setTimeout(function () { L.wake = null; liveGo(true); }, Math.min(2147483000, Math.max(1000, pl.wake - now() + 1000)));
 }
+/* QA: the slates on screen (a fixture, or in All the fixture slates routed in) may carry their own feed; real slates never do */
+function fixtureLive() {
+  var slates = S.sport === 'all' ? arr(S.allResults).filter(function (r) { return r.slate.ok; }).map(function (r) { return r.slate.v; }) : [S.slate];
+  var feeds = slates.filter(function (sl) { return isObj(sl) && (FIX || sl.fixture === true) && isObj(sl.fixture_live); }).map(function (sl) { return sl.fixture_live; });
+  if (!feeds.length) return null;
+  return feeds.reduce(function (all, f) {
+    return { src: 'fixture', games: Object.assign(all.games, f.games), stats: Object.assign(all.stats, f.stats), done: Object.assign(all.done, f.done) };
+  }, { src: 'fixture', games: {}, stats: {}, done: {} });
+}
 function livePoll() {
   liveClear();
   if (!liveWanted() || L.busy) return;
@@ -2392,7 +2372,8 @@ function livePoll() {
   var forced = function (pr, on) { return on ? pr.then(function () { throw new Error('forced'); }) : pr; };
   var primary;
   /* QA: a fixture slate may carry its own feed (fixture_live: games, stats, done) so Live states show without the network */
-  if (FIX && isObj(S.slate.fixture_live)) primary = Promise.resolve(Object.assign({ src: 'fixture', games: {}, stats: {}, done: {} }, S.slate.fixture_live));
+  var fxLive = fixtureLive();
+  if (fxLive) primary = Promise.resolve(fxLive);
   else if (S.sport === 'all') {
     var subPlan = function (sp) {
       var st = pl.d.started.filter(function (p) { return p.sport === sp; });
@@ -2552,9 +2533,23 @@ function liveTile(p, d, o) {
     trackBlock(o.tk, liveStamp(o.result, o.tk), o.result === 'VOID' ? (o.actual || 'Void') : null),
     late || badge ? h('div', { class: 'ft' }, late, badge) : null, gameBlock(gameLine(p, d)));
 }
-function liveRow(p, d) {
-  /* Direction C: premium stat card on live tab; live progress injected by statPickCard */
-  return statPickCard(p, d, []);
+/* The Live tab's card: the Picks card's look, but its content is the game in progress. sport: the badge in All */
+function liveCard(p, d, sport) {
+  var r = isObj(p.result) ? p.result : null, fin = pickFinal(p), result = r ? str(r.result) : '';
+  var tk = tracker(p, liveStat(p), fin, liveDnp(p));
+  var card = h('div', { class: 'stat-pick lv live-card' + (fin ? ' fin' : ''), 'data-id': str(p.id) });
+  card.appendChild(cardHeader(p, d, null, null));
+  var rule = probationTag(p);
+  if (rule) card.appendChild(rule);
+  card.appendChild(h('div', { class: 'sp-line-row' }, h('span', { class: 'sp-bet', text: betShort(p) }),
+    h('span', { class: 'sp-price', text: num(p.price) == null ? 'No price' : odds(p.price), title: 'Hard Rock price' })));
+  card.appendChild(gameBlock(gameLine(p, d)));
+  var voided = result === 'VOID' ? (r && str(r.actual)) || 'Void' : null;
+  var track = trackBlock(tk, liveStamp(result, tk), voided);
+  if (track) card.appendChild(track);
+  var late = p.pulled ? h('span', { class: 'lvtl', text: 'TOO LATE', title: 'Came off the board before tip. Still counts on the Record.' }) : null, badge = sportBadge(p, sport);
+  if (late || badge) card.appendChild(h('div', { class: 'ft' }, late, badge));
+  return card;
 }
 function renderLive() {
   if (S.sport === 'all') { renderLiveAll(); return; }
@@ -2586,7 +2581,7 @@ function renderLive() {
       h('div', { class: 's', text: nxt ? (S.sport === 'nhl' ? 'First puck drop with a pick: ' : 'First tip with a pick: ') + fTime(nxt) + '.' : 'Picks show here once their game starts.' })));
   } else {
     var list = h('div', { class: 'picks-list' });
-    on.concat(done).forEach(function (p) { list.appendChild(liveRow(p, d)); });
+    on.concat(done).forEach(function (p) { list.appendChild(liveCard(p, d)); });
     app.appendChild(list);
   }
   app.appendChild(smallFoot());
@@ -2716,7 +2711,7 @@ function renderLiveAll() {
     var byStart2 = function(a,b){ return (ms(a.start)||0) - (ms(b.start)||0); };
     var byProg2 = function(a,b){ var pa = pickProgress(a, d.games), pb = pickProgress(b, d.games); return pa !== pb ? pb - pa : byStart2(a,b); };
     on2.sort(byProg2); done2.sort(byStart2);
-    on2.concat(done2).forEach(function (p) { list.appendChild(liveRow(p, d, sp)); });
+    on2.concat(done2).forEach(function (p) { list.appendChild(liveCard(p, d, sp)); });
     app.appendChild(list);
     S.sport = savedSport; S.slate = savedSlate; S.record = savedRecord;
   });
