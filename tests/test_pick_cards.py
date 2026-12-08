@@ -1,0 +1,211 @@
+"""Picks tab on a phone: every pick is a full-width stat card whose name, price and number read properly, in NBA, NHL and All."""
+import functools
+import http.server
+import json
+import os
+import threading
+import unittest
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+CHECK_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tile_check.js")
+PHONE_WIDTHS = (320, 380, 430)
+RENDER_MS = 700
+FULL_WIDTH_SHARE = 0.9  # a card spans at least this much of its list: one column, not two squeezed side by side
+LOAD_ERROR_TEXTS = ("couldn't be read", "Can't load the picks")
+HEADSHOT_HOSTS = ("**/assets.nhle.com/**", "**/a.espncdn.com/**")
+PNG_1X1 = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6300010000000500010d0a2db40000000049454e44ae426082")
+REAL_DATA = ""  # no ?fixture: the page reads the committed sports/*/data files, as the live site does
+# (fixture, sport): the committed data in each sport view, and the fixtures that hold the cases the data may not (long names, no photo, no gamelogs)
+CASES = ((REAL_DATA, "nba"), (REAL_DATA, "nhl"), (REAL_DATA, "all"), ("open-picks", "nba"), ("open-picks-nhl", "nhl"))
+SPORT_FILES = {"nba": ("nba",), "nhl": ("nhl",), "all": ("nba", "nhl")}
+
+
+def read_json(*parts):
+    with open(os.path.join(ROOT, *parts), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def data_dirs(fixture, sport):
+    """Where this case's slate and headshot files live, for the sports on screen."""
+    if fixture:
+        return [os.path.join("fixtures", fixture)]
+    return [os.path.join("sports", sp, "data") for sp in SPORT_FILES[sport]]
+
+
+def expected_picks(fixture, sport):
+    """pick id -> (pick, headshots of its sport) for every pick the case should show."""
+    out = {}
+    for folder in data_dirs(fixture, sport):
+        heads = read_json(folder, "headshots.json")
+        for pick in read_json(folder, "slate.json")["picks"]:
+            if not pick.get("pulled"):
+                out[str(pick["id"])] = (pick, heads)
+    return out
+
+
+def now_param(fixture, sport):
+    """Real data goes stale overnight; the page is told it is the moment the committed slate was written."""
+    if fixture:
+        return ""
+    stamp = read_json("sports", SPORT_FILES[sport][0], "data", "slate.json")["generated_at"]
+    return "&now=" + stamp.replace("+", "%2B")
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@unittest.skipUnless(sync_playwright, "playwright not installed")
+class PickCards(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        handler = functools.partial(QuietHandler, directory=ROOT)
+        cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.play = sync_playwright().start()
+        try:
+            cls.browser = cls.play.chromium.launch()
+        except Exception as err:
+            cls.play.stop()
+            cls.server.shutdown()
+            raise unittest.SkipTest("chromium not available: %s" % str(err).splitlines()[0])
+        with open(CHECK_JS, encoding="utf-8") as fh:
+            cls.check = fh.read()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.play.stop()
+        cls.server.shutdown()
+
+    def open_picks(self, fixture, sport, width):
+        ctx = self.browser.new_context(viewport={"width": width, "height": 900})
+        ctx.route("**/*", lambda route: route.fulfill(status=200, content_type="image/png", body=PNG_1X1) if route.request.resource_type == "image" else route.continue_())
+        page = ctx.new_page()
+        page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
+        query = ("?fixture=" + fixture if fixture else "?") + now_param(fixture, sport)
+        page.goto("http://127.0.0.1:%d/index.html%s#picks" % (self.server.server_address[1], query))
+        page.wait_for_timeout(RENDER_MS)
+        app_text = page.inner_text("#app")
+        for text in LOAD_ERROR_TEXTS:
+            self.assertNotIn(text, app_text, "%s %s %dpx landed on the load-error screen" % (fixture or "real-data", sport, width))
+        return ctx, page
+
+    def each_case(self, widths=(380,)):
+        for fixture, sport in CASES:
+            for width in widths:
+                ctx, page = self.open_picks(fixture, sport, width)
+                try:
+                    yield "%s %s %dpx" % (fixture or "real-data", sport, width), fixture, sport, page
+                finally:
+                    ctx.close()
+
+    def test_every_case_shows_the_picks_it_is_given(self):
+        for label, fixture, sport, page in self.each_case():
+            want = expected_picks(fixture, sport)
+            shown = page.locator(".stat-pick").evaluate_all("(els) => els.map((e) => e.getAttribute('data-id'))")
+            if fixture:
+                self.assertTrue(want, "%s: the fixture has no picks" % label)
+            self.assertCountEqual(shown, list(want), label)
+
+    def test_each_card_spans_the_list_one_column_at_phone_widths(self):
+        for label, fixture, sport, page in self.each_case(PHONE_WIDTHS):
+            list_width = page.locator(".picks-list").evaluate("(el) => el.getBoundingClientRect().width") if page.locator(".stat-pick").count() else 0
+            widths = page.locator(".stat-pick").evaluate_all("(els) => els.map((e) => e.getBoundingClientRect().width)")
+            for w in widths:
+                self.assertGreaterEqual(w, list_width * FULL_WIDTH_SHARE, label)
+
+    def test_full_name_and_team_are_whole_on_screen(self):
+        for label, fixture, sport, page in self.each_case(PHONE_WIDTHS):
+            want = expected_picks(fixture, sport)
+            for card in page.locator(".stat-pick").all():
+                pick = want[card.get_attribute("data-id")][0]
+                name = card.locator(".sp-player")
+                self.assertEqual(name.inner_text(), pick["player"], label)
+                fit = name.evaluate("""(el) => ({ clipped: el.scrollWidth > el.clientWidth, ellipsis: getComputedStyle(el).textOverflow === 'ellipsis' })""")
+                self.assertEqual(fit, {"clipped": False, "ellipsis": False}, "%s %s" % (label, pick["player"]))
+                team = card.locator(".sp-team").inner_text()
+                self.assertTrue(team.startswith(pick["team"]), "%s: team %r" % (label, team))
+            self.assertEqual(page.evaluate(self.check), [], label)
+
+    def test_the_hard_rock_price_shows_once_per_card(self):
+        for label, fixture, sport, page in self.each_case():
+            for card in page.locator(".stat-pick").all():
+                self.assertEqual(card.locator(".sp-bet small").count(), 0, label)
+                self.assertNotRegex(card.locator(".sp-bet").inner_text(), r"[+-]\d{3}", label)
+                self.assertEqual(card.locator(".sp-book-name", has_text="HR").count(), 1, label)
+
+    def test_no_card_shows_a_bare_dash_for_its_hit_rate(self):
+        for label, fixture, sport, page in self.each_case():
+            for card in page.locator(".stat-pick").all():
+                self.assertEqual(card.locator(".sp-conf-pct", has_text="—").count(), 0, label)
+                self.assertNotIn("—", " ".join(card.locator(".sp-conf").all_inner_texts()), label)
+                pct = card.locator(".sp-conf-pct")
+                if pct.count():
+                    self.assertRegex(pct.inner_text(), r"^\d+%$", label)
+
+    def test_without_gamelogs_the_card_shows_our_chance_and_what_the_price_needs(self):
+        ctx, page = self.open_picks("open-picks-nhl", "nhl", 380)
+        want = expected_picks("open-picks-nhl", "nhl")
+        for card in page.locator(".stat-pick").all():
+            pick = want[card.get_attribute("data-id")][0]
+            self.assertEqual(card.locator(".sp-conf-pct").inner_text(), "%d%%" % pick["p_pct"])
+            self.assertEqual(card.locator(".sp-conf-lbl").inner_text(), "Our chance")
+            self.assertEqual(card.locator(".sp-conf-need").inner_text(), "needs %d%%" % pick["breakeven_pct"])
+        ctx.close()
+
+    def test_nba_cards_with_gamelogs_show_the_last_ten_and_those_without_fall_back(self):
+        ctx, page = self.open_picks("open-picks", "nba", 380)
+        labels = {}
+        for card in page.locator(".stat-pick").all():
+            labels[card.get_attribute("data-id")] = card.locator(".sp-conf-lbl").inner_text()
+        self.assertEqual(sorted(labels.values()), ["L10 hit rate", "Our chance", "Our chance"])
+        ctx.close()
+
+    def test_a_card_has_a_photo_exactly_when_headshots_lists_its_player(self):
+        for label, fixture, sport, page in self.each_case():
+            want = expected_picks(fixture, sport)
+            for card in page.locator(".stat-pick").all():
+                pick, heads = want[card.get_attribute("data-id")]
+                pid = str(pick["pid"] if pick.get("pid") is not None else pick.get("player_id"))
+                self.assertEqual(card.locator(".sp-hs img").count(), 1 if pid in heads else 0, "%s %s" % (label, pick["player"]))
+                if pid not in heads:
+                    self.assertEqual(card.locator(".sp-hs").count(), 0, "%s %s: an empty photo circle" % (label, pick["player"]))
+
+    def test_a_photo_that_fails_to_load_leaves_no_empty_circle(self):
+        ctx = self.browser.new_context(viewport={"width": 380, "height": 900})
+        ctx.route("**/*", lambda route: route.abort() if route.request.resource_type == "image" else route.continue_())
+        page = ctx.new_page()
+        page.add_init_script("localStorage.setItem('pc_sport', 'nhl')")
+        page.goto("http://127.0.0.1:%d/index.html?fixture=open-picks-nhl#picks" % self.server.server_address[1])
+        page.wait_for_selector(".stat-pick")
+        page.wait_for_timeout(RENDER_MS)
+        self.assertEqual(page.locator(".sp-hs").count(), 0)
+        ctx.close()
+
+    def test_select_mode_makes_each_card_a_checkbox_that_toggles(self):
+        ctx, page = self.open_picks("open-picks-nhl", "nhl", 380)
+        total = page.locator(".stat-pick").count()
+        page.click(".selbtn")
+        cards = page.locator(".stat-pick")
+        self.assertEqual(cards.evaluate_all("(els) => els.map((e) => e.getAttribute('role'))"), ["checkbox"] * total)
+        self.assertEqual(page.locator(".stat-pick.nosel").count(), 0)
+        self.assertEqual(page.locator(".stat-pick .sp-cta").count(), 0)
+        cards.nth(0).click()
+        self.assertEqual(cards.nth(0).get_attribute("aria-checked"), "true")
+        self.assertIn("sel", cards.nth(0).get_attribute("class").split())
+        self.assertTrue(cards.nth(0).locator(".ck").is_visible())
+        self.assertTrue(page.locator(".slipbar.show").count() == 1)
+        cards.nth(0).click()
+        self.assertEqual(cards.nth(0).get_attribute("aria-checked"), "false")
+        ctx.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

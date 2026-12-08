@@ -76,6 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .hdr .date{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .hdr h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hdr .sport-sw{margin-left:auto}
+@media (max-width:340px){.hdr .date{display:none}}  /* the sport switcher keeps its 44px buttons; the date is the one thing 320px has no room for */
 .tag-test{margin:0 -14px;padding:calc(var(--sat) + 3px) 14px 3px;font-size:11px;line-height:16px;color:var(--warn);background:var(--warn-soft);border-bottom:1px solid var(--line)}
 .tag-test+.hdr{padding-top:12px;top:0}
 /* sport switcher pill */
@@ -122,7 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .empty .s{font-size:13px;line-height:19px;color:var(--muted);margin-top:4px}
 .note{font-size:13px;line-height:18px;color:var(--muted);margin-top:12px}
 
-/* pick tiles: a 2-column board, newest first; a tapped tile opens full width */
+/* compact tiles (Lab, Tracker lists): a 2-column grid. Pick and Live stat cards use .picks-list instead */
 .board,.lvlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:8px;margin-top:10px}
 .tile{position:relative;display:flex;flex-direction:column;min-width:0;padding:10px 10px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .tile[role=button]{cursor:pointer}
@@ -147,12 +148,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .tile .cv b{font-weight:700;color:var(--good)}
 .tile .cv b.short{color:var(--bad)}
 .tile .cv span{color:var(--fg2)}
-.tile .ft{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;font-size:11.5px;line-height:15px}
+.tile .ft,.stat-pick .ft{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;font-size:11.5px;line-height:15px}
 .tagx{display:inline-flex;align-items:center;gap:3px;color:var(--fg2);white-space:nowrap}
 .tagx.ok{color:var(--good)}
 .tagx.new{color:var(--warn);font-weight:700;letter-spacing:.04em}
-.tile.isnew{border-color:var(--warn)}
-.tile .ft .sp-badge{margin-left:auto}
+.tile.isnew,.stat-pick.isnew{border-color:var(--warn)}
+.tile .ft .sp-badge,.stat-pick .ft .sp-badge{margin-left:auto}
+.stat-pick .ft{margin-top:0;padding:6px 14px 10px}
 .seen-div{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--muted)}
 .seen-div::before,.seen-div::after{content:"";flex:1;height:1px;background:var(--line2)}
 .tagx svg{flex:none}
@@ -196,20 +198,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .sec-h.hasbtn{flex-wrap:wrap}
 .sec-h.hasbtn h2{flex:1 0 auto}
 .selbtn{display:flex;align-items:center;min-height:44px;margin:-11px -12px -11px 0;padding:0 12px;color:var(--accent);font:600 14px/20px var(--body)}
-.tile .ck{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);color:var(--on-accent)}
-.tile .ck svg{display:none}
-.tile.sel .ck{background:var(--accent);border-color:var(--accent)}
-.tile.sel .ck svg{display:block}
+.tile .ck,.stat-pick .ck{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);color:var(--on-accent)}
+.tile .ck svg,.stat-pick .ck svg{display:none}
+.tile.sel .ck,.stat-pick.sel .ck{background:var(--accent);border-color:var(--accent)}
+.tile.sel .ck svg,.stat-pick.sel .ck svg{display:block}
 .tile .top.cr .ck{position:absolute;top:0;right:2px;width:22px;height:22px}
 .tile .top.cr .fn{margin-right:12px}
-.tile.selmode{transition:transform .12s}
-.tile.selmode.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);
+.tile.selmode,.stat-pick.selmode{transition:transform .12s;cursor:pointer}
+.tile.selmode.sel,.stat-pick.selmode.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);
   background:linear-gradient(rgba(var(--accent-rgb),.1),rgba(var(--accent-rgb),.1)),var(--surface)}
-.tile.selmode:active{transform:scale(.98)}
-.tile.nosel{opacity:.6;cursor:default}
-.tile.nosel:active{transform:none}
+.tile.selmode:active,.stat-pick.selmode:active{transform:scale(.98)}
+.tile.nosel,.stat-pick.nosel{opacity:.6;cursor:default}
+.tile.nosel:active,.stat-pick.nosel:active{transform:none}
 @keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.tile.nudge{animation:nudge .24s}
+.tile.nudge,.stat-pick.nudge{animation:nudge .24s}
 .slipbar{position:fixed;bottom:0;right:0;left:calc(var(--w) + var(--sal));z-index:5;background:var(--surface);border-top:1px solid var(--line2);
   box-shadow:0 -6px 16px rgba(0,0,0,.35);padding:8px 0 calc(8px + var(--sab));transform:translateY(100%);visibility:hidden;transition:transform .18s ease-out,visibility 0s .18s}
 .slipbar.show{transform:none;visibility:visible;transition:transform .18s ease-out}
@@ -334,9 +336,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .rail.ready .ind{transition:transform .28s cubic-bezier(.3,.7,.2,1),height .28s}
 @media (prefers-reduced-motion:reduce){
   .rail.ready .ind,.tab .lbl,.tab .ico{transition:none}
-  .slipbar,.slipbar.show,.tile.selmode{transition:none}
-  .tile.nudge{animation:none}
-  .tile.selmode:active{transform:none}
+  .slipbar,.slipbar.show,.tile.selmode,.stat-pick.selmode{transition:none}
+  .tile.nudge,.stat-pick.nudge{animation:none}
+  .tile.selmode:active,.stat-pick.selmode:active{transform:none}
 }
 
 /* ===== Direction C — Premium Analytics ===== */
@@ -345,15 +347,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .stat-pick{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px}
 .sp-header{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
 .sp-hs{width:38px;height:38px;border-radius:50%;background:var(--raise);border:1.5px solid var(--line2);flex-shrink:0;overflow:hidden}
-.sp-hs img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:50%}
+.sp-hs img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:50%}
 .sp-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.sp-team{font:400 10px/13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.sp-player{font:600 16px/20px var(--body);color:var(--fg);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sp-team{font:400 10px/13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sp-player{font:600 16px/20px var(--body);color:var(--fg)}
 .sp-conf{text-align:right;flex-shrink:0}
 .sp-conf-pct{font:700 24px/28px var(--num);color:var(--good)}
 .sp-conf-pct.warn{color:var(--warn)}
 .sp-conf-pct.bad{color:var(--bad)}
 .sp-conf-lbl{font:400 10px/13px var(--body);color:var(--muted)}
+.sp-conf-need{font:400 10px/13px var(--num);color:var(--muted)}
 .sp-chart{padding:0 14px 10px;background:linear-gradient(var(--surface),rgba(23,233,255,.03))}
 .sp-chart-label{font:600 10px/13px var(--num);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between}
 .sp-chart-label span{font-weight:400;color:var(--muted)}
@@ -364,7 +367,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .sp-chart .ph-mini-val{position:absolute;font:600 8px/10px var(--num);letter-spacing:.03em}
 .sp-line-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line)}
 .sp-bet{font:700 15px/18px var(--num);color:var(--fg)}
-.sp-bet small{font-weight:400;font-size:12px;color:var(--muted);margin-left:4px}
 .sp-books{display:flex;gap:12px}
 .sp-book{text-align:center}
 .sp-book-name{font:600 10px/12px var(--num);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
@@ -1255,11 +1257,13 @@ function newestFirst(list) {
 }
 
 /* Player photo from data/headshots.json (ESPN's own links, by the pick's ESPN id). No link or a broken image = no photo. */
-var HS_RE = /^https:\/\/a\.espncdn\.com\/i\/headshots\/nba\/players\/full\/\d+\.png$/;
-function headshot(p) {
-  var u = S.heads && p && p.pid != null ? str(S.heads[str(p.pid)]) : '';
-  if (!HS_RE.test(u)) return null;
-  var im = h('img', { class: 'hs', src: u, alt: '', loading: 'lazy', decoding: 'async', width: '30', height: '30', referrerpolicy: 'no-referrer' });
+var HS_RES = [/^https:\/\/a\.espncdn\.com\/i\/headshots\/nba\/players\/full\/\d+\.png$/, /^https:\/\/assets\.nhle\.com\/mugs\/nhl\/\d{8}\/[A-Z]{2,3}\/\d+\.png$/];
+/* a pick's player id: NBA picks carry pid, NHL picks carry player_id */
+function playerId(p) { var v = p && (p.pid != null ? p.pid : p.player_id); return v != null ? str(v) : null; }
+function headshot(p, cls) {
+  var id = playerId(p), u = S.heads && id ? str(S.heads[id]) : '';
+  if (!HS_RES.some(function (re) { return re.test(u); })) return null;
+  var im = h('img', { class: cls == null ? 'hs' : cls, src: u, alt: '', loading: 'lazy', decoding: 'async', width: '30', height: '30', referrerpolicy: 'no-referrer' });
   im.addEventListener('error', function () { if (im.parentNode) im.parentNode.removeChild(im); });
   return im;
 }
@@ -1339,17 +1343,19 @@ function loadAll() {
   var sports = ['nba', 'nhl'];
   return Promise.all(sports.map(function (sp) {
     var base = SPORT_BASES[sp] + 'data/';
-    var spFetches = [settle(getJSON(base + 'slate.json')), settle(getJSON(base + 'record.json')), settle(getJSON(SPORT_BASES[sp] + 'config/lab.json'))];
+    var spFetches = [settle(getJSON(base + 'slate.json')), settle(getJSON(base + 'record.json')), settle(getJSON(SPORT_BASES[sp] + 'config/lab.json')), settle(getJSON(base + 'headshots.json'))];
     if (sp === 'nba') { spFetches.push(settle(getJSON(base + 'gamelogs.json'))); spFetches.push(settle(getJSON(base + 'line_trends.json'))); }
     return Promise.all(spFetches)
       .then(function (r) {
-        var res = { sport: sp, slate: r[0], record: r[1], lab: r[2] };
-        if (sp === 'nba' && r[3]) res.gamelogs = r[3];
-        if (sp === 'nba' && r[4]) res.lineTrends = r[4];
+        var res = { sport: sp, slate: r[0], record: r[1], lab: r[2], heads: r[3] };
+        if (sp === 'nba' && r[4]) res.gamelogs = r[4];
+        if (sp === 'nba' && r[5]) res.lineTrends = r[5];
         return res;
       });
   })).then(function (results) {
     S.busy = false; S.loaded = true; S.loadedAt = Date.now(); S.allResults = results;
+    /* one photo map for both sports: NBA ESPN ids and NHL ids do not overlap */
+    S.heads = Object.assign({}, results[0].heads.ok ? results[0].heads.v : null, results[1].heads.ok ? results[1].heads.v : null);
     results.forEach(function (r) {
       if (r.sport === 'nba' && r.gamelogs && r.gamelogs.ok) S.gamelogs = r.gamelogs.v;
       if (r.sport === 'nba' && r.lineTrends && r.lineTrends.ok) S.lineTrends = r.lineTrends.v;
@@ -1696,20 +1702,31 @@ function latestIds(d) {
 function isNewPick(id, d, lat) { return !stale() && !expired() && !!(S.newIds[id] || (lat && lat[id])); }
 /* Direction C — premium stat pick card (always expanded) */
 var GL_MARKET_REV = { points: 'pts', rebounds: 'reb', assists: 'ast', threes: 'fg3m' };
+/* The card's top-right number: the last-10 hit rate when gamelogs can give one, else the model's own chance (with what the price needs); nothing when neither exists */
+function confBlock(p, l10) {
+  if (l10) {
+    var cls = l10.pct >= 60 ? '' : (l10.pct >= 50 ? ' warn' : ' bad');
+    return h('div', { class: 'sp-conf' }, h('div', { class: 'sp-conf-pct' + cls, text: l10.pct + '%' }), h('div', { class: 'sp-conf-lbl', text: 'L10 hit rate' }));
+  }
+  var chance = pctP(p), need = pctB(p);
+  if (!chance) return null;
+  return h('div', { class: 'sp-conf' }, h('div', { class: 'sp-conf-pct', text: chance }), h('div', { class: 'sp-conf-lbl', text: 'Our chance' }),
+    need ? h('div', { class: 'sp-conf-need', text: 'needs ' + need }) : null);
+}
 function statPickCard(p, d, lat) {
   var id = str(p.id);
   var isNew = isNewPick(id, d, lat);
   var card = h('div', { class: 'stat-pick' + (isNew ? ' isnew' : ''), 'data-id': id });
-  var pid = p.pid != null ? str(p.pid) : null;
+  var pid = p.pid != null ? str(p.pid) : null;  /* NBA only: gamelogs and the slip are keyed by the ESPN id */
   var glStat = GL_MARKET_REV[str(p.market)] || null;
   var pData = (pid && S.gamelogs && isObj(S.gamelogs.players)) ? S.gamelogs.players[pid] : null;
   var logs = pData ? arr(pData.logs) : [];
   var line = num(p.line);
   var l10 = (logs.length && glStat && line != null) ? l10HitRate(logs, glStat, line) : null;
-  var hsEl = h('div', { class: 'sp-hs' });
-  var hsUrl = S.heads && pid ? str(S.heads[pid]) : '';
-  if (/^https:\/\/a\.espncdn\.com\/i\/headshots\/nba\/players\/full\/\d+\.png$/.test(hsUrl)) {
-    hsEl.appendChild(h('img', { src: hsUrl, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' }));
+  var photo = headshot(p, ''), hsEl = null;
+  if (photo) {
+    hsEl = h('div', { class: 'sp-hs' }, photo);
+    photo.addEventListener('error', function () { if (hsEl.parentNode) hsEl.parentNode.removeChild(hsEl); });
   }
   var full = str(p.player).trim();
   var teamStr = str(p.team || '');
@@ -1719,16 +1736,20 @@ function statPickCard(p, d, lat) {
     if (g && Array.isArray(g.teams)) oppStr = g.teams.filter(function(t) { return t !== teamStr; })[0] || '';
   }
   var contextStr = [teamStr, str(p.position || ''), oppStr ? 'vs ' + oppStr : ''].filter(Boolean).join(' \u00b7 ');
-  var confPct = l10 ? l10.pct : null;
-  var confCls = confPct == null ? '' : (confPct >= 60 ? '' : (confPct >= 50 ? ' warn' : ' bad'));
+  var sm = S.slip.on, pickable = sm && slipOK(p);
+  if (sm) card.classList.add('selmode');
+  if (sm && !pickable) card.classList.add('nosel');
+  if (sm) {
+    card.setAttribute('role', 'checkbox');
+    if (pickable) { card.setAttribute('tabindex', '0'); slipTile(card, p); } else card.setAttribute('aria-disabled', 'true');
+  }
   card.appendChild(h('div', { class: 'sp-header' },
+    pickable ? h('span', { class: 'ck', 'aria-hidden': 'true' }, icon('check', 16, 3)) : null,
     hsEl,
     h('div', { class: 'sp-name' },
       contextStr ? h('span', { class: 'sp-team', text: contextStr }) : null,
       h('span', { class: 'sp-player', text: full || 'Player' })),
-    h('div', { class: 'sp-conf' },
-      h('div', { class: 'sp-conf-pct' + confCls, text: confPct != null ? confPct + '%' : '\u2014' }),
-      h('div', { class: 'sp-conf-lbl', text: 'L10 hit rate' }))));
+    confBlock(p, l10)));
   if (logs.length && glStat) {
     var noun = NOUN[str(p.market)] || str(p.market);
     var sideStr = str(p.side) === 'over' ? 'over' : (str(p.side) === 'under' ? 'under' : '');
@@ -1749,7 +1770,7 @@ function statPickCard(p, d, lat) {
   var prices = [hrPrice, dkPrice, pinPrice].filter(function(x) { return x != null; });
   var bestPrice = prices.length ? prices.reduce(function(a, b) { return b > a ? b : a; }) : null;
   card.appendChild(h('div', { class: 'sp-line-row' },
-    h('span', { class: 'sp-bet' }, betShort(p), hrPrice != null ? h('small', { text: odds(hrPrice) }) : null),
+    h('span', { class: 'sp-bet', text: betShort(p) }),
     h('div', { class: 'sp-books' },
       hrPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'HR' }), h('div', { class: 'sp-book-odds' + (hrPrice === bestPrice ? ' best' : ''), text: odds(hrPrice) })) : null,
       dkPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'DK' }), h('div', { class: 'sp-book-odds' + (dkPrice === bestPrice ? ' best' : ''), text: odds(dkPrice) })) : null,
@@ -1776,7 +1797,7 @@ function statPickCard(p, d, lat) {
     })(slipKey2, full, glStat, line, str(p.side), hr || '', (isObj(p.links) && isObj(p.links.draftkings)) ? str(p.links.draftkings.url) : '');
     ctaRow.appendChild(addBtn);
   }
-  card.appendChild(ctaRow);
+  if (!sm) card.appendChild(ctaRow);  /* select mode: the whole card is the checkbox, so no buttons inside it */
   var liveSt = liveStat(p); var isFin = pickFinal(p);
   if (liveSt != null && line != null && !isFin) {
     var side2 = str(p.side);
@@ -1797,17 +1818,13 @@ function statPickCard(p, d, lat) {
         h('span', { class: 'sp-pace-badge ' + paceClass, text: paceLabel2 }))));
   }
   var pev = evOf(p), pconf = pev >= 0.03 ? 'HIGH' : (pev >= 0.01 ? 'MED' : null);
-  card.appendChild(h('div', { class: 'ft', style: 'padding:6px 14px 10px;gap:6px' },
+  card.appendChild(h('div', { class: 'ft' },
     isNew ? h('span', { class: 'tagx new', text: 'NEW' }) : null,
     stateChip(p.state, true, p),
     p.price_final ? h('span', { class: 'tagx ok' }, icon('check', 12), 'Price final') : null,
     pconf ? h('span', { class: 'tagx conf', text: pconf }) : null,
     sportBadge(p)));
   return card;
-}
-function pickCard(p, d, lat) {
-  /* Direction C: use premium stat card for NBA; classic tile for NHL */
-  return statPickCard(p, d, lat);
 }
 
 /* Tap to bet: Hard Rock's share link opens the slip with this bet on it. Hard Rock only. Open picks on a fresh page only. */
@@ -1916,7 +1933,7 @@ function slipAll() {
 }
 function slipClear() { S.slip.ids = {}; S.slip.msg = null; paintSlipTiles(); paintSlipBar(); }
 function paintSlipTiles() {
-  Array.prototype.forEach.call(app.querySelectorAll('.tile[data-key]'), function (t) {
+  Array.prototype.forEach.call(app.querySelectorAll('.tile[data-key], .stat-pick[data-key]'), function (t) {
     var on = !!S.slip.ids[t.getAttribute('data-key')];
     t.classList.toggle('sel', on); t.setAttribute('aria-checked', on ? 'true' : 'false');
   });
@@ -2043,13 +2060,13 @@ function renderPicks() {
     }
     sec.appendChild(emptyCard);
   } else {
-    var grid = h('div', { class: S.sport === 'nba' ? 'picks-list' : 'board' }), lat = latestIds(d), sawNew = false, divided = false;
+    var grid = h('div', { class: 'picks-list' }), lat = latestIds(d), sawNew = false, divided = false;
     d.board.forEach(function (p) {
       if (!p.pulled) {                           /* "Seen earlier" sits before the first older pick that follows a NEW one */
         if (isNewPick(str(p.id), d, lat)) sawNew = true;
         else if (sawNew && !divided) { grid.appendChild(h('div', { class: 'seen-div', text: 'Seen earlier' })); divided = true; }
       }
-      grid.appendChild(p.pulled ? lateCard(p) : pickCard(p, d, lat));
+      grid.appendChild(p.pulled ? lateCard(p) : statPickCard(p, d, lat));
     });
     sec.appendChild(grid);
   }
@@ -2558,7 +2575,7 @@ function renderLive() {
     app.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: 'No game with a pick has started yet.' }),
       h('div', { class: 's', text: nxt ? (S.sport === 'nhl' ? 'First puck drop with a pick: ' : 'First tip with a pick: ') + fTime(nxt) + '.' : 'Picks show here once their game starts.' })));
   } else {
-    var list = h('div', { class: 'lvlist' });
+    var list = h('div', { class: 'picks-list' });
     on.concat(done).forEach(function (p) { list.appendChild(liveRow(p, d)); });
     app.appendChild(list);
   }
@@ -2684,7 +2701,7 @@ function renderLiveAll() {
     S.sport = sp; S.slate = r.slate.v; S.record = r.record.ok ? r.record.v : null;
     var d = split();
     if (!d.started.length) { S.sport = savedSport; S.slate = savedSlate; S.record = savedRecord; return; }
-    var list = h('div', { class: 'lvlist' });
+    var list = h('div', { class: 'picks-list' });
     var on2 = d.started.filter(function(p){ return !pickFinal(p); }), done2 = d.started.filter(pickFinal);
     var byStart2 = function(a,b){ return (ms(a.start)||0) - (ms(b.start)||0); };
     var byProg2 = function(a,b){ var pa = pickProgress(a, d.games), pb = pickProgress(b, d.games); return pa !== pb ? pb - pa : byStart2(a,b); };
