@@ -23,6 +23,8 @@ CLV_DIR = "clv"
 GRADED_RESULTS = ("W", "L")
 STREAK_INFO_MIN = 8             # "N losses in a row" is shown only from this many, no action is taken on it
 
+BASE_RULES = ("gap_guard", "pin_solo")   # the sports' original live rules: their whole-rule scope reads "all picks"
+
 ACTIVE, PROBATION, WATCH, SUSPENDED = "ACTIVE", "PROBATION", "WATCH", "SUSPENDED"
 
 
@@ -35,13 +37,22 @@ def market_of(item, default_market):
     return item["shown"].get("market") or default_market
 
 
-def scope_bets(items, scope, live_from, default_market, decimal):
+def scope_rule(scope, default_rule):
+    """The pick rule a scope watches: its own `rule`, else the sport's original live rule (env default_rule; None = any)."""
+    return scope.get("rule") or default_rule
+
+
+def scope_bets(items, scope, live_from, default_market, decimal, default_rule=None):
     """Graded W/L singles of one scope since live_from, in grade order (grade time, then id). Voids and pushes carry no
-    information and are left out. -> [{"id", "dec", "win", "units", "market"}]"""
+    information and are left out. A pick belongs to the scope whose rule tagged it (`shown.rule`; an untagged pick is the
+    sport's original rule, default_rule). -> [{"id", "dec", "win", "units", "market"}]"""
     rows = []
+    rule = scope_rule(scope, default_rule)
     for it in items.values():
         g = it.get("graded")
         if it["kind"] != "single" or g is None or g.get("result") not in GRADED_RESULTS or it["shown"].get("replay"):
+            continue
+        if rule is not None and (it["shown"].get("rule") or default_rule) != rule:
             continue
         if (it.get("slate") or "") < live_from:
             continue
@@ -118,14 +129,16 @@ def losing_streak(bets):
 
 
 def scope_label(scope_id):
-    """Plain words for the page: "gap_guard:points" -> "points", "gap_guard:*" -> "all picks"."""
-    market = scope_id.split(":", 1)[-1]
-    return "all picks" if market == "*" else market
+    """Plain words for the page: "gap_guard:points" -> "points", "gap_guard:*" -> "all picks", "np1:*" -> "NP1"."""
+    rule, market = scope_id.split(":", 1) if ":" in scope_id else (scope_id, scope_id)
+    if market != "*":
+        return market
+    return "all picks" if rule in BASE_RULES else rule.upper()
 
 
-def probation_text(scope_id, n, limit):
+def probation_text(label, n, limit):
     """The page's plain line for a scope on probation (a newly promoted or restored rule or market)."""
-    return "%s: first %d bets on a short leash (%d so far)." % (scope_label(scope_id).capitalize(), limit, n)
+    return "%s: first %d bets on a short leash (%d so far)." % (label[:1].upper() + label[1:], limit, n)
 
 
 def suspend_text(sport, scope_id, n, units):
@@ -222,12 +235,14 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
     out_scopes, new_state, changed_rules = {}, {}, False
     rules = None
     rule_bets = []
+    default_rule = env.get("default_rule")
+    primary = next(s["id"] for s in cfg["scopes"] if s.get("level") != "market" and scope_rule(s, default_rule) == default_rule)
     for scope in cfg["scopes"]:
         sid = scope["id"]
         st = dict(st_scopes.get(sid) or {})
         live_from = scope_live_from(scope, st)
-        bets = scope_bets(items, scope, live_from, env["default_market"], odds.decimal)
-        if scope.get("level") != "market":
+        bets = scope_bets(items, scope, live_from, env["default_market"], odds.decimal, default_rule)
+        if sid == primary:
             rule_bets = bets
         res = evaluate_scope(bets, dict(scope, probation=st.get("probation", scope.get("probation"))), cfg, clv_rows)
         res["live_from"] = live_from
@@ -239,7 +254,7 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
             st.update(suspended=True, suspended_at=common.iso(now), last_alert_at=None)
             if rules is None:
                 rules = common.read_json(rules_path, {}) or {}
-            apply_suspension(rules, env["rule_path"], scope, True)
+            apply_suspension(rules, scope.get("rule_path") or env["rule_path"], scope, True)
             changed_rules = True
             archive_event(base, "suspended", sid, "live leash: S %.2f >= %.2f after %d bets" % (res["S"], res["h"], res["n"]), now,
                           common, S=res["S"], C=res["C"], n=res["n"], units=res["units"])
@@ -263,11 +278,12 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
         common.write_json(rules_path, rules)
     if new_state != st_scopes or state.get("scopes") is None:
         common.write_json(state_path, {"updated": common.iso(now), "scopes": new_state})
-    top = out_scopes.get(next(s["id"] for s in cfg["scopes"] if s.get("level") != "market"), {})
+    top = out_scopes.get(primary, {})
     streak = losing_streak(rule_bets)
     roi = round(top.get("units", 0.0) / top["n"] * 100, 1) if top.get("n") else 0.0
     suspended = [sid for sid, r in out_scopes.items() if r["suspended"]]
-    probation = [probation_text(sid, r["n"], cfg["units"]["probation_bets"]) for sid, r in out_scopes.items() if r["status"] == PROBATION]
+    probation = [probation_text(scope_label(sid), r["n"], cfg["units"]["probation_bets"]) for sid, r in out_scopes.items()
+                 if r["status"] == PROBATION]
     return {"active": bool(suspended), "rule": rule_id, "probation_lines": probation, "n": top.get("n", 0), "roi_pct": roi,
             "consec_l": streak if streak >= STREAK_INFO_MIN else None,
             "trigger": ("leash: %s" % ", ".join(suspended)) if suspended else None, "at": common.iso(now),
@@ -290,7 +306,7 @@ def restore(sport, scope_id, now, sport_dir, env):
     was = bool(st.get("suspended"))
     rules_path = os.path.join(base, "config", "rules.json")
     rules = common.read_json(rules_path, {}) or {}
-    apply_suspension(rules, env["rule_path"], scope, False)
+    apply_suspension(rules, scope.get("rule_path") or env["rule_path"], scope, False)
     common.write_json(rules_path, rules)
     scopes[scope_id] = {"live_from_override": common.slate_date(now), "probation": True, "restored_at": common.iso(now)}
     state["updated"] = common.iso(now)

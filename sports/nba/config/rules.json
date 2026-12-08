@@ -251,6 +251,38 @@
    "min_prior_games": 3
   }
  },
+ "np1": {
+  "_about": "NP1, pro books vs casual books (Lab track NP1), LIVE on the probation leash from 2026-12-08 (Matt approved 2026-12-07; sample 84 bets +11.4u z 1.30). The exact Lab rule on one B or C read: sf = mean fair over of the sharp books (>= sharp_min fresh two-sided, hold 0 to hold_max), tf = median of the soft books (>= soft_min); |sf - tf| >= min_split; side = over if sf > tf else under; bet Hard Rock's price on that side if both Hard Rock prices are price_min..price_max and EV vs sf >= min_ev; first per player and market a night. Markets are customer.markets (the Lab also tested points and assists, killed 2026-11-30). A pick is never made from a read older than max_age_min. KILL SWITCH: set active to false. The live leash (leash.json scope np1:*) sets suspended on a trip; only the Sharp restores it.",
+  "active": true,
+  "suspended": false,
+  "live_from": "2026-12-08",
+  "reads": [
+   "B",
+   "C"
+  ],
+  "sharp_books": [
+   "pinnacle",
+   "novig",
+   "prophetx"
+  ],
+  "soft_books": [
+   "draftkings",
+   "fanduel",
+   "betmgm",
+   "espnbet",
+   "betonlineag",
+   "betrivers"
+  ],
+  "sharp_min": 2,
+  "soft_min": 3,
+  "hold_max": 0.15,
+  "stale_min": 60,
+  "min_split": 0.03,
+  "min_ev": 0.0,
+  "price_min": -200,
+  "price_max": 200,
+  "max_age_min": 15
+ },
  "watch": {
   "pin_judge": {
    "active": true,

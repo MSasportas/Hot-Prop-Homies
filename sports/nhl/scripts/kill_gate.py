@@ -13,7 +13,8 @@ def paper_bets(scope, since):
     return paper.scope_paper_bets(common.load_config(), scope, since)
 
 
-ENV = {"common": common, "record": record, "odds": odds, "rule_path": "/ops/gap_guard", "default_market": "shots", "paper_bets": paper_bets}
+ENV = {"common": common, "record": record, "odds": odds, "rule_path": "/ops/gap_guard", "default_market": "shots", "default_rule": "gap_guard",
+       "paper_bets": paper_bets}
 
 
 def check(sport, rule_id, now, sport_dir=None):

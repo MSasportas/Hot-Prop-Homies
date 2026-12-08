@@ -10,6 +10,7 @@ import statistics
 import common
 import model
 import names
+import np1
 import odds
 import record
 
@@ -17,6 +18,7 @@ EPS = 1e-9
 STATE_LABEL = {"early": "Early", "clear": "Injury report clear", "starters": "Starters confirmed", "locked": "Locked"}
 STATE_ORDER = {"early": 0, "clear": 1, "starters": 2}
 OUT_IF_BET = "Already bet? If he doesn't play it voids and refunds."
+SIGNAL_RULES = ("pin_solo", np1.RULE)       # picks that are a market signal, not a price gap: only a scratch or a gone line pulls them
 
 
 def fmt_line(x):
@@ -509,6 +511,11 @@ def solo_reason(r):
     return s + " " + "; ".join(bits) + "."
 
 
+def np1_reason(r):
+    return "Pro books (Pinnacle, Novig, ProphetX) say %.0f%%; casual books say %.0f%%. Hard Rock's %s needs %.1f%%." % (
+        100 * r["sharp_fair"], 100 * r["soft_fair"], common.fmt_price(r["price"]), 100 * odds.break_even(r["price"]))
+
+
 def solo_pairs(fs):
     """Consecutive read pairs of one game, oldest first."""
     fs = sorted(fs, key=lambda f: f["at"])
@@ -586,7 +593,7 @@ def step(ctx, odds_doc):
                 cands.append(r)
         cands.sort(key=lambda r: (-abs(r["pin_after"] - r["pin_before"]), r["pid"], r["market"], r.get("book", "hardrock")))
         taken = {(it["shown"]["pid"], it["shown"].get("market", "rebounds"), it["shown"].get("book") or "hardrock")
-                 for it in mine.values()}
+                 for it in mine.values() if it["shown"].get("rule", "pin_solo") == "pin_solo"}      # another rule's pick never blocks this one
         for r in cands:
             key = (r["pid"], r["market"], r.get("book", "hardrock"))
             if key in taken:
@@ -609,6 +616,44 @@ def step(ctx, odds_doc):
             if pid_ in items:
                 continue
             new.append({"t": "shown", "id": pid_, "at": common.iso(now), "slate": slate, "kind": "single", "pick": body})
+
+    # 1a2. NP1 (pro books vs casual books, rules.json np1): the Lab's tested rule on each fresh B or C read. One pick per player and
+    # market a night across every rule: a player/market another rule already took (or NP1 took on an earlier read) is skipped.
+    if np1.on(cfg, slate) and not paused:
+        nc = cfg[np1.RULE]
+        taken_pm = {(it["shown"]["pid"], it["shown"].get("market", "rebounds")) for it in mine.values()}
+        taken_pm |= {(e["pick"]["pid"], e["pick"]["market"]) for e in new if e["t"] == "shown"}
+        shown_ids = {e["id"] for e in new if e["t"] == "shown"}
+        for gid, fs in by_game.items():
+            g = ctx.games.get(gid)
+            if not g or started(g, now):
+                continue
+            for f in sorted(fs, key=lambda x: x["at"]):
+                if f["read"] not in nc["reads"] or (now - common.parse_iso(f["at"])).total_seconds() > nc["max_age_min"] * 60:
+                    continue                               # never a new pick from an old read
+                for r in np1.signals(f, cfg["customer"]["markets"], cfg):
+                    team = r["team"] or (ctx.people.get(r["pid"]) or {}).get("team")
+                    pid_ = pick_id(slate, gid, r["pid"], r["line"], r["side"], r["market"])
+                    if (r["pid"], r["market"]) in taken_pm or pid_ in items or pid_ in shown_ids:
+                        continue
+                    st = ctx.status(r["pid"])
+                    if st in cfg["eligibility"]["never_status"] or (st in cfg["eligibility"]["wait_status"]
+                                                                    and not ctx.confirmed_starter(r["pid"], team)):
+                        continue                           # he would be pulled the moment he showed (listed out / waiting)
+                    taken_pm.add((r["pid"], r["market"]))
+                    shown_ids.add(pid_)
+                    be = odds.break_even(r["price"])
+                    body = {"rule": np1.RULE, "player": r["name"], "pid": r["pid"], "team": team,
+                            "opp": g["home"] if team == g["away"] else g["away"], "home": team == g["home"], "game_id": gid,
+                            "start": g["start"], "market": r["market"], "line": r["line"], "side": r["side"],
+                            "bet": bet_text(r["side"], r["line"], cfg["markets"][r["market"]]["noun"]), "price": r["price"],
+                            "price_at": f["at"], "read": f["read"], "p": round(r["sharp_fair"], 4), "p_pct": pct_floor(r["sharp_fair"]),
+                            "breakeven": round(be, 4), "breakeven_pct": pct_round(be), "soft_fair": round(r["soft_fair"], 4),
+                            "split": round(r["split"], 4), "n_sharp": r["n_sharp"], "n_soft": r["n_soft"],
+                            "n_books": r["n_sharp"] + r["n_soft"], "ev_vs_sharp": round(r["ev"], 4), "gap_ev": round(r["ev"], 4),
+                            "final_ev": round(r["ev"], 4), "reason": np1_reason(r), "state": ctx.settled(r["pid"], team, g),
+                            "link": r["link"], "book": "hardrock", "books": {"hardrock": {"price": r["price"]}}}
+                    new.append({"t": "shown", "id": pid_, "at": common.iso(now), "slate": slate, "kind": "single", "pick": body})
 
     # 1b. Gap + Guard (v1.x), off since v2.0 (gap_guard.active false): kept for its research rows
     if active and not paused:
@@ -675,8 +720,8 @@ def step(ctx, odds_doc):
                         "reason": "Now listed %s" % st, "if_bet": OUT_IF_BET})
             continue
         mk = sh.get("market", "rebounds")
-        if sh.get("rule") == "pin_solo":
-            # a Pinnacle pick is a signal, not a price gap: it is pulled only if every book it was shown at takes the line down
+        if sh.get("rule") in SIGNAL_RULES:
+            # a signal pick is not a price gap: it is pulled only if every book it was shown at takes the line down
             bks = [sh.get("book") or "hardrock"]           # v2.6: the pick book decides (a DraftKings button is only an extra)
             fs = [f for f in by_game.get(sh["game_id"], []) if f["at"] > sh["price_at"]
                   and any(book_market(f, bk, mk) for bk in bks)]          # a read without this market says nothing
@@ -696,7 +741,7 @@ def step(ctx, odds_doc):
                     continue
         later = [(f, rows) for f, rows in evals.get(sh["game_id"], [])
                  if f["at"] > sh["price_at"] and mk in (f.get("markets") or {})]   # a read without this market says nothing
-        if sh.get("rule") == "pin_solo":
+        if sh.get("rule") in SIGNAL_RULES:
             pass
         elif later:
             code, row = pull_check(sh, later[-1][1], cfg)

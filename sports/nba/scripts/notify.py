@@ -181,6 +181,9 @@ def pick_line(p):
                     t += " (%+.1f%% vs Pinnacle's fair)" % (100 * v["ev_vs_pin"])
                 bits.append(t)
         nums += "\n" + " · ".join(bits)
+    elif p.get("rule") == "np1":
+        nums = "Pro books %s%%, casual books %s%%, price needs %s%%" % (
+            round(100 * p["p"]), round(100 * p["soft_fair"]), p["breakeven_pct"])
     else:
         nums = "%s, we say %s%%, price needs %s%%" % (gap_txt, p["p_pct"], p["breakeven_pct"])
     lines = ["**%s %s  %s**" % (p["player"], _bet(p), common.fmt_price(p["price"])) +

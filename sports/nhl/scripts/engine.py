@@ -21,6 +21,7 @@ import model
 import names
 import odds
 import paper
+import q24
 import record
 import sched
 
@@ -126,6 +127,11 @@ def reason_text(fl):
         fl["n_books"], 100 * fl["market_fair"], common.fmt_price(fl["price"]), 100 * need)
     s += " Our model agrees (our blend: %.1f%%)." % (100 * fl["final"])
     return s
+
+
+def q24_reason(r):
+    return "%d other books say %.1f%% at the 1 PM price; Hard Rock's %s only needs %.1f%%." % (
+        r["n_books"], 100 * r["fair"], common.fmt_price(r["price"]), 100 * odds.break_even(r["price"]))
 
 
 # ---------------------------------------------------------------- model inputs for one player
@@ -294,7 +300,7 @@ def evaluate(inp, gg_events=(), block_new=False):
                    "pid": sh["player_id"], "final": _is_final(gg.get(sh.get("gg_id")), sh.get("start"), inp.cfg)}
 
     # ---- 2. new picks: every Gap + Guard flag of tonight not shown yet (paper.py already applied the caps)
-    fresh = []
+    fresh, fresh_q24 = [], []
     if not block_new and common.gap_guard_active(inp.cfg, inp.slate):
         stopped = common.suspended_markets(inp.cfg)
         flags = [it["flag"] for it in gg.values()
@@ -308,6 +314,27 @@ def evaluate(inp, gg_events=(), block_new=False):
             if not (gg.get(fl["id"]) or {}).get("pull"):
                 live[rid] = {"final_ev": round(fl["final_ev"], 4), "price": fl["price"], "game_id": fl["game_id"], "pid": fl["pid"],
                              "final": _is_final(gg.get(fl["id"]), g["start"], inp.cfg)}
+    # ---- 2b. q24 (1 PM price, ops.q24): the Lab's tested rule on the A read. One pick per player and market a night across every
+    # rule: a player/market Gap + Guard already took (or flagged this run) is skipped; the first rule to post a bet owns its Record entry.
+    if not block_new and q24.on(inp.cfg, inp.slate):
+        qc = inp.cfg["ops"][q24.RULE]
+        taken = {(it["shown"]["player_id"], it["shown"]["market"]) for it in singles.values()}
+        taken |= {(fl["pid"], fl["market"]) for _, fl, _ in fresh}
+        cands = []
+        for f in (inp.odds_doc or {}).get("fetches") or []:
+            g = inp.games.get(f.get("game_id"))
+            if g is None or sched.started(g, now) or f.get("pull") not in qc["reads"] or \
+                    (now - common.parse_iso(f["at"])).total_seconds() > qc["max_age_min"] * 60:
+                continue                                    # never a new pick from an old read
+            cands += [(f, g, r) for r in q24.signals(f, inp.cfg)]
+        for f, g, r in sorted(cands, key=lambda c: (-c[2]["ev"], c[2]["pid"], c[2]["line"], c[2]["side"])):
+            rid = pick_id(inp.slate, g["id"], r["pid"], q24.MARKET, r["line"], r["side"])
+            if (r["pid"], q24.MARKET) in taken or rid in singles or r["team"] not in (g["away"], g["home"]) \
+                    or inp.confirmed(r["team"], r["pid"]) == "out":
+                continue
+            taken.add((r["pid"], q24.MARKET))
+            fresh_q24.append((rid, f, g, r))
+            live[rid] = {"final_ev": round(r["ev"], 4), "price": r["price"], "game_id": g["id"], "pid": r["pid"], "final": False}
     order = sorted(live, key=lambda i: (-round(live[i]["final_ev"], 4), i))
     ranks = {i: n + 1 for n, i in enumerate(order)}
     for rid, fl, g in fresh:
@@ -335,6 +362,27 @@ def evaluate(inp, gg_events=(), block_new=False):
         pull = (gg.get(fl["id"]) or {}).get("pull")
         if pull:                                            # flagged and pulled before this run saw it: stays, marked pulled
             new.append(_pulled_event(rid, at, pull, fl["price"], inp.cfg))
+    for rid, f, g, r in fresh_q24:
+        pv = inp.player(r["pid"], r["team"])
+        status = inp.confirmed(r["team"], r["pid"])
+        be = odds.break_even(r["price"])
+        body = {
+            "id": rid, "rule": q24.RULE, "rank": ranks.get(rid), "tier": "main", "game_id": g["id"],
+            "player": inp.display_name(r["pid"], r["name"]), "player_id": r["pid"], "team": r["team"],
+            "opp": g["away"] if r["team"] == g["home"] else g["home"], "home": r["team"] == g["home"],
+            "start": g["start"], "market": q24.MARKET, "line": r["line"], "side": r["side"],
+            "bet": bet_text(r["side"], r["line"], q24.MARKET, inp.cfg),
+            "price": r["price"], "price_at": f["at"], "read_pull": f["pull"],
+            "p": round(r["fair"], 4), "breakeven": round(be, 4), "fair": round(r["fair"], 4),
+            "p_pct": pct_floor(r["fair"]), "breakeven_pct": pct_round(be),
+            "gap_ev": round(r["ev"], 4), "gap_pct": round(100 * r["ev"], 1),
+            "market_fair_pct": round(100 * r["fair"], 1), "n_books": r["n_books"],
+            "final_ev": round(r["ev"], 4), "final_ev_pct": round(100 * r["ev"], 1),
+            "reason": q24_reason(r), "link": r["link"],
+            "state": "lineup" if status == "in" else "early", "thin": pv["thin"],
+            "games_used": pv["n"], "games_this_season": pv["n_season"],
+        }
+        new.append({"t": "shown", "kind": "single", "id": rid, "at": at, "slate": inp.slate, "pick": body})
     return new, {"ranks": ranks, "live": live}
 
 
@@ -411,7 +459,7 @@ def build_slate(inp, events, extra):
             "gap_pct": sh.get("gap_pct"), "market_fair_pct": sh.get("market_fair_pct"), "n_books": sh.get("n_books"),
             "guard": {"verdict": sh.get("guard", "agrees"), "ours_pct": round(100 * it["p"], 1) if it["p"] is not None else None,
                       "model_pct": round(100 * sh["model"], 1) if sh.get("model") is not None else None},
-            "settled": SETTLED.get(settled, "early"), "settled_label": settled,
+            "rule": sh.get("rule"), "settled": SETTLED.get(settled, "early"), "settled_label": settled,
             "reason": it["reason"], "link": sh.get("link"),
             "links": odds.bet_links(inp.odds_doc, sh["game_id"], sh["market"], sh["player_id"], sh["line"], sh["side"]),
             "thin": sh.get("thin"), "games_used": sh.get("games_used"),
