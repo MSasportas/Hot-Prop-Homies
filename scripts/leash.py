@@ -123,6 +123,11 @@ def scope_label(scope_id):
     return "all picks" if market == "*" else market
 
 
+def probation_text(scope_id, n, limit):
+    """The page's plain line for a scope on probation (a newly promoted or restored rule or market)."""
+    return "%s: first %d bets on a short leash (%d so far)." % (scope_label(scope_id).capitalize(), limit, n)
+
+
 def suspend_text(sport, scope_id, n, units):
     return ('LEASH: %s %s suspended. Last %d live bets %+.1fu. Stopped new picks. '
             'Reply "restore %s" to put it back on probation.') % (sport, scope_id, n, units, scope_id)
@@ -262,7 +267,8 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
     streak = losing_streak(rule_bets)
     roi = round(top.get("units", 0.0) / top["n"] * 100, 1) if top.get("n") else 0.0
     suspended = [sid for sid, r in out_scopes.items() if r["suspended"]]
-    return {"active": bool(suspended), "rule": rule_id, "n": top.get("n", 0), "roi_pct": roi,
+    probation = [probation_text(sid, r["n"], cfg["units"]["probation_bets"]) for sid, r in out_scopes.items() if r["status"] == PROBATION]
+    return {"active": bool(suspended), "rule": rule_id, "probation_lines": probation, "n": top.get("n", 0), "roi_pct": roi,
             "consec_l": streak if streak >= STREAK_INFO_MIN else None,
             "trigger": ("leash: %s" % ", ".join(suspended)) if suspended else None, "at": common.iso(now),
             "suspended_scopes": suspended, "scopes": out_scopes}

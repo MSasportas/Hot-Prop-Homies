@@ -423,6 +423,8 @@ class Run:
         kg = getattr(self, "_kill_gate_result", None)
         for scope_id in (kg or {}).get("suspended_scopes") or []:
             banners.append({"level": "warn", "text": "⚠️ New picks paused: %s. Matt has been alerted." % kill_gate.scope_label(scope_id)})
+        for line in (kg or {}).get("probation_lines") or []:
+            banners.append({"level": "info", "text": line})
         tomorrow = datetime.fromisoformat(self.slate) + timedelta(days=1)
         valid_until = common.iso(tomorrow.replace(hour=cfg["ops"]["rollover_hour"], tzinfo=common.ET))
         last_reads = [f["at"] for f in (getattr(self, "odds_doc", None) or {}).get("fetches", [])]

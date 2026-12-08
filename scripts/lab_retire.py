@@ -19,7 +19,8 @@ import sys
 import urllib.error
 import urllib.request
 
-import pc_stats
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # the cycle runs this with `python3 -I`, which leaves the script's own folder off the path
+import pc_stats  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -75,22 +76,6 @@ def retired_stats(config_dir, summary):
     return {ev["stats"] for ev in events if ev.get("event") == "retired" and ev.get("summary") == summary}
 
 
-def block_clv(block):
-    clv = block.get("clv")
-    if clv is None and isinstance(block.get("clv_flags"), dict):
-        clv = block["clv_flags"].get("mean")
-    return clv if isinstance(clv, (int, float)) else None
-
-
-def block_nights(block):
-    """Distinct nights with a graded bet, when the summary lists its bets with dates; else None."""
-    bets = block.get("bets")
-    if isinstance(bets, list) and bets and all(isinstance(b, dict) and b.get("date") for b in bets):
-        return len({b["date"] for b in bets})
-    n = block.get("nights")
-    return n if isinstance(n, int) else None
-
-
 def block_var0(block, k):
     """Null variance of the units: sum of (decimal - 1) over graded bets. Exact when the exporter wrote `var0` or lists every graded
     bet with its price; else k x the mean (decimal - 1) of the winners, (units + L) / W, which is what the summary's own prices say
@@ -131,10 +116,13 @@ def block_bets(block):
 
 
 def night_units(block):
-    """Units by night, from the bets a summary lists with a date; [] when it lists none."""
+    """Units by night, from the bets a summary lists with a date and units (`pl`); [] when it lists none. A bet without a price counts
+    here (the scorers behind the NHL Lab lists only date and pl), pushes and voids (0) do not."""
     by_night = {}
-    for _, _, units, date in block_bets(block) or []:
-        if date:
+    for b in block.get("bets") if isinstance(block.get("bets"), list) else []:
+        units = b.get("pl", b.get("units")) if isinstance(b, dict) else None
+        date = b.get("date") or b.get("day") if isinstance(b, dict) else None
+        if date and isinstance(units, (int, float)) and units != 0:
             by_night[date] = by_night.get(date, 0.0) + units
     return list(by_night.values())
 

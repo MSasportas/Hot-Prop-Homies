@@ -114,6 +114,13 @@ class Evaluate(unittest.TestCase):
         self.assertEqual(self.verdict(150, 25, clv_close=close(60, 0.03), track={"direction": "fade"})["final"]["clv"], 0.03)
 
 
+class Isolated(unittest.TestCase):
+    def test_it_starts_under_python_dash_i_the_way_the_cycle_runs_it(self):
+        import subprocess
+        out = subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(lr.__file__), "lab_retire.py"), "--help"], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+
 class Pages(unittest.TestCase):
     def test_the_page_defines_the_redraw_its_lab_calls(self):
         with open(os.path.join(os.path.dirname(lr.__file__), "..", "index.html"), encoding="utf-8") as fh:
@@ -398,6 +405,13 @@ class FastGate(unittest.TestCase):
             g = lr.fast_gate(track(), f, dict(nhl, min_k=1), 99)
             self.assertEqual("night_z" in g["reasons"], not ok, (g, bets))
         self.assertNotIn("night_z", lr.fast_gate(track(), lr.final_stats(track(), block(1, 1, 0, nights=9)), GATE)["reasons"])
+
+    def test_the_night_check_reads_bets_that_list_only_date_and_units(self):
+        nhl = dict(GATE, min_nights=7, night_z_min=1.0, min_k=1)
+        bets = [{"date": "2026-12-%02d" % (d + 1), "pl": 1.0 if d % 3 else -0.5} for d in range(9)]
+        f = lr.final_stats(track(), block(6, 3, 5.5, var0=4.0, bets=bets))
+        self.assertEqual(len(f["night_units"]), 9)
+        self.assertIsNotNone(lr.fast_gate(track(), f, nhl)["z_night"])
 
     def test_a_night_check_with_no_listed_bets_cannot_pass(self):
         nhl = dict(GATE, min_nights=7, night_z_min=1.0)

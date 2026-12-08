@@ -28,7 +28,7 @@
   },
   "night_z_min": 1.0
  },
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "tests": [
   {
    "id": "q24",
@@ -114,20 +114,6 @@
    "name": "Gap still there at 45 min",
    "plain": "Bet when a price gap is still there 45 minutes before the game",
    "why": "Checking again later filters out gaps that close fast.",
-   "outcome": "review"
-  },
-  {
-   "id": "fwd_MM4_total",
-   "title": "Game total moved, props didn't",
-   "rule": "Shots, research only. Run 25, counting from Nov 10. Full rule: research/HYPOTHESES.md (MM4).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "MM4 total",
-   "need": 300,
-   "gate": "Ready at 40+ bets when it is in profit (z 1.28); a closing line that clearly loses holds it.",
-   "name": "Game total moved",
-   "plain": "Bet shots when the game total moved but player prices did not",
-   "why": "If the game's expected scoring changed, a player's price may be behind.",
    "outcome": "review"
   },
   {
@@ -230,7 +216,7 @@
    "outcome": "review"
   }
  ],
- "retired_count": 12,
+ "retired_count": 13,
  "queued": [
   {
    "id": "fwd_R28c_rest_mirror",

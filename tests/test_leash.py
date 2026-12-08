@@ -298,6 +298,13 @@ class Suspension(LeashCase):
         with self.assertRaises(ValueError):
             leash.restore("NHL", "gap_guard:nope", NOW, self.root, self.env)
 
+    def test_a_scope_on_probation_says_so_in_plain_words(self):
+        self.write_cfg([dict(SCOPES[0], probation=True)] + SCOPES[1:])
+        self.losses(3)
+        self.assertEqual(self.check()["probation_lines"], ["All picks: first 50 bets on a short leash (3 so far)."])
+        self.write_cfg(SCOPES)
+        self.assertEqual(self.check()["probation_lines"], [])
+
     def test_text_for_the_page(self):
         self.assertEqual((leash.scope_label("gap_guard:*"), leash.scope_label("pin_solo:points")), ("all picks", "points"))
 
