@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-07",
- "started_at": "2026-12-07T21:42:00-05:00",
- "status_at": "2026-12-07T21:42:00-05:00",
- "finished_at": "2026-12-07T21:42:01-05:00",
- "last_ok_at": "2026-12-07T21:42:00-05:00",
+ "started_at": "2026-12-07T21:49:04-05:00",
+ "status_at": "2026-12-07T21:49:04-05:00",
+ "finished_at": "2026-12-07T21:49:15-05:00",
+ "last_ok_at": "2026-12-07T21:49:04-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "1 window(s) read, 2 team-games still missing"
   },
   {
    "step": "lineups",
@@ -94,8 +94,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -165,7 +165,7 @@
   "Tristan Allard"
  ],
  "excluded_teams": [],
- "stats_through": "2026-12-07",
+ "stats_through": "2026-12-06",
  "lineups_at": "2026-12-07T20:46:14-05:00",
  "lineups_note": "Lineups posted for 8 of 8 teams checked so far.",
  "games_today": 4,
@@ -173,10 +173,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "47972841524",
+  "run_id": "47973667585",
   "iteration": 1,
-  "chain_link": 147,
+  "chain_link": 151,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-07T21:41:27-05:00"
+  "run_started_at": "2026-12-07T21:47:47-05:00"
  }
 }
