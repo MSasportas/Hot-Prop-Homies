@@ -1,65 +1,39 @@
 {
- "slate_date": "2026-12-06",
- "generated_at": "2026-12-06T22:16:29-05:00",
+ "slate_date": "2026-12-07",
+ "generated_at": "2026-12-07T21:01:04-05:00",
  "games": [
   {
-   "game_id": 2026020478,
-   "state": "OFF",
+   "game_id": 2026020485,
+   "state": "PRE",
    "schedule_state": "OK",
-   "period": 3,
-   "period_type": "REG",
-   "clock": "00:00",
+   "period": null,
+   "period_type": null,
+   "clock": null,
    "in_intermission": false,
    "running": false,
    "away": {
-    "abbrev": "OTT",
-    "score": 2,
-    "sog": 19
+    "abbrev": "WSH",
+    "score": null,
+    "sog": null
    },
    "home": {
-    "abbrev": "MTL",
-    "score": 1,
-    "sog": 33
+    "abbrev": "VAN",
+    "score": null,
+    "sog": null
    },
-   "updated_at": "2026-12-06T22:16:29-05:00"
-  },
-  {
-   "game_id": 2026020479,
-   "state": "OFF",
-   "schedule_state": "OK",
-   "period": 3,
-   "period_type": "REG",
-   "clock": "00:00",
-   "in_intermission": false,
-   "running": false,
-   "away": {
-    "abbrev": "EDM",
-    "score": 4,
-    "sog": 34
-   },
-   "home": {
-    "abbrev": "CHI",
-    "score": 2,
-    "sog": 28
-   },
-   "updated_at": "2026-12-06T22:06:43-05:00"
+   "updated_at": "2026-12-07T21:01:04-05:00"
   }
  ],
  "picks": {
-  "2026-12-06:2026020478:8480018:shots:2.5:under": {
-   "game_id": 2026020478,
+  "2026-12-07:2026020485:8476880:shots:1.5:under": {
+   "game_id": 2026020485,
    "market": "shots",
-   "stat": 6
+   "stat": null
   },
-  "2026-12-06:2026020478:8480208:shots:1.5:under": {
-   "game_id": 2026020478,
-   "market": "shots",
-   "stat": 2
-  },
-  "2026-12-06:2026020479:8476454:points:0.5:under": {
-   "game_id": 2026020479,
+  "2026-12-07:2026020485:8481656:points:0.5:over": {
+   "game_id": 2026020485,
    "market": "points",
-   "stat": 0
+   "stat": null
   }
  }
 }
