@@ -96,8 +96,8 @@
    ]
   },
   "q24": {
-    "_about": "q24, 1 PM price (Lab track q24), LIVE on the probation leash from 2026-12-08 (Matt approved 2026-12-07; sample 322 graded bets from 2026-11-09, slow lane). The exact Lab rule on the A read (the first price read of the day): for each Hard Rock shots line and side with price_gate or better, EV against the median of the other books' de-vigged fair chances (fresh, two-sided, hold 0 to 15%; at least books_min books) >= min_ev. Graded at that price. Not tied to Gap + Guard: no model, no lineup rule, no plus-money cap, any line. A pick is never made from a read older than max_age_min. One pick per player and market a night across every rule. KILL SWITCH: set active to false. The live leash (leash.json scope q24:*) sets suspended on a trip; only the Sharp restores it.",
-    "active": true,
+    "_about": "q24, 1 PM price (Lab track q24), built for the probation leash but HELD (active false) for refinement per Matt 2026-12-08, about 12 picks a night is too many (Matt approved it 2026-12-07; sample 322 graded bets from 2026-11-09, slow lane). The exact Lab rule on the A read (the first price read of the day): for each Hard Rock shots line and side with price_gate or better, EV against the median of the other books' de-vigged fair chances (fresh, two-sided, hold 0 to 15%; at least books_min books) >= min_ev. Graded at that price. Not tied to Gap + Guard: no model, no lineup rule, no plus-money cap, any line. A pick is never made from a read older than max_age_min. One pick per player and market a night across every rule. KILL SWITCH: set active to false. The live leash (leash.json scope q24:*) sets suspended on a trip; only the Sharp restores it.",
+    "active": false,
     "suspended": false,
     "live_from": "2026-12-08",
     "reads": [
