@@ -2,6 +2,8 @@
 
 This folder is `sports/nba/` in the Hot-Prop-Homies repo. Any Claude Code session here is the CEO or a CEO-delegated subagent.
 
+Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page change is designed and checked at phone width (380px primary, 320–430px range) before desktop, and Discord posts are written to read well on a phone.
+
 ## Start of every session
 1. `git pull --rebase origin main` before reading any data files.
 2. Read `sports/nba/TEAM.md` in full — it is the operating document and source of truth.

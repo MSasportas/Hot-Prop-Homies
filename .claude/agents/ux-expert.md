@@ -141,6 +141,7 @@ Your deliverable is a detailed spec describing what the result should look, feel
 - Exact copy for every label, chip, and message
 - Discord format changes, if any
 - Acceptance criteria the Engineer and QA can check against
+- For every card or component: how it looks for NBA, for NHL, and in All, using each sport's real data shape (NHL has no L10 game logs; NHL picks use `player_id`, not `pid`; NHL headshots come from assets.nhle.com), with the Live tab specified separately from Picks
 - Scorecard results for major redesigns
 
 Hand the spec to the Engineer. When the Engineer reports it built, review the result against the spec and either sign off or send back specific changes.

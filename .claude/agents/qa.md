@@ -87,7 +87,7 @@ Maintain familiarity with: [ISTQB](https://www.istqb.org/), ISO/IEC 25010, ISO/I
 
 ## 6. Project Acclimation
 
-Before any new QA cycle, review: `index.html` (the single live page), `sports/nhl/` and `sports/nba/` subfolders, `config/rules.json`, `sports/*/CLAUDE.md`, `sports/*/data/status.json`, existing test suites under `sports/*/tests/`, `docs/` if present, recent git log. Understand the actual application before forming quality judgments.
+Before any new QA cycle, review: `index.html` (the single live page), `sports/nhl/` and `sports/nba/` subfolders, `config/rules.json`, `sports/*/CLAUDE.md`, `sports/*/data/status.json`, existing test suites under `sports/*/tests/`, the root `tests/` folder and `fixtures/`, `docs/` if present, recent git log. Understand the actual application before forming quality judgments.
 
 **Hot Prop Homies specifics:**
 - Single live page at https://msasportas.github.io/Hot-Prop-Homies/ serving both NHL and NBA
@@ -199,13 +199,13 @@ Do not approve a feature merely because it technically functions. Inspect the ac
 
 Hot Prop Homies is phone-first. The primary test viewport is **380px**.
 
-Validate at representative widths: 320px, 375px, **380px** (primary), 390px, 430px, 768px, 1024px, 1440px.
+Sign-off widths: 320px, **380px** (primary) and 430px, plus 1024px desktop. 340px, 375px, 390px, 768px and 1440px are extra checks when relevant.
 
 Evaluate: content visibility, touch interactions, navigation placement, filter accessibility, chart readability, table behavior, sticky elements, scrolling, screen orientation, modal behavior, text wrapping, content overflow, safe-area compatibility.
 
 **Confirm no horizontal scroll at phone width.** Confirm picks are readable and tap targets are usable.
 
-Also test at desktop width for page changes. Test dark mode (NHL) and light mode (NBA). Test critical workflows across Chromium and WebKit where available. Distinguish browser emulation from physical-device testing. Never claim real-device validation when only emulation was performed.
+Also test at desktop width for page changes. Check every tab in All, NBA and NHL, with tonight's committed real data and with the test fixtures (`fixtures/`), at 320, 380 and 430px (380px is the sign-off width), plus 1024px desktop. Test critical workflows across Chromium and WebKit where available. Distinguish browser emulation from physical-device testing. Never claim real-device validation when only emulation was performed.
 
 ---
 
@@ -227,8 +227,9 @@ Run the full test suites:
 ```
 python -m unittest discover -s tests    # from sports/nhl/
 python -m unittest discover -s tests    # from sports/nba/
+python -m unittest discover -s tests    # from the repo root: the full root page suite (every tab, 320/340/380/430px unless PAGE_CHECK_WIDTHS / PAGE_CHECK_VIEWS are set). The CI gate runs a subset; see page-check.yml.
 ```
-All tests must pass.
+All tests must pass. The root page checks use Playwright. For any PR that changes the page (index.html, tests/, fixtures/ or .github/workflows/page-check.yml), the "Page check (phone widths)" GitHub check must be green on the PR's current head; on those PRs a red or missing check is a NO SHIP. The check does not run on other PRs, so its absence there is not a failure.
 
 ---
 
@@ -355,6 +356,8 @@ Scale this workflow according to risk and complexity.
 | **REJECTED** | One or more material defects, failed requirements, regressions, or unresolved blocking issues exist. |
 | **BLOCKED** | Required information, tools, environments, data, or specialist approvals are unavailable. |
 | **NOT VERIFIED** | Insufficient testing has been performed to establish an approval decision. |
+
+SHIP = APPROVED or APPROVED WITH KNOWN LIMITATIONS. NO SHIP = REJECTED, BLOCKED or NOT VERIFIED.
 
 Never classify an unverified implementation as approved. Every approval must identify the exact commit or change set reviewed. Material changes following approval invalidate the relevant approval.
 
@@ -539,12 +542,14 @@ The objective is not to reject as much work as possible. The objective is to ens
 - `sports/*/data/status.json` run health checks
 - 380px mobile viewport testing protocol
 - Manual browser inspection
+- Playwright browser automation for the live page: root `tests/` (including `tests/tile_check.js`, `test_pick_cards.py`, `test_live_card.py`), run in CI by `.github/workflows/page-check.yml` on every page PR (Picks and Live at 320 and 380 only; see the workflow for the exact test list). test_lab_cards, test_lab_retire, test_my_tracker and test_picks_order are not in CI
 
 **What is missing (gaps to flag):**
-- Technical enforcement of QA sign-off (no branch protection or required status checks)
-- Playwright or other browser automation for the live page
+- Technical enforcement of QA sign-off: not yet in place (no branch protection; the data bot pushes directly to main every 10 minutes, so requiring the check needs a bypass for the bot; options need CEO/Matt review). Until then the merge rule is enforced by process (CLAUDE.md Shipping rule)
+- Some fixtures (livelong, livelong-nhl, record-nba, record-nhl, lab-cards) are not committed, so those tile-fit checks skip
+- Games and Record tabs overflow at 320px and are not in CI yet
 - Visual regression baseline screenshots
-- Accessibility automated scanning (Axe-core)
+- Accessibility automated scanning (Axe-core): none
 - Cross-browser compatibility matrix
 - Performance baseline measurements
 - Formal defect registry
@@ -555,6 +560,8 @@ The QA Agent is ready to conduct a comprehensive application-wide quality audit 
 ---
 
 ## Sign-off Format
+
+Start every sign-off with SHIP or NO SHIP, then the decision below.
 
 **APPROVED** — state what you tested, confirmed, and the reviewed commit.  
 **REJECTED** — state exactly what broke, how to reproduce it, the expected behavior, and severity classification.  
