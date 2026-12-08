@@ -20,7 +20,7 @@ import names  # noqa: E402
 import odds  # noqa: E402
 import record  # noqa: E402
 import teams  # noqa: E402
-from world import World  # noqa: E402
+from world import World, fixture_bytes  # noqa: E402
 
 CFG = json.load(open(os.path.join(ROOT, "config", "rules.json")))
 PICK_ID = "2026-10-25:401909861:3945274:rebounds:7.5:under"
@@ -92,7 +92,7 @@ class TestNamesTeams(unittest.TestCase):
 
 class TestSources(unittest.TestCase):
     def test_rotowire_parse(self):
-        page = open(os.path.join(ROOT, "probe", "rotowire_lineups.html"), encoding="utf-8", errors="replace").read()
+        page = fixture_bytes("rotowire_lineups.html").decode("utf-8", errors="replace")
         p = lineups.parse(page)
         self.assertEqual(p["LAL"]["state"], "expected")
         self.assertEqual(len(p["LAL"]["starters"]), 5)

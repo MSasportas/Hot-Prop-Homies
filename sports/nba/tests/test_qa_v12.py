@@ -14,7 +14,7 @@ import engine  # noqa: E402
 import espn  # noqa: E402
 import odds  # noqa: E402
 import seed_probe  # noqa: E402
-from world import World  # noqa: E402
+from world import World, fixture_json  # noqa: E402
 from test_qa_failures import set_game  # noqa: E402
 
 CFG = json.load(open(os.path.join(ROOT, "config", "rules.json")))
@@ -26,7 +26,7 @@ TID = "2026-10-25:401909861:4397014:threes:1.5:under"
 
 
 def summary(three="1-4", dnp=False, drop_label=False):
-    s = json.load(open(os.path.join(ROOT, "probe", "summary_final.json")))
+    s = fixture_json("summary_final.json")
     s["header"]["id"] = "401909861"
     s["header"]["competitions"][0]["date"] = "2026-10-25T21:00Z"
     m = {"CHA": "UTAH", "MIA": "LAL"}

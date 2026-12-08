@@ -13,7 +13,7 @@ sys.path.insert(0, HERE)
 
 import engine  # noqa: E402
 import odds  # noqa: E402
-from world import World  # noqa: E402
+from world import World, fixture_json  # noqa: E402
 from test_qa_failures import set_game  # noqa: E402
 
 CFG = json.load(open(os.path.join(ROOT, "config", "rules.json")))
@@ -26,7 +26,7 @@ ID = "2026-10-25:401909861:3945274:%s:%s:under"
 
 
 def final_summary(w, reb=6, pts=40, ast=9, drop=()):
-    s = json.load(open(os.path.join(ROOT, "probe", "summary_final.json")))
+    s = fixture_json("summary_final.json")
     s["header"]["id"] = "401909861"
     s["header"]["competitions"][0]["date"] = "2026-10-25T21:00Z"
     m = {"CHA": "UTAH", "MIA": "LAL"}

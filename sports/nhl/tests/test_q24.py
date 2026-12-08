@@ -6,6 +6,7 @@ import unittest
 
 import helpers  # noqa: F401  (puts scripts/ on sys.path)
 import common
+import notify
 import q24
 import world
 from helpers import Sim
@@ -64,7 +65,9 @@ class Posts(Q24Case):
         s = self.s
         s.at("09:00")
         s.read("13:02", cp=[s.gg_lines("CAR", 1, ev=0.05)])
-        self.assertEqual(s.slate()["picks"][0]["rule"], "q24")
+        pick = s.slate()["picks"][0]
+        self.assertEqual(pick["rule"], "q24")
+        self.assertIn("Probation: q24", notify.pick_line(pick))
 
 
 class Skips(Q24Case):
@@ -121,6 +124,14 @@ class Overlap(Q24Case):
         s.clock("17:00")
         s.read("17:31", cp=[gg])                                              # Gap + Guard flags the same bet at B
         self.assertEqual([(p["player_id"], p["rule"]) for p in self.shown()], [(world.pid_of("CAR", 1), "q24")])
+
+    def test_gap_guard_never_adds_a_pick_on_a_player_q24_posted_on_an_earlier_read(self):
+        s = self.s
+        s.at("09:00")
+        s.read("13:02", cp=[s.gg_lines("CAR", 1, line=1.5, ev=0.05)])         # q24 posts the 1.5 over at 1 PM
+        s.clock("17:00")
+        s.read("17:31", cp=[s.gg_lines("CAR", 1, line=2.5, ev=0.08)])         # Gap + Guard flags another line of him at B
+        self.assertEqual([(p["player_id"], p["line"], p.get("rule")) for p in self.shown()], [(world.pid_of("CAR", 1), 1.5, "q24")])
 
     def test_a_second_line_of_the_same_player_is_not_a_second_pick(self):
         s = self.s

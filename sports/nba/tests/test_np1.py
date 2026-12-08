@@ -58,6 +58,7 @@ class TestNp1(unittest.TestCase):
         sl = self.w.read("slate.json")["picks"][0]
         self.assertEqual((sl["rule"], sl["counted"]), ("np1", True))
         self.assertIn("Pro books 57%, casual books 50%", notify.pick_line(sl))
+        self.assertIn("Probation: NP1", notify.pick_line(sl))
         self.assertTrue(sl["links"]["hardrock"])
 
     def test_the_under_when_the_casual_books_are_higher(self):
@@ -98,6 +99,13 @@ class TestNp1(unittest.TestCase):
         write(self.w, B_READ)
         write(self.w, C_READ, line=8.5)                   # a second read, another line, same player and market
         self.assertEqual(len(self.shown()), 1)
+
+    def test_another_rule_never_adds_a_second_pick_on_a_player_np1_took(self):
+        self.set_cfg(lambda c: c["pin_solo"].update(active=True))
+        write(self.w, B_READ)                             # NP1 takes the over on the B read
+        write(self.w, C_READ, sharp=(125, -150))          # the C read: Pinnacle moved alone to the under (a pin_solo signal)
+        sh = self.shown()
+        self.assertEqual([(e["pick"]["rule"], e["pick"]["side"]) for e in sh], [("np1", "over")])
 
     def test_a_read_that_is_not_b_or_c_makes_no_pick(self):
         write(self.w, ("2026-10-25T15:00:00Z", "2026-10-25T11:01:00-04:00"))   # the 11 AM read (A)

@@ -543,6 +543,14 @@ def safety_paused(items, cfg):
     return units <= cfg["safety_pause"]["units"] + EPS, round(units, 2)
 
 
+def picked_tonight(mine, new, own_rule=None):
+    """(player, market) of every pick already posted tonight (`mine`, from the Record: earlier reads) or made earlier in this run
+    (`new` events), whichever rule made it. Every rule that makes new picks skips these: one pick per player and market a night.
+    own_rule: leave out that rule's own picks (pin_solo keeps its one-per-book rule for itself; a pick with no rule is pin_solo's)."""
+    picks = [it["shown"] for it in mine.values()] + [e["pick"] for e in new if e["t"] == "shown"]
+    return {(p["pid"], p.get("market", "rebounds")) for p in picks if own_rule is None or p.get("rule", "pin_solo") != own_rule}
+
+
 def step(ctx, odds_doc):
     """Make picks, pull, re-state and lock. Appends Record events. Returns (evals, items, summary)."""
     cfg, now, slate = ctx.cfg, ctx.now, ctx.slate
@@ -593,11 +601,12 @@ def step(ctx, odds_doc):
                 cands.append(r)
         cands.sort(key=lambda r: (-abs(r["pin_after"] - r["pin_before"]), r["pid"], r["market"], r.get("book", "hardrock")))
         taken = {(it["shown"]["pid"], it["shown"].get("market", "rebounds"), it["shown"].get("book") or "hardrock")
-                 for it in mine.values() if it["shown"].get("rule", "pin_solo") == "pin_solo"}      # another rule's pick never blocks this one
+                 for it in mine.values() if it["shown"].get("rule", "pin_solo") == "pin_solo"}
+        taken_by_other = picked_tonight(mine, new, own_rule="pin_solo")
         for r in cands:
             key = (r["pid"], r["market"], r.get("book", "hardrock"))
-            if key in taken:
-                continue                                   # one pick per player per market per BOOK a night (v2.5b)
+            if key in taken or key[:2] in taken_by_other:
+                continue                                   # one pick per player per market per BOOK a night (v2.5b); never on another rule's bet
             taken.add(key)
             g = ctx.games[r["game_id"]]
             be = odds.break_even(r["price"])
@@ -621,8 +630,7 @@ def step(ctx, odds_doc):
     # market a night across every rule: a player/market another rule already took (or NP1 took on an earlier read) is skipped.
     if np1.on(cfg, slate) and not paused:
         nc = cfg[np1.RULE]
-        taken_pm = {(it["shown"]["pid"], it["shown"].get("market", "rebounds")) for it in mine.values()}
-        taken_pm |= {(e["pick"]["pid"], e["pick"]["market"]) for e in new if e["t"] == "shown"}
+        taken_pm = picked_tonight(mine, new)
         shown_ids = {e["id"] for e in new if e["t"] == "shown"}
         for gid, fs in by_game.items():
             g = ctx.games.get(gid)
@@ -671,7 +679,7 @@ def step(ctx, odds_doc):
                 if r["why"] is None:
                     cands.append(r)
         cands.sort(key=lambda r: (-round(r["final_ev"], 4), r["pid"], r["side"]))
-        taken = {(it["shown"]["pid"], it["shown"].get("market", "rebounds")) for it in mine.values()}
+        taken = picked_tonight(mine, new)
         for r in cands:
             if (r["pid"], r["market"]) in taken:
                 continue                                   # one side per player per market, never a second pick on it tonight

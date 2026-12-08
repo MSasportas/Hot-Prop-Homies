@@ -348,6 +348,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .sp-hs img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:50%}
 .sp-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .sp-team{font:400 10px/13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sp-rule{align-self:flex-start;max-width:100%;font:600 10px/14px var(--body);color:var(--warn);background:var(--warn-soft);border-radius:4px;padding:0 6px;text-transform:uppercase;letter-spacing:.06em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sp-player{font:600 16px/20px var(--body);color:var(--fg);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sp-conf{text-align:right;flex-shrink:0}
 .sp-conf-pct{font:700 24px/28px var(--num);color:var(--good)}
@@ -1695,6 +1696,8 @@ function latestIds(d) {
 }
 function isNewPick(id, d, lat) { return !stale() && !expired() && !!(S.newIds[id] || (lat && lat[id])); }
 /* Direction C — premium stat pick card (always expanded) */
+/* Rules still on probation (a leash scope with probation true): their picks carry this tag on the card. Keyed by the pick's rule id. */
+var PROBATION_RULES = { np1: 'NP1', q24: 'q24' };
 var GL_MARKET_REV = { points: 'pts', rebounds: 'reb', assists: 'ast', threes: 'fg3m' };
 function statPickCard(p, d, lat) {
   var id = str(p.id);
@@ -1724,6 +1727,7 @@ function statPickCard(p, d, lat) {
   card.appendChild(h('div', { class: 'sp-header' },
     hsEl,
     h('div', { class: 'sp-name' },
+      Object.prototype.hasOwnProperty.call(PROBATION_RULES, str(p.rule)) ? h('span', { class: 'sp-rule', text: 'Probation \u00b7 ' + PROBATION_RULES[str(p.rule)] }) : null,
       contextStr ? h('span', { class: 'sp-team', text: contextStr }) : null,
       h('span', { class: 'sp-player', text: full || 'Player' })),
     h('div', { class: 'sp-conf' },
