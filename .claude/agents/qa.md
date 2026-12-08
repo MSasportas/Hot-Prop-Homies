@@ -205,7 +205,7 @@ Evaluate: content visibility, touch interactions, navigation placement, filter a
 
 **Confirm no horizontal scroll at phone width.** Confirm picks are readable and tap targets are usable.
 
-Also test at desktop width for page changes. Check every tab in All, NBA and NHL, with tonight's committed real data and with the test fixtures (`fixtures/`), at 320 and 380px, plus 1024px desktop. Test critical workflows across Chromium and WebKit where available. Distinguish browser emulation from physical-device testing. Never claim real-device validation when only emulation was performed.
+Also test at desktop width for page changes. Check every tab in All, NBA and NHL, with tonight's committed real data and with the test fixtures (`fixtures/`), at 320, 380 and 430px (380px is the sign-off width), plus 1024px desktop. Test critical workflows across Chromium and WebKit where available. Distinguish browser emulation from physical-device testing. Never claim real-device validation when only emulation was performed.
 
 ---
 
@@ -227,9 +227,9 @@ Run the full test suites:
 ```
 python -m unittest discover -s tests    # from sports/nhl/
 python -m unittest discover -s tests    # from sports/nba/
-python -m unittest discover -s tests    # from the repo root: page checks, Picks and Live in All/NBA/NHL at 320–430px
+python -m unittest discover -s tests    # from the repo root: the full root page suite (every tab, 320/340/380/430px unless PAGE_CHECK_WIDTHS / PAGE_CHECK_VIEWS are set). The CI gate runs a subset; see page-check.yml.
 ```
-All tests must pass. The root page checks use Playwright. For any PR that changes the page (index.html, tests/ or fixtures/), the "Page check (phone widths)" GitHub check must be green on the PR's current head; on those PRs a red or missing check is a NO SHIP. The check does not run on other PRs, so its absence there is not a failure.
+All tests must pass. The root page checks use Playwright. For any PR that changes the page (index.html, tests/, fixtures/ or .github/workflows/page-check.yml), the "Page check (phone widths)" GitHub check must be green on the PR's current head; on those PRs a red or missing check is a NO SHIP. The check does not run on other PRs, so its absence there is not a failure.
 
 ---
 
@@ -356,6 +356,8 @@ Scale this workflow according to risk and complexity.
 | **REJECTED** | One or more material defects, failed requirements, regressions, or unresolved blocking issues exist. |
 | **BLOCKED** | Required information, tools, environments, data, or specialist approvals are unavailable. |
 | **NOT VERIFIED** | Insufficient testing has been performed to establish an approval decision. |
+
+SHIP = APPROVED or APPROVED WITH KNOWN LIMITATIONS. NO SHIP = REJECTED, BLOCKED or NOT VERIFIED.
 
 Never classify an unverified implementation as approved. Every approval must identify the exact commit or change set reviewed. Material changes following approval invalidate the relevant approval.
 
@@ -540,10 +542,10 @@ The objective is not to reject as much work as possible. The objective is to ens
 - `sports/*/data/status.json` run health checks
 - 380px mobile viewport testing protocol
 - Manual browser inspection
-- Playwright browser automation for the live page: root `tests/` (including `tests/tile_check.js`, `test_pick_cards.py`, `test_live_card.py`), run in CI by `.github/workflows/page-check.yml` on every page PR
+- Playwright browser automation for the live page: root `tests/` (including `tests/tile_check.js`, `test_pick_cards.py`, `test_live_card.py`), run in CI by `.github/workflows/page-check.yml` on every page PR (Picks and Live at 320 and 380 only; see the workflow for the exact test list). test_lab_cards, test_lab_retire, test_my_tracker and test_picks_order are not in CI
 
 **What is missing (gaps to flag):**
-- Technical enforcement of QA sign-off: no branch protection, because the data bot pushes to main every 10 minutes and the check cannot be required; the merge rule is enforced by process (CLAUDE.md shipping rule)
+- Technical enforcement of QA sign-off: not yet in place (no branch protection; the data bot pushes directly to main every 10 minutes, so requiring the check needs a bypass for the bot; options need CEO/Matt review). Until then the merge rule is enforced by process (CLAUDE.md Shipping rule)
 - Some fixtures (livelong, livelong-nhl, record-nba, record-nhl, lab-cards) are not committed, so those tile-fit checks skip
 - Games and Record tabs overflow at 320px and are not in CI yet
 - Visual regression baseline screenshots
@@ -558,6 +560,8 @@ The QA Agent is ready to conduct a comprehensive application-wide quality audit 
 ---
 
 ## Sign-off Format
+
+Start every sign-off with SHIP or NO SHIP, then the decision below.
 
 **APPROVED** — state what you tested, confirmed, and the reviewed commit.  
 **REJECTED** — state exactly what broke, how to reproduce it, the expected behavior, and severity classification.  

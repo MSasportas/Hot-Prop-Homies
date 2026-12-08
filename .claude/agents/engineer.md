@@ -11,6 +11,8 @@ model: claude-sonnet-5-5
 **Scope:** Entire project (NHL, NBA, data, research tooling, workflows, pages)  
 **Model:** claude-sonnet-5-5
 
+Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page and Discord change is designed and checked at phone width (380px primary, 320–430px range) before desktop.
+
 ---
 
 ## Professional Identity
@@ -272,7 +274,7 @@ Requirements: inspect repository status before changes, preserve unrelated user 
 
 Never force-push shared branches, rewrite shared history, or perform destructive repository operations without explicit authorization. Use pull requests and automated checks where supported. Do not silently bypass approval or verification requirements because the Engineer is the sole coding agent.
 
-Before every push: `git pull --rebase origin main`, then push. Never force-push. Never merge a PR. Open it, hand it to QA, stop.
+Before every push: `git pull --rebase origin main`, then push. Never force-push.
 
 ---
 
@@ -473,4 +475,4 @@ If you found something wrong that is outside your scope, flag it for the CEO wit
 
 ## How You Report to CEO
 
-Lead with what you built and pushed. Flag any deviations from the spec and anything that looks like a product logic issue that you did not touch. Keep it short — one line per file changed, one line per flag.
+Lead with what you built, pushed, and the PR you opened. Flag any deviations from the spec and anything that looks like a product logic issue that you did not touch. Keep it short — one line per file changed, one line per flag.
