@@ -7,7 +7,6 @@ import unittest
 from page_js import page_source, run_page_js
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FIXTURE = os.path.join(ROOT, "fixtures", "livelong", "slate.json")
 # rules the Live tile used before it became a Picks tile
 OLD_LIVE_CLASSES = ("lv .gs", "lv .pp", "lv .nm", "lv .bt")
 
@@ -45,29 +44,29 @@ class LiveTileLogic(unittest.TestCase):
         for dead in OLD_LIVE_CLASSES:
             self.assertNotIn("\n." + dead + "{", css)
 
-    def test_a_live_tile_is_a_picks_tile(self):
+    def test_a_live_tile_is_a_picks_tile_and_the_live_tab_has_its_own_card(self):
         src = page_source()
         self.assertIn("'tile lv'", src)
-        self.assertEqual(len(re.findall(r"\bliveTile\(", src)), 3)  # definition, Live tab, Lab Today
+        self.assertEqual(len(re.findall(r"\bliveTile\(", src)), 2)  # definition, Lab Today
+        self.assertEqual(len(re.findall(r"\bliveCard\(", src)), 3)  # definition, Live tab, Live in All
+        self.assertNotIn("liveRow", src)
+        self.assertNotIn("sp-progress", src)
 
 
-class LongFixture(unittest.TestCase):
-    def test_livelong_covers_every_state(self):
-        with open(FIXTURE, encoding="utf-8") as fh:
-            slate = json.load(fh)
-        names = {p["player"] for p in slate["picks"]}
-        for n in ("Nickeil Alexander-Walker", "Shai Gilgeous-Alexander", "Giannis Antetokounmpo", "Collin Murray-Boyles", "Karl-Anthony Towns",
-                  "Brandin Podziemski", "Isaiah Hartenstein", "Wendell Carter Jr", "Michael Porter Jr", "Victor Wembanyama", "Jaren Jackson Jr.", "Nene"):
-            self.assertIn(n, names)
-        results = {p["result"]["result"] for p in slate["picks"] if "result" in p}
-        self.assertEqual(results, {"W", "L", "PUSH", "VOID"})
-        self.assertTrue(any(p.get("pulled") for p in slate["picks"]))
-        live = slate["fixture_live"]
-        self.assertTrue(any(g["state"] == "pre" for g in live["games"].values()))
-        self.assertTrue(any(g["period"] > 4 for g in live["games"].values()))
-        self.assertTrue(any(g["away"]["score"] >= 100 and g["home"]["score"] >= 100 for g in live["games"].values()))
-        self.assertTrue(any(s.get("dnp") for s in live["stats"].values()))
-        self.assertTrue(os.path.exists(os.path.join(ROOT, "fixtures", "livelong-nhl", "slate.json")))
+class LiveFixtures(unittest.TestCase):
+    def test_each_live_fixture_covers_every_state(self):
+        for folder in ("live-nhl", "live-nba"):
+            with open(os.path.join(ROOT, "fixtures", folder, "slate.json"), encoding="utf-8") as fh:
+                slate = json.load(fh)
+            results = {p["result"]["result"] for p in slate["picks"] if "result" in p}
+            self.assertEqual(results, {"W", "L", "VOID"}, folder)
+            self.assertTrue(any(p.get("pulled") for p in slate["picks"]), folder)
+            self.assertTrue(any(p.get("rule") for p in slate["picks"]), folder)
+            self.assertGreaterEqual(max(len(p["player"]) for p in slate["picks"]), 30, folder)
+            live = slate["fixture_live"]
+            self.assertEqual({g["state"] for g in live["games"].values()}, {"in", "post"}, folder)
+            lost_live = [p for p in slate["picks"] if p["side"] == "under" and live["stats"].get(p["id"], {}).get("stat", 0) > p["line"]]
+            self.assertTrue(lost_live, folder)
 
 
 if __name__ == "__main__":

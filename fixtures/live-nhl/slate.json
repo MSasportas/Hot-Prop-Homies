@@ -1,0 +1,329 @@
+{
+ "slate_date": "2026-12-07",
+ "generated_at": "2026-12-07T21:25:00-05:00",
+ "status_at": "2026-12-07T21:25:00-05:00",
+ "valid_until": "2026-12-08T05:00:00-05:00",
+ "status": {
+  "prices_state": "ok",
+  "prices_at": "2026-12-07T19:30:57-05:00",
+  "next_price_read_at": "2026-12-07T20:15:00-05:00",
+  "stats_built_at": "2026-12-07T17:51:06-05:00",
+  "stats_through": "2026-12-07",
+  "lineups_at": "2026-12-07T19:45:13-05:00",
+  "goalies_at": null,
+  "lineups_note": "Lineups posted for 8 of 8 teams checked so far.",
+  "lineups_state": "ok",
+  "stats_state": "ok",
+  "last_run": {
+   "ok": true,
+   "at": "2026-12-07T19:45:13-05:00",
+   "failed_step": null
+  },
+  "pool": {
+   "pulls_left": 3447,
+   "keys": 9,
+   "game_days_left": 22,
+   "days_left": 25,
+   "low": false
+  },
+  "excluded_teams": [],
+  "lines_checked": 59,
+  "flag_reads": 4,
+  "tier": 4
+ },
+ "banners": [],
+ "empty": null,
+ "parlays": [],
+ "parlays_note": "Parlays are not offered: there is no evidence for them yet.",
+ "fixture": true,
+ "fixture_now": "2026-12-07T21:30:00-05:00",
+ "games": [
+  {
+   "id": 2026020485,
+   "away": "WSH",
+   "home": "VAN",
+   "start": "2026-12-07T19:00:00-05:00",
+   "state": "in",
+   "lineups": {
+    "away": "confirmed",
+    "home": "confirmed"
+   },
+   "picks": 4
+  },
+  {
+   "id": 2026020486,
+   "away": "BOS",
+   "home": "NYR",
+   "start": "2026-12-07T18:00:00-05:00",
+   "state": "post",
+   "lineups": {
+    "away": "confirmed",
+    "home": "confirmed"
+   },
+   "picks": 3
+  }
+ ],
+ "picks": [
+  {
+   "id": "2026-12-07:2026020485:8476880:shots:2.5:over",
+   "price": -125,
+   "first_price": -125,
+   "worst_price": -125,
+   "p": 0.55,
+   "breakeven": 0.5,
+   "p_pct": 55,
+   "breakeven_pct": 50.0,
+   "state": "lineup",
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 1,
+   "tier": "main",
+   "game_id": 2026020485,
+   "player": "T. Wilson",
+   "team": "WSH",
+   "opp": "VAN",
+   "home": false,
+   "start": "2026-12-07T19:00:00-05:00",
+   "market": "shots",
+   "line": 2.5,
+   "side": "over",
+   "bet": "Over 2.5 shots on goal",
+   "price_at": "2026-12-07T19:00:00-05:00",
+   "links": {
+    "hardrock": null,
+    "draftkings": null
+   },
+   "counted": true,
+   "player_id": 8476880,
+   "rule": "np1"
+  },
+  {
+   "id": "2026-12-07:2026020485:8999001:shots:1.5:under",
+   "price": 130,
+   "first_price": 130,
+   "worst_price": 130,
+   "p": 0.55,
+   "breakeven": 0.5,
+   "p_pct": 55,
+   "breakeven_pct": 50.0,
+   "state": "lineup",
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 2,
+   "tier": "main",
+   "game_id": 2026020485,
+   "player": "Quinn Hughes",
+   "team": "VAN",
+   "opp": "WSH",
+   "home": true,
+   "start": "2026-12-07T19:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-07T19:00:00-05:00",
+   "links": {
+    "hardrock": null,
+    "draftkings": null
+   },
+   "counted": true,
+   "player_id": 8999001
+  },
+  {
+   "id": "2026-12-07:2026020485:8481656:shots:1.5:under",
+   "price": 105,
+   "first_price": 105,
+   "worst_price": 105,
+   "p": 0.55,
+   "breakeven": 0.5,
+   "p_pct": 55,
+   "breakeven_pct": 50.0,
+   "state": "lineup",
+   "pulled": {
+    "code": "price",
+    "reason": "Price moved"
+   },
+   "price_final": true,
+   "graded": null,
+   "rank": 3,
+   "tier": "main",
+   "game_id": 2026020485,
+   "player": "Jean-Sebastien Giguere-Montgomery",
+   "team": "WSH",
+   "opp": "VAN",
+   "home": false,
+   "start": "2026-12-07T19:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-07T19:00:00-05:00",
+   "links": {
+    "hardrock": null,
+    "draftkings": null
+   },
+   "counted": true,
+   "player_id": 8481656
+  },
+  {
+   "id": "2026-12-07:2026020486:8473419:shots:2.5:under",
+   "price": -110,
+   "first_price": -110,
+   "worst_price": -110,
+   "p": 0.55,
+   "breakeven": 0.5,
+   "p_pct": 55,
+   "breakeven_pct": 50.0,
+   "state": "lineup",
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 4,
+   "tier": "main",
+   "game_id": 2026020486,
+   "player": "Brad Marchand",
+   "team": "BOS",
+   "opp": "NYR",
+   "home": false,
+   "start": "2026-12-07T18:00:00-05:00",
+   "market": "shots",
+   "line": 2.5,
+   "side": "under",
+   "bet": "Under 2.5 shots on goal",
+   "price_at": "2026-12-07T18:00:00-05:00",
+   "links": {
+    "hardrock": null,
+    "draftkings": null
+   },
+   "counted": true,
+   "player_id": 8473419,
+   "result": {
+    "result": "W",
+    "actual": "2 shots on goal",
+    "units": 0.91
+   }
+  },
+  {
+   "id": "2026-12-07:2026020486:8480079:shots:1.5:over",
+   "price": 115,
+   "first_price": 115,
+   "worst_price": 115,
+   "p": 0.55,
+   "breakeven": 0.5,
+   "p_pct": 55,
+   "breakeven_pct": 50.0,
+   "state": "lineup",
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 5,
+   "tier": "main",
+   "game_id": 2026020486,
+   "player": "Jesper Boqvist",
+   "team": "NYR",
+   "opp": "BOS",
+   "home": true,
+   "start": "2026-12-07T18:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "over",
+   "bet": "Over 1.5 shots on goal",
+   "price_at": "2026-12-07T18:00:00-05:00",
+   "links": {
+    "hardrock": null,
+    "draftkings": null
+   },
+   "counted": true,
+   "player_id": 8480079,
+   "result": {
+    "result": "VOID",
+    "actual": "Did not play",
+    "units": 0
+   }
+  },
+  {
+   "id": "2026-12-07:2026020486:8999002:shots:3.5:over",
+   "price": 140,
+   "first_price": 140,
+   "worst_price": 140,
+   "p": 0.55,
+   "breakeven": 0.5,
+   "p_pct": 55,
+   "breakeven_pct": 50.0,
+   "state": "lineup",
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 6,
+   "tier": "main",
+   "game_id": 2026020486,
+   "player": "Alexander Wennberg-Karlsson Van Der Merwe",
+   "team": "BOS",
+   "opp": "NYR",
+   "home": false,
+   "start": "2026-12-07T18:00:00-05:00",
+   "market": "shots",
+   "line": 3.5,
+   "side": "over",
+   "bet": "Over 3.5 shots on goal",
+   "price_at": "2026-12-07T18:00:00-05:00",
+   "links": {
+    "hardrock": null,
+    "draftkings": null
+   },
+   "counted": true,
+   "player_id": 8999002,
+   "result": {
+    "result": "L",
+    "actual": "2 shots on goal",
+    "units": -1
+   }
+  }
+ ],
+ "fixture_live": {
+  "games": {
+   "2026020485": {
+    "state": "in",
+    "period": 2,
+    "clock": "12:34",
+    "in_break": false,
+    "detail": "",
+    "away": {
+     "score": 1
+    },
+    "home": {
+     "score": 2
+    }
+   },
+   "2026020486": {
+    "state": "post",
+    "period": 4,
+    "clock": "",
+    "in_break": false,
+    "detail": "Final/OT",
+    "away": {
+     "score": 3
+    },
+    "home": {
+     "score": 2
+    }
+   }
+  },
+  "stats": {
+   "2026-12-07:2026020485:8476880:shots:2.5:over": {
+    "stat": 1
+   },
+   "2026-12-07:2026020485:8999001:shots:1.5:under": {
+    "stat": 2
+   },
+   "2026-12-07:2026020485:8481656:shots:1.5:under": {
+    "stat": 0
+   }
+  },
+  "done": {
+   "2026020486": 1
+  }
+ }
+}

@@ -32,6 +32,6 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - name: Picks cards, select mode and tile fit
+      - name: Picks and Live cards, select mode and tile fit
         working-directory: tests
-        run: python -m unittest -v test_pick_cards test_tile_fit.EveryTileFits test_select_slip test_leash test_market_line test_pc_stats test_reentry test_probation_tag
+        run: python -m unittest -v test_pick_cards test_live_card test_live_tiles test_tile_fit.EveryTileFits test_select_slip test_leash test_market_line test_pc_stats test_reentry test_probation_tag
