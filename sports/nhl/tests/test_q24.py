@@ -24,6 +24,7 @@ def switch(edit):
 
 
 def q24_on(cfg):
+    cfg["ops"]["q24"]["active"] = True  # shipped config holds q24 for refinement
     cfg["ops"]["q24"]["live_from"] = "2026-10-01"
 
 
@@ -156,8 +157,11 @@ class Leash(unittest.TestCase):
     def test_the_rule_is_the_labs_rule(self):
         c = common.load_config()["ops"]["q24"]
         self.assertEqual((c["reads"], c["books_min"], c["price_gate"], c["min_ev"]), (["A"], 1, -200, 0.01))
-        self.assertTrue(q24.on(common.load_config(), "2026-12-08"))
-        self.assertFalse(q24.on(common.load_config(), "2026-12-07"))
+        self.assertFalse(q24.on(common.load_config(), "2026-12-08"))      # held for refinement (Matt 2026-12-08)
+        held = common.load_config()
+        held["ops"]["q24"]["active"] = True
+        self.assertTrue(q24.on(held, "2026-12-08"))
+        self.assertFalse(q24.on(held, "2026-12-07"))
 
 
 if __name__ == "__main__":
