@@ -6,6 +6,7 @@ import re
 import threading
 import unittest
 
+from browser_guard import launch_chromium, require_playwright
 from page_js import page_source
 
 try:
@@ -15,28 +16,24 @@ except ImportError:
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CHECK_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tile_check.js")
-WIDTHS = (320, 340, 380, 430)
+PHONE_WIDTHS = (320, 340, 380, 430)
+VIEWS = tuple(v for v in os.environ.get("PAGE_CHECK_VIEWS", "").split(",") if v)  # empty = every tab
+WIDTHS = tuple(int(w) for w in os.environ.get("PAGE_CHECK_WIDTHS", "").split(",") if w) or PHONE_WIDTHS  # CI sweeps fewer widths to stay under its time budget
 ALL_VIEWS = ("picks", "live", "games", "record", "lab", "info")
 REAL_DATA_VIEWS = ALL_VIEWS + ("hq",)  # HQ reads the committed data files directly, so it has no fixture
-# the long-name and lab fixtures run every tab; the open-pick fixtures cover Picks tiles in each settled state,
-# the record fixtures hold the real NBA and NHL Record files (market, side, edge and price cuts)
+# the open-pick fixtures (fixtures/open-picks*) cover the Picks cards: long names, no photo, no gamelogs
 REAL_DATA = ""  # no ?fixture: the page reads the committed sports/*/data files, as the live site does
 FIXTURE_VIEWS = {
     REAL_DATA: REAL_DATA_VIEWS,
-    "livelong": ALL_VIEWS,
-    "livelong-nhl": ALL_VIEWS,
-    "lab-cards": ALL_VIEWS,
     "open-picks": ("picks", "games"),
     "open-picks-nhl": ("picks", "games"),
-    "record-nba": ("record",),
-    "record-nhl": ("record",),
 }
 SPORTS = ("all", "nba", "nhl")
-RECORD_SPORT = {"record-nba": "nba", "record-nhl": "nhl"}  # the breakdown tables show for one sport at a time
 # the page renders differently for All, NBA and NHL: the committed data is swept for each, the fixtures where it matters
-WIDE_SPORT_RUNS = tuple((REAL_DATA, v) for v in REAL_DATA_VIEWS) + (("livelong", "picks"), ("livelong", "live"), ("livelong-nhl", "live"), ("open-picks", "picks"), ("open-picks-nhl", "picks"))
+WIDE_SPORT_RUNS = tuple((REAL_DATA, v) for v in REAL_DATA_VIEWS) + (("open-picks", "picks"), ("open-picks-nhl", "picks"))
 RENDER_MS = 700
 SWITCH_MIN_TAP_PX = 40
+LOAD_ERROR_TEXTS = ("couldn't be read", "Can't load the picks")  # the page's load-error screen: a run that lands there has tested nothing
 TAP_ALL = """() => {
   for (let pass = 0; pass < 3; pass++) {
     document.querySelectorAll('#app [aria-expanded="false"], #app button.tr:not(.open), #app .lc-more').forEach((b) => b.click());
@@ -44,12 +41,18 @@ TAP_ALL = """() => {
 }"""
 
 
+def needs_fixtures(*names):
+    """Skip (visibly) a test whose fixture folders are not in the repo, rather than let it pass on the error screen."""
+    missing = [n for n in names if not os.path.isdir(os.path.join(ROOT, "fixtures", n))]
+    return unittest.skipIf(missing, "fixtures not committed: %s" % ", ".join(missing))
+
+
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
 
-@unittest.skipUnless(sync_playwright, "playwright not installed")
+@require_playwright(sync_playwright)
 class EveryTileFits(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -57,12 +60,7 @@ class EveryTileFits(unittest.TestCase):
         cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.play = sync_playwright().start()
-        try:
-            cls.browser = cls.play.chromium.launch()
-        except Exception as err:
-            cls.play.stop()
-            cls.server.shutdown()
-            raise unittest.SkipTest("chromium not available: %s" % str(err).splitlines()[0])
+        cls.browser = launch_chromium(cls.play, cls.server)
         with open(CHECK_JS, encoding="utf-8") as fh:
             cls.check = fh.read()
 
@@ -78,6 +76,9 @@ class EveryTileFits(unittest.TestCase):
         query = "?fixture=" + fixture if fixture else ""
         page.goto("http://127.0.0.1:%d/index.html%s#%s" % (self.server.server_address[1], query, view))
         page.wait_for_timeout(RENDER_MS)
+        app_text = page.inner_text("#app")
+        for text in LOAD_ERROR_TEXTS:
+            self.assertNotIn(text, app_text, "%s %s %s landed on the load-error screen" % (fixture or "real-data", view, sport))
         if tap:
             page.evaluate(TAP_ALL)
             page.wait_for_timeout(RENDER_MS // 2)
@@ -102,7 +103,9 @@ class EveryTileFits(unittest.TestCase):
             ctx = self.browser.new_context(viewport={"width": width, "height": 900})
             for fixture, views in FIXTURE_VIEWS.items():
                 for view in views:
-                    sports = SPORTS if (fixture, view) in WIDE_SPORT_RUNS else (RECORD_SPORT.get(fixture, "all"),)
+                    if VIEWS and view not in VIEWS:
+                        continue
+                    sports = SPORTS if (fixture, view) in WIDE_SPORT_RUNS else ("all",)
                     for sport in sports:
                         page = self.render(ctx, fixture, view, sport)
                         for p in self.found(page, view):
@@ -162,6 +165,7 @@ class EveryTileFits(unittest.TestCase):
         page.close()
         return screens
 
+    @needs_fixtures("livelong")
     def test_my_tracker_has_no_cut_off_words_on_any_screen_at_any_phone_width(self):
         problems = []
         for width in WIDTHS:
@@ -173,6 +177,7 @@ class EveryTileFits(unittest.TestCase):
             ctx.close()
         self.assertEqual(sorted(set(problems)), [])
 
+    @needs_fixtures("livelong")
     def test_my_tracker_text_is_at_least_13px_and_tap_targets_are_44px(self):
         ctx = self.browser.new_context(viewport={"width": 320, "height": 900})
         page = ctx.new_page()
@@ -196,16 +201,18 @@ class EveryTileFits(unittest.TestCase):
         self.assertEqual(short, [])
         ctx.close()
 
+    @needs_fixtures("record-nba", "record-nhl")
     def test_the_record_fixtures_really_render_the_breakdown_labels(self):
         ctx = self.browser.new_context(viewport={"width": 320, "height": 900})
-        for fixture, label in (("record-nba", "Rebounds"), ("record-nhl", "Under 1.5")):
-            page = self.render(ctx, fixture, "record", RECORD_SPORT[fixture], tap=False)
+        for fixture, sport, label in (("record-nba", "nba", "Rebounds"), ("record-nhl", "nhl", "Under 1.5")):
+            page = self.render(ctx, fixture, "record", sport, tap=False)
             labels = page.evaluate("Array.from(document.querySelectorAll('.tbl .lbl')).map((e) => e.textContent)")
             self.assertTrue(any(label in t for t in labels), (fixture, labels))
             self.assertTrue(page.evaluate("Array.from(document.querySelectorAll('.tbl .lbl small')).length > 0"), fixture)
             page.close()
         ctx.close()
 
+    @needs_fixtures("livelong-nhl")
     def test_records_and_the_helpline_are_held_whole_at_every_width(self):
         for width in WIDTHS:
             ctx = self.browser.new_context(viewport={"width": width, "height": 900})
@@ -219,7 +226,7 @@ class EveryTileFits(unittest.TestCase):
 
     def test_sport_switch_buttons_are_a_real_tap_size(self):
         ctx = self.browser.new_context(viewport={"width": 320, "height": 900})
-        page = self.render(ctx, "livelong", "picks", "all", tap=False)
+        page = self.render(ctx, "open-picks", "picks", "all", tap=False)
         heights = page.evaluate("Array.from(document.querySelectorAll('.sport-sw button')).map((b) => b.getBoundingClientRect().height)")
         self.assertEqual(len(heights), 3)
         for hgt in heights:

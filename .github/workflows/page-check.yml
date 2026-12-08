@@ -1,0 +1,37 @@
+name: Page check (phone widths)
+
+# Runs the page tests on pull requests only. Never on push: the data bot pushes every 10 minutes.
+on:
+  pull_request:
+    paths:
+      - index.html
+      - tests/**
+      - fixtures/**
+      - .github/workflows/page-check.yml
+
+concurrency:
+  group: page-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  page-check:
+    name: Page check (phone widths)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # the full sweep adds 340 and 430 and every tab; this covers Picks and Live at the two ends of the phone range inside the time budget
+      PAGE_CHECK_WIDTHS: "320,380"
+      PAGE_CHECK_VIEWS: "picks,live"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Picks cards, select mode and tile fit
+        working-directory: tests
+        run: python -m unittest -v test_pick_cards test_tile_fit.EveryTileFits test_select_slip test_leash test_market_line test_pc_stats test_reentry test_probation_tag
