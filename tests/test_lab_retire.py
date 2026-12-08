@@ -539,56 +539,31 @@ class RunGate(SportCase):
         self.assertEqual([e["id"] for e in self.pending("nba")], ["T0", "T1"])
         self.assertNotIn("status", [t for t in self.lab("nba") if t["id"] == "T2"][0])
 
+    def test_the_card_gets_the_records_roi_range_written_to_lab_json(self):
+        results = ["W", "L", "W"] * 20
+        self.setup_sport("nba", [track(), track(id="T2", stats="T2", direction="fade")], {"T1": listed(results), "T2": listed(results)})
+        self.night("nba", 0)
+        t1, t2 = self.lab("nba")
+        bets = [(b["pl"], b["date"], b["pl"] > 0) for b in listed(results)["bets"]]
+        self.assertEqual(t1["ci"], lr.pc_stats.roi_interval(bets, lr.LAB_BEATING_MIN_N))
+        flipped = [(-u, night, -u > 0) for u, night, _ in bets]
+        self.assertEqual(t2["ci"], lr.pc_stats.roi_interval(flipped, lr.LAB_BEATING_MIN_N))
+        self.assertTrue(t1["ci"]["shown"])
+
+    def test_the_range_reads_the_per_night_bets_the_nba_scorers_write(self):
+        nights = [{"date": "2026-12-%02d" % (1 + i // 2), "bets": [{"result": "W" if i % 3 else "L", "units": 0.9 if i % 3 else -1.0}]} for i in range(40)]
+        self.setup_sport("nba", [track()], {"T1": block(27, 13, 11.0)})
+        with open(os.path.join(self.root, "sports", "nba", "data", "research", "s.json"), "w") as fh:
+            json.dump({"T1": block(27, 13, 11.0), "tests": {"T1": {"nights": nights}}}, fh)
+        self.night("nba", 0)
+        self.assertEqual(self.lab("nba")[0]["ci"]["n"], 40)
+
+    def test_a_summary_without_a_bet_list_gets_no_range(self):
+        self.setup_sport("nba", [track()], {"T1": block(40, 30, 5)})
+        self.night("nba", 0)
+        self.assertNotIn("ci", self.lab("nba")[0])
+
     def test_a_filter_track_goes_to_the_sharp_as_a_filter(self):
         self.setup_sport("nba", [track(filter=True)], {"T1": block(60, 90, -30, nights=20)})
         self.night("nba", 0)
         self.assertEqual([(e["id"], e["kind"]) for e in self.pending("nba")], [("T1", "filter")])
-
-
-class FilterPull(SportCase):
-    """A live skip-filter is pulled when the first 40 bets it skipped since go-live win."""
-    RULES = {"pin_solo": {"under_avg_skip": {"active": True, "threshold": 0.03}}}
-    FILTER = {"since": "2026-12-07", "n": 40, "rule_path": "/pin_solo/under_avg_skip"}
-
-    def run_with(self, results, since_rows=None):
-        old = [{"date": "2026-12-01", "price": -110, "pl": 0.9}] * 5                 # before go-live: ignored
-        new = listed(results, start=7)["bets"]
-        self.setup_sport("nba", [track(filter=True, no_auto_retire=True, filter_pull=self.FILTER)],
-                         {"T1": block(sum(r == "W" for r in results) + 5, sum(r == "L" for r in results), 0, bets=old + new)},
-                         json.loads(json.dumps(self.RULES)))
-        with mock.patch.dict(os.environ, {"DISCORD_WEBHOOK_URL": "https://example.invalid/hook"}), mock.patch.object(lr, "_discord_ping") as ping:
-            self.night("nba", 0)
-        return ping
-
-    def active(self):
-        return lr.read_json(os.path.join(self.cfg("nba"), "rules.json"))["pin_solo"]["under_avg_skip"]["active"]
-
-    def test_winning_skipped_bets_pull_the_filter_and_tell_matt(self):
-        ping = self.run_with(["W"] * 25 + ["L"] * 15 + ["L"] * 3)
-        self.assertFalse(self.active())
-        self.assertIn("FILTER PULLED", ping.call_args[0][1])
-        events = lr.archive_events(os.path.join(self.cfg("nba"), "lab_retired.jsonl"))
-        self.assertEqual([e["event"] for e in events], ["filter_pulled"])
-
-    def test_losing_skipped_bets_keep_the_filter(self):
-        ping = self.run_with(["W", "L"] * 8 + ["L"] * 24)
-        self.assertTrue(self.active())
-        ping.assert_not_called()
-
-    def test_it_waits_for_forty_skipped_bets(self):
-        self.run_with(["W"] * 39)
-        self.assertTrue(self.active())
-
-    def test_only_the_first_forty_count(self):
-        self.run_with(["L"] * 30 + ["L"] * 10 + ["W"] * 30)
-        self.assertTrue(self.active())
-
-    def test_a_pulled_filter_is_not_pulled_twice(self):
-        self.run_with(["W"] * 45)
-        self.assertFalse(self.active())
-        self.night("nba", 1)
-        self.assertEqual(len(lr.archive_events(os.path.join(self.cfg("nba"), "lab_retired.jsonl"))), 1)
-
-
-if __name__ == "__main__":
-    unittest.main()

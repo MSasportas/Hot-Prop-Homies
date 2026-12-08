@@ -4117,7 +4117,7 @@ function labScore(m) {
   if (m.u != null) chips.push(labChip('Profit', uShort(m.u, 2), labSport(m.t) === 'nba' ? 'about ' + labDollars(m.u) + ' at $' + LAB_NBA_UNIT_USD + ' a pick' : null, signCls(m.u) || 'mu'));
   chips.push(labChip('Picks', m.need && m.k < m.need ? m.k + ' of ' + m.need : String(m.k), pending ? pending + ' still to play' : null));
   if (tr) chips.push(labChip('Trend', tr.word, 'last ' + tr.n + ' nights: ' + uShort(tr.sum, 1), signCls(tr.sum) || 'mu'));
-  return h('div', { class: 'lc-blk' }, h('div', { class: 'lc-bh', text: 'Scorecard' }), h('div', { class: 'lc-chips c' + chips.length }, chips));
+  return h('div', { class: 'lc-blk' }, h('div', { class: 'lc-bh', text: 'Scorecard' }), h('div', { class: 'lc-chips c' + chips.length }, chips), ciLine(m.t.ci));
 }
 function svgEl(name, attrs) {
   var e = document.createElementNS(SVGNS, name), k;

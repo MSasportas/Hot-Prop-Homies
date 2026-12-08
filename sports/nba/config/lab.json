@@ -309,18 +309,12 @@
    "stats": "under_avg_skip",
    "need": 40,
    "discovery": "Discovery Oct 25-Nov 14 (71 live picks): unders in the below-5% bucket 4-13 (23.5%, n=17 at min 3 prior games). Base under rate 50% (26-26).",
-   "gate": "Live filter since 2026-11-16. Pulled automatically if the first 40 skipped bets from 2026-12-07 win above break-even.",
+   "gate": "Turned off 2026-12-08: the unders it skipped went 30-15 (+12.99u), so skipping them cost units.",
    "name": "Skip unders, low line",
    "plain": "Skip Under picks when the line is well below his average",
-   "why": "A line far below his usual may already be too low. Early results were poor.",
+   "why": "A line far below his usual may already be too low. It was not: those unders won.",
    "outcome": "filter",
-   "filter": true,
-   "no_auto_retire": true,
-   "filter_pull": {
-    "since": "2026-12-07",
-    "n": 40,
-    "rule_path": "/pin_solo/under_avg_skip"
-   }
+   "filter": true
   },
   {
    "id": "LVA2",

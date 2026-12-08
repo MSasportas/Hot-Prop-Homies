@@ -29,6 +29,7 @@ PENDING_MAX = 0.25          # skip a run while more than this share of graded be
 VOID_MAX = 0.5              # voids above this share of graded bets is a data-quality problem, not a verdict
 MAX_RETIRE_PER_RUN = 5
 DEFAULT_VAR0_PER_BET = 0.91     # decimal - 1 of a -110 bet: the null variance per bet when a summary has neither `var0` nor a win
+LAB_BEATING_MIN_N = 50      # bets before a Lab card may say "beating break-even" (the NBA Record's floor, the stricter of the two)
 CAP_MULT = 2                # a track still undecided at this many times `need` is retired
 STALL_AGE_DAYS = 45
 STALL_IDLE_DAYS = 21
@@ -125,6 +126,29 @@ def night_units(block):
         if date and isinstance(units, (int, float)) and units != 0:
             by_night[date] = by_night.get(date, 0.0) + units
     return list(by_night.values())
+
+
+def listed_bets(doc, track, block):
+    """[(units, night, result)] of the bets a summary lists with a night and units: the block's own `bets`, else the `nights[].bets` of the
+    per-test detail the NBA scorers write under doc["tests"][stats]. Pushes and voids (0 units) are left out."""
+    rows = list(block.get("bets")) if isinstance(block.get("bets"), list) else []
+    if not rows and isinstance(doc, dict):
+        detail = (doc.get("tests") or {}).get(track["stats"]) or {}
+        rows = [dict(b, date=night.get("date")) for night in detail.get("nights") or [] for b in night.get("bets") or [] if isinstance(b, dict)]
+    out = []
+    for b in rows:
+        units = b.get("pl", b.get("units")) if isinstance(b, dict) else None
+        night = b.get("date") or b.get("day") if isinstance(b, dict) else None
+        if night and isinstance(units, (int, float)) and units != 0:
+            out.append((units, night))
+    return out
+
+
+def lab_interval(track, bets):
+    """The track's ROI range for its Lab card: the Record's own pc_stats.roi_interval over its listed bets, mirrored for a fade or filter
+    track like `final_stats`. None when the summary lists no bets."""
+    sign = -1 if track.get("direction") == "fade" or track.get("filter") else 1
+    return pc_stats.roi_interval([(sign * u, night, sign * u > 0) for u, night in bets], LAB_BEATING_MIN_N) if bets else None
 
 
 def block_nights(block):
@@ -259,9 +283,13 @@ def is_stalled(track, k, entry, today):
             and (today - idle_since).days >= STALL_IDLE_DAYS)
 
 
-def read_block(sport_dir, track):
+def read_doc(sport_dir, track):
     base = sport_dir if track.get("base") == "root" else os.path.join(sport_dir, "data")
-    doc = read_json(os.path.join(base, track["summary"]))
+    return read_json(os.path.join(base, track["summary"]))
+
+
+def read_block(sport_dir, track):
+    doc = read_doc(sport_dir, track)
     block = doc.get(track["stats"]) if isinstance(doc, dict) else None
     return block if isinstance(block, dict) and "units" in block else None
 
@@ -408,47 +436,6 @@ def sync_pending(cfg_dir, ts, ready, held=()):
         write_json(path, pending)
 
 
-def pointer_block(doc, pointer):
-    """The dict at a JSON pointer inside doc, or None."""
-    for part in [p for p in pointer.strip("/").split("/") if p]:
-        doc = doc.get(part) if isinstance(doc, dict) else None
-    return doc if isinstance(doc, dict) else None
-
-
-def check_filter_pulls(sport, sport_dir, cfg_dir, lab, now):
-    """A live skip-filter is pulled when the bets it skipped would have won: over the first `n` skipped bets from `since`, units above
-    zero (win rate above break-even) turns `active` off at the track's `rule_path` in rules.json, archives it and tells Matt. The
-    track keeps tallying the skipped bets afterwards, so a pulled filter can be judged again by hand. Returns the ids pulled."""
-    pulled = []
-    rules_path = os.path.join(cfg_dir, "rules.json")
-    for track in lab["tests"]:
-        pull = track.get("filter_pull")
-        if not pull:
-            continue
-        rules = read_json(rules_path, {}) or {}
-        target = pointer_block(rules, pull["rule_path"])
-        block = read_block(sport_dir, track)
-        bets = [b for b in (block_bets(block) if block else None) or [] if b[3] and b[3] >= pull["since"]][:pull["n"]]
-        if target is None or not target.get("active") or len(bets) < pull["n"]:
-            continue
-        units = round(sum(b[2] for b in bets), 2)
-        if units <= 0:
-            continue
-        target["active"] = False
-        write_json(rules_path, rules)
-        ts = now.isoformat(timespec="seconds")
-        with open(os.path.join(cfg_dir, "lab_retired.jsonl"), "a", encoding="utf-8", newline="\n") as fh:
-            fh.write(json.dumps({"ts": ts, "event": "filter_pulled", "id": track["id"], "rule": pull["rule_path"],
-                                 "reason": "the first %d skipped bets since %s won %+.2fu" % (pull["n"], pull["since"], units),
-                                 "n": pull["n"], "units": units}, separators=(",", ":")) + "\n")
-        url = (os.environ.get("DISCORD_WEBHOOK_URL") or "").strip()
-        if url:
-            _discord_ping(url, 'FILTER PULLED: %s "%s" turned off. The %d bets it skipped since %s would have won %+.1fu. '
-                               "Picks are no longer filtered." % (sport.upper(), track.get("title") or track["id"], pull["n"], pull["since"], units))
-        pulled.append(track["id"])
-    return pulled
-
-
 def rank_ready(passing, gate):
     """Light multiplicity guard: at most `max_pending` tracks wait for the Sharp at once, the highest z first (ties by id).
     passing: [(track, verdict)] -> (kept, held_back)."""
@@ -494,6 +481,12 @@ def run(sport, root=REPO, now=None, stale=None):
             new_state[track["id"]] = entry
             held.append(track["id"])
             continue
+        ci = lab_interval(track, listed_bets(read_doc(sport_dir, track), track, block))
+        if track.get("ci") != ci:
+            track.pop("ci", None)
+            if ci:
+                track["ci"] = ci
+            status_changed = True
         k_now = int(block.get("w") or 0) + int(block.get("l") or 0)
         look = pc_stats.last_look(k_now, gate)
         grew_on_a_new_day = entry.get("k") is not None and k_now > entry["k"] and entry.get("k_changed") != today.isoformat()
@@ -546,8 +539,6 @@ def run(sport, root=REPO, now=None, stale=None):
     if events or status_changed:
         lab["updated"] = today.isoformat()
         write_json(lab_path, lab)
-    for tid in check_filter_pulls(sport, sport_dir, cfg_dir, lab, now):
-        print("lab_retire: %s filter %s pulled" % (sport, tid))
     sync_pending(cfg_dir, ts, [r for r in ready_now if r[0] in lab["tests"]], held)
     _ping_ready(sport, [ev for ev in events if ev["event"] == "ready"])
     write_json(state_path, {"updated": ts, "tracks": new_state})
