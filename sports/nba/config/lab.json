@@ -26,7 +26,7 @@
    "z_min_repeat": 1.65
   }
  },
- "updated": "2026-12-02",
+ "updated": "2026-12-08",
  "tests": [
   {
    "id": "fast_checks",
@@ -69,7 +69,30 @@
    "name": "Big move, unders only",
    "plain": "Of our real picks, unders after a big line move (4+ pts)",
    "why": "A big move can mean real news. We check if the under side does best.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 54,
+    "min_n": 30,
+    "shown": true,
+    "roi": -0.181111,
+    "roi_text": "-18%",
+    "range_text": "about -45% to +9%",
+    "units_range_text": "-24u to +5u",
+    "label_key": "leaning_down",
+    "label_text": "Leaning loser, not proven",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.133297,
+    "se_iid": 0.126334,
+    "se_cluster": 0.133297,
+    "clusters": 19,
+    "crit": 2.0057,
+    "lo95": -0.448472,
+    "hi95": 0.08625,
+    "lo80": -0.354095,
+    "hi80": -0.008127,
+    "hit_wilson_lo95": 0.32,
+    "hit_wilson_hi95": 0.5762
+   }
   },
   {
    "id": "AH2",
@@ -82,7 +105,30 @@
    "name": "Late and big",
    "plain": "Of our real picks, late ones after a 3+ pt move",
    "why": "Late moves are fresh news, and Hard Rock has less time to fix its price.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 6,
+    "min_n": 30,
+    "shown": false,
+    "roi": -0.705,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.295,
+    "se_iid": 0.295,
+    "se_cluster": 0.295,
+    "clusters": 4,
+    "crit": 2.5678,
+    "lo95": -1.462491,
+    "hi95": 0.052491,
+    "lo80": -1.140353,
+    "hi80": -0.269647,
+    "hit_wilson_lo95": 0.0301,
+    "hit_wilson_hi95": 0.5635
+   }
   },
   {
    "id": "AH3",
@@ -95,7 +141,30 @@
    "name": "Late, only Pinnacle moved",
    "plain": "Of our real picks, late ones where only Pinnacle moved",
    "why": "One top book moving alone may know something others do not.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 3,
+    "min_n": 30,
+    "shown": false,
+    "roi": -0.41,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.59,
+    "se_iid": 0.59,
+    "se_cluster": 0.59,
+    "clusters": 2,
+    "crit": 4.1712,
+    "lo95": -2.871011,
+    "hi95": 2.051011,
+    "lo80": -1.51913,
+    "hi80": 0.69913,
+    "hit_wilson_lo95": 0.0615,
+    "hit_wilson_hi95": 0.7923
+   }
   },
   {
    "id": "AH4",
@@ -108,7 +177,30 @@
    "name": "Hard Rock has not moved",
    "plain": "Of our real picks, ones where Hard Rock's price is unchanged and fair",
    "why": "A price that sat still while the market moved can be a bargain.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 40,
+    "min_n": 30,
+    "shown": true,
+    "roi": -0.2125,
+    "roi_text": "-21%",
+    "range_text": "about -53% to +10%",
+    "units_range_text": "-21u to +4u",
+    "label_key": "leaning_down",
+    "label_text": "Leaning loser, not proven",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.155549,
+    "se_iid": 0.155549,
+    "se_cluster": 0.136687,
+    "clusters": 16,
+    "crit": 2.0227,
+    "lo95": -0.527127,
+    "hi95": 0.102127,
+    "lo80": -0.41528,
+    "hi80": -0.00972,
+    "hit_wilson_lo95": 0.2635,
+    "hit_wilson_hi95": 0.554
+   }
   },
   {
    "id": "AH5",
@@ -121,7 +213,30 @@
    "name": "Big move, only Pinnacle",
    "plain": "Of our real picks, a 4+ pt move that only Pinnacle made",
    "why": "A big move nobody copied may be early news. Or it may be noise.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 26,
+    "min_n": 30,
+    "shown": false,
+    "roi": -0.160385,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.182247,
+    "se_iid": 0.182247,
+    "se_cluster": 0.174576,
+    "clusters": 13,
+    "crit": 2.0595,
+    "lo95": -0.535729,
+    "hi95": 0.214959,
+    "lo80": -0.400285,
+    "hi80": 0.079515,
+    "hit_wilson_lo95": 0.2876,
+    "hit_wilson_hi95": 0.6454
+   }
   },
   {
    "id": "AH6",
@@ -134,7 +249,30 @@
    "name": "90 to 45 min before tip",
    "plain": "Of our real picks, the ones made 90 to 45 minutes before tip",
    "why": "We check if picks do better at certain times before the game.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 5,
+    "min_n": 30,
+    "shown": false,
+    "roi": -0.646,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.354,
+    "se_iid": 0.354,
+    "se_cluster": 0.354,
+    "clusters": 4,
+    "crit": 2.7694,
+    "lo95": -1.626358,
+    "hi95": 0.334358,
+    "lo80": -1.188653,
+    "hi80": -0.103347,
+    "hit_wilson_lo95": 0.0362,
+    "hit_wilson_hi95": 0.6245
+   }
   },
   {
    "id": "AH7",
@@ -147,7 +285,19 @@
    "name": "45 to 20 min before tip",
    "plain": "Of our real picks, the ones made 45 to 20 minutes before tip",
    "why": "We check if picks do better at certain times before the game.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 1,
+    "min_n": 30,
+    "shown": false,
+    "roi": null,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)"
+   }
   },
   {
    "id": "AH8",
@@ -160,7 +310,30 @@
    "name": "Late unders",
    "plain": "Of our real picks, unders made in the last 90 minutes",
    "why": "Late news may make unders hit more. We are checking.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 5,
+    "min_n": 30,
+    "shown": false,
+    "roi": -0.646,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.354,
+    "se_iid": 0.354,
+    "se_cluster": 0.354,
+    "clusters": 4,
+    "crit": 2.7694,
+    "lo95": -1.626358,
+    "hi95": 0.334358,
+    "lo80": -1.188653,
+    "hi80": -0.103347,
+    "hit_wilson_lo95": 0.0362,
+    "hit_wilson_hi95": 0.6245
+   }
   },
   {
    "id": "AH9",
@@ -173,7 +346,30 @@
    "name": "A few books follow",
    "plain": "Of our real picks, ones where 2 to 4 other books moved the same way",
    "why": "Some agreement may mean the move is real, before the price is gone.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 51,
+    "min_n": 30,
+    "shown": true,
+    "roi": -0.177843,
+    "roi_text": "-18%",
+    "range_text": "about -45% to +9%",
+    "units_range_text": "-23u to +5u",
+    "label_key": "leaning_down",
+    "label_text": "Leaning loser, not proven",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.134494,
+    "se_iid": 0.134494,
+    "se_cluster": 0.100755,
+    "clusters": 20,
+    "crit": 2.0086,
+    "lo95": -0.447982,
+    "hi95": 0.092296,
+    "lo80": -0.352512,
+    "hi80": -0.003174,
+    "hit_wilson_lo95": 0.305,
+    "hit_wilson_hi95": 0.5673
+   }
   },
   {
    "id": "AH10",
@@ -186,7 +382,30 @@
    "name": "Big-move unders by size",
    "plain": "Unders after a 3 to 4 pt move, compared with 4+ pts",
    "why": "We check if a bigger move means a better under.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 66,
+    "min_n": 30,
+    "shown": true,
+    "roi": -0.120606,
+    "roi_text": "-12%",
+    "range_text": "about -39% to +15%",
+    "units_range_text": "-26u to +10u",
+    "label_key": "too_early",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.133737,
+    "se_iid": 0.11664,
+    "se_cluster": 0.133737,
+    "clusters": 20,
+    "crit": 1.9971,
+    "lo95": -0.387697,
+    "hi95": 0.146485,
+    "lo80": -0.293757,
+    "hi80": 0.052544,
+    "hit_wilson_lo95": 0.3543,
+    "hit_wilson_hi95": 0.5884
+   }
   },
   {
    "id": "AH11",
@@ -199,7 +418,30 @@
    "name": "Morning overs vs unders",
    "plain": "Picks made before the last 90 minutes, overs and unders compared",
    "why": "We check which side does better early in the day.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 7,
+    "min_n": 30,
+    "shown": false,
+    "roi": 0.022857,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.362181,
+    "se_iid": 0.362181,
+    "se_cluster": 0.362181,
+    "clusters": 4,
+    "crit": 2.4456,
+    "lo95": -0.862884,
+    "hi95": 0.908598,
+    "lo80": -0.498576,
+    "hi80": 0.54429,
+    "hit_wilson_lo95": 0.2505,
+    "hit_wilson_hi95": 0.8418
+   }
   },
   {
    "id": "AH12",
@@ -212,7 +454,30 @@
    "name": "Medium-big, only Pinnacle",
    "plain": "Of our real picks, a 3+ pt move that only Pinnacle made",
    "why": "A smaller version of the big-move test, so we get more picks to judge.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 39,
+    "min_n": 30,
+    "shown": true,
+    "roi": -0.035897,
+    "roi_text": "-4%",
+    "range_text": "about -35% to +28%",
+    "units_range_text": "-14u to +11u",
+    "label_key": "too_early",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.153843,
+    "se_iid": 0.153843,
+    "se_cluster": 0.147449,
+    "clusters": 17,
+    "crit": 2.0244,
+    "lo95": -0.347336,
+    "hi95": 0.275541,
+    "lo80": -0.236544,
+    "hi80": 0.164749,
+    "hit_wilson_lo95": 0.362,
+    "hit_wilson_hi95": 0.6613
+   }
   },
   {
    "id": "AH13",
@@ -225,7 +490,30 @@
    "name": "Hard Rock stuck, unders",
    "plain": "Of our real picks, unders where Hard Rock's price has not changed",
    "why": "A stuck price on the under side may be a bargain.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 28,
+    "min_n": 30,
+    "shown": false,
+    "roi": -0.164286,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.187085,
+    "se_iid": 0.187085,
+    "se_cluster": 0.180995,
+    "clusters": 15,
+    "crit": 2.0518,
+    "lo95": -0.548151,
+    "hi95": 0.21958,
+    "lo80": -0.410059,
+    "hi80": 0.081488,
+    "hit_wilson_lo95": 0.2651,
+    "hit_wilson_hi95": 0.6093
+   }
   },
   {
    "id": "AH14",
@@ -238,7 +526,30 @@
    "name": "Small moves, fair price",
    "plain": "Of our real picks, small moves (2 to 3 pts) at a fair price",
    "why": "Small moves are common. We check if the fairly priced ones pay.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 18,
+    "min_n": 30,
+    "shown": false,
+    "roi": -0.080556,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.255045,
+    "se_iid": 0.250402,
+    "se_cluster": 0.255045,
+    "clusters": 10,
+    "crit": 2.1098,
+    "lo95": -0.618649,
+    "hi95": 0.457538,
+    "lo80": -0.420628,
+    "hi80": 0.259517,
+    "hit_wilson_lo95": 0.2456,
+    "hit_wilson_hi95": 0.6628
+   }
   },
   {
    "id": "AH15",
@@ -251,7 +562,30 @@
    "name": "Late, fair price",
    "plain": "Of our real picks, late ones (last 90 min) at a fair price",
    "why": "Late and fairly priced may be the sweet spot.",
-   "outcome": "filter"
+   "outcome": "filter",
+   "ci": {
+    "n": 6,
+    "min_n": 30,
+    "shown": false,
+    "roi": -0.705,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.295,
+    "se_iid": 0.295,
+    "se_cluster": 0.295,
+    "clusters": 4,
+    "crit": 2.5678,
+    "lo95": -1.462491,
+    "hi95": 0.052491,
+    "lo80": -1.140353,
+    "hi80": -0.269647,
+    "hit_wilson_lo95": 0.0301,
+    "hit_wilson_hi95": 0.5635
+   }
   },
   {
    "id": "NP1",
@@ -271,7 +605,30 @@
     "live_state": null
    },
    "status": "ready_for_sharp",
-   "ready_at": "2026-12-01"
+   "ready_at": "2026-12-01",
+   "ci": {
+    "n": 85,
+    "min_n": 30,
+    "shown": true,
+    "roi": 0.147268,
+    "roi_text": "+15%",
+    "range_text": "about -8% to +37%",
+    "units_range_text": "-7u to +32u",
+    "label_key": "too_early",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.114202,
+    "se_iid": 0.104631,
+    "se_cluster": 0.114202,
+    "clusters": 21,
+    "crit": 1.9886,
+    "lo95": -0.079835,
+    "hi95": 0.374372,
+    "lo80": -0.000248,
+    "hi80": 0.294784,
+    "hit_wilson_lo95": 0.4937,
+    "hit_wilson_hi95": 0.6976
+   }
   },
   {
    "id": "NP2",
@@ -299,36 +656,30 @@
    "name": "Whole market moved",
    "plain": "Follow a move that most books made but Hard Rock has not",
    "why": "If everyone else moved, Hard Rock's price is probably out of date.",
-   "outcome": "review"
-  },
-  {
-   "id": "under_avg_skip",
-   "title": "Line vs avg: skip unders when line is 5%+ below rolling avg",
-   "rule": "pin_solo UNDER picks only. Skip (shadow, not live) when Pinnacle's line is 5%+ below the player's rolling season average (prior non-DNP games, min 3 prior games). Overs unchanged. Shadow tracking from 2026-11-16.",
-   "summary": "research/lab_lva.json",
-   "stats": "under_avg_skip",
-   "need": 40,
-   "discovery": "Discovery Oct 25-Nov 14 (71 live picks): unders in the below-5% bucket 4-13 (23.5%, n=17 at min 3 prior games). Base under rate 50% (26-26).",
-   "gate": "Turned off 2026-12-08: the unders it skipped went 30-15 (+12.99u), so skipping them cost units.",
-   "name": "Skip unders, low line",
-   "plain": "Skip Under picks when the line is well below his average",
-   "why": "A line far below his usual may already be too low. It was not: those unders won.",
-   "outcome": "filter",
-   "filter": true
-  },
-  {
-   "id": "LVA2",
-   "title": "Line vs avg: flag overs when line is 5%+ above rolling avg",
-   "rule": "pin_solo OVER picks only. Flag (shadow, not live) when Pinnacle's line is 5%+ above the player's rolling season average (prior non-DNP games, min 3 prior games). Unders unchanged. Shadow tracking from 2026-11-16.",
-   "summary": "research/lab_lva.json",
-   "stats": "LVA2",
-   "need": 30,
-   "discovery": "Discovery Oct 25-Nov 14 (71 live picks): overs in the above-5% bucket 8-0 (100%, n=8 at min 3 prior games). Base over rate 78.9% (15-4). Post-hoc.",
-   "gate": "n>=30 fresh forward over picks in the above-5% bucket (min 3 prior games), hit rate clearly above the base over rate (78.9%). Post-hoc finding, forward only.",
-   "name": "Overs, high line",
-   "plain": "Flag Over picks when the line is well above his average",
-   "why": "Early results: these overs won 8 of 8. That is too few to trust yet.",
-   "outcome": "filter"
+   "outcome": "review",
+   "ci": {
+    "n": 7,
+    "min_n": 30,
+    "shown": false,
+    "roi": 0.522729,
+    "roi_text": null,
+    "range_text": null,
+    "units_range_text": null,
+    "label_key": "too_few",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.395999,
+    "se_iid": 0.395999,
+    "se_cluster": 0.395999,
+    "clusters": 7,
+    "crit": 2.4456,
+    "lo95": -0.445718,
+    "hi95": 1.491176,
+    "lo80": -0.047393,
+    "hi80": 1.09285,
+    "hit_wilson_lo95": 0.3589,
+    "hit_wilson_hi95": 0.9178
+   }
   },
   {
    "id": "DM3",
@@ -346,7 +697,7 @@
    "bet": "Tallied as the real bet: the over on the same line at Hard Rock's posted over price, graded on its own result. Skipped when the over has no price or is worse than -200."
   }
  ],
- "retired_count": 4,
+ "retired_count": 6,
  "queued": [
   {
    "id": "R28a_b2b_under",

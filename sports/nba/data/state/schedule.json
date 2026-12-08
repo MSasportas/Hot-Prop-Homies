@@ -1,37 +1,5 @@
 {
  "days": {
-  "2026-12-04": [
-   {
-    "id": "401909450",
-    "date": "2026-12-04",
-    "start": "2026-12-04T19:00:00-05:00",
-    "away": "PHI",
-    "home": "ATL",
-    "state": "post",
-    "completed": true,
-    "status_name": "STATUS_FINAL",
-    "detail": "Final",
-    "score": {
-     "PHI": "98",
-     "ATL": "107"
-    }
-   },
-   {
-    "id": "401909451",
-    "date": "2026-12-04",
-    "start": "2026-12-04T21:30:00-05:00",
-    "away": "SA",
-    "home": "DAL",
-    "state": "post",
-    "completed": true,
-    "status_name": "STATUS_FINAL",
-    "detail": "Final",
-    "score": {
-     "SA": "129",
-     "DAL": "122"
-    }
-   }
-  ],
   "2026-12-05": [
    {
     "id": "401909452",
@@ -232,12 +200,43 @@
      "NO": "119"
     }
    }
+  ],
+  "2026-12-08": [
+   {
+    "id": "401937079",
+    "date": "2026-12-08",
+    "start": "2026-12-08T19:00:00-05:00",
+    "away": "BOS",
+    "home": "ATL",
+    "state": "pre",
+    "completed": false,
+    "status_name": "STATUS_SCHEDULED",
+    "detail": "12/8 - 7:00 PM EST",
+    "score": {
+     "BOS": "0",
+     "ATL": "0"
+    }
+   },
+   {
+    "id": "401937080",
+    "date": "2026-12-08",
+    "start": "2026-12-08T21:30:00-05:00",
+    "away": "SA",
+    "home": "MEM",
+    "state": "pre",
+    "completed": false,
+    "status_name": "STATUS_SCHEDULED",
+    "detail": "12/8 - 9:30 PM EST",
+    "score": {
+     "SA": "0",
+     "MEM": "0"
+    }
+   }
   ]
  },
  "month": {
-  "made_for": "2026-12-07",
+  "made_for": "2026-12-08",
   "counts": {
-   "2026-12-07": 4,
    "2026-12-08": 2,
    "2026-12-09": 0,
    "2026-12-10": 13,

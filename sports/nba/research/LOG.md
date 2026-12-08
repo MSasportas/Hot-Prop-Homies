@@ -1,5 +1,14 @@
 ## 2026-12-06, Run 43 (Researcher scheduled daily; PINNACLE CHALK/DOG CALIBRATION AT HARD ROCK, NBA, priority 2)
 
+## 2026-12-08, AH7 (auto; 45->20 window only)
+Filter: MOVES in the 45->20 minute window. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 18 nights): n 90 graded 90 49-41 +0.34u ROI +0.4% CLV_pin - (n 0)
+Discovery FAIR (ev_pin>=0): n 10 graded 10 7-3 +3.47u ROI +34.7% CLV_pin - (n 0)
+Forward (>=2026-11-10, 7 nights): n 35 graded 35 15-20 -8.05u ROI -23.0% CLV_pin - (n 0)
+Forward FAIR: n 1 graded 1 0-1 -1.00u ROI -100.0% CLV_pin - (n 0)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
+
 ## 2026-12-07, AH6 (auto; 90->45 window only)
 Filter: MOVES in the 90->45 minute window. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
 Discovery (<2026-11-10, 18 nights): n 157 graded 157 89-68 +5.61u ROI +3.6% CLV_pin -3.9% (n 155)

@@ -1,0 +1,23 @@
+[
+ {
+  "ts": "2026-12-08T10:01:55+00:00",
+  "id": "NP1",
+  "title": "Sharp vs soft group split",
+  "rule": "Reads B or C. SHARP = pinnacle, novig, prophetx (>= 2 two-sided, hold 0-15%, fresh < 60 min). SOFT = draftkings, fanduel, betmgm, espnbet, betonlineag, betrivers (>= 3). sf = mean sharp fair over, tf = median soft fair over. Event abs(sf-tf) >= 0.03; side = over if sf > tf. Bet HR if EV vs sf >= 0, price -200..+200, first per player/market/night.",
+  "ready_at": "2026-12-01",
+  "kind": "rule",
+  "lane": "fast",
+  "has_rules_patch": false,
+  "k": 85,
+  "nights": 21,
+  "units": 12.52,
+  "roi": 0.1473,
+  "z_roi": 1.4089,
+  "z_night": null,
+  "clv_mean": null,
+  "clv_m": 0,
+  "src": null,
+  "note": "exploratory, not independently validated",
+  "next": "Ready for Sharp review. Nothing was applied; the Sharp promotes by hand."
+ }
+]
