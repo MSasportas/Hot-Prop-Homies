@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 4740,
+   "pool_left": 4736,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-08T15:30:00-05:00",
-  "last_read_at": "2026-12-08T15:00:01-05:00",
+  "next_read_at": "2026-12-08T16:00:00-05:00",
+  "last_read_at": "2026-12-08T15:30:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-08T15:20:01-05:00"
+   "at": "2026-12-08T15:30:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -86,13 +86,18 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-08T11:00:01-05:00",
+   "read_at": "2026-12-08T15:30:01-05:00",
    "picks": 0,
-   "checks": [],
-   "last_check_at": null,
+   "checks": [
+    {
+     "read": "X360",
+     "at": "2026-12-08T15:30:01-05:00"
+    }
+   ],
+   "last_check_at": "2026-12-08T15:30:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-08T15:30:00-05:00",
-   "next_check_read": "X360",
+   "next_check_at": "2026-12-08T17:30:00-05:00",
+   "next_check_read": "X240",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -103,11 +108,11 @@
  "picks": [],
  "empty": {
   "text": "No picks yet today",
-  "why": "118 lines read. Pinnacle moved alone on 4, none of them bettable yet.",
-  "next": "2026-12-08T15:30:00-05:00"
+  "why": "114 lines read. Pinnacle moved alone on 4, none of them bettable yet.",
+  "next": "2026-12-08T16:00:00-05:00"
  },
  "counts": {
-  "lines_read": 118,
+  "lines_read": 114,
   "passing": 1,
   "games": 2
  },
@@ -118,6 +123,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-08T15:00:01-05:00",
- "status_at": "2026-12-08T15:20:01-05:00"
+ "generated_at": "2026-12-08T15:30:01-05:00",
+ "status_at": "2026-12-08T15:30:01-05:00"
 }
