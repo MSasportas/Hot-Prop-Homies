@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-07T19:34:36-05:00",
+ "finished_at": "2026-12-07T19:40:01-05:00",
  "slate": "2026-12-07",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.4
   },
   "rosters": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.2
   },
   "lineups": {
    "ok": true,
@@ -21,7 +21,7 @@
   },
   "odds": {
    "ok": true,
-   "sec": 0.3
+   "sec": 0.9
   },
   "engine": {
    "ok": true,
@@ -30,6 +30,10 @@
   "grade": {
    "ok": true,
    "sec": 0.0
+  },
+  "clv": {
+   "ok": true,
+   "sec": 0.1
   },
   "kill_gate": {
    "ok": true,
@@ -54,7 +58,7 @@
   },
   {
    "n": 4,
-   "left": 336,
+   "left": 328,
    "status": "ok"
   },
   {
@@ -103,7 +107,7 @@
    "status": "ok"
   }
  ],
- "pool_left": 4764,
+ "pool_left": 4756,
  "plan": {
   "allowance": 29.106,
   "reads": [
@@ -129,8 +133,8 @@
   "made_at": "2026-12-07T05:00:01-05:00",
   "cost_per_read": 4
  },
- "spent_today": 184,
- "odds_note": "no read due",
+ "spent_today": 192,
+ "odds_note": "2 game(s) priced",
  "odds_errors": [],
  "unknown_teams": [],
  "graded_now": 0,
@@ -144,7 +148,7 @@
    "failed": 0
   },
   "odds": {
-   "ok": 0,
+   "ok": 2,
    "failed": 0
   }
  },
@@ -153,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "47954693481",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 5,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
   "run_started_at": "2026-12-07T19:33:48-05:00"
@@ -164,6 +168,79 @@
  "kill_gate": {
   "active": false,
   "rule": "pin_solo",
-  "n": 0
+  "probation_lines": [],
+  "n": 160,
+  "roi_pct": 5.5,
+  "consec_l": null,
+  "trigger": null,
+  "at": "2026-12-07T19:40:01-05:00",
+  "suspended_scopes": [],
+  "scopes": {
+   "pin_solo:*": {
+    "n": 160,
+    "units": 8.78,
+    "S": 0.6131,
+    "S_max": 1.433,
+    "h": 2.4,
+    "C": 0.3963,
+    "clv_closes": 65,
+    "clv_baseline": -0.0198,
+    "status": "ACTIVE",
+    "live_from": "2026-10-28",
+    "suspended": false
+   },
+   "pin_solo:rebounds": {
+    "n": 45,
+    "units": 4.36,
+    "S": 0.0,
+    "S_max": 0.5498,
+    "h": 2.8,
+    "C": 0.0,
+    "clv_closes": 18,
+    "clv_baseline": null,
+    "status": "ACTIVE",
+    "live_from": "2026-10-28",
+    "suspended": false
+   },
+   "pin_solo:points": {
+    "n": 58,
+    "units": -4.47,
+    "S": 1.0106,
+    "S_max": 1.2339,
+    "h": 2.8,
+    "C": 0.0,
+    "clv_closes": 22,
+    "clv_baseline": null,
+    "status": "ACTIVE",
+    "live_from": "2026-10-28",
+    "suspended": false
+   },
+   "pin_solo:assists": {
+    "n": 30,
+    "units": -1.59,
+    "S": 0.4597,
+    "S_max": 1.259,
+    "h": 2.8,
+    "C": 0.0,
+    "clv_closes": 14,
+    "clv_baseline": null,
+    "status": "ACTIVE",
+    "live_from": "2026-10-28",
+    "suspended": false
+   },
+   "pin_solo:threes": {
+    "n": 27,
+    "units": 10.49,
+    "S": 0.5465,
+    "S_max": 0.6701,
+    "h": 2.8,
+    "C": 0.0,
+    "clv_closes": 11,
+    "clv_baseline": null,
+    "status": "ACTIVE",
+    "live_from": "2026-10-28",
+    "suspended": false
+   }
+  }
  }
 }

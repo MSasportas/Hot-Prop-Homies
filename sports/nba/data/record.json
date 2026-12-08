@@ -9,7 +9,50 @@
    "units": 8.78,
    "hit_rate": 0.55,
    "needed": 0.5244,
-   "n": 160
+   "n": 160,
+   "ci": {
+    "n": 160,
+    "min_n": 30,
+    "shown": true,
+    "roi": 0.054891,
+    "roi_text": "+5%",
+    "range_text": "-10% to +21%",
+    "units_range_text": "-15u to +33u",
+    "label_key": "too_early",
+    "label_text": "Too early to tell",
+    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+    "se": 0.076738,
+    "se_iid": 0.076738,
+    "se_cluster": 0.063015,
+    "clusters": 30,
+    "crit": 1.96,
+    "lo95": -0.095512,
+    "hi95": 0.205294,
+    "lo80": -0.043453,
+    "hi80": 0.153234,
+    "hit_wilson_lo95": 0.4726,
+    "hit_wilson_hi95": 0.625
+   },
+   "clv": {
+    "n": 65,
+    "bets": 160,
+    "coverage": 0.4062,
+    "hr_move_mean": 0.0099,
+    "hr_beat_share": 0.4,
+    "pin_mean": -0.0122,
+    "pin_lo95": -0.0259,
+    "pin_hi95": 0.0016,
+    "src_mix": {
+     "E": 65
+    },
+    "text": null,
+    "shown": false,
+    "status_counts": {
+     "ok": 65,
+     "no_close_line_moved": 9,
+     "no_close_missing": 86
+    }
+   }
   },
   "rows": [
    {
@@ -22,7 +65,49 @@
     "units": 4.36,
     "hit_rate": 0.5778,
     "needed": 0.5219,
-    "n": 45
+    "n": 45,
+    "ci": {
+     "n": 45,
+     "min_n": 30,
+     "shown": true,
+     "roi": 0.09678,
+     "roi_text": "+10%",
+     "range_text": "about -19% to +39%",
+     "units_range_text": "-9u to +17u",
+     "label_key": "too_early",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.143079,
+     "se_iid": 0.143079,
+     "se_cluster": 0.118058,
+     "clusters": 19,
+     "crit": 2.0154,
+     "lo95": -0.191576,
+     "hi95": 0.385136,
+     "lo80": -0.089378,
+     "hi80": 0.282938,
+     "hit_wilson_lo95": 0.433,
+     "hit_wilson_hi95": 0.7103
+    },
+    "clv": {
+     "n": 18,
+     "bets": 45,
+     "coverage": 0.4,
+     "hr_move_mean": 0.0166,
+     "hr_beat_share": 0.4444,
+     "pin_mean": -0.0146,
+     "pin_lo95": -0.0413,
+     "pin_hi95": 0.0121,
+     "src_mix": {
+      "E": 18
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 18,
+      "no_close_missing": 27
+     }
+    }
    },
    {
     "key": "points",
@@ -34,7 +119,50 @@
     "units": -4.47,
     "hit_rate": 0.5,
     "needed": 0.5415,
-    "n": 58
+    "n": 58,
+    "ci": {
+     "n": 58,
+     "min_n": 30,
+     "shown": true,
+     "roi": -0.076995,
+     "roi_text": "-8%",
+     "range_text": "about -34% to +18%",
+     "units_range_text": "-19u to +11u",
+     "label_key": "too_early",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.129328,
+     "se_iid": 0.122349,
+     "se_cluster": 0.129328,
+     "clusters": 19,
+     "crit": 2.0025,
+     "lo95": -0.335969,
+     "hi95": 0.181979,
+     "lo80": -0.244679,
+     "hi80": 0.090689,
+     "hit_wilson_lo95": 0.3754,
+     "hit_wilson_hi95": 0.6246
+    },
+    "clv": {
+     "n": 22,
+     "bets": 58,
+     "coverage": 0.3793,
+     "hr_move_mean": 0.0029,
+     "hr_beat_share": 0.3636,
+     "pin_mean": -0.009,
+     "pin_lo95": -0.0199,
+     "pin_hi95": 0.0019,
+     "src_mix": {
+      "E": 22
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 22,
+      "no_close_line_moved": 8,
+      "no_close_missing": 28
+     }
+    }
    },
    {
     "key": "assists",
@@ -46,7 +174,50 @@
     "units": -1.59,
     "hit_rate": 0.5,
     "needed": 0.5272,
-    "n": 30
+    "n": 30,
+    "ci": {
+     "n": 30,
+     "min_n": 30,
+     "shown": true,
+     "roi": -0.053127,
+     "roi_text": "-5%",
+     "range_text": "about -44% to +33%",
+     "units_range_text": "-13u to +10u",
+     "label_key": "too_early",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.18976,
+     "se_iid": 0.178232,
+     "se_cluster": 0.18976,
+     "clusters": 15,
+     "crit": 2.0452,
+     "lo95": -0.441229,
+     "hi95": 0.334976,
+     "lo80": -0.301985,
+     "hi80": 0.195731,
+     "hit_wilson_lo95": 0.3315,
+     "hit_wilson_hi95": 0.6685
+    },
+    "clv": {
+     "n": 14,
+     "bets": 30,
+     "coverage": 0.4667,
+     "hr_move_mean": 0.0173,
+     "hr_beat_share": 0.5,
+     "pin_mean": 0.01,
+     "pin_lo95": -0.037,
+     "pin_hi95": 0.0569,
+     "src_mix": {
+      "E": 14
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 14,
+      "no_close_missing": 15,
+      "no_close_line_moved": 1
+     }
+    }
    },
    {
     "key": "threes",
@@ -58,7 +229,49 @@
     "units": 10.49,
     "hit_rate": 0.6667,
     "needed": 0.4888,
-    "n": 27
+    "n": 27,
+    "ci": {
+     "n": 27,
+     "min_n": 30,
+     "shown": false,
+     "roi": 0.388404,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.202081,
+     "se_iid": 0.198669,
+     "se_cluster": 0.202081,
+     "clusters": 16,
+     "crit": 2.0555,
+     "lo95": -0.026979,
+     "hi95": 0.803786,
+     "lo80": 0.122673,
+     "hi80": 0.654134,
+     "hit_wilson_lo95": 0.4782,
+     "hit_wilson_hi95": 0.8136
+    },
+    "clv": {
+     "n": 11,
+     "bets": 27,
+     "coverage": 0.4074,
+     "hr_move_mean": 0.0036,
+     "hr_beat_share": 0.2727,
+     "pin_mean": -0.0426,
+     "pin_lo95": -0.0638,
+     "pin_hi95": -0.0214,
+     "src_mix": {
+      "E": 11
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 11,
+      "no_close_missing": 16
+     }
+    }
    },
    {
     "key": "window:11 AM \u2192 90 min",
@@ -70,7 +283,46 @@
     "units": 7.49,
     "hit_rate": 0.6098,
     "needed": 0.5296,
-    "n": 41
+    "n": 41,
+    "ci": {
+     "n": 41,
+     "min_n": 30,
+     "shown": true,
+     "roi": 0.182659,
+     "roi_text": "+18%",
+     "range_text": "about -13% to +49%",
+     "units_range_text": "-5u to +20u",
+     "label_key": "too_early",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.152583,
+     "se_iid": 0.152583,
+     "se_cluster": 0.113189,
+     "clusters": 11,
+     "crit": 2.0211,
+     "lo95": -0.125724,
+     "hi95": 0.491041,
+     "lo80": -0.016169,
+     "hi80": 0.381487,
+     "hit_wilson_lo95": 0.4573,
+     "hit_wilson_hi95": 0.7434
+    },
+    "clv": {
+     "n": 0,
+     "bets": 41,
+     "coverage": 0.0,
+     "hr_move_mean": null,
+     "hr_beat_share": null,
+     "pin_mean": null,
+     "pin_lo95": null,
+     "pin_hi95": null,
+     "src_mix": {},
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "no_close_missing": 41
+     }
+    }
    },
    {
     "key": "window:90 \u2192 45 min",
@@ -82,7 +334,46 @@
     "units": -0.31,
     "hit_rate": 0.5357,
     "needed": 0.54,
-    "n": 28
+    "n": 28,
+    "ci": {
+     "n": 28,
+     "min_n": 30,
+     "shown": false,
+     "roi": -0.010936,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.179045,
+     "se_iid": 0.179045,
+     "se_cluster": 0.112006,
+     "clusters": 12,
+     "crit": 2.0518,
+     "lo95": -0.378305,
+     "hi95": 0.356433,
+     "lo80": -0.246147,
+     "hi80": 0.224276,
+     "hit_wilson_lo95": 0.3581,
+     "hit_wilson_hi95": 0.7047
+    },
+    "clv": {
+     "n": 0,
+     "bets": 28,
+     "coverage": 0.0,
+     "hr_move_mean": null,
+     "hr_beat_share": null,
+     "pin_mean": null,
+     "pin_lo95": null,
+     "pin_hi95": null,
+     "src_mix": {},
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "no_close_missing": 28
+     }
+    }
    },
    {
     "key": "window:45 \u2192 20 min",
@@ -94,7 +385,46 @@
     "units": 1.55,
     "hit_rate": 0.5714,
     "needed": 0.5177,
-    "n": 14
+    "n": 14,
+    "ci": {
+     "n": 14,
+     "min_n": 30,
+     "shown": false,
+     "roi": 0.110579,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.273806,
+     "se_iid": 0.273806,
+     "se_cluster": 0.217668,
+     "clusters": 9,
+     "crit": 2.1603,
+     "lo95": -0.480927,
+     "hi95": 0.702084,
+     "lo80": -0.259105,
+     "hi80": 0.480262,
+     "hit_wilson_lo95": 0.3259,
+     "hit_wilson_hi95": 0.7862
+    },
+    "clv": {
+     "n": 0,
+     "bets": 14,
+     "coverage": 0.0,
+     "hr_move_mean": null,
+     "hr_beat_share": null,
+     "pin_mean": null,
+     "pin_lo95": null,
+     "pin_hi95": null,
+     "src_mix": {},
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "no_close_missing": 14
+     }
+    }
    },
    {
     "key": "window:11 AM \u2192 240 min",
@@ -106,7 +436,48 @@
     "units": -0.26,
     "hit_rate": 0.5,
     "needed": 0.5311,
-    "n": 2
+    "n": 2,
+    "ci": {
+     "n": 2,
+     "min_n": 30,
+     "shown": false,
+     "roi": -0.12965,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.87035,
+     "se_iid": 0.87035,
+     "se_cluster": 0.87035,
+     "clusters": 1,
+     "crit": 9.7106,
+     "lo95": -8.581256,
+     "hi95": 8.321956,
+     "lo80": -2.703748,
+     "hi80": 2.444448,
+     "hit_wilson_lo95": 0.0945,
+     "hit_wilson_hi95": 0.9055
+    },
+    "clv": {
+     "n": 2,
+     "bets": 2,
+     "coverage": 1.0,
+     "hr_move_mean": 0.0044,
+     "hr_beat_share": 0.5,
+     "pin_mean": -0.0289,
+     "pin_lo95": -0.0902,
+     "pin_hi95": 0.0323,
+     "src_mix": {
+      "E": 2
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 2
+     }
+    }
    },
    {
     "key": "window:11 AM \u2192 360 min",
@@ -118,7 +489,49 @@
     "units": 0.4,
     "hit_rate": 0.5,
     "needed": 0.4918,
-    "n": 12
+    "n": 12,
+    "ci": {
+     "n": 12,
+     "min_n": 30,
+     "shown": false,
+     "roi": 0.033575,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.313727,
+     "se_iid": 0.313727,
+     "se_cluster": 0.22288,
+     "clusters": 6,
+     "crit": 2.2009,
+     "lo95": -0.656898,
+     "hi95": 0.724048,
+     "lo80": -0.394169,
+     "hi80": 0.461319,
+     "hit_wilson_lo95": 0.2538,
+     "hit_wilson_hi95": 0.7462
+    },
+    "clv": {
+     "n": 11,
+     "bets": 12,
+     "coverage": 0.9167,
+     "hr_move_mean": 0.0197,
+     "hr_beat_share": 0.6364,
+     "pin_mean": -0.0034,
+     "pin_lo95": -0.0455,
+     "pin_hi95": 0.0388,
+     "src_mix": {
+      "E": 11
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 11,
+      "no_close_line_moved": 1
+     }
+    }
    },
    {
     "key": "window:135 \u2192 90 min",
@@ -130,7 +543,49 @@
     "units": -3.0,
     "hit_rate": 0.4167,
     "needed": 0.5293,
-    "n": 12
+    "n": 12,
+    "ci": {
+     "n": 12,
+     "min_n": 30,
+     "shown": false,
+     "roi": -0.249892,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.358105,
+     "se_iid": 0.267973,
+     "se_cluster": 0.358105,
+     "clusters": 8,
+     "crit": 2.2009,
+     "lo95": -1.038034,
+     "hi95": 0.538251,
+     "lo80": -0.738141,
+     "hi80": 0.238358,
+     "hit_wilson_lo95": 0.1933,
+     "hit_wilson_hi95": 0.6805
+    },
+    "clv": {
+     "n": 10,
+     "bets": 12,
+     "coverage": 0.8333,
+     "hr_move_mean": 0.0052,
+     "hr_beat_share": 0.3,
+     "pin_mean": -0.0205,
+     "pin_lo95": -0.038,
+     "pin_hi95": -0.003,
+     "src_mix": {
+      "E": 10
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 10,
+      "no_close_line_moved": 2
+     }
+    }
    },
    {
     "key": "window:180 \u2192 135 min",
@@ -142,7 +597,48 @@
     "units": -2.27,
     "hit_rate": 0.375,
     "needed": 0.5336,
-    "n": 8
+    "n": 8,
+    "ci": {
+     "n": 8,
+     "min_n": 30,
+     "shown": false,
+     "roi": -0.283337,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.404643,
+     "se_iid": 0.351074,
+     "se_cluster": 0.404643,
+     "clusters": 5,
+     "crit": 2.3639,
+     "lo95": -1.239878,
+     "hi95": 0.673203,
+     "lo80": -0.855865,
+     "hi80": 0.28919,
+     "hit_wilson_lo95": 0.1368,
+     "hit_wilson_hi95": 0.6943
+    },
+    "clv": {
+     "n": 8,
+     "bets": 8,
+     "coverage": 1.0,
+     "hr_move_mean": 0.0132,
+     "hr_beat_share": 0.625,
+     "pin_mean": 0.0018,
+     "pin_lo95": -0.0057,
+     "pin_hi95": 0.0093,
+     "src_mix": {
+      "E": 8
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 8
+     }
+    }
    },
    {
     "key": "window:240 \u2192 180 min",
@@ -154,7 +650,48 @@
     "units": 1.82,
     "hit_rate": 0.75,
     "needed": 0.5074,
-    "n": 4
+    "n": 4,
+    "ci": {
+     "n": 4,
+     "min_n": 30,
+     "shown": false,
+     "roi": 0.4554,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.489828,
+     "se_iid": 0.489828,
+     "se_cluster": 0.489828,
+     "clusters": 4,
+     "crit": 3.159,
+     "lo95": -1.091963,
+     "hi95": 2.002763,
+     "lo80": -0.346328,
+     "hi80": 1.257128,
+     "hit_wilson_lo95": 0.3006,
+     "hit_wilson_hi95": 0.9544
+    },
+    "clv": {
+     "n": 4,
+     "bets": 4,
+     "coverage": 1.0,
+     "hr_move_mean": 0.0346,
+     "hr_beat_share": 0.5,
+     "pin_mean": -0.0094,
+     "pin_lo95": -0.0731,
+     "pin_hi95": 0.0544,
+     "src_mix": {
+      "E": 4
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 4
+     }
+    }
    },
    {
     "key": "window:30 \u2192 20 min",
@@ -166,7 +703,48 @@
     "units": 2.25,
     "hit_rate": 0.75,
     "needed": 0.4826,
-    "n": 4
+    "n": 4,
+    "ci": {
+     "n": 4,
+     "min_n": 30,
+     "shown": false,
+     "roi": 0.5631,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.523111,
+     "se_iid": 0.523111,
+     "se_cluster": 0.523111,
+     "clusters": 4,
+     "crit": 3.159,
+     "lo95": -1.089404,
+     "hi95": 2.215604,
+     "lo80": -0.293103,
+     "hi80": 1.419303,
+     "hit_wilson_lo95": 0.3006,
+     "hit_wilson_hi95": 0.9544
+    },
+    "clv": {
+     "n": 4,
+     "bets": 4,
+     "coverage": 1.0,
+     "hr_move_mean": 0.0129,
+     "hr_beat_share": 0.25,
+     "pin_mean": 0.0278,
+     "pin_lo95": -0.1181,
+     "pin_hi95": 0.1737,
+     "src_mix": {
+      "E": 4
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 4
+     }
+    }
    },
    {
     "key": "window:360 \u2192 240 min",
@@ -178,7 +756,49 @@
     "units": 2.86,
     "hit_rate": 0.6667,
     "needed": 0.5026,
-    "n": 9
+    "n": 9,
+    "ci": {
+     "n": 9,
+     "min_n": 30,
+     "shown": false,
+     "roi": 0.317256,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.33285,
+     "se_iid": 0.33285,
+     "se_cluster": 0.205762,
+     "clusters": 6,
+     "crit": 2.3056,
+     "lo95": -0.45016,
+     "hi95": 1.084671,
+     "lo80": -0.147669,
+     "hi80": 0.78218,
+     "hit_wilson_lo95": 0.3542,
+     "hit_wilson_hi95": 0.8794
+    },
+    "clv": {
+     "n": 8,
+     "bets": 9,
+     "coverage": 0.8889,
+     "hr_move_mean": -0.0001,
+     "hr_beat_share": 0.25,
+     "pin_mean": -0.0411,
+     "pin_lo95": -0.0786,
+     "pin_hi95": -0.0037,
+     "src_mix": {
+      "E": 8
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 8,
+      "no_close_line_moved": 1
+     }
+    }
    },
    {
     "key": "window:45 \u2192 30 min",
@@ -190,7 +810,49 @@
     "units": 0.95,
     "hit_rate": 0.6,
     "needed": 0.4956,
-    "n": 5
+    "n": 5,
+    "ci": {
+     "n": 5,
+     "min_n": 30,
+     "shown": false,
+     "roi": 0.19,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.488467,
+     "se_iid": 0.488467,
+     "se_cluster": 0.488467,
+     "clusters": 3,
+     "crit": 2.7694,
+     "lo95": -1.162747,
+     "hi95": 1.542747,
+     "lo80": -0.55878,
+     "hi80": 0.93878,
+     "hit_wilson_lo95": 0.2307,
+     "hit_wilson_hi95": 0.8824
+    },
+    "clv": {
+     "n": 4,
+     "bets": 5,
+     "coverage": 0.8,
+     "hr_move_mean": 0.0101,
+     "hr_beat_share": 0.5,
+     "pin_mean": -0.0029,
+     "pin_lo95": -0.0671,
+     "pin_hi95": 0.0612,
+     "src_mix": {
+      "E": 4
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 4,
+      "no_close_missing": 1
+     }
+    }
    },
    {
     "key": "window:60 \u2192 45 min",
@@ -202,7 +864,48 @@
     "units": 1.32,
     "hit_rate": 0.75,
     "needed": 0.5645,
-    "n": 4
+    "n": 4,
+    "ci": {
+     "n": 4,
+     "min_n": 30,
+     "shown": false,
+     "roi": 0.33075,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.444643,
+     "se_iid": 0.444643,
+     "se_cluster": 0.444643,
+     "clusters": 4,
+     "crit": 3.159,
+     "lo95": -1.073875,
+     "hi95": 1.735375,
+     "lo80": -0.397022,
+     "hi80": 1.058522,
+     "hit_wilson_lo95": 0.3006,
+     "hit_wilson_hi95": 0.9544
+    },
+    "clv": {
+     "n": 4,
+     "bets": 4,
+     "coverage": 1.0,
+     "hr_move_mean": 0.0023,
+     "hr_beat_share": 0.25,
+     "pin_mean": -0.0157,
+     "pin_lo95": -0.0467,
+     "pin_hi95": 0.0152,
+     "src_mix": {
+      "E": 4
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 4
+     }
+    }
    },
    {
     "key": "window:75 \u2192 60 min",
@@ -214,7 +917,49 @@
     "units": -2.31,
     "hit_rate": 0.25,
     "needed": 0.5433,
-    "n": 4
+    "n": 4,
+    "ci": {
+     "n": 4,
+     "min_n": 30,
+     "shown": false,
+     "roi": -0.577575,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.422425,
+     "se_iid": 0.422425,
+     "se_cluster": 0.422425,
+     "clusters": 4,
+     "crit": 3.159,
+     "lo95": -1.912013,
+     "hi95": 0.756863,
+     "lo80": -1.268981,
+     "hi80": 0.113831,
+     "hit_wilson_lo95": 0.0456,
+     "hit_wilson_hi95": 0.6994
+    },
+    "clv": {
+     "n": 2,
+     "bets": 4,
+     "coverage": 0.5,
+     "hr_move_mean": 0.0,
+     "hr_beat_share": 0.0,
+     "pin_mean": -0.0252,
+     "pin_lo95": -0.031,
+     "pin_hi95": -0.0194,
+     "src_mix": {
+      "E": 2
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "no_close_line_moved": 2,
+      "ok": 2
+     }
+    }
    },
    {
     "key": "window:90 \u2192 75 min",
@@ -226,7 +971,50 @@
     "units": -1.72,
     "hit_rate": 0.4615,
     "needed": 0.527,
-    "n": 13
+    "n": 13,
+    "ci": {
+     "n": 13,
+     "min_n": 30,
+     "shown": false,
+     "roi": -0.1322,
+     "roi_text": null,
+     "range_text": null,
+     "units_range_text": null,
+     "label_key": "too_few",
+     "label_text": "Too early to tell",
+     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
+     "se": 0.274447,
+     "se_iid": 0.274447,
+     "se_cluster": 0.248978,
+     "clusters": 7,
+     "crit": 2.1787,
+     "lo95": -0.730146,
+     "hi95": 0.465746,
+     "lo80": -0.504409,
+     "hi80": 0.240009,
+     "hit_wilson_lo95": 0.2321,
+     "hit_wilson_hi95": 0.7086
+    },
+    "clv": {
+     "n": 8,
+     "bets": 13,
+     "coverage": 0.6154,
+     "hr_move_mean": 0.0028,
+     "hr_beat_share": 0.25,
+     "pin_mean": -0.0155,
+     "pin_lo95": -0.044,
+     "pin_hi95": 0.0129,
+     "src_mix": {
+      "E": 8
+     },
+     "text": null,
+     "shown": false,
+     "status_counts": {
+      "ok": 8,
+      "no_close_line_moved": 3,
+      "no_close_missing": 2
+     }
+    }
    }
   ],
   "cuts": [
@@ -246,6 +1034,7 @@
       "hit_rate": 0.5778,
       "needed": 0.5219,
       "n": 45,
+      "exploratory": true,
       "ids": [
        "2026-12-02:401910083:4601023:rebounds:5.5:under",
        "2026-12-02:401910082:4432194:rebounds:8.5:under",
@@ -305,6 +1094,7 @@
       "hit_rate": 0.5,
       "needed": 0.5415,
       "n": 58,
+      "exploratory": true,
       "ids": [
        "2026-12-02:401910077:3112335:points:24.5:under",
        "2026-12-01:401910068:3992:points:19.5:under",
@@ -380,6 +1170,7 @@
       "hit_rate": 0.5,
       "needed": 0.5272,
       "n": 30,
+      "exploratory": true,
       "ids": [
        "2026-12-02:401910077:4431678:assists:6.5:under",
        "2026-11-29:401910055:5107199:assists:6.5:under",
@@ -424,6 +1215,7 @@
       "hit_rate": 0.6667,
       "needed": 0.4888,
       "n": 27,
+      "exploratory": true,
       "ids": [
        "2026-12-05:401909453:4279888:threes:1.5:over",
        "2026-12-05:401909453:5081727:threes:1.5:over",
@@ -472,6 +1264,7 @@
       "hit_rate": 0.58,
       "needed": 0.499,
       "n": 50,
+      "exploratory": true,
       "ids": [
        "2026-12-05:401909453:4279888:threes:1.5:over",
        "2026-12-05:401909453:5081727:threes:1.5:over",
@@ -537,6 +1330,7 @@
       "hit_rate": 0.5364,
       "needed": 0.536,
       "n": 110,
+      "exploratory": true,
       "ids": [
        "2026-12-02:401910077:3112335:points:24.5:under",
        "2026-12-02:401910077:4431678:assists:6.5:under",
@@ -670,6 +1464,7 @@
       "hit_rate": 0.5294,
       "needed": 0.5615,
       "n": 17,
+      "exploratory": true,
       "ids": [
        "2026-10-28:401909881:2490149:assists:3.5:under",
        "2026-10-28:401909881:4066261:assists:3.5:under",
@@ -701,6 +1496,7 @@
       "hit_rate": 0.5648,
       "needed": 0.5226,
       "n": 108,
+      "exploratory": true,
       "ids": [
        "2026-12-05:401909453:4279888:threes:1.5:over",
        "2026-12-05:401909453:5081727:threes:1.5:over",
@@ -825,6 +1621,7 @@
       "hit_rate": 0.4643,
       "needed": 0.5199,
       "n": 28,
+      "exploratory": true,
       "ids": [
        "2026-12-01:401910074:4397002:points:19.5:under",
        "2026-11-29:401910055:4395702:points:15.5:under",
@@ -868,6 +1665,7 @@
       "hit_rate": 0.7143,
       "needed": 0.4804,
       "n": 7,
+      "exploratory": true,
       "ids": [
        "2026-11-18:401910011:4395626:points:11.5:under",
        "2026-11-18:401910013:4684742:assists:6.5:under",
@@ -896,6 +1694,7 @@
       "hit_rate": 0.3684,
       "needed": 0.5286,
       "n": 19,
+      "exploratory": true,
       "ids": [
        "2026-12-02:401910077:3112335:points:24.5:under",
        "2026-12-02:401910083:4601023:rebounds:5.5:under",
@@ -931,6 +1730,7 @@
       "hit_rate": 0.5703,
       "needed": 0.5254,
       "n": 128,
+      "exploratory": true,
       "ids": [
        "2026-12-05:401909453:4279888:threes:1.5:over",
        "2026-12-05:401909453:5081727:threes:1.5:over",
@@ -1074,6 +1874,7 @@
       "hit_rate": 0.6154,
       "needed": 0.5089,
       "n": 13,
+      "exploratory": true,
       "ids": [
        "2026-11-29:401910055:4395702:points:15.5:under",
        "2026-11-29:401910055:5107199:assists:6.5:under",
@@ -1108,6 +1909,7 @@
       "hit_rate": 0.5098,
       "needed": 0.4625,
       "n": 51,
+      "exploratory": true,
       "ids": [
        "2026-12-05:401909453:4279888:threes:1.5:over",
        "2026-12-05:401909453:5081727:threes:1.5:over",
@@ -1173,6 +1975,7 @@
       "hit_rate": 0.5607,
       "needed": 0.5519,
       "n": 107,
+      "exploratory": true,
       "ids": [
        "2026-12-02:401910077:3112335:points:24.5:under",
        "2026-12-02:401910077:4431678:assists:6.5:under",
@@ -1297,6 +2100,7 @@
       "hit_rate": 1.0,
       "needed": 0.6344,
       "n": 2,
+      "exploratory": true,
       "ids": [
        "2026-10-28:401909882:3908809:assists:4.5:over",
        "2026-10-28:401909888:6589:threes:1.5:under"
