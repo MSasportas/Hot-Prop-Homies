@@ -14,6 +14,8 @@ import test_record_grade
 import world
 
 REPO = os.path.dirname(helpers.SCRIPTS)
+with open(os.path.join(REPO, "config", "lab.json"), encoding="utf-8") as _fh:
+    LAB_GATE = json.load(_fh)["gate"]       # the real gate, so the fixture is judged by the rules the repo ships
 HAVE = shutil.which("git") and shutil.which("bash") and shutil.which("timeout")
 
 
@@ -31,6 +33,8 @@ class Cycle(unittest.TestCase):
         for d in ("scripts", "config"):
             shutil.copytree(os.path.join(REPO, d), os.path.join(self.runner, d),
                             ignore=shutil.ignore_patterns("__pycache__"))
+        for shared in ("pc_stats.py", "leash.py", "clv_store.py", "reentry.py"):      # the runner is a standalone clone: the repo's shared scripts/ sit beside the sport's
+            shutil.copy(os.path.join(REPO, "..", "..", "scripts", shared), os.path.join(self.runner, "scripts"))
         shutil.copy(os.path.join(REPO, ".gitignore"), self.runner)
         os.makedirs(os.path.join(self.runner, "data", "record"))
         shutil.copytree(os.path.join(self.w["data"], "state"), os.path.join(self.runner, "data", "state"))
@@ -120,7 +124,7 @@ class Cycle(unittest.TestCase):
         self.git(self.tmp, "clone", "-q", "-b", "main", self.origin, self.runner)
         os.makedirs(os.path.join(self.runner, "research", "fwd"))
         with open(os.path.join(self.runner, "config", "lab.json"), "w") as f:
-            json.dump({"updated": "2026-10-01", "tests": [self.LAB_TRACK]}, f)
+            json.dump({"updated": "2026-10-01", "gate": LAB_GATE, "tests": [self.LAB_TRACK]}, f)
         with open(os.path.join(self.runner, "research", "fwd", "lab.json"), "w") as f:
             json.dump(summary, f)
         added = ["config/lab.json", "research/fwd/lab.json"]
@@ -165,7 +169,7 @@ class Cycle(unittest.TestCase):
         self.assertEqual([(e["event"], e["id"], e["reason"]) for e in archive[len(before):]], [("retired", "T1", "fail_full")])
         self.assertEqual(archive[:len(before)], before)
         self.assertEqual(json.loads(self.origin_file("config/lab.json"))["tests"], [])
-        self.assertEqual(json.loads(self.origin_file("config/lab_state.json"))["day"], "2026-10-12")
+        self.assertEqual(json.loads(self.origin_file("config/lab_state.json"))["tracks"], {})     # T1 retired: no state left for it
 
     def test_edited_record_is_blocked_and_the_failure_is_published(self):
         # a full, already graded pick from an earlier night (so the engine has nothing to do with it)

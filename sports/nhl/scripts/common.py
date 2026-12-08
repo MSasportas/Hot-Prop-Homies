@@ -21,6 +21,8 @@ import urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"))   # shared: pc_stats, leash, clv_store
+
 ET = ZoneInfo("America/New_York")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_DATA = os.path.join(ROOT, "data")
@@ -202,6 +204,11 @@ def gap_guard(cfg):
     """ops.gap_guard: THE live rule (TEAM.md section 4). {} when the config has none.
     NHL stores this under cfg["ops"]["gap_guard"]; NBA stores it at top-level cfg["gap_guard"]."""
     return (cfg.get("ops") or {}).get("gap_guard") or {}
+
+
+def suspended_markets(cfg):
+    """Markets the live leash has stopped new picks for (ops.gap_guard.suspended_markets; scripts/leash.py writes it)."""
+    return set(gap_guard(cfg).get("suspended_markets") or [])
 
 
 def gap_guard_active(cfg, slate=None):

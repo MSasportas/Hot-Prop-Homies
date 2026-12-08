@@ -22,9 +22,14 @@ import json
 import os
 
 import common
+import clv_store     # noqa: E402  (shared scripts/ is on sys.path once common is imported)
 import odds
+import pc_stats      # noqa: E402
 
 EVENT_TYPES = ("shown", "price", "update", "state", "pulled", "locked", "graded", "regraded")
+
+
+BEATING_MIN_N = pc_stats.MIN_N_SHOWN       # "Beating break-even" needs the page floor of graded bets
 
 
 class RecordError(Exception):
@@ -217,16 +222,18 @@ def _pulled(it):
     return {"at": it["pulled"]["at"], "reason": it["pulled"]["reason"]} if it["pulled"] else None
 
 
-def _row(key, label, entries, needed_of):
+def _row(key, label, entries, needed_of, extras=None):
     w = sum(1 for e in entries if e["result"] == "W")
     l = sum(1 for e in entries if e["result"] == "L")
     need = [needed_of(e) for e in entries if e["result"] in ("W", "L") and e["price"] is not None]
-    return {"key": key, "label": label, "w": w, "l": l,
+    row = {"key": key, "label": label, "w": w, "l": l,
             "push": sum(1 for e in entries if e["result"] == "PUSH"),
             "void": sum(1 for e in entries if e["result"] == "VOID"),
             "units": round(sum(e["units"] or 0 for e in entries if e["result"]), 2),
             "hit_rate": round(w / (w + l), 4) if (w + l) else None,
             "needed": round(sum(need) / len(need), 4) if need else None, "n": w + l}
+    row.update(extras(entries) if extras else {})
+    return row
 
 
 # Cuts of the Record (summary only; the entries and the log are untouched). Every shown single counts, pulled ones too
@@ -269,7 +276,7 @@ def cuts(rows, need):
         for bk, bl, test in bands:
             sub = [e for e, f in rows if has(f) and test(f)]
             if any(e["result"] in ("W", "L", "PUSH", "VOID") for e in sub):
-                cut_rows.append(_row(bk, bl, sub, need))
+                cut_rows.append(dict(_row(bk, bl, sub, need), exploratory=True))
         if cut_rows:
             out.append({"key": key, "label": label, "note": note, "rows": cut_rows})
     return out
@@ -292,17 +299,21 @@ def build_views(events, cfg):
                        "l": sum(1 for e in counted if e["result"] == "L"),
                        "units": round(sum(e["units"] or 0 for e in counted), 2), "entries": entries})
     every = [e for n in nights for e in n["entries"]]
+    night_of = {e["id"]: n["date"] for n in nights for e in n["entries"]}
+    clv_rows = clv_store.read_rows(common.dpath("clv"))
+    extras = lambda entries: {"ci": pc_stats.roi_interval(pc_stats.ci_bets(entries, night_of), BEATING_MIN_N),
+                              "clv": pc_stats.clv_summary(pc_stats.clv_rows_for(entries, clv_rows))}
     need = lambda e: odds.break_even(e["price"])
     singles = [e for e in every if e["kind"] == "single"]          # pulled singles count, at the price shown
     rows = []
     for key in cfg["ops"]["markets"]:
         sub = [e for e in singles if e.get("market") == key]
         if any(e["result"] for e in sub):
-            rows.append(_row(key, labels[key], sub, need))
+            rows.append(_row(key, labels[key], sub, need, extras))
     par = [e for e in every if e["kind"] == "parlay" and not e["pulled"]]
     if any(e["result"] for e in par):
-        rows.append(_row("parlays", "Parlays", par, need))
-    head = _row("headline", "Singles", singles, need)
+        rows.append(_row("parlays", "Parlays", par, need, extras))
+    head = _row("headline", "Singles", singles, need, extras)
     head.pop("key"); head.pop("label")
     days = []
     for n in nights:                                        # one row per night for the page's calendar

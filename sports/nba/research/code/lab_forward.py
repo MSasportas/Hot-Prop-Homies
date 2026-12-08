@@ -29,12 +29,19 @@ TALLY_KEY = {"W": "w", "L": "l", "P": "push", "V": "void"}
 
 
 def tally(bets):
-    """{w, l, units, pending, push, void} for bets that carry `res` (W/L/P/V, anything else is pending) and `price`."""
-    t = dict(EMPTY_TALLY)
+    """{w, l, units, pending, push, void, var0, bets} for bets that carry `res` (W/L/P/V, anything else is pending) and `price`.
+    `bets` lists the graded W/L ones (date, price, units) and `var0` is their null variance (sum of decimal - 1): scripts/lab_retire.py
+    runs its per-bet leash test, night count and z from them."""
+    t = dict(EMPTY_TALLY, var0=0.0, bets=[])
     for b in bets:
         t[TALLY_KEY.get(b["res"], "pending")] += 1
-        t["units"] += np_disc._units(b["res"], b["price"])
+        units = np_disc._units(b["res"], b["price"])
+        t["units"] += units
+        if b["res"] in ("W", "L"):
+            t["var0"] += odds.decimal(b["price"]) - 1
+            t["bets"].append({"date": b.get("day"), "price": b["price"], "pl": round(units, 4)})
     t["units"] = round(t["units"], 2)
+    t["var0"] = round(t["var0"], 4)
     return t
 
 
@@ -344,7 +351,49 @@ def export_r28(days=None, box=None):
     return write_summary(R + "data/research/lab_r28.json", doc)
 
 
+# ---------------------------------------------------------------- re-test of a pulled leash scope (scripts/reentry.py)
+def reentry_bets(shadow_days, box, scope, since, flag_reads):
+    """Paper bets of a suspended scope from slate `since`: the pin_solo rows Hard Rock would have been bet on (no `why`, a read the
+    rule can pick from), first row per player/market/side/night, graded at the posted price. -> [{date, price, pl}] (pl None while open)."""
+    out = []
+    for day, rows in sorted(shadow_days.items()):
+        if day < since:
+            continue
+        seen = set()
+        for r in rows:
+            key = (r["pid"], r["market"], r["side"])
+            if (r.get("rule") != "pin_solo" or r.get("why") or key in seen or r.get("book", "hardrock") != "hardrock"
+                    or r.get("read") not in flag_reads or (scope["markets"] != "*" and r["market"] not in scope["markets"])):
+                continue
+            seen.add(key)
+            res = np_disc._grade(box, r["game_id"], r["pid"], r["market"], r["line"], r["side"])
+            out.append({"date": day, "price": r["price"], "pl": np_disc._units(res, r["price"]) if res in TALLY_KEY else None})
+    return out
+
+
+def export_reentry(box=None):
+    """Write data/research/reentry_<scope>.json for every scope the leash has suspended (state/leash.json): the Lab re-tests it."""
+    sys.path.insert(0, os.path.join(R, "..", "..", "scripts"))
+    import reentry
+    state = common.read_json(R + "data/state/leash.json", {}) or {}
+    cfg = common.read_json(R + "config/leash.json", {}) or {}
+    suspended = {sid: st for sid, st in (state.get("scopes") or {}).items() if st.get("suspended") and st.get("pulled_on")}
+    if not suspended:
+        return
+    box = np_disc._load_box() if box is None else box
+    days = {}
+    for p in sorted(glob.glob(R + "data/shadow/2*.json")):
+        d = common.read_json(p, None) or {}
+        days[d.get("slate", "")] = d.get("solo") or []
+    flag_reads = common.read_json(R + "config/rules.json", {})["pin_solo"]["flag_reads"]
+    for scope in cfg.get("scopes", []):
+        st = suspended.get(scope["id"])
+        if st:
+            reentry.write_summary(R + "data", scope["id"], reentry_bets(days, box, scope, st["pulled_on"], flag_reads), common.iso(common.now()))
+
+
 if __name__ == "__main__":
     export_np()
     export_lva()
     export_r28()
+    export_reentry()

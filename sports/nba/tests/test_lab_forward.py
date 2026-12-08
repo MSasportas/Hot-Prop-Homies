@@ -56,9 +56,46 @@ class TestNp4(unittest.TestCase):
 
 class TestTally(unittest.TestCase):
     def test_counts_units_and_pending(self):
-        t = lf.tally([{"res": "W", "price": 100}, {"res": "L", "price": -110}, {"res": "?", "price": -110},
+        day = "2026-11-10"
+        t = lf.tally([{"res": "W", "price": 100, "day": day}, {"res": "L", "price": -110, "day": day}, {"res": "?", "price": -110},
                       {"res": "P", "price": -110}, {"res": "V", "price": -110}])
-        self.assertEqual(t, {"w": 1, "l": 1, "units": 0.0, "pending": 1, "push": 1, "void": 1})
+        self.assertEqual({k: v for k, v in t.items() if k not in ("bets", "var0")},
+                         {"w": 1, "l": 1, "units": 0.0, "pending": 1, "push": 1, "void": 1})
+        self.assertEqual(t["bets"], [{"date": day, "price": 100, "pl": 1.0}, {"date": day, "price": -110, "pl": -1.0}])
+        self.assertAlmostEqual(t["var0"], 1.0 + 100 / 110, places=3)
+
+
+class TestReentryBets(unittest.TestCase):
+    """The paper bets of a suspended leash scope: what the live rule would have bet since the pull."""
+    READS = ["X360", "B"]
+
+    def row(self, **kw):
+        return dict({"rule": "pin_solo", "pid": PID, "game_id": GID, "market": "rebounds", "line": 5.5, "side": "over", "price": -110,
+                     "book": "hardrock", "read": "B", "why": None}, **kw)
+
+    def bets(self, days, scope=None, since="2026-11-18"):
+        scope = scope or {"id": "pin_solo:rebounds", "markets": ["rebounds"]}
+        return lf.reentry_bets(days, box(7.0), scope, since, self.READS)
+
+    def test_a_pickable_row_is_graded_at_its_posted_price(self):
+        (bet,) = self.bets({DAY: [self.row()]})
+        self.assertEqual((bet["date"], bet["price"]), (DAY, -110))
+        self.assertAlmostEqual(bet["pl"], 100 / 110)
+
+    def test_a_row_the_rule_would_not_bet_is_left_out(self):
+        rows = [self.row(why="the other books moved too"), self.row(book="draftkings"), self.row(read="A"), self.row(rule="gap_guard"),
+                self.row(market="points")]
+        self.assertEqual(self.bets({DAY: rows}), [])
+
+    def test_only_the_first_row_per_player_market_side_and_night_counts(self):
+        self.assertEqual(len(self.bets({DAY: [self.row(), self.row(price=-115)]})), 1)
+
+    def test_nights_before_the_pull_are_left_out(self):
+        self.assertEqual(self.bets({"2026-11-17": [self.row()]}), [])
+
+    def test_the_rule_scope_takes_every_market(self):
+        rows = [self.row(), self.row(market="points", line=20.5)]
+        self.assertEqual(len(self.bets({DAY: rows}, scope={"id": "pin_solo:*", "markets": "*"})), 2)
 
 
 class TestLva(unittest.TestCase):

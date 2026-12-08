@@ -296,7 +296,9 @@ def evaluate(inp, gg_events=(), block_new=False):
     # ---- 2. new picks: every Gap + Guard flag of tonight not shown yet (paper.py already applied the caps)
     fresh = []
     if not block_new and common.gap_guard_active(inp.cfg, inp.slate):
-        flags = [it["flag"] for it in gg.values() if it.get("flag") and it["flag"].get("slate") == inp.slate]
+        stopped = common.suspended_markets(inp.cfg)
+        flags = [it["flag"] for it in gg.values()
+                 if it.get("flag") and it["flag"].get("slate") == inp.slate and it["flag"]["market"] not in stopped]
         for fl in sorted(flags, key=lambda f: (f["read_at"], -f["final_ev"], f["id"])):
             rid = pick_id(inp.slate, fl["game_id"], fl["pid"], fl["market"], fl["line"], fl["side"])
             g = inp.games.get(fl["game_id"])

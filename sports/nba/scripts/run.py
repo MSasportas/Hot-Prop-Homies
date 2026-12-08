@@ -21,6 +21,7 @@ import traceback
 from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import clv  # noqa: E402
 import common  # noqa: E402
 import engine  # noqa: E402
 import espn  # noqa: E402
@@ -420,8 +421,10 @@ class Run:
         if thin_alert:
             banners.append({"level": "info", "text": "NBA picks have been thin the last 3 nights — the team is reviewing."})
         kg = getattr(self, "_kill_gate_result", None)
-        if isinstance(kg, dict) and kg.get("active"):
-            banners.append({"level": "warn", "text": "⚠️ Rule review in progress: %s. Matt has been alerted." % (kg.get("rule") or "live rule")})
+        for scope_id in (kg or {}).get("suspended_scopes") or []:
+            banners.append({"level": "warn", "text": "⚠️ New picks paused: %s. Matt has been alerted." % kill_gate.scope_label(scope_id)})
+        for line in (kg or {}).get("probation_lines") or []:
+            banners.append({"level": "info", "text": line})
         tomorrow = datetime.fromisoformat(self.slate) + timedelta(days=1)
         valid_until = common.iso(tomorrow.replace(hour=cfg["ops"]["rollover_hour"], tzinfo=common.ET))
         last_reads = [f["at"] for f in (getattr(self, "odds_doc", None) or {}).get("fetches", [])]
@@ -584,6 +587,9 @@ class Run:
         if errors:
             raise RuntimeError("; ".join(errors))
 
+    def clv_step(self):
+        clv.write_all()
+
     def kill_gate_check(self):
         try:
             result = kill_gate.check("NBA", "pin_solo", self.now, sport_dir=common.ROOT)
@@ -692,6 +698,7 @@ def main(argv):
     if r.explain:
         return 0
     r.step("grade", r.grade)
+    r.step("clv", r.clv_step, soft=True)
     r.step("kill_gate", r.kill_gate_check, soft=True)
     r.step("publish", r.publish)
     if "publish" in r.steps and not r.steps["publish"]["ok"]:

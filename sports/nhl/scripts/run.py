@@ -516,8 +516,10 @@ class Run:
             banners.insert(0, {"level": "warn", "text": "Part of the last update failed at %s (%s). Some of what is below may be older."
                                                         % (common.fmt_time(now), last_run["failed_step"])})
         kg = getattr(self, "_kill_gate_result", None)
-        if isinstance(kg, dict) and kg.get("active"):
-            banners.append({"level": "warn", "text": "⚠️ Rule review in progress: %s. Matt has been alerted." % (kg.get("rule") or "live rule")})
+        for scope_id in (kg or {}).get("suspended_scopes") or []:
+            banners.append({"level": "warn", "text": "⚠️ New picks paused: %s. Matt has been alerted." % kill_gate.scope_label(scope_id)})
+        for line in (kg or {}).get("probation_lines") or []:
+            banners.append({"level": "info", "text": line})
         unmatched = sorted({n for f in doc.get("fetches", []) for n in f.get("unmatched", [])})
         # per game: every read that could make a pick is in (or its window closed), so no new pick can come. Only said
         # when this run's Gap + Guard step looked at those reads (a failed step leaves them for the next run).
