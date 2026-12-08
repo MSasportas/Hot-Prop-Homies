@@ -906,3 +906,9 @@ Ids Z43a (chalk), Z43b (dog). New: no closed idea buckets bets by the PRICE LEVE
 - Z43a CHALK: bet the side with pP >= 0.58 at HR's price (-200..+200). Z43b DOG: bet the side with pP <= 0.42. First per player/night, 1u flat, graded from data/shadow. Baseline printed: all main-line HR bets at C on both sides. Chalk/dog are mirrors of one line, so they cannot both be the edge; over/under split post hoc.
 - CLV: not computable in NHL (no read after C). Discovery = every stored night through 2026-12-05; forward from 2026-12-06. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% game-clustered CI > 0, CLV > 0). Discovery bar for a forward test + Lab card: n >= 150 graded, ROI > 0, CI lower bound > 0.
 Code: sports/nhl/research/code/run43/z43.py.
+
+## Run 44 (Researcher, 2026-12-08 daily; registered before any test). PINNACLE HOLD LEVEL AS A CONFIDENCE FILTER ON THE PINNACLE EV GAP (book comparison, priority 2)
+Ids Z44a (low hold), Z44b (high hold). New: H37a/L36 bet the HR-vs-Pinnacle EV gap with no regard to how tight Pinnacle's own two-way is; Z42b tested hold CHANGE (untestable), not hold LEVEL. Hypothesis: a tight Pinnacle two-way (low overround) is a more confident fair, so the gap there is real and the wide-hold gap is noise.
+- Population: shots, read C, HR main line per player, Pinnacle two-sided on same line (hold 0-15%). Side with EV >= +2% vs Pinnacle no-vig fair at HR's price (-200..+200). Pin hold = BE(over)+BE(under)-1. Z44a: Pinnacle hold <= median hold of the population; Z44b: above. First per player/night, 1u flat, graded from data/shadow. Baseline: all such EV>=+2% rows.
+- CLV not computable in NHL. Discovery = every stored night through 2026-12-07; forward from 2026-12-08. Pass bar rule 4 (n >= 150, ROI > 0, 90% CI > 0, CLV > 0). Discovery bar for forward + Lab card: n >= 60, ROI > 0, CI lo > 0.
+Code: sports/nhl/research/code/run44/z44.py.

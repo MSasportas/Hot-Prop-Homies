@@ -347,3 +347,6 @@ Ids Z43na (chalk), Z43nb (dog). New: no closed NBA idea buckets by the price lev
 - Z43na CHALK: bet the side with pP >= 0.58 at HR's price (-200..+200). Z43nb DOG: pP <= 0.42. First per player/market/night, 1u flat, graded from box scores. Baseline: all HR main-line bets on both sides. Over/under split post hoc.
 - CLV_pin = Pinnacle no-vig at the last read after C. Discovery = all stored nights through 2026-12-05; forward from 2026-12-06. Pass bar: rule 4 (n >= 150 graded forward, ROI > 0, 90% CI > 0, CLV > 0). Discovery bar for forward + Lab card: n >= 150 graded, ROI > 0, CI lower bound > 0.
 Code: sports/nba/research/code/run43/nba_z43.py.
+
+## Run 44 (Researcher, 2026-12-08 daily; registered before any test). PINNACLE HOLD LEVEL AS A CONFIDENCE FILTER ON THE PINNACLE EV GAP (NBA port of NHL Z44; counted as one variant)
+Ids Z44na (low hold), Z44nb (high hold). Not a re-run of R29b (that was HR's own hold). Population: read C, rebounds + threes (live markets), HR main line, Pinnacle two-sided same line (hold 0-15%). Side with EV >= +2% vs Pinnacle no-vig at HR price (-200..+200); split by Pinnacle hold <= population median vs above. First per player/market/night, 1u flat, graded from box. CLV_pin = last later Pinnacle read. Discovery through 2026-12-07; forward from 2026-12-08. Pass bar rule 4. Code: sports/nba/research/code/run44/nba_z44.py.

@@ -1,3 +1,11 @@
+## 2026-12-08, Run 44 (Researcher scheduled daily; PINNACLE HOLD LEVEL AS CONFIDENCE FILTER, NBA, priority 2)
+Registered before any test: Z44na/Z44nb in HYPOTHESES.md (Run 44). Code research/code/run44/nba_z44.py, output nba_z44_results.txt. Stored data only (42 nights), no key. Discovery through 2026-12-07; forward from 2026-12-08 (none yet). Port of the NHL variant, counted as one variant.
+- Population: HR rebounds+threes main line, EV >= +2% vs Pinnacle fair at C: n 58 graded, 31-27, +4.05u, ROI +7.0% [-12.5, +26.9], CLV_pin -0.9%.
+- Z44na LOW hold: n 29, 14-15, -1.58u, ROI -5.4%, CLV_pin -1.6%. Z44nb HIGH hold: n 29, 17-12, +5.63u, ROI +19.4% [-7.3, +47.6], CLV_pin -0.1%.
+**Verdict: FAILED / too thin. Samples tiny (29 each), CIs span zero, CLV negative in both buckets, and the high-hold bucket is the opposite of the hypothesis. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward tests: auto-scorer latest entries (AH6 2026-12-07, AH7 2026-12-08): forward n 50 / 35, ROI +1.9% / -23.0%, CLV_pin -3.5% / none; AH5 n115 ROI -1.4% CLV -3.5%. None near the bar (n >= 150, CLV > 0). Nothing READY FOR SHARP.
+Next: (1) hold-level closed for NBA; (2) the Pinnacle-move filters keep showing negative CLV_pin, so no lag to exploit.
+
 ## 2026-12-06, Run 43 (Researcher scheduled daily; PINNACLE CHALK/DOG CALIBRATION AT HARD ROCK, NBA, priority 2)
 
 ## 2026-12-08, AH7 (auto; 45->20 window only)
