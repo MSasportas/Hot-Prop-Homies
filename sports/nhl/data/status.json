@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-08",
- "started_at": "2026-12-08T15:51:34-05:00",
- "status_at": "2026-12-08T15:51:34-05:00",
- "finished_at": "2026-12-08T15:51:35-05:00",
- "last_ok_at": "2026-12-08T15:51:34-05:00",
+ "started_at": "2026-12-08T16:03:00-05:00",
+ "status_at": "2026-12-08T16:03:00-05:00",
+ "finished_at": "2026-12-08T16:03:02-05:00",
+ "last_ok_at": "2026-12-08T16:03:00-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,13 +24,13 @@
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "no game close enough"
+   "status": "ok",
+   "note": "10 of 10 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "10 team(s) changed"
   },
   {
    "step": "odds",
@@ -94,8 +94,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -158,20 +158,22 @@
  "next_price_read_at": "2026-12-08T17:30:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
- "lineup_unmatched_names": [],
+ "lineup_unmatched_names": [
+  "Anton Blidh"
+ ],
  "excluded_teams": [],
  "stats_through": "2026-12-07",
- "lineups_at": null,
- "lineups_note": null,
+ "lineups_at": "2026-12-08T16:03:00-05:00",
+ "lineups_note": "Lineups posted for 8 of 10 teams checked so far.",
  "games_today": 10,
  "record_events": 488,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48158374260",
+  "run_id": "48160509631",
   "iteration": 1,
-  "chain_link": 819,
+  "chain_link": 825,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-08T15:50:50-05:00"
+  "run_started_at": "2026-12-08T16:02:08-05:00"
  }
 }
