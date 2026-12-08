@@ -4,9 +4,16 @@ import sys
 import common  # noqa: E402
 import leash  # noqa: E402
 import odds  # noqa: E402
+import paper  # noqa: E402
 import record  # noqa: E402
 
-ENV = {"common": common, "record": record, "odds": odds, "rule_path": "/ops/gap_guard", "default_market": "shots"}
+
+def paper_bets(scope, since):
+    """The scope's paper bets since it was pulled: the Lab's re-test reads them."""
+    return paper.scope_paper_bets(common.load_config(), scope, since)
+
+
+ENV = {"common": common, "record": record, "odds": odds, "rule_path": "/ops/gap_guard", "default_market": "shots", "paper_bets": paper_bets}
 
 
 def check(sport, rule_id, now, sport_dir=None):

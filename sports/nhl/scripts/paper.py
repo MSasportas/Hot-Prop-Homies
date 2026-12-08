@@ -716,6 +716,27 @@ def live_watch_events(cfg):
     return out
 
 
+def scope_paper_bets(cfg, scope, since):
+    """The paper bets of a suspended leash scope, [{date, price, pl}]: every Gap + Guard flag of the scope's markets ("*" = all) from slate
+    `since` on that was not pulled, over the shots log and each watch track's log, at the flagged price. pl is the graded units, 0 for a
+    push or void, None while open. The Lab's re-test of a pulled rule reads these (scripts/reentry.py)."""
+    global _LOG
+    logs = [None] + [watch_dir(tr) for tr in watch_tracks(cfg)]
+    saved, bets = _LOG, []
+    try:
+        for log in logs:
+            _LOG = log or saved
+            for it in fold(read_events()).values():
+                fl = it.get("flag")
+                if not fl or it.get("pull") or fl["slate"] < since or (scope["markets"] != "*" and fl["market"] not in scope["markets"]):
+                    continue
+                grade = it.get("grade")
+                bets.append({"date": fl["slate"], "price": fl["price"], "pl": None if grade is None else grade["units"]})
+    finally:
+        _LOG = saved
+    return sorted(bets, key=lambda b: b["date"])
+
+
 def watch_cfg(cfg, tr):
     """A copy of cfg whose gap_guard is the live rule with the track's overrides, live from the track's own first slate."""
     import copy

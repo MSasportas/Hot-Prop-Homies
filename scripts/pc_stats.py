@@ -234,30 +234,29 @@ def clv_rows_for(entries, clv_rows):
     return [clv_rows.get(e["id"]) or {"status": "no_close_missing"} for e in entries if e["result"] in ("W", "L")]
 
 
-# ---- F-GATE-1: Lab fast gate threshold -------------------------------------------------------------------------------
-def t_required(k_active, gate, k_graded=None):
-    """One-sided t needed to be ready: max(floor, Phi^-1(1 - family_alpha / K)); past the last look, +bump per extra look."""
-    t = max(gate["t_floor"], NORMAL.inv_cdf(1 - gate["family_alpha"] / max(1, k_active)))
-    last = max(gate["looks"])
-    if k_graded is not None and k_graded > last:
-        t += gate["late_look_t_bump"] * math.ceil((k_graded - last) / gate["late_look_step"])
-    return t
-
-
-def at_look(k, gate):
-    """True when k graded bets is a scheduled look: the listed looks, then every `late_look_step` past the last."""
-    looks = gate["looks"]
-    if k in looks:
-        return True
-    return k > max(looks) and (k - max(looks)) % gate["late_look_step"] == 0
-
-
+# ---- F-GATE-1: Lab promotion gate (joint proposal, Matt 2026-12-07 "approve as proposed") --------------------------------
 def last_look(k, gate):
-    """The most recent scheduled look at or below k, or None before the first."""
-    looks = [x for x in gate["looks"] if x <= k]
-    if not looks:
+    """The most recent scheduled look at or below k, or None before the first: every `fast_looks.step` bets from `from` to `to`,
+    then every `slow_looks.step` from `slow_looks.from`."""
+    fast, slow = gate["fast_looks"], gate["slow_looks"]
+    if k < fast["from"]:
         return None
-    top = max(gate["looks"])
-    if k > top:
-        return top + ((k - top) // gate["late_look_step"]) * gate["late_look_step"]
-    return max(looks)
+    if k >= slow["from"]:
+        return slow["from"] + ((k - slow["from"]) // slow["step"]) * slow["step"]
+    return fast["from"] + (min(k, fast["to"]) - fast["from"]) // fast["step"] * fast["step"]
+
+
+def z_units(units, var0):
+    """z = units / sqrt(sum of (decimal - 1)): the one-sided test of ROI > 0 for singles priced at break-even (stake 1)."""
+    return units / math.sqrt(var0) if var0 > 0 else 0.0
+
+
+def night_z(night_units):
+    """t of the per-night unit totals against zero: the sanity check that one night does not carry a track.
+    night_units: units per night. Fewer than 2 nights, or no spread, cannot be judged -> None."""
+    n = len(night_units)
+    if n < 2:
+        return None
+    mean = sum(night_units) / n
+    sd = statistics.stdev(night_units)
+    return mean / (sd / math.sqrt(n)) if sd > 0 else None

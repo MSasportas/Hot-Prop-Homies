@@ -11,8 +11,8 @@ import leash  # noqa: E402
 
 ET = datetime.timezone(datetime.timedelta(hours=-5))
 NOW = datetime.datetime(2026, 12, 10, 12, 0, tzinfo=ET)
-UNITS = {"r0": 0.03, "r1": -0.10, "h_rule": 2.5, "h_rule_probation": 1.8, "h_market": 3.0, "h_market_probation": 2.2,
-         "probation_bets": 40, "min_bets": 15, "min_bets_market": 20}
+UNITS = {"r0": 0.0, "r1": -0.20, "h_rule": 2.4, "h_rule_probation": 1.4, "h_market": 2.8, "h_market_probation": 1.8,
+         "probation_bets": 50, "min_bets": 10, "min_bets_market": 20}
 CLV = {"k_pts": 0.015, "sigma_default": 0.057, "sigma_floor": 0.04, "sigma_cap": 0.08, "h": 10.0, "warn_threshold_mult": 0.5,
        "baseline_min_n": 50, "baseline_floor": -0.02}
 SCOPES = [{"id": "gap_guard:*", "markets": "*", "live_from": "2026-10-20", "probation": False},
@@ -86,6 +86,8 @@ class LeashCase(unittest.TestCase):
         with open(self.rules_path, "w") as fh:
             json.dump({"ops": {"gap_guard": {"active": True}}}, fh)
         open(os.path.join(self.root, "config", "lab_retired.jsonl"), "w").close()
+        with open(os.path.join(self.root, "config", "lab.json"), "w") as fh:
+            json.dump({"tests": [{"id": "T1"}]}, fh)
         self.common, self.record, self.posts = Common(self.root), Record(), []
         self.env = {"common": self.common, "record": self.record, "odds": Odds, "rule_path": "/ops/gap_guard",
                     "default_market": "shots"}
@@ -113,19 +115,19 @@ class LeashCase(unittest.TestCase):
 
 
 class Triggers(LeashCase):
-    def test_eighteen_net_losses_do_not_trip_the_rule_but_the_nineteenth_does(self):
-        self.losses(18)
+    def test_twelve_net_losses_do_not_trip_the_rule_but_the_thirteenth_does(self):
+        self.losses(12)
         self.assertFalse(self.check()["active"])
-        self.losses(1, start=18)
+        self.losses(1, start=12)
         r = self.check()
         self.assertTrue(r["active"])
         self.assertEqual(r["scopes"]["gap_guard:*"]["status"], leash.SUSPENDED)
 
     def test_no_trigger_before_the_minimum_bets_even_when_s_is_over_the_line(self):
         self.write_cfg([dict(SCOPES[0], probation=True)] + SCOPES[1:])
-        self.losses(14)
+        self.losses(8)
         r = self.check()["scopes"]["gap_guard:*"]
-        self.assertGreaterEqual(r["S"], 1.8)
+        self.assertGreaterEqual(r["S"], 1.4)
         self.assertFalse(r["suspended"])
 
     def test_one_early_loss_never_trips(self):
@@ -155,9 +157,9 @@ class Triggers(LeashCase):
         self.assertFalse(self.rules().get("suspended", False))
 
     def test_the_market_line_is_higher_than_the_rule_line(self):
-        self.losses(19, "points")
+        self.losses(13, "points")
         r = self.check()
-        self.assertGreaterEqual(r["scopes"]["gap_guard:*"]["S"], 2.5)
+        self.assertGreaterEqual(r["scopes"]["gap_guard:*"]["S"], 2.4)
         self.assertEqual(r["scopes"]["gap_guard:points"]["status"], leash.ACTIVE)
 
     def test_a_market_scope_ignores_other_markets(self):
@@ -177,18 +179,45 @@ class Triggers(LeashCase):
         self.record.add(4, "2026-11-01", "shots", "L", replay=True)
         self.assertEqual(self.check()["scopes"]["gap_guard:*"]["n"], 0)
 
-    def test_probation_uses_the_tighter_line_for_the_first_forty_bets(self):
+    def test_probation_uses_the_tighter_line_for_the_first_fifty_bets(self):
         scopes = [dict(SCOPES[0], probation=True)] + SCOPES[1:]
         self.write_cfg(scopes)
-        self.losses(15)
+        self.losses(10)
         self.assertTrue(self.check()["active"])
 
-    def test_probation_ends_after_forty_bets(self):
+    def test_probation_ends_after_fifty_bets(self):
         scopes = [dict(SCOPES[0], probation=True)] + SCOPES[1:]
         self.write_cfg(scopes)
-        for i in range(45):
-            self.record.add(i, "2026-11-01", "shots", "W" if i < 27 else "L", at="2026-11-01T22:%02d:00-05:00" % i)
-        self.assertEqual(self.check()["scopes"]["gap_guard:*"]["h"], 2.5)
+        for i in range(50):
+            self.record.add(i, "2026-11-01", "shots", "W" if i < 30 else "L", at="2026-11-01T22:%02d:00-05:00" % i)
+        self.assertEqual(self.check()["scopes"]["gap_guard:*"]["h"], 1.4)
+        self.record.add(50, "2026-11-01", "shots", "W", at="2026-11-01T23:50:00-05:00")
+        self.assertEqual(self.check()["scopes"]["gap_guard:*"]["h"], 2.4)
+
+    def test_a_market_needs_twenty_bets_and_trips_at_the_market_line(self):
+        self.losses(19, "points")
+        self.assertFalse(self.check()["scopes"]["gap_guard:points"]["suspended"])
+        self.losses(1, "points", start=19)
+        r = self.check()["scopes"]["gap_guard:points"]
+        self.assertEqual((r["suspended"], r["h"]), (True, 2.8))
+
+    def test_a_market_on_probation_trips_at_one_point_eight(self):
+        self.write_cfg([SCOPES[0], SCOPES[1], dict(SCOPES[2], probation=True)])
+        self.losses(20, "points")
+        r = self.check()["scopes"]["gap_guard:points"]
+        self.assertEqual((r["suspended"], r["h"]), (True, 1.8))
+
+    def test_a_pulled_market_stays_pulled_and_never_drags_the_rule(self):
+        for i in range(40):                     # points bleeds; the rest of the rule wins enough to keep S at zero
+            self.record.add(100 + i, "2026-11-01", "points", "L", at="2026-11-01T22:%02d:00-05:00" % (i % 60))
+            self.record.add(200 + i, "2026-11-01", "shots", "W", price=100, at="2026-11-01T22:%02d:30-05:00" % (i % 60))
+        first = self.check()
+        self.assertEqual(first["suspended_scopes"], ["gap_guard:points"])
+        self.record.items = {k: v for k, v in self.record.items.items() if not k.startswith("2026-11-01:1")}      # points history gone
+        later = self.check()
+        self.assertEqual(later["suspended_scopes"], ["gap_guard:points"])
+        self.assertFalse(self.rules().get("suspended", False))
+        self.assertEqual(self.rules()["suspended_markets"], ["points"])
 
     def test_recomputing_from_scratch_gives_the_same_state(self):
         self.losses(10)
@@ -273,6 +302,78 @@ class Suspension(LeashCase):
         self.assertEqual((leash.scope_label("gap_guard:*"), leash.scope_label("pin_solo:points")), ("all picks", "points"))
 
 
+class Reentry(LeashCase):
+    """A pulled scope goes back to the Lab with a way back (scripts/reentry.py)."""
+
+    def lab_ids(self):
+        with open(os.path.join(self.root, "config", "lab.json")) as fh:
+            return [t["id"] for t in json.load(fh)["tests"]]
+
+    def retest(self):
+        with open(os.path.join(self.root, "config", "lab.json")) as fh:
+            return [t for t in json.load(fh)["tests"] if t["id"].startswith("re_")]
+
+    def test_a_pull_adds_a_lab_retest_counting_from_the_pull_date(self):
+        self.losses(13)
+        self.check()
+        (track,) = self.retest()
+        self.assertEqual(track["id"], "re_gap_guard_all")
+        self.assertEqual(track["reentry"], {"scope": "gap_guard:*", "from": "2026-12-10", "pulls": 1})
+        self.assertEqual((track["first_seen"], track["summary"], track["stats"]), ("2026-12-10", "research/reentry_gap_guard_all.json", "reentry"))
+        self.assertEqual(self.lab_ids(), ["T1", "re_gap_guard_all"])
+
+    def test_checking_again_does_not_add_a_second_retest(self):
+        self.losses(13)
+        self.check()
+        self.check(NOW + datetime.timedelta(days=1))
+        self.assertEqual(len(self.retest()), 1)
+
+    def test_a_market_pull_gets_its_own_retest(self):
+        for i in range(24):
+            self.record.add(100 + i, "2026-11-01", "points", "L", at="2026-11-01T22:%02d:00-05:00" % (2 * i % 60))
+            self.record.add(200 + i, "2026-11-01", "shots", "W", price=100, at="2026-11-01T22:%02d:30-05:00" % (2 * i % 60))
+        self.check()
+        self.assertEqual([t["id"] for t in self.retest()], ["re_gap_guard_points"])
+
+    def test_the_sharps_restore_takes_the_retest_out_of_the_lab(self):
+        self.losses(13)
+        self.check()
+        leash.restore("NHL", "gap_guard:*", NOW, self.root, self.env)
+        self.assertEqual(self.lab_ids(), ["T1"])
+
+    def test_a_second_pull_is_counted_for_the_higher_bar(self):
+        self.losses(13)
+        self.check()
+        leash.restore("NHL", "gap_guard:*", NOW, self.root, self.env)
+        self.record.items.clear()
+        self.losses(10, slate="2026-12-11")                  # probation after a restore: 1.4 trips at 8 net losses and 10 bets
+        later = NOW + datetime.timedelta(days=2)
+        self.check(later)
+        (track,) = self.retest()
+        self.assertEqual(track["reentry"]["pulls"], 2)
+
+    def test_a_missing_lab_file_never_stops_the_suspension(self):
+        os.remove(os.path.join(self.root, "config", "lab.json"))
+        self.losses(13)
+        self.assertTrue(self.check()["active"])
+
+    def test_the_paper_bets_of_a_suspended_scope_are_written_for_the_lab_each_run(self):
+        calls = []
+
+        def paper_bets(scope, since):
+            calls.append((scope["id"], since))
+            return [{"date": "2026-12-11", "price": -110, "pl": -1.0}, {"date": "2026-12-11", "price": 100, "pl": 1.0}, {"date": "2026-12-11", "price": 100, "pl": None}]
+        self.env["paper_bets"] = paper_bets
+        self.losses(13)
+        self.check()
+        self.check(NOW + datetime.timedelta(hours=1))
+        self.assertEqual(calls[-1], ("gap_guard:*", "2026-12-10"))
+        with open(os.path.join(self.root, "data", "research", "reentry_gap_guard_all.json")) as fh:
+            doc = json.load(fh)["reentry"]
+        self.assertEqual((doc["w"], doc["l"], doc["pending"], doc["units"]), (1, 1, 1, 0.0))
+        self.assertEqual(len(doc["bets"]), 2)
+
+
 class Closes(LeashCase):
     def write_clv(self, rows):
         d = os.path.join(self.root, "data", "clv")
@@ -296,8 +397,8 @@ class Closes(LeashCase):
         self.bets_with_closes(100, lambda i: 0.0 if i < 50 else -0.03)
         r = self.check()["scopes"]["gap_guard:*"]
         self.assertGreaterEqual(r["C"], 10.0)
-        self.assertEqual(r["status"], leash.SUSPENDED if r["S"] >= 1.25 else leash.WATCH)
-        self.assertEqual(r["h"], 1.25)
+        self.assertEqual(r["status"], leash.SUSPENDED if r["S"] >= 1.2 else leash.WATCH)
+        self.assertEqual(r["h"], 1.2)
         self.assertTrue(any(p.startswith("LEASH WATCH") or p.startswith("LEASH:") for p in self.posts))
 
     def test_bets_without_a_close_add_nothing(self):

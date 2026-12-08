@@ -1,5 +1,5 @@
 """lab_retire.py: retire dead Lab tests on their own and flag passing ones for the Sharp (research/lab-retirement-spec.md;
-DS spec P1 section 2: the fast gate, Matt 2026-12-07 "aggressive when a rule looks good").
+joint proposal P1, Matt 2026-12-07 "approve as proposed": aggressive in, aggressive out).
 
 Run once a night after the Lab summaries refresh:  python3 -I scripts/lab_retire.py --sport nba|nhl
 Reads  sports/<sport>/config/lab.json, each track's summary file and config/lab_state.json.
@@ -24,22 +24,19 @@ import pc_stats
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 Z_FULL = 1.645              # one-sided 95%
-Z_EARLY = 2.33              # one-sided 99%
-MIN_K = 30                  # fewer graded bets than this is never judged
 PENDING_MAX = 0.25          # skip a run while more than this share of graded bets is still open
 VOID_MAX = 0.5              # voids above this share of graded bets is a data-quality problem, not a verdict
-STREAK_NEEDED = 2           # consecutive nightly fails before a retirement
 MAX_RETIRE_PER_RUN = 5
-DEFAULT_VAR0_PER_BET = 0.91     # decimal - 1 of a -110 bet: the null variance per bet when a summary carries no `var0`
+DEFAULT_VAR0_PER_BET = 0.91     # decimal - 1 of a -110 bet: the null variance per bet when a summary has neither `var0` nor a win
 CAP_MULT = 2                # a track still undecided at this many times `need` is retired
 STALL_AGE_DAYS = 45
 STALL_IDLE_DAYS = 21
 DEFAULT_FIRST_SEEN = "2026-11-12"     # the Lab config date: tracks without first_seen started then
 READY = "ready_for_sharp"
 PENDING_FILE = "lab_promote_pending.json"
+TIME_REASONS = ("min_nights", "reentry_wait")       # reasons only the calendar can clear: the track is judged again every night until they do
 
 NOTE_EXPLORATORY = "exploratory, not independently validated"
-NOTE_NO_CLOSE = "exploratory, no closing-line data yet"
 FAIL_FULL, FAIL_EARLY, CAP, STALLED = "fail_full", "fail_early", "inconclusive_cap", "stalled"
 RETIRE_REASONS = (FAIL_FULL, FAIL_EARLY, CAP, STALLED)
 
@@ -95,12 +92,18 @@ def block_nights(block):
 
 
 def block_var0(block, k):
-    """Null variance of the units: sum of (decimal - 1) over graded bets. Exact when the exporter wrote `var0`; else k x the
-    -110 value. -> (var0, "exact"|"approx")"""
+    """Null variance of the units: sum of (decimal - 1) over graded bets. Exact when the exporter wrote `var0` or lists every graded
+    bet with its price; else k x the mean (decimal - 1) of the winners, (units + L) / W, which is what the summary's own prices say
+    (the -110 default understates a sport whose bets pay more, NHL by about 12% in z). -> (var0, "exact"|"approx")"""
     v = block.get("var0")
     if isinstance(v, (int, float)) and v > 0:
         return float(v), "exact"
-    return k * DEFAULT_VAR0_PER_BET, "approx"
+    bets = block_bets(block)
+    if bets and len(bets) == k:
+        return sum(d - 1 for d, _, _, _ in bets), "exact"
+    w, l = int(block.get("w") or 0), int(block.get("l") or 0)
+    per_bet = (float(block.get("units") or 0) + l) / w if w else 0.0
+    return k * (per_bet if per_bet > 0 else DEFAULT_VAR0_PER_BET), "approx"
 
 
 def block_clv_close(block):
@@ -111,73 +114,129 @@ def block_clv_close(block):
     return None
 
 
+def block_bets(block):
+    """[(decimal, won, units, date)] of the graded W/L bets a summary lists with price, units and date, in listed order; None when
+    the summary lists no such bets. Pushes and voids carry no information and are left out."""
+    bets = block.get("bets")
+    if not (isinstance(bets, list) and bets):
+        return None
+    out = []
+    for b in bets:
+        units = b.get("pl", b.get("units")) if isinstance(b, dict) else None
+        price = b.get("price") if isinstance(b, dict) else None
+        if not isinstance(units, (int, float)) or not isinstance(price, (int, float)) or units == 0:
+            continue
+        out.append((pc_stats.dec(price), units > 0, float(units), b.get("date") or b.get("day")))
+    return out or None
+
+
+def night_units(block):
+    """Units by night, from the bets a summary lists with a date; [] when it lists none."""
+    by_night = {}
+    for _, _, units, date in block_bets(block) or []:
+        if date:
+            by_night[date] = by_night.get(date, 0.0) + units
+    return list(by_night.values())
+
+
+def block_nights(block):
+    """Distinct nights with a graded bet, when the summary lists its bets with dates; else its own `nights`, else None."""
+    bets = block.get("bets")
+    if isinstance(bets, list) and bets and all(isinstance(b, dict) and (b.get("date") or b.get("day")) for b in bets):
+        return len({b.get("date") or b.get("day") for b in bets})
+    n = block.get("nights")
+    return n if isinstance(n, int) else None
+
+
 def final_stats(track, block, nights_seen=0):
-    """Graded-bet numbers for a track. A fade track (a pass means the bet side loses) is mirrored: units flip, the exporter
-    writes `clv_close` already computed from the faded side's price. `clv` is the true-close CLV mean only: the read-time
-    consensus CLV a summary may carry (`clv`, `clv_flags`) is circular (our signal IS the consensus) and counts for nothing."""
+    """Graded-bet numbers for a track. A fade track (a pass means the bet side loses) and a filter track (its bets are the ones it skips:
+    it helps when they lose) are mirrored: units flip. `clv` is the true-close
+    CLV mean only: the read-time consensus CLV a summary may carry (`clv`, `clv_flags`) is circular (our signal IS the consensus) and
+    counts for nothing."""
     w, l = int(block.get("w") or 0), int(block.get("l") or 0)
     k = w + l
-    sign = -1 if track.get("direction") == "fade" else 1
+    sign = -1 if track.get("direction") == "fade" or track.get("filter") else 1
     units = sign * float(block.get("units") or 0)
     var0, var0_src = block_var0(block, k)
     close = block_clv_close(block)
-    m = int(close["n"]) if close else 0
     nights = block_nights(block)
     return {"w": w, "l": l, "push": int(block.get("push") or 0), "void": int(block.get("void") or 0),
             "pending": int(block.get("pending") or 0), "units": round(units, 2), "k": k,
             "roi": units / k if k else 0.0, "se": 1 / math.sqrt(k) if k else None,
-            "var0": var0, "var0_src": var0_src, "z_roi": units / math.sqrt(var0) if var0 else 0.0,
-            "nights": max(nights or 0, nights_seen), "m": m, "cover": m / k if k else 0.0,
-            "clv": close["mean"] if close else None, "clv_sd": close.get("sd") if close else None,
-            "clv_src": close.get("src") if close else None}
+            "var0": var0, "var0_src": var0_src, "z_roi": pc_stats.z_units(units, var0),
+            "nights": max(nights or 0, nights_seen), "m": int(close["n"]) if close else 0,
+            "clv": close["mean"] if close else None, "clv_src": close.get("src") if close else None,
+            "night_units": [sign * u for u in night_units(block)]}
 
 
-def fast_gate(track, f, gate, k_active):
-    """The READY test (DS spec P1 2.2 + CEO transition). -> {pass, reasons, mode, t_clv, t_req, z_roi, K}.
-    Full bar: >= min_k bets on >= min_nights nights, units > 0, enough true closes, mean CLV >= clv_min_mean and
-    t_clv >= t_req. Until a track has `clv_min_m` true closes ("transition"): units > 0, z_roi >= t_req and ROI >=
-    transition_min_roi, tagged "exploratory, no closing-line data yet". A closing line read at read time never counts."""
+def leash_units(cfg_dir):
+    """The leash's price model (r0, r1) and probation line for rules, from the sport's config/leash.json; the Lab's removal test is
+    the same CUSUM so the two can never disagree about what a bad rule is."""
+    cfg = read_json(os.path.join(cfg_dir, "leash.json"), {}) or {}
+    return cfg.get("units")
+
+
+def cusum_state(track, block, f, units_cfg):
+    """The removal CUSUM S of a track: per bet and price-aware when the summary lists its bets; else the aggregate (every bet at the
+    winners' mean price), which is a lower bound on the per-bet S."""
+    r0, r1 = units_cfg["r0"], units_cfg["r1"]
+    bets = block_bets(block)
+    if bets:
+        return pc_stats.cusum_path([(d, won) for d, won, _, _ in bets], r0, r1)[-1]
+    if not f["w"]:
+        return 0.0
+    dw = 1 + (f["units"] + f["l"]) / f["w"]
+    if dw <= 1:
+        return 0.0
+    return max(0.0, f["w"] * pc_stats.cusum_llr(dw, True, r0, r1) + f["l"] * pc_stats.cusum_llr(dw, False, r0, r1))
+
+
+def fast_gate(track, f, gate, age_days=None):
+    """The READY test (joint proposal P1). -> {pass, reasons, lane, z_roi, z_night, kind}.
+    Fast lane: >= min_k bets on >= min_nights nights, units > 0 and z >= z_min (z = units / sqrt(sum of decimal - 1)). Slow lane from
+    slow_looks.from bets: z >= slow_z_min and ROI >= slow_roi_min. Where the gate sets `night_z_min` (NHL, whose bets on one night
+    are correlated) the nightly unit totals must also have t >= night_z_min. A true-close CLV with >= clv_veto_min_m closes and a mean
+    at or under clv_veto_mean holds the track; no close data never blocks. A re-test of a pulled rule (`reentry`) needs its own z (higher after a second
+    pull), min_days since the pull, and has no slow lane."""
     k = f["k"]
-    t_req = pc_stats.t_required(k_active, gate, k)
-    out = {"pass": False, "reasons": [], "mode": None, "t_clv": None, "t_req": round(t_req, 4),
-           "z_roi": round(f["z_roi"], 4), "K": k_active}
+    units, z, roi = f["units"], f["z_roi"], f["roi"]
+    reentry = track.get("reentry")
+    z_min = gate["z_min"]
+    if reentry:
+        z_min = gate["reentry"]["z_min_repeat"] if reentry.get("pulls", 1) >= 2 else gate["reentry"]["z_min"]
+    out = {"pass": False, "reasons": [], "lane": None, "z_roi": round(z, 4), "z_night": None,
+           "kind": "filter" if track.get("filter") else "rule"}
     bad = out["reasons"]
-    if track.get("filter"):
-        bad.append("filter_track")          # a skip-filter, not a bet rule: the Sharp decides filters by hand
     if k < gate["min_k"]:
         bad.append("min_k")
     if f["nights"] < gate["min_nights"]:
         bad.append("min_nights")
-    if not (f["units"] > 0 and f["z_roi"] >= gate["roi_z_min"]):
+    fast = units > 0 and z >= z_min
+    slow = not reentry and k >= gate["slow_looks"]["from"] and z >= gate["slow_z_min"] and roi >= gate["slow_roi_min"]
+    if not (fast or slow):
         bad.append("units")
-    if f["m"] >= gate["clv_min_m"]:
-        out["mode"] = "full"
-        sd = min(max(f["clv_sd"] or gate["clv_sd_default"], gate["clv_sd_floor"]), gate["clv_sd_cap"])
-        out["t_clv"] = round(f["clv"] / (sd / math.sqrt(f["m"])), 4)
-        if f["cover"] < gate["clv_min_cover"]:
-            bad.append("cover")
-        if f["clv"] < gate["clv_min_mean"]:
-            bad.append("clv_mean")
-        if out["t_clv"] < t_req:
-            bad.append("t_clv")
-    else:
-        out["mode"] = "no_close_data"
-        if f["z_roi"] < t_req:
-            bad.append("z_roi")
-        if f["roi"] < gate["transition_min_roi"]:
-            bad.append("roi")
+    out["lane"] = "fast" if fast else "slow" if slow else None
+    if gate.get("night_z_min") is not None:
+        nz = pc_stats.night_z(f["night_units"])
+        out["z_night"] = None if nz is None else round(nz, 4)
+        if nz is None or nz < gate["night_z_min"]:
+            bad.append("night_z")
+    if f["m"] >= gate["clv_veto_min_m"] and f["clv"] <= gate["clv_veto_mean"]:
+        bad.append("clv_veto")
+    if reentry and (age_days is None or age_days < gate["reentry"]["min_days"]):
+        bad.append("reentry_wait")
     out["pass"] = not bad
     return out
 
 
-def evaluate(track, block, gate, k_active=1, check_ready=True, nights_seen=0):
-    """One night's verdict for a track: {"verdict": retire|ready|keep|skip, "reason", "final", "roi_upper95", "gate"}.
-    `retire` here is the single-night condition; run() applies the two-night streak. READY is only judged when `check_ready`
-    (the track is READY now, or has crossed a new look)."""
+def evaluate(track, block, gate, check_ready=True, nights_seen=0, age_days=None, units_cfg=None):
+    """One night's verdict for a track: {"verdict": retire|ready|keep|skip, "reason", "final", "roi_upper95", "gate", "S"}.
+    Retirement is immediate (no two-night streak): the probation CUSUM at or over its line after `retire_min_bets` bets, the full-sample
+    failure, or the cap. READY is only judged when `check_ready` (the track is READY now, or has crossed a new look)."""
     f = final_stats(track, block, nights_seen)
     k, need = f["k"], track["need"]
-    out = {"verdict": "skip", "reason": None, "final": f, "roi_upper95": None, "gate": None}
-    if k < MIN_K:
+    out = {"verdict": "skip", "reason": None, "final": f, "roi_upper95": None, "gate": None, "S": None}
+    if k < gate["retire_min_bets"]:
         return out
     if f["pending"] > PENDING_MAX * k:
         out["reason"] = "pending"
@@ -186,13 +245,15 @@ def evaluate(track, block, gate, k_active=1, check_ready=True, nights_seen=0):
         out["reason"] = "data_quality"
         return out
     out["roi_upper95"] = round(f["roi"] + Z_FULL * f["se"], 4)
-    clv_ok_to_retire = f["clv"] is None or f["clv"] <= 0
+    clv_ok_to_retire = not (f["m"] >= gate["clv_veto_min_m"] and f["clv"] > 0)      # a closing line that clearly wins holds a removal too
     if k >= need and f["roi"] + Z_FULL * f["se"] < 0 and clv_ok_to_retire:
         return dict(out, verdict="retire", reason=FAIL_FULL)
-    if k >= max(MIN_K, math.ceil(need / 2)) and f["roi"] + Z_EARLY * f["se"] < 0 and clv_ok_to_retire:
-        return dict(out, verdict="retire", reason=FAIL_EARLY)
+    if units_cfg and not (track.get("direction") == "fade" or track.get("filter")):    # their results are the other side's: only the full test applies
+        out["S"] = round(cusum_state(track, block, f, units_cfg), 4)
+        if out["S"] >= units_cfg["h_rule_probation"] and clv_ok_to_retire:
+            return dict(out, verdict="retire", reason=FAIL_EARLY)
     if check_ready or k >= CAP_MULT * need:
-        out["gate"] = fast_gate(track, f, gate, k_active)
+        out["gate"] = fast_gate(track, f, gate, age_days)
         if out["gate"]["pass"]:
             return dict(out, verdict="ready")
     if k >= CAP_MULT * need:
@@ -235,7 +296,7 @@ def archive_event(ts, event, track, verdict, reason=None, note=None):
     f = verdict["final"]
     final = {key: f[key] for key in ("w", "l", "push", "void", "pending", "units")}
     final.update(roi=round(f["roi"], 4), clv=f["clv"], se=None if f["se"] is None else round(f["se"], 4),
-                 z_roi=round(f["z_roi"], 4), nights=f["nights"], clv_m=f["m"])
+                 z_roi=round(f["z_roi"], 4), nights=f["nights"], clv_m=f["m"], S=verdict.get("S"))
     return {"ts": ts, "event": event, "id": track["id"], "title": track.get("title"), "rule": track.get("rule"),
             "summary": track["summary"], "stats": track["stats"], "need": track["need"], "reason": reason, "note": note, "final": final,
             "roi_upper95": verdict["roi_upper95"], "first_seen": track.get("first_seen") or DEFAULT_FIRST_SEEN}
@@ -331,39 +392,80 @@ def _ping_ready(sport, ready_events):
         pass
 
 
-def promotion_note(gate, verdict):
-    """How the Sharp should read a READY flag: always exploratory; tagged again while there is no closing-line data."""
-    if verdict["gate"]["mode"] == "no_close_data":
-        return NOTE_NO_CLOSE
-    return NOTE_EXPLORATORY
-
-
-def pending_entry(ts, track, verdict, note):
+def pending_entry(ts, track, verdict):
     f, g = verdict["final"], verdict["gate"]
     return {"ts": ts, "id": track["id"], "title": track.get("title"), "rule": track.get("rule"), "ready_at": track.get("ready_at"),
-            "has_rules_patch": bool((track.get("promote") or {}).get("rules_patch")),
+            "kind": g["kind"], "lane": g["lane"], "has_rules_patch": bool((track.get("promote") or {}).get("rules_patch")),
             "k": f["k"], "nights": f["nights"], "units": f["units"], "roi": round(f["roi"], 4), "z_roi": g["z_roi"],
-            "clv_mean": None if f["clv"] is None else round(f["clv"], 4), "clv_m": f["m"], "t_clv": g["t_clv"],
-            "t_req": g["t_req"], "K": g["K"], "src": f["clv_src"], "mode": g["mode"], "note": note,
+            "z_night": g["z_night"], "clv_mean": None if f["clv"] is None else round(f["clv"], 4), "clv_m": f["m"],
+            "src": f["clv_src"], "note": NOTE_EXPLORATORY,
             "next": "Ready for Sharp review. Nothing was applied; the Sharp promotes by hand."}
 
 
 def sync_pending(cfg_dir, ts, ready, held=()):
     """Make lab_promote_pending.json list exactly the tracks that are READY now (one entry per id, first-flagged `ts` kept,
-    the numbers refreshed). ready: [(track, verdict, note)]. A READY track that was not judged tonight (stale or unreadable
+    the numbers refreshed). ready: [(track, verdict)]. A READY track that was not judged tonight (stale or unreadable
     summary) keeps its last entry: `held` ids."""
     path = os.path.join(cfg_dir, PENDING_FILE)
     old = read_json(path, [])
     old = old if isinstance(old, list) else []
     by_id = {e["id"]: e for e in old if isinstance(e, dict) and "id" in e}
     pending = []
-    for track, verdict, note in ready:
-        entry = pending_entry(ts, track, verdict, note)
+    for track, verdict in ready:
+        entry = pending_entry(ts, track, verdict)
         entry["ts"] = (by_id.get(track["id"]) or entry)["ts"]
         pending.append(entry)
     pending += [by_id[i] for i in held if i in by_id]
     if pending != old and (pending or os.path.exists(path)):
         write_json(path, pending)
+
+
+def pointer_block(doc, pointer):
+    """The dict at a JSON pointer inside doc, or None."""
+    for part in [p for p in pointer.strip("/").split("/") if p]:
+        doc = doc.get(part) if isinstance(doc, dict) else None
+    return doc if isinstance(doc, dict) else None
+
+
+def check_filter_pulls(sport, sport_dir, cfg_dir, lab, now):
+    """A live skip-filter is pulled when the bets it skipped would have won: over the first `n` skipped bets from `since`, units above
+    zero (win rate above break-even) turns `active` off at the track's `rule_path` in rules.json, archives it and tells Matt. The
+    track keeps tallying the skipped bets afterwards, so a pulled filter can be judged again by hand. Returns the ids pulled."""
+    pulled = []
+    rules_path = os.path.join(cfg_dir, "rules.json")
+    for track in lab["tests"]:
+        pull = track.get("filter_pull")
+        if not pull:
+            continue
+        rules = read_json(rules_path, {}) or {}
+        target = pointer_block(rules, pull["rule_path"])
+        block = read_block(sport_dir, track)
+        bets = [b for b in (block_bets(block) if block else None) or [] if b[3] and b[3] >= pull["since"]][:pull["n"]]
+        if target is None or not target.get("active") or len(bets) < pull["n"]:
+            continue
+        units = round(sum(b[2] for b in bets), 2)
+        if units <= 0:
+            continue
+        target["active"] = False
+        write_json(rules_path, rules)
+        ts = now.isoformat(timespec="seconds")
+        with open(os.path.join(cfg_dir, "lab_retired.jsonl"), "a", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps({"ts": ts, "event": "filter_pulled", "id": track["id"], "rule": pull["rule_path"],
+                                 "reason": "the first %d skipped bets since %s won %+.2fu" % (pull["n"], pull["since"], units),
+                                 "n": pull["n"], "units": units}, separators=(",", ":")) + "\n")
+        url = (os.environ.get("DISCORD_WEBHOOK_URL") or "").strip()
+        if url:
+            _discord_ping(url, 'FILTER PULLED: %s "%s" turned off. The %d bets it skipped since %s would have won %+.1fu. '
+                               "Picks are no longer filtered." % (sport.upper(), track.get("title") or track["id"], pull["n"], pull["since"], units))
+        pulled.append(track["id"])
+    return pulled
+
+
+def rank_ready(passing, gate):
+    """Light multiplicity guard: at most `max_pending` tracks wait for the Sharp at once, the highest z first (ties by id).
+    passing: [(track, verdict)] -> (kept, held_back)."""
+    ranked = sorted(passing, key=lambda tv: (-tv[1]["gate"]["z_roi"], tv[0]["id"]))
+    return ranked[:gate["max_pending"]], ranked[gate["max_pending"]:]
 
 
 def run(sport, root=REPO, now=None, stale=None):
@@ -379,14 +481,14 @@ def run(sport, root=REPO, now=None, stale=None):
         print("lab_retire: %s lab.json unreadable or has no gate block, nothing done" % sport)
         return []
     gate = lab["gate"]
+    units_cfg = leash_units(cfg_dir)
     state = read_json(state_path, {}) or {}
     tracks_state = state.get("tracks") or {}
     already = retired_ids(arch_path)
     max_age_hours = lab.get("summary_max_age_hours")
     ts = now.isoformat(timespec="seconds")
-    events, retiring, new_state, status_changed, ready_now, held = [], [], {}, False, [], []
+    events, retiring, new_state, status_changed, passing, held = [], [], {}, False, [], []
     blocks = {t["id"]: read_block(sport_dir, t) for t in lab["tests"]}
-    k_active = max(1, sum(1 for b in blocks.values() if b and int(b.get("w") or 0) + int(b.get("l") or 0) >= gate["k_active_min_bets"]))
     for track in lab["tests"]:
         if track.get("no_auto_retire"):
             continue
@@ -408,33 +510,41 @@ def run(sport, root=REPO, now=None, stale=None):
         look = pc_stats.last_look(k_now, gate)
         grew_on_a_new_day = entry.get("k") is not None and k_now > entry["k"] and entry.get("k_changed") != today.isoformat()
         nights_seen = int(entry.get("nights_seen") or 0) + (1 if grew_on_a_new_day else 0)
-        check_ready = track.get("status") == READY or look != entry.get("look")
-        verdict = evaluate(track, block, gate, k_active, check_ready, nights_seen)
+        check_ready = track.get("status") == READY or look != entry.get("look") or bool(entry.get("recheck"))
+        age_days = (today - datetime.date.fromisoformat(track.get("first_seen") or DEFAULT_FIRST_SEEN)).days
+        verdict = evaluate(track, block, gate, check_ready, nights_seen, age_days, units_cfg)
         k = verdict["final"]["k"]
         changed = entry.get("k") != k
         reason = verdict["reason"] if verdict["verdict"] == "retire" else None
         if reason is None and (verdict["verdict"] != "skip" or verdict["reason"] is None) and is_stalled(track, k, entry, today):
             reason = STALLED
-        streak = entry.get("fail_streak", 0) + 1 if reason else 0
+        reasons = (verdict["gate"] or {}).get("reasons") or []
         new_state[track["id"]] = {
-            "fail_streak": streak, "k": k, "nights_seen": nights_seen,
-            "look": look if check_ready else entry.get("look"),
+            "k": k, "nights_seen": nights_seen, "look": look if check_ready else entry.get("look"),
+            "recheck": bool(reasons) and all(r in TIME_REASONS for r in reasons) if verdict["gate"] else bool(entry.get("recheck")),
             "k_changed": today.isoformat() if changed else entry.get("k_changed", today.isoformat()),
         }
-        if reason and streak >= STREAK_NEEDED and track["id"] not in already:
+        if reason and track["id"] not in already:
             retiring.append((track, verdict, reason))
         elif verdict["verdict"] == "ready":
-            note = promotion_note(gate, verdict)
-            ready_now.append((track, verdict, note))
-            if track.get("status") != READY:
-                track["status"], track["ready_at"] = READY, today.isoformat()
-                events.append(archive_event(ts, "ready", track, verdict, note=note))
-                status_changed = True
+            passing.append((track, verdict))
         elif track.get("status") == READY:
             track.pop("status")
             track.pop("ready_at", None)
             status_changed = True
             print("lab_retire: %s %s no longer passes, ready flag cleared" % (sport, track["id"]))
+    ready_now, outranked = rank_ready(passing, gate)
+    for track, verdict in ready_now:
+        if track.get("status") != READY:
+            track["status"], track["ready_at"] = READY, today.isoformat()
+            events.append(archive_event(ts, "ready", track, verdict, note=NOTE_EXPLORATORY))
+            status_changed = True
+    for track, _ in outranked:
+        if track.get("status") == READY:
+            track.pop("status")
+            track.pop("ready_at", None)
+            status_changed = True
+            print("lab_retire: %s %s passes but %d better tracks wait for the Sharp, ready flag cleared" % (sport, track["id"], gate["max_pending"]))
     for track, verdict, reason in retiring[:MAX_RETIRE_PER_RUN]:
         events.append(archive_event(ts, "retired", track, verdict, reason))
         lab["tests"].remove(track)
@@ -448,6 +558,8 @@ def run(sport, root=REPO, now=None, stale=None):
     if events or status_changed:
         lab["updated"] = today.isoformat()
         write_json(lab_path, lab)
+    for tid in check_filter_pulls(sport, sport_dir, cfg_dir, lab, now):
+        print("lab_retire: %s filter %s pulled" % (sport, tid))
     sync_pending(cfg_dir, ts, [r for r in ready_now if r[0] in lab["tests"]], held)
     _ping_ready(sport, [ev for ev in events if ev["event"] == "ready"])
     write_json(state_path, {"updated": ts, "tracks": new_state})

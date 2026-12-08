@@ -2,14 +2,14 @@
  "_about": "The live leash (DS spec P1, Matt 2026-12-07). Read by scripts/leash.py. A scope is the live rule or one market of it; a newly promoted rule or market gets a scope entry with its own live_from and probation true. Only the Sharp changes this file.",
  "version": 1,
  "units": {
-  "r0": 0.03,
-  "r1": -0.1,
-  "h_rule": 2.5,
-  "h_rule_probation": 1.8,
-  "h_market": 3.0,
-  "h_market_probation": 2.2,
-  "probation_bets": 40,
-  "min_bets": 15,
+  "r0": 0.0,
+  "r1": -0.2,
+  "h_rule": 2.4,
+  "h_rule_probation": 1.4,
+  "h_market": 2.8,
+  "h_market_probation": 1.8,
+  "probation_bets": 50,
+  "min_bets": 10,
   "min_bets_market": 20
  },
  "clv": {

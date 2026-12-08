@@ -13,6 +13,7 @@ import os
 
 import clv_store
 import pc_stats
+import reentry
 
 CONFIG_FILE = "leash.json"
 STATE_FILE = "leash.json"
@@ -185,6 +186,16 @@ def _hours_since(stamp, now, common):
     return (now - common.parse_iso(stamp)).total_seconds() / 3600 if stamp else float("inf")
 
 
+def pulls_of(base, scope_id):
+    """How many times the scope has been suspended, this one included (config/lab_retired.jsonl)."""
+    try:
+        with open(os.path.join(base, "config", "lab_retired.jsonl"), encoding="utf-8") as fh:
+            events = [json.loads(line) for line in fh if line.strip()]
+    except OSError:
+        return 0
+    return sum(1 for ev in events if ev.get("event") == "suspended" and ev.get("rule") == scope_id)
+
+
 def scope_live_from(scope, st):
     return st.get("live_from_override") or scope["live_from"]
 
@@ -227,7 +238,11 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
             changed_rules = True
             archive_event(base, "suspended", sid, "live leash: S %.2f >= %.2f after %d bets" % (res["S"], res["h"], res["n"]), now,
                           common, S=res["S"], C=res["C"], n=res["n"], units=res["units"])
+            st["pulled_on"] = common.slate_date(now)
+            reentry.add_track(os.path.join(base, "config"), sid, sport, st["pulled_on"], pulls_of(base, sid))
         if st.get("suspended"):
+            if env.get("paper_bets"):
+                reentry.write_summary(common.dpath(), sid, env["paper_bets"](scope, st["pulled_on"]), common.iso(now))
             if _hours_since(st.get("last_alert_at"), now, common) >= ALERT_REPEAT_H:
                 post(suspend_text(sport, sid, res["n"], res["units"]))
                 st["last_alert_at"] = common.iso(now)
@@ -275,4 +290,5 @@ def restore(sport, scope_id, now, sport_dir, env):
     state["updated"] = common.iso(now)
     common.write_json(state_path, state)
     archive_event(base, "restored", scope_id, "restored by the Sharp; count restarts on probation", now, common)
+    reentry.drop_track(os.path.join(base, "config"), scope_id)
     return was

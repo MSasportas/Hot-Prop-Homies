@@ -20,9 +20,19 @@ class LeashWiring(unittest.TestCase):
         ids = [s["id"] for s in self.cfg()["scopes"]]
         self.assertEqual(ids, ["gap_guard:*", "gap_guard:shots", "gap_guard:points"])
 
-    def test_nhl_leash_numbers_match_the_ceo_decisions(self):
+    def test_nhl_leash_numbers_match_the_approved_proposal(self):
         u = self.cfg()["units"]
-        self.assertEqual((u["h_rule"], u["h_rule_probation"], u["h_market"], u["min_bets_market"]), (2.5, 1.8, 3.0, 20))
+        self.assertEqual((u["r0"], u["r1"], u["probation_bets"]), (0.0, -0.20, 50))
+        self.assertEqual((u["h_rule"], u["h_rule_probation"], u["h_market"], u["h_market_probation"]), (2.4, 1.4, 2.8, 1.8))
+        self.assertEqual((u["min_bets"], u["min_bets_market"]), (10, 20))
+
+    def test_nhl_promotion_gate_numbers_match_the_approved_proposal(self):
+        g = json.load(open(os.path.join(NHL, "config", "lab.json")))["gate"]
+        self.assertEqual((g["min_k"], g["min_nights"], g["z_min"], g["night_z_min"]), (40, 7, 1.28, 1.0))
+        self.assertEqual((g["fast_looks"], g["slow_looks"]), ({"from": 40, "to": 100, "step": 5}, {"from": 150, "step": 50}))
+        self.assertEqual((g["slow_z_min"], g["slow_roi_min"], g["max_pending"]), (1.0, 0.05, 2))
+        self.assertEqual((g["clv_veto_min_m"], g["clv_veto_mean"], g["retire_min_bets"]), (35, -0.01, 20))
+        self.assertEqual(g["reentry"], {"min_days": 7, "z_min": 1.28, "z_min_repeat": 1.65})
 
     def test_the_wrapper_points_at_the_gap_guard_block(self):
         self.assertEqual(kill_gate.ENV["rule_path"], "/ops/gap_guard")

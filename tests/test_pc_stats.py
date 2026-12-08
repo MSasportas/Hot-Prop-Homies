@@ -123,6 +123,21 @@ class Cusum(unittest.TestCase):
         for got, want in zip(ps.cusum_path(self.PATH, 0.03, -0.10), self.GOLDEN):
             self.assertAlmostEqual(got, want, delta=1e-3)
 
+    APPROVED_GOLDEN = [0.1989, 0.3977, 0.5519, 0.3287, 0.5031, 0.7421, 0.9409, 1.0661]
+
+    def test_golden_vector_with_the_approved_healthy_and_bad_rois(self):
+        for got, want in zip(ps.cusum_path(self.PATH, 0.0, -0.20), self.APPROVED_GOLDEN):
+            self.assertAlmostEqual(got, want, delta=1e-3)
+
+    def test_the_approved_lines_are_crossed_by_straight_losses_at_8_13_and_15(self):
+        path = ps.cusum_path([(1.909091, False)] * 15, 0.0, -0.20)
+        self.assertLess(path[6], 1.4)
+        self.assertGreaterEqual(path[7], 1.4)           # probation, rule: 8 net losses
+        self.assertLess(path[11], 2.4)
+        self.assertGreaterEqual(path[12], 2.4)          # mature, rule: 13
+        self.assertLess(path[13], 2.8)
+        self.assertGreaterEqual(path[14], 2.8)          # mature, market: 15
+
     def test_never_below_zero(self):
         self.assertTrue(all(s >= 0 for s in ps.cusum_path([(1.909091, True)] * 40, 0.03, -0.10)))
 
@@ -135,6 +150,29 @@ class Cusum(unittest.TestCase):
         path = ps.clv_warn_path([-0.03] * 40, 0.0, 0.057, 0.263)
         self.assertGreater(path[-1], 10.0)
         self.assertEqual(ps.clv_warn_path([0.05] * 10, 0.0, 0.057, 0.263)[-1], 0.0)
+
+
+class Gate(unittest.TestCase):
+    GATE = {"fast_looks": {"from": 40, "to": 100, "step": 5}, "slow_looks": {"from": 150, "step": 50}}
+
+    def test_looks_every_five_from_forty_to_one_hundred_then_every_fifty_from_one_fifty(self):
+        ks = (39, 40, 44, 45, 99, 100, 101, 149, 150, 199, 200, 260)
+        self.assertEqual([ps.last_look(k, self.GATE) for k in ks], [None, 40, 40, 45, 95, 100, 100, 100, 150, 150, 200, 250])
+
+    def test_z_is_units_over_the_root_of_the_summed_payouts(self):
+        self.assertAlmostEqual(ps.z_units(13.0, 100.0), 1.3)
+        self.assertEqual(ps.z_units(5.0, 0.0), 0.0)
+
+    def test_night_z_is_the_t_of_the_nightly_totals(self):
+        self.assertAlmostEqual(ps.night_z([2.0, 1.0, 3.0, 2.0]), 2.0 / (statistics_sd([2.0, 1.0, 3.0, 2.0]) / 2))
+        self.assertLess(ps.night_z([30.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]), 1.0)
+        self.assertIsNone(ps.night_z([1.0]))
+        self.assertIsNone(ps.night_z([1.0, 1.0, 1.0]))
+
+
+def statistics_sd(xs):
+    mean = sum(xs) / len(xs)
+    return (sum((x - mean) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5
 
 
 if __name__ == "__main__":
