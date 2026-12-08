@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-08T18:15:55-05:00",
+ "generated_at": "2026-12-08T18:30:49-05:00",
  "slate": "2026-12-08",
  "active": true,
  "window": {
@@ -46,7 +46,42 @@
     "units": null
    }
   ],
-  "vetoes": [],
+  "vetoes": [
+   {
+    "id": "2026-12-08:2026020494:8478864:1.5:over",
+    "kind": "veto",
+    "slate": "2026-12-08",
+    "game_id": 2026020494,
+    "player": "K. Kaprizov",
+    "team": "MIN",
+    "opp": "EDM",
+    "game": "MIN vs EDM",
+    "start": "2026-12-08T20:00:00-05:00",
+    "side": "over",
+    "line": 1.5,
+    "bet": "OVER 1.5 points",
+    "price": 165,
+    "gap_pct": 3.8,
+    "final_pct": 1.6,
+    "market_fair_pct": 39.2,
+    "final_p_pct": 38.3,
+    "n_books": 6,
+    "guard": "veto",
+    "cap": null,
+    "flagged_at": "2026-12-08T18:30:49-05:00",
+    "read_pull": "B",
+    "settled": "Goalie confirmed",
+    "frozen_settled": "Goalie confirmed",
+    "move30_pct": null,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": null,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "capped": []
  },
  "nights": [
@@ -3202,7 +3237,7 @@
  ],
  "nov2": {
   "gaps_measured": 77,
-  "gaps_logged": 88,
+  "gaps_logged": 89,
   "graded_picks": 60,
   "w": 31,
   "l": 29,

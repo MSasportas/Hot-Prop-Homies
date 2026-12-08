@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-08",
- "started_at": "2026-12-08T18:26:19-05:00",
- "status_at": "2026-12-08T18:26:19-05:00",
- "finished_at": "2026-12-08T18:26:21-05:00",
- "last_ok_at": "2026-12-08T18:26:19-05:00",
+ "started_at": "2026-12-08T18:30:49-05:00",
+ "status_at": "2026-12-08T18:30:49-05:00",
+ "finished_at": "2026-12-08T18:30:51-05:00",
+ "last_ok_at": "2026-12-08T18:30:49-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,7 +25,7 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "6 of 6 team pages read"
+   "note": "10 of 10 team pages read"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "3 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 10 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -74,8 +74,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "94 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -121,7 +121,7 @@
   },
   {
    "n": 3,
-   "left": 408
+   "left": 399
   },
   {
    "n": 4,
@@ -148,14 +148,14 @@
    "left": 500
   }
  ],
- "pool_total": 3398,
+ "pool_total": 3389,
  "allowance": 20.9878,
  "tier": 4,
  "budget_today": 209,
- "budget_used_today": 44,
+ "budget_used_today": 53,
  "prices_state": "ok",
- "prices_at": "2026-12-08T18:15:55-05:00",
- "next_price_read_at": "2026-12-08T18:30:00-05:00",
+ "prices_at": "2026-12-08T18:30:49-05:00",
+ "next_price_read_at": "2026-12-08T18:45:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [
@@ -163,17 +163,17 @@
  ],
  "excluded_teams": [],
  "stats_through": "2026-12-07",
- "lineups_at": "2026-12-08T18:26:19-05:00",
+ "lineups_at": "2026-12-08T18:30:49-05:00",
  "lineups_note": "Lineups posted for 14 of 18 teams checked so far.",
  "games_today": 10,
  "record_events": 491,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48186427057",
+  "run_id": "48187217477",
   "iteration": 1,
-  "chain_link": 887,
+  "chain_link": 889,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-08T18:24:58-05:00"
+  "run_started_at": "2026-12-08T18:30:02-05:00"
  }
 }
