@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-08T17:24:17-05:00",
+ "generated_at": "2026-12-08T17:33:57-05:00",
  "slate": "2026-12-08",
  "active": true,
  "window": {
@@ -10,7 +10,42 @@
   "checkpoint": "2026-11-02"
  },
  "tonight": {
-  "flags": [],
+  "flags": [
+   {
+    "id": "2026-12-08:2026020486:8483515:0.5:over",
+    "kind": "flag",
+    "slate": "2026-12-08",
+    "game_id": 2026020486,
+    "player": "J. Slafkovsk\u00fd",
+    "team": "MTL",
+    "opp": "VGK",
+    "game": "MTL vs VGK",
+    "start": "2026-12-08T19:00:00-05:00",
+    "side": "over",
+    "line": 0.5,
+    "bet": "OVER 0.5 points",
+    "price": 100,
+    "gap_pct": 3.6,
+    "final_pct": 3.2,
+    "market_fair_pct": 51.8,
+    "final_p_pct": 51.6,
+    "n_books": 6,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-08T17:33:57-05:00",
+    "read_pull": "B",
+    "settled": "Goalie confirmed",
+    "frozen_settled": "Goalie confirmed",
+    "move30_pct": null,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": null,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "vetoes": [],
   "capped": []
  },
@@ -3167,7 +3202,7 @@
  ],
  "nov2": {
   "gaps_measured": 76,
-  "gaps_logged": 87,
+  "gaps_logged": 88,
   "graded_picks": 60,
   "w": 31,
   "l": 29,
@@ -3195,7 +3230,7 @@
   "clv_passed_mean": 0.04544095977980028,
   "clv_vetoed_mean": 0.04274756867224847,
   "nights": 40,
-  "nights_with_flags": 23,
+  "nights_with_flags": 24,
   "population_slope": null,
   "checkpoint": "2026-11-02"
  }
