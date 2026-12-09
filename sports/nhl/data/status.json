@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-08",
- "started_at": "2026-12-08T22:46:31-05:00",
- "status_at": "2026-12-08T22:46:31-05:00",
- "finished_at": "2026-12-08T22:46:32-05:00",
- "last_ok_at": "2026-12-08T22:46:31-05:00",
+ "started_at": "2026-12-08T23:06:53-05:00",
+ "status_at": "2026-12-08T23:06:53-05:00",
+ "finished_at": "2026-12-08T23:06:55-05:00",
+ "last_ok_at": "2026-12-08T23:06:53-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -64,18 +64,18 @@
   },
   {
    "step": "grade",
-   "status": "ok",
-   "note": "1 graded"
+   "status": "skipped",
+   "note": "nothing to grade"
   },
   {
    "step": "live",
    "status": "ok",
-   "note": "4 game(s), 2 read this run"
+   "note": "4 game(s), 1 read this run"
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "32 graded"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -94,13 +94,13 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "0 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
-   "status": "ok",
-   "note": "record.json"
+   "status": "skipped",
+   "note": "unchanged"
   }
  ],
  "sources": {
@@ -170,10 +170,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48223215887",
+  "run_id": "48225887039",
   "iteration": 1,
-  "chain_link": 1033,
+  "chain_link": 1045,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-08T22:45:09-05:00"
+  "run_started_at": "2026-12-08T23:06:19-05:00"
  }
 }
