@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Gap + Guard research log. Every flag here is a pick on the page and in the Record; vetoed and capped rows are research only.",
  "market": "shots",
- "generated_at": "2026-12-09T17:56:45-05:00",
+ "generated_at": "2026-12-09T18:01:03-05:00",
  "slate": "2026-12-09",
  "active": true,
  "window": {
@@ -10,7 +10,42 @@
   "checkpoint": "2026-11-02"
  },
  "tonight": {
-  "flags": [],
+  "flags": [
+   {
+    "id": "2026-12-09:2026020497:8478420:2.5:under",
+    "kind": "flag",
+    "slate": "2026-12-09",
+    "game_id": 2026020497,
+    "player": "M. Rantanen",
+    "team": "DAL",
+    "opp": "TOR",
+    "game": "DAL vs TOR",
+    "start": "2026-12-09T19:30:00-05:00",
+    "side": "under",
+    "line": 2.5,
+    "bet": "UNDER 2.5 shots",
+    "price": -115,
+    "gap_pct": 4.4,
+    "final_pct": 5.3,
+    "market_fair_pct": 55.9,
+    "final_p_pct": 56.3,
+    "n_books": 8,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-09T18:01:03-05:00",
+    "read_pull": "B",
+    "settled": "Goalie confirmed",
+    "frozen_settled": "Goalie confirmed",
+    "move30_pct": -0.2,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": null,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "vetoes": [],
   "capped": []
  },
@@ -809,51 +844,11 @@
      "units": -1.0
     }
    ]
-  },
-  {
-   "date": "2026-12-01",
-   "flags": [],
-   "vetoes": [
-    {
-     "id": "2026-12-01:2026020440:8480069:2.5:over",
-     "kind": "veto",
-     "slate": "2026-12-01",
-     "game_id": 2026020440,
-     "player": "C. Makar",
-     "team": "COL",
-     "opp": "BOS",
-     "game": "COL @ BOS",
-     "start": "2026-12-01T20:00:00-05:00",
-     "side": "over",
-     "line": 2.5,
-     "bet": "OVER 2.5 shots",
-     "price": 115,
-     "gap_pct": 3.1,
-     "final_pct": 1.7,
-     "market_fair_pct": 48.0,
-     "final_p_pct": 47.3,
-     "n_books": 8,
-     "guard": "veto",
-     "cap": null,
-     "flagged_at": "2026-12-01T18:30:25-05:00",
-     "read_pull": "B",
-     "settled": "Early",
-     "frozen_settled": "Goalie confirmed",
-     "move30_pct": 0.0,
-     "pulled": null,
-     "locked": true,
-     "state": "locked",
-     "close_fair_pct": 48.0,
-     "clv_pct": 3.1,
-     "result": "W",
-     "units": 1.15
-    }
-   ]
   }
  ],
  "nov2": {
   "gaps_measured": 102,
-  "gaps_logged": 135,
+  "gaps_logged": 136,
   "graded_picks": 110,
   "w": 60,
   "l": 50,
@@ -881,7 +876,7 @@
   "clv_passed_mean": 0.04913869755790748,
   "clv_vetoed_mean": 0.04407036824406233,
   "nights": 46,
-  "nights_with_flags": 31,
+  "nights_with_flags": 32,
   "population_slope": null,
   "checkpoint": "2026-11-02"
  }
