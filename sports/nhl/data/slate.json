@@ -1,26 +1,26 @@
 {
  "slate_date": "2026-12-09",
- "generated_at": "2026-12-09T18:42:27-05:00",
- "status_at": "2026-12-09T18:42:27-05:00",
+ "generated_at": "2026-12-09T18:45:14-05:00",
+ "status_at": "2026-12-09T18:45:14-05:00",
  "valid_until": "2026-12-10T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-09T18:16:03-05:00",
-  "next_price_read_at": "2026-12-09T18:45:00-05:00",
+  "prices_at": "2026-12-09T18:45:14-05:00",
+  "next_price_read_at": "2026-12-09T20:00:00-05:00",
   "stats_built_at": "2026-12-09T01:21:11-05:00",
   "stats_through": "2026-12-08",
-  "lineups_at": "2026-12-09T18:42:27-05:00",
+  "lineups_at": "2026-12-09T18:45:14-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 4 of 6 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-09T18:42:27-05:00",
+   "at": "2026-12-09T18:45:14-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3344,
+   "pulls_left": 3339,
    "keys": 9,
    "game_days_left": 20,
    "days_left": 23,
@@ -113,20 +113,21 @@
      {
       "pull": "B",
       "at": "2026-12-09T18:01:03-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-09T18:45:14-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-09T18:45:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": "2026-12-09T16:30:12-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 1,
+   "reads_done": true,
+   "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -174,70 +175,6 @@
  ],
  "picks": [
   {
-   "id": "2026-12-09:2026020497:8478420:shots:2.5:under",
-   "price": -115,
-   "first_price": -115,
-   "first_price_at": "2026-12-09T18:01:03-05:00",
-   "worst_price": -115,
-   "p": 0.5633,
-   "breakeven": 0.5349,
-   "p_pct": 56,
-   "breakeven_pct": 53,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-09T18:01:03-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-09T18:01:03-05:00",
-     "price": -115
-    }
-   ],
-   "pulled": null,
-   "price_final": false,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020497,
-   "player": "M. Rantanen",
-   "player_id": 8478420,
-   "team": "DAL",
-   "opp": "TOR",
-   "home": true,
-   "start": "2026-12-09T19:30:00-05:00",
-   "market": "shots",
-   "line": 2.5,
-   "side": "under",
-   "bet": "Under 2.5 shots on goal",
-   "price_at": "2026-12-09T18:01:03-05:00",
-   "gap_pct": 4.4,
-   "market_fair_pct": 55.9,
-   "n_books": 8,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 56.3,
-    "model_pct": 59.8
-   },
-   "rule": null,
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "8 other books say 55.9%; Hard Rock's -115 only needs 53.5%. Our model agrees (our blend: 56.3%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/4866918274142699917",
-   "links": {
-    "hardrock": {
-     "id": "4866918274142699917",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4866918274142699917"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 93,
-   "games_this_season": 29
-  },
-  {
    "id": "2026-12-09:2026020496:8481721:shots:2.5:over",
    "price": 135,
    "first_price": 135,
@@ -263,7 +200,7 @@
    "pulled": null,
    "price_final": true,
    "graded": null,
-   "rank": 2,
+   "rank": 1,
    "tier": "main",
    "game_id": 2026020496,
    "player": "A. Gritsyuk",
@@ -300,6 +237,79 @@
    "thin": false,
    "games_used": 97,
    "games_this_season": 31
+  },
+  {
+   "id": "2026-12-09:2026020497:8478420:shots:2.5:under",
+   "price": -115,
+   "first_price": -115,
+   "first_price_at": "2026-12-09T18:01:03-05:00",
+   "worst_price": -115,
+   "p": 0.5633,
+   "breakeven": 0.5349,
+   "p_pct": 56,
+   "breakeven_pct": 53,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-09T18:01:03-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-09T18:45:14-05:00",
+     "text": "Pulled: Hard Rock moved it to -120"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-09T18:01:03-05:00",
+     "price": -115
+    }
+   ],
+   "pulled": {
+    "at": "2026-12-09T18:45:14-05:00",
+    "reason": "Hard Rock moved it to -120",
+    "if_bet": "Got -115? Still a good bet. Don't bet it at -120.",
+    "code": "pinnacle_flip"
+   },
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020497,
+   "player": "M. Rantanen",
+   "player_id": 8478420,
+   "team": "DAL",
+   "opp": "TOR",
+   "home": true,
+   "start": "2026-12-09T19:30:00-05:00",
+   "market": "shots",
+   "line": 2.5,
+   "side": "under",
+   "bet": "Under 2.5 shots on goal",
+   "price_at": "2026-12-09T18:01:03-05:00",
+   "gap_pct": 4.4,
+   "market_fair_pct": 55.9,
+   "n_books": 8,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 56.3,
+    "model_pct": 59.8
+   },
+   "rule": null,
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "8 other books say 55.9%; Hard Rock's -115 only needs 53.5%. Our model agrees (our blend: 56.3%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/4866918274142699917",
+   "links": {
+    "hardrock": {
+     "id": "4866918274142699917",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4866918274142699917"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 93,
+   "games_this_season": 29
   }
  ],
  "parlays": [],
