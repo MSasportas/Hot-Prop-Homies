@@ -1165,22 +1165,39 @@ function safetyUnits() {
 }
 function safetyDown() { var u = safetyUnits(); return u == null ? 'past the safety limit' : 'down ' + u + ' units or more'; }
 function safetyFall() { var u = safetyUnits(); return u == null ? 'the safety limit' : '-' + u + ' units'; }
-function uiVal(k) {
-  var c = [S.rules && isObj(S.rules.ui) ? S.rules.ui[k] : null, S.slate && isObj(S.slate.ui) ? S.slate.ui[k] : null];
+function uiVal(k, sp) {
+  var meta = slateMeta(sp), c = [meta === S.slate && S.rules && isObj(S.rules.ui) ? S.rules.ui[k] : null, meta && isObj(meta.ui) ? meta.ui[k] : null];
   for (var i = 0; i < c.length; i++) { var n = num(c[i]); if (n != null && n > 0 && (k !== 'refresh_sec' || n >= 15)) return n; }
-  return (UI_DEFS[S.sport] || UI_DEFS.all)[k];
+  return (UI_DEFS[sp || S.sport] || UI_DEFS.all)[k];
 }
 function isFixture() { return !!FIX || (S.slate && S.slate.fixture === true); }
 function slateDay() { return S.slate ? str(S.slate.slate || S.slate.slate_date) : ''; }
-function expired() { var v = S.slate ? ms(S.slate.valid_until) : null; return v != null && now() > v; }
-function statusAt() { return S.slate ? (ms(S.slate.status_at) != null ? ms(S.slate.status_at) : ms(S.slate.generated_at)) : null; }
-/* updates are expected every ~10 min from 10 AM to 1 AM Eastern */
-function stale() {
-  if (!S.slate || expired()) return false;
-  var g = statusAt(); if (g == null) return false;
+/* A sport's own slate fields. In All the merged slate keeps each sport's under bySport, so freshness is judged per sport, never from another sport's slate. */
+function slateMeta(sp) { return S.slate && sp && S.slate.bySport ? S.slate.bySport[sp] || null : S.slate; }
+/* The sports whose freshness the All view reports: those with picks on screen, else every sport that loaded. */
+function allSportsInPlay() {
+  var by = S.slate.bySport, withPicks = Object.keys(by).filter(function (sp) { return arr(S.slate.picks).some(function (p) { return p.sport === sp; }); });
+  return withPicks.length ? withPicks : Object.keys(by);
+}
+function expired(sp) { var m = slateMeta(sp), v = m ? ms(m.valid_until) : null; return v != null && now() > v; }
+function statusAt(sp) {
+  var m = slateMeta(sp);
+  if (!m) return null;
+  if (!sp && S.slate.bySport) {
+    var times = allSportsInPlay().map(statusAt).filter(function (t) { return t != null; });
+    return times.length ? Math.min.apply(null, times) : null;
+  }
+  return ms(m.status_at) != null ? ms(m.status_at) : ms(m.generated_at);
+}
+/* updates are expected every ~10 min from 10 AM to 1 AM Eastern. In All with no sport given: stale when any sport on screen is. */
+function stale(sp) {
+  if (!S.slate) return false;
+  if (!sp && S.slate.bySport) return allSportsInPlay().some(stale);
+  if (expired(sp)) return false;
+  var g = statusAt(sp); if (g == null) return false;
   var hr = etHour(now());
   if (!(hr >= 10 || hr < 1)) return false;
-  return now() - g > uiVal('stale_after_min') * 60000;
+  return now() - g > uiVal('stale_after_min', sp) * 60000;
 }
 function gameMap() {
   var m = {}, g = arr(S.slate && S.slate.games);
@@ -1351,13 +1368,13 @@ function loadAll() {
       if (r.sport === 'nba' && r.gamelogs && r.gamelogs.ok) S.gamelogs = r.gamelogs.v;
       if (r.sport === 'nba' && r.lineTrends && r.lineTrends.ok) S.lineTrends = r.lineTrends.v;
     });
-    var merged = { picks: [], games: [], allSport: true };
+    var merged = { picks: [], games: [], allSport: true, bySport: {} };
     results.forEach(function (r) {
       if (r.slate.ok) {
         arr(r.slate.v.picks).forEach(function (p) { merged.picks.push(Object.assign({}, p, { sport: r.sport })); });
         arr(r.slate.v.games).forEach(function (g) { merged.games.push(Object.assign({}, g, { sport: r.sport })); });
         if (!merged.date) merged.date = r.slate.v.date;
-        if (!merged.generated_at) merged.generated_at = r.slate.v.generated_at;
+        merged.bySport[r.sport] = { status_at: r.slate.v.status_at, generated_at: r.slate.v.generated_at, valid_until: r.slate.v.valid_until, ui: r.slate.v.ui };
         if (!merged.slate) merged.slate = r.slate.v.slate || r.slate.v.slate_date;
       }
     });
@@ -1437,7 +1454,7 @@ function writeSeen() {
 /* ---------- render control ---------- */
 function calcKey() {
   var d = S.slate ? split() : null, ls = Object.keys(S.labSum).map(function (k) { var x = S.labSum[k]; return k + (x && (x.updated_at || x._err)); }).join();
-  return JSON.stringify([S.loaded, S.loadErr, S.fetchFail, S.recordErr, S.slate && S.slate.generated_at, S.slate && S.slate.status_at, S.record && S.record.generated_at,
+  return JSON.stringify([S.loaded, S.loadErr, S.fetchFail, S.recordErr, S.slate && (S.slate.bySport || [S.slate.generated_at, S.slate.status_at]), S.record && S.record.generated_at,
     L.ver, L.fail, L.at == null, TK.ver, TK.seg, ls, S.lab && S.lab.updated, S.view, !!S.heads,
     S.rules && S.rules.version, S.rules && S.rules.updated, S.slate && expired(), S.slate && stale(),
     d ? [d.open.length, d.late.length, d.started.length] : 0, Math.floor(now() / 60000),
@@ -1775,7 +1792,7 @@ function statPickCard(p, d, lat) {
       hrPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'HR' }), h('div', { class: 'sp-book-odds' + (hrPrice === bestPrice ? ' best' : ''), text: odds(hrPrice) })) : null,
       dkPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'DK' }), h('div', { class: 'sp-book-odds' + (dkPrice === bestPrice ? ' best' : ''), text: odds(dkPrice) })) : null,
       pinPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'PIN' }), h('div', { class: 'sp-book-odds' + (pinPrice === bestPrice ? ' best' : ''), text: odds(pinPrice) })) : null)));
-  var hr = stale() ? null : hrLink(p);
+  var hr = stale(p.sport) ? null : hrLink(p);
   var ctaRow = h('div', { class: 'sp-cta' });
   if (hr) {
     var hrBtn = h('a', { class: 'sp-cta-bet', href: hr, target: '_blank', rel: 'noopener noreferrer', text: 'Bet on Hard Rock' });
@@ -1818,7 +1835,7 @@ function hrLink(p) {
   return slipUrl(isObj(lk.hardrock) && lk.hardrock.url, HR_SLIP);
 }
 function betRow(p) {
-  var hr = stale() ? null : hrLink(p);
+  var hr = stale(p.sport) ? null : hrLink(p);
   if (!hr) return null;
   var lk = p.links;
   var stop = function (e) { e.stopPropagation(); };
@@ -1943,7 +1960,7 @@ function paintSlipBar() {
   var b = slipBar();
   b.root.classList.toggle('show', show);
   if (show) {
-    var picked = slipPicked(), links = picked.map(hrLink), n = slipIds(links).length, href = slipHref(links), old = stale();
+    var picked = slipPicked(), links = picked.map(hrLink), n = slipIds(links).length, href = slipHref(links), old = picked.some(function (q) { return stale(q.sport); });
     var m = S.slip.msg && Date.now() < S.slip.msg.until ? S.slip.msg : null, broken = n > 0 && !href && !old;
     var note = broken ? "Can't build the slip. Use each pick's button." : (n > 1 && !old ? 'You choose parlay or singles in Hard Rock.' : '');
     b.cnt.textContent = old ? 'Picks are old. Refresh before betting.' : (m ? m.text : (n ? n + ' selected' + (n >= SLIP_MAX ? ' (max)' : '') : 'Tap picks to select'));
@@ -2013,7 +2030,7 @@ function renderPicks() {
       fpStr ? h('div', { class: 's', style: 'margin-top:4px', text: fpStr }) : null));
   }
   var emp = isObj(sl.empty) ? sl.empty : null, nOpen = d.open.length;
-  var canSel = S.slip.on || (!stale() && SLIP_VIEW.length > 0);
+  var canSel = S.slip.on || SLIP_VIEW.some(function (p) { return !stale(p.sport); });
   var sec = h('section', { class: 'sec', id: 'picks' }, h('div', { class: 'sec-h' + (canSel ? ' hasbtn' : '') }, h('h2', { text: 'Picks (' + nOpen + (d.late.length ? ' open' : '') + ')' }),
     d.started.length ? h('button', { class: 'linkbtn', type: 'button', style: 'min-height:0;font-size:12.5px', on: { click: function () { go('live'); } } }, d.started.length + ' on Live', icon('right', 12)) : null,
     canSel ? h('button', { class: 'selbtn', type: 'button', text: S.slip.on ? 'Done' : 'Select', on: { click: slipMode } }) : null));
