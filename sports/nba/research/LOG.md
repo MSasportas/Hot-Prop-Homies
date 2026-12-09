@@ -1,4 +1,13 @@
 ## 2026-12-08, Run 44 (Researcher scheduled daily; PINNACLE HOLD LEVEL AS CONFIDENCE FILTER, NBA, priority 2)
+
+## 2026-12-09, AH8 (auto; Unders in last 90 min)
+Filter: MOVES where side = under AND window in last 90 min. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 20 nights): n 130 graded 130 82-48 +18.59u ROI +14.3% CLV_pin -3.0% (n 89)
+Discovery FAIR (ev_pin>=0): n 23 graded 23 12-11 -0.52u ROI -2.3% CLV_pin -0.3% (n 15)
+Forward (>=2026-11-10, 7 nights): n 50 graded 50 29-21 +1.94u ROI +3.9% CLV_pin -3.0% (n 35)
+Forward FAIR: n 5 graded 5 1-4 -3.23u ROI -64.6% CLV_pin -0.7% (n 4)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered before any test: Z44na/Z44nb in HYPOTHESES.md (Run 44). Code research/code/run44/nba_z44.py, output nba_z44_results.txt. Stored data only (42 nights), no key. Discovery through 2026-12-07; forward from 2026-12-08 (none yet). Port of the NHL variant, counted as one variant.
 - Population: HR rebounds+threes main line, EV >= +2% vs Pinnacle fair at C: n 58 graded, 31-27, +4.05u, ROI +7.0% [-12.5, +26.9], CLV_pin -0.9%.
 - Z44na LOW hold: n 29, 14-15, -1.58u, ROI -5.4%, CLV_pin -1.6%. Z44nb HIGH hold: n 29, 17-12, +5.63u, ROI +19.4% [-7.3, +47.6], CLV_pin -0.1%.

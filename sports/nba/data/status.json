@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-09T04:30:01-05:00",
- "slate": "2026-12-08",
+ "finished_at": "2026-12-09T05:00:01-05:00",
+ "slate": "2026-12-09",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.3
+   "sec": 2.2
   },
   "rosters": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.0
   },
   "lineups": {
    "ok": true,
@@ -21,11 +21,11 @@
   },
   "odds": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.1
   },
   "engine": {
    "ok": true,
-   "sec": 0.9
+   "sec": 0.0
   },
   "grade": {
    "ok": true,
@@ -108,39 +108,15 @@
   }
  ],
  "pool_left": 4656,
- "plan": {
-  "allowance": 28.651,
-  "reads": [
-   "A",
-   "B",
-   "C",
-   "D"
-  ],
-  "spare": [],
-  "extra": [
-   "X135",
-   "X180",
-   "X240",
-   "X30",
-   "X360",
-   "X60",
-   "X75"
-  ],
-  "pool_at_plan": 4756,
-  "games_left": 166,
-  "games_today": 2,
-  "key_count": 13,
-  "made_at": "2026-12-08T05:00:01-05:00",
-  "cost_per_read": 4
- },
- "spent_today": 100,
- "odds_note": "no read due",
+ "plan": null,
+ "spent_today": 0,
+ "odds_note": "no games today",
  "odds_errors": [],
  "unknown_teams": [],
  "graded_now": 0,
  "sources": {
   "espn": {
-   "ok": 2,
+   "ok": 24,
    "failed": 0
   },
   "rotowire": {
@@ -156,15 +132,15 @@
  "unmatched": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48266603321",
+  "run_id": "48271865792",
   "iteration": 2,
-  "chain_link": 52,
+  "chain_link": 53,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
-  "run_started_at": "2026-12-09T04:03:22-05:00"
+  "run_started_at": "2026-12-09T04:33:56-05:00"
  },
  "thin_streak": 0,
  "thin_alert": false,
- "thin_last_slate": "2026-12-08",
+ "thin_last_slate": "2026-12-09",
  "kill_gate": {
   "active": false,
   "rule": "pin_solo",
@@ -175,7 +151,7 @@
   "roi_pct": 5.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-09T04:30:01-05:00",
+  "at": "2026-12-09T05:00:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {

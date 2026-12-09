@@ -1,6 +1,6 @@
 {
- "slate": "2026-12-08",
- "valid_until": "2026-12-09T05:00:00-05:00",
+ "slate": "2026-12-09",
+ "valid_until": "2026-12-10T05:00:00-05:00",
  "banners": [
   {
    "level": "info",
@@ -14,20 +14,15 @@
    "low": false,
    "refused": false,
    "no_keys": false,
-   "days_left": 24,
-   "allowance": 28.651,
-   "reads": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ]
+   "days_left": 23,
+   "allowance": null,
+   "reads": null
   },
   "next_read_at": null,
-  "last_read_at": "2026-12-08T21:10:01-05:00",
+  "last_read_at": null,
   "last_run": {
    "ok": true,
-   "at": "2026-12-09T04:30:01-05:00"
+   "at": "2026-12-09T05:00:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,217 +30,23 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-08T21:20:02-05:00",
-    "confirmed": [
-     "ATL",
-     "BOS",
-     "MEM",
-     "SA"
-    ]
+    "at": null,
+    "confirmed": []
    },
    "grade": true
   }
  },
- "games": [
-  {
-   "id": "401937079",
-   "start": "2026-12-08T19:00:00-05:00",
-   "away": "BOS",
-   "home": "ATL",
-   "state": "post",
-   "detail": "Final",
-   "lineups": {
-    "away": "confirmed",
-    "home": "confirmed"
-   },
-   "read_at": "2026-12-08T18:40:01-05:00",
-   "picks": 1,
-   "checks": [
-    {
-     "read": "X360",
-     "at": "2026-12-08T13:00:01-05:00"
-    },
-    {
-     "read": "X240",
-     "at": "2026-12-08T15:00:01-05:00"
-    },
-    {
-     "read": "X180",
-     "at": "2026-12-08T16:00:01-05:00"
-    },
-    {
-     "read": "X135",
-     "at": "2026-12-08T16:50:00-05:00"
-    },
-    {
-     "read": "B",
-     "at": "2026-12-08T17:30:00-05:00"
-    },
-    {
-     "read": "X75",
-     "at": "2026-12-08T17:50:01-05:00"
-    },
-    {
-     "read": "X60",
-     "at": "2026-12-08T18:00:02-05:00"
-    },
-    {
-     "read": "C",
-     "at": "2026-12-08T18:20:01-05:00"
-    },
-    {
-     "read": "X30",
-     "at": "2026-12-08T18:30:03-05:00"
-    },
-    {
-     "read": "D",
-     "at": "2026-12-08T18:40:01-05:00"
-    }
-   ],
-   "last_check_at": "2026-12-08T18:40:01-05:00",
-   "final": true,
-   "next_check_at": null,
-   "next_check_read": null,
-   "paused": false,
-   "injury_clear": {
-    "away": true,
-    "home": true
-   }
-  },
-  {
-   "id": "401937080",
-   "start": "2026-12-08T21:30:00-05:00",
-   "away": "SAS",
-   "home": "MEM",
-   "state": "post",
-   "detail": "Final",
-   "lineups": {
-    "away": "confirmed",
-    "home": "confirmed"
-   },
-   "read_at": "2026-12-08T21:10:01-05:00",
-   "picks": 0,
-   "checks": [
-    {
-     "read": "X360",
-     "at": "2026-12-08T15:30:01-05:00"
-    },
-    {
-     "read": "X240",
-     "at": "2026-12-08T17:30:00-05:00"
-    },
-    {
-     "read": "X180",
-     "at": "2026-12-08T18:30:03-05:00"
-    },
-    {
-     "read": "X135",
-     "at": "2026-12-08T19:20:01-05:00"
-    },
-    {
-     "read": "B",
-     "at": "2026-12-08T20:00:01-05:00"
-    },
-    {
-     "read": "X75",
-     "at": "2026-12-08T20:15:39-05:00"
-    },
-    {
-     "read": "X60",
-     "at": "2026-12-08T20:30:00-05:00"
-    },
-    {
-     "read": "C",
-     "at": "2026-12-08T20:50:01-05:00"
-    },
-    {
-     "read": "X30",
-     "at": "2026-12-08T21:00:02-05:00"
-    },
-    {
-     "read": "D",
-     "at": "2026-12-08T21:10:01-05:00"
-    }
-   ],
-   "last_check_at": "2026-12-08T21:10:01-05:00",
-   "final": true,
-   "next_check_at": null,
-   "next_check_read": null,
-   "paused": false,
-   "injury_clear": {
-    "away": false,
-    "home": true
-   }
-  }
- ],
- "picks": [
-  {
-   "player": "Baylor Scheierman",
-   "pid": "4593841",
-   "team": "BOS",
-   "opp": "ATL",
-   "home": false,
-   "game_id": "401937079",
-   "start": "2026-12-08T19:00:00-05:00",
-   "bet": "Under 2.5 rebounds",
-   "market": "rebounds",
-   "side": "under",
-   "line": 2.5,
-   "price": -115,
-   "price_at": "2026-12-08T18:20:01-05:00",
-   "read": "C",
-   "p": 0.5465,
-   "p_pct": 54,
-   "breakeven": 0.5349,
-   "breakeven_pct": 53,
-   "market_fair": null,
-   "n_books": 6,
-   "gap_ev": 0.0218,
-   "final_ev": 0.0218,
-   "model_p": null,
-   "reason": "Pro books (Pinnacle, Novig, ProphetX) say 55%; casual books say 51%. Hard Rock's -115 needs 53.5%.",
-   "rule": "np1",
-   "pin_before": null,
-   "pin_after": null,
-   "pin_price_before": null,
-   "pin_price_after": null,
-   "others_move": null,
-   "n_others": null,
-   "ev_vs_pin": null,
-   "window": null,
-   "gap_vs_pin": null,
-   "book": "hardrock",
-   "books": {
-    "hardrock": {
-     "price": -115
-    }
-   },
-   "soft_fair": 0.5111,
-   "id": "2026-12-08:401937079:4593841:rebounds:2.5:under",
-   "counted": true,
-   "state": "locked",
-   "state_label": "Locked",
-   "price_final": false,
-   "pulled": null,
-   "added_at": "2026-12-08T18:20:01-05:00",
-   "result": {
-    "result": "W",
-    "actual": "2 rebounds",
-    "units": 0.8696
-   },
-   "links": null,
-   "rank": null
-  }
- ],
+ "games": [],
+ "picks": [],
  "empty": {
-  "text": "No open picks right now",
-  "why": "Every game has started.",
+  "text": "No NBA games today",
+  "why": "Nothing to check.",
   "next": null
  },
  "counts": {
-  "lines_read": 116,
-  "passing": 1,
-  "games": 2
+  "lines_read": 0,
+  "passing": 0,
+  "games": 0
  },
  "safety_paused": false,
  "ui": {
@@ -254,6 +55,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-09T00:25:17-05:00",
- "status_at": "2026-12-09T04:30:01-05:00"
+ "generated_at": "2026-12-09T05:00:01-05:00",
+ "status_at": "2026-12-09T05:00:01-05:00"
 }
