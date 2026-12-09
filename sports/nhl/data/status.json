@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-08",
- "started_at": "2026-12-08T19:50:32-05:00",
- "status_at": "2026-12-08T19:50:32-05:00",
- "finished_at": "2026-12-08T19:50:34-05:00",
- "last_ok_at": "2026-12-08T19:50:32-05:00",
+ "started_at": "2026-12-08T20:00:27-05:00",
+ "status_at": "2026-12-08T20:00:27-05:00",
+ "finished_at": "2026-12-08T20:00:28-05:00",
+ "last_ok_at": "2026-12-08T20:00:27-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,13 +24,13 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "6 of 6 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
-   "status": "ok",
-   "note": "1 team(s) changed"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "odds",
@@ -60,7 +60,7 @@
   {
    "step": "engine",
    "status": "ok",
-   "note": "no change"
+   "note": "1 new event(s), 0 newly shown"
   },
   {
    "step": "grade",
@@ -70,7 +70,7 @@
   {
    "step": "live",
    "status": "ok",
-   "note": "3 game(s), 3 read this run"
+   "note": "4 game(s), 4 read this run"
   },
   {
    "step": "shadow",
@@ -95,12 +95,12 @@
   {
    "step": "slate",
    "status": "ok",
-   "note": "1 open pick(s)"
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "record.json"
   }
  ],
  "sources": {
@@ -108,7 +108,7 @@
   "nhl_stats": "ok",
   "odds": "ok",
   "dailyfaceoff": "ok",
-  "dailyfaceoff_goalies": "ok"
+  "dailyfaceoff_goalies": "failed"
  },
  "keys": [
   {
@@ -166,14 +166,14 @@
  "lineups_at": "2026-12-08T19:50:32-05:00",
  "lineups_note": "Lineups posted for 18 of 20 teams checked so far.",
  "games_today": 10,
- "record_events": 495,
+ "record_events": 496,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48199442485",
+  "run_id": "48200928335",
   "iteration": 1,
-  "chain_link": 930,
+  "chain_link": 936,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-08T19:49:38-05:00"
+  "run_started_at": "2026-12-08T19:59:54-05:00"
  }
 }

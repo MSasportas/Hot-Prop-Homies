@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-08",
- "generated_at": "2026-12-08T19:50:32-05:00",
- "status_at": "2026-12-08T19:50:32-05:00",
+ "generated_at": "2026-12-08T20:00:27-05:00",
+ "status_at": "2026-12-08T20:00:27-05:00",
  "valid_until": "2026-12-09T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-08T19:50:32-05:00",
+   "at": "2026-12-08T20:00:27-05:00",
    "failed_step": null
   },
   "pool": {
@@ -37,7 +37,11 @@
    "text": "Q24: first 50 bets on a short leash (0 so far)."
   }
  ],
- "empty": null,
+ "empty": {
+  "code": "none_qualified",
+  "text": "No picks yet today",
+  "sub": "136 lines read, none cleared both checks. Today's earlier picks are on the Live tab. Next read at 8:30 PM."
+ },
  "games": [
   {
    "id": 2026020486,
@@ -355,8 +359,8 @@
      "home": "2026-12-08T17:02:30-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -401,8 +405,8 @@
      "home": "2026-12-08T17:02:30-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -447,8 +451,8 @@
      "home": "2026-12-08T17:02:30-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -496,70 +500,6 @@
   }
  ],
  "picks": [
-  {
-   "id": "2026-12-08:2026020491:8477476:points:0.5:over",
-   "price": 105,
-   "first_price": 105,
-   "first_price_at": "2026-12-08T19:15:25-05:00",
-   "worst_price": 105,
-   "p": 0.512,
-   "breakeven": 0.4878,
-   "p_pct": 51,
-   "breakeven_pct": 49,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-08T19:15:25-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-08T19:15:25-05:00",
-     "price": 105
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020491,
-   "player": "A. Lehkonen",
-   "player_id": 8477476,
-   "team": "COL",
-   "opp": "STL",
-   "home": false,
-   "start": "2026-12-08T20:00:00-05:00",
-   "market": "points",
-   "line": 0.5,
-   "side": "over",
-   "bet": "Over 0.5 points",
-   "price_at": "2026-12-08T19:15:25-05:00",
-   "gap_pct": 3.6,
-   "market_fair_pct": 50.5,
-   "n_books": 6,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 51.2,
-    "model_pct": 53.9
-   },
-   "rule": null,
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "6 other books say 50.5%; Hard Rock's +105 only needs 48.8%. Our model agrees (our blend: 51.2%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/3747792758549643679",
-   "links": {
-    "hardrock": {
-     "id": "3747792758549643679",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3747792758549643679"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 100,
-   "games_this_season": 30
-  },
   {
    "id": "2026-12-08:2026020486:8483515:points:0.5:over",
    "price": 100,
@@ -763,6 +703,74 @@
    "thin": false,
    "games_used": 84,
    "games_this_season": 29
+  },
+  {
+   "id": "2026-12-08:2026020491:8477476:points:0.5:over",
+   "price": 105,
+   "first_price": 105,
+   "first_price_at": "2026-12-08T19:15:25-05:00",
+   "worst_price": 105,
+   "p": 0.512,
+   "breakeven": 0.4878,
+   "p_pct": 51,
+   "breakeven_pct": 49,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-08T19:15:25-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-08T20:00:27-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-08T19:15:25-05:00",
+     "price": 105
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020491,
+   "player": "A. Lehkonen",
+   "player_id": 8477476,
+   "team": "COL",
+   "opp": "STL",
+   "home": false,
+   "start": "2026-12-08T20:00:00-05:00",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "bet": "Over 0.5 points",
+   "price_at": "2026-12-08T19:15:25-05:00",
+   "gap_pct": 3.6,
+   "market_fair_pct": 50.5,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 51.2,
+    "model_pct": 53.9
+   },
+   "rule": null,
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "6 other books say 50.5%; Hard Rock's +105 only needs 48.8%. Our model agrees (our blend: 51.2%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/3747792758549643679",
+   "links": {
+    "hardrock": {
+     "id": "3747792758549643679",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3747792758549643679"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 100,
+   "games_this_season": 30
   }
  ],
  "parlays": [],
