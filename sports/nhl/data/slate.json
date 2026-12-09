@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-08",
- "generated_at": "2026-12-08T18:51:46-05:00",
- "status_at": "2026-12-08T18:51:46-05:00",
+ "generated_at": "2026-12-08T19:00:54-05:00",
+ "status_at": "2026-12-08T19:00:54-05:00",
  "valid_until": "2026-12-09T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -9,14 +9,14 @@
   "next_price_read_at": "2026-12-08T19:15:00-05:00",
   "stats_built_at": "2026-12-08T00:28:20-05:00",
   "stats_through": "2026-12-07",
-  "lineups_at": "2026-12-08T18:51:46-05:00",
+  "lineups_at": "2026-12-08T19:00:54-05:00",
   "goalies_at": null,
-  "lineups_note": "Lineups posted for 14 of 18 teams checked so far.",
+  "lineups_note": "Lineups posted for 16 of 20 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-08T18:51:46-05:00",
+   "at": "2026-12-08T19:00:54-05:00",
    "failed_step": null
   },
   "pool": {
@@ -37,7 +37,11 @@
    "text": "Q24: first 50 bets on a short leash (0 so far)."
   }
  ],
- "empty": null,
+ "empty": {
+  "code": "none_qualified",
+  "text": "No picks yet today",
+  "sub": "135 lines read, none cleared both checks. Today's earlier picks are on the Live tab. Next read at 7:15 PM."
+ },
  "games": [
   {
    "id": 2026020486,
@@ -79,8 +83,8 @@
      "home": "2026-12-08T16:03:00-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -125,8 +129,8 @@
      "home": "2026-12-08T16:03:00-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -171,8 +175,8 @@
      "home": "2026-12-08T16:03:00-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -217,8 +221,8 @@
      "home": "2026-12-08T18:09:43-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -263,8 +267,8 @@
      "home": "2026-12-08T16:03:00-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -456,8 +460,8 @@
    "home": "SJS",
    "start": "2026-12-08T22:00:00-05:00",
    "lineups": {
-    "away": "not_checked",
-    "home": "not_checked"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "goalies": {
     "away": {
@@ -481,8 +485,8 @@
      "at": "2026-12-08T20:30:00-05:00"
     },
     "lineups_at": {
-     "away": null,
-     "home": null
+     "away": "2026-12-08T19:00:54-05:00",
+     "home": "2026-12-08T19:00:54-05:00"
     }
    },
    "started": false,
@@ -494,68 +498,72 @@
  ],
  "picks": [
   {
-   "id": "2026-12-08:2026020490:8476906:shots:1.5:under",
-   "price": 135,
-   "first_price": 135,
-   "first_price_at": "2026-12-08T18:15:55-05:00",
-   "worst_price": 135,
-   "p": 0.465,
-   "breakeven": 0.4255,
-   "p_pct": 46,
-   "breakeven_pct": 43,
-   "state": "lineup",
+   "id": "2026-12-08:2026020486:8483515:points:0.5:over",
+   "price": 100,
+   "first_price": 100,
+   "first_price_at": "2026-12-08T17:33:57-05:00",
+   "worst_price": 100,
+   "p": 0.5158,
+   "breakeven": 0.5,
+   "p_pct": 51,
+   "breakeven_pct": 50,
+   "state": "locked",
    "history": [
     {
-     "at": "2026-12-08T18:15:55-05:00",
+     "at": "2026-12-08T17:33:57-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-08T19:00:54-05:00",
+     "text": "Locked"
     }
    ],
    "prices": [
     {
-     "at": "2026-12-08T18:15:55-05:00",
-     "price": 135
+     "at": "2026-12-08T17:33:57-05:00",
+     "price": 100
     }
    ],
    "pulled": null,
-   "price_final": true,
+   "price_final": false,
    "graded": null,
-   "rank": 1,
+   "rank": null,
    "tier": "main",
-   "game_id": 2026020490,
-   "player": "S. Gostisbehere",
-   "player_id": 8476906,
-   "team": "CAR",
-   "opp": "NYR",
+   "game_id": 2026020486,
+   "player": "J. Slafkovsk\u00fd",
+   "player_id": 8483515,
+   "team": "MTL",
+   "opp": "VGK",
    "home": true,
    "start": "2026-12-08T19:00:00-05:00",
-   "market": "shots",
-   "line": 1.5,
-   "side": "under",
-   "bet": "Under 1.5 shots on goal",
-   "price_at": "2026-12-08T18:15:55-05:00",
-   "gap_pct": 11.5,
-   "market_fair_pct": 47.4,
-   "n_books": 7,
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "bet": "Over 0.5 points",
+   "price_at": "2026-12-08T17:33:57-05:00",
+   "gap_pct": 3.6,
+   "market_fair_pct": 51.8,
+   "n_books": 6,
    "guard": {
     "verdict": "agrees",
-    "ours_pct": 46.5,
-    "model_pct": 44.6
+    "ours_pct": 51.6,
+    "model_pct": 50.7
    },
    "rule": null,
    "settled": "goalie",
    "settled_label": "Goalie confirmed",
-   "reason": "7 other books say 47.4%; Hard Rock's +135 only needs 42.6%. Our model agrees (our blend: 46.5%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5556290408996274571",
+   "reason": "6 other books say 51.8%; Hard Rock's +100 only needs 50.0%. Our model agrees (our blend: 51.6%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5066387472638935442",
    "links": {
     "hardrock": {
-     "id": "5556290408996274571",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5556290408996274571"
+     "id": "5066387472638935442",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5066387472638935442"
     },
     "draftkings": null
    },
    "thin": false,
-   "games_used": 84,
-   "games_this_season": 29
+   "games_used": 113,
+   "games_this_season": 31
   },
   {
    "id": "2026-12-08:2026020487:8482105:shots:1.5:under",
@@ -567,11 +575,15 @@
    "breakeven": 0.4082,
    "p_pct": 43,
    "breakeven_pct": 41,
-   "state": "lineup",
+   "state": "locked",
    "history": [
     {
      "at": "2026-12-08T18:15:55-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-08T19:00:54-05:00",
+     "text": "Locked"
     }
    ],
    "prices": [
@@ -581,9 +593,9 @@
     }
    ],
    "pulled": null,
-   "price_final": true,
+   "price_final": false,
    "graded": null,
-   "rank": 2,
+   "rank": null,
    "tier": "main",
    "game_id": 2026020487,
    "player": "J. Sanderson",
@@ -622,68 +634,72 @@
    "games_this_season": 24
   },
   {
-   "id": "2026-12-08:2026020486:8483515:points:0.5:over",
-   "price": 100,
-   "first_price": 100,
-   "first_price_at": "2026-12-08T17:33:57-05:00",
-   "worst_price": 100,
-   "p": 0.5158,
-   "breakeven": 0.5,
-   "p_pct": 51,
-   "breakeven_pct": 50,
-   "state": "lineup",
+   "id": "2026-12-08:2026020490:8476906:shots:1.5:under",
+   "price": 135,
+   "first_price": 135,
+   "first_price_at": "2026-12-08T18:15:55-05:00",
+   "worst_price": 135,
+   "p": 0.465,
+   "breakeven": 0.4255,
+   "p_pct": 46,
+   "breakeven_pct": 43,
+   "state": "locked",
    "history": [
     {
-     "at": "2026-12-08T17:33:57-05:00",
+     "at": "2026-12-08T18:15:55-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-08T19:00:54-05:00",
+     "text": "Locked"
     }
    ],
    "prices": [
     {
-     "at": "2026-12-08T17:33:57-05:00",
-     "price": 100
+     "at": "2026-12-08T18:15:55-05:00",
+     "price": 135
     }
    ],
    "pulled": null,
-   "price_final": true,
+   "price_final": false,
    "graded": null,
-   "rank": 3,
+   "rank": null,
    "tier": "main",
-   "game_id": 2026020486,
-   "player": "J. Slafkovsk\u00fd",
-   "player_id": 8483515,
-   "team": "MTL",
-   "opp": "VGK",
+   "game_id": 2026020490,
+   "player": "S. Gostisbehere",
+   "player_id": 8476906,
+   "team": "CAR",
+   "opp": "NYR",
    "home": true,
    "start": "2026-12-08T19:00:00-05:00",
-   "market": "points",
-   "line": 0.5,
-   "side": "over",
-   "bet": "Over 0.5 points",
-   "price_at": "2026-12-08T17:33:57-05:00",
-   "gap_pct": 3.6,
-   "market_fair_pct": 51.8,
-   "n_books": 6,
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-08T18:15:55-05:00",
+   "gap_pct": 11.5,
+   "market_fair_pct": 47.4,
+   "n_books": 7,
    "guard": {
     "verdict": "agrees",
-    "ours_pct": 51.6,
-    "model_pct": 50.7
+    "ours_pct": 46.5,
+    "model_pct": 44.6
    },
    "rule": null,
    "settled": "goalie",
    "settled_label": "Goalie confirmed",
-   "reason": "6 other books say 51.8%; Hard Rock's +100 only needs 50.0%. Our model agrees (our blend: 51.6%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5066387472638935442",
+   "reason": "7 other books say 47.4%; Hard Rock's +135 only needs 42.6%. Our model agrees (our blend: 46.5%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5556290408996274571",
    "links": {
     "hardrock": {
-     "id": "5066387472638935442",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5066387472638935442"
+     "id": "5556290408996274571",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5556290408996274571"
     },
     "draftkings": null
    },
    "thin": false,
-   "games_used": 113,
-   "games_this_season": 31
+   "games_used": 84,
+   "games_this_season": 29
   }
  ],
  "parlays": [],
