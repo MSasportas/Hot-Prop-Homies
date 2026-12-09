@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-08T22:30:26-05:00",
+ "generated_at": "2026-12-08T22:46:31-05:00",
  "summary": {
   "headline": {
-   "w": 82,
+   "w": 83,
    "l": 80,
    "push": 0,
    "void": 0,
-   "units": 12.35,
-   "hit_rate": 0.5062,
-   "needed": 0.4728,
-   "n": 162,
+   "units": 13.35,
+   "hit_rate": 0.5092,
+   "needed": 0.473,
+   "n": 163,
    "ci": {
-    "n": 162,
+    "n": 163,
     "min_n": 30,
     "shown": true,
-    "roi": 0.076255,
+    "roi": 0.081922,
     "roi_text": "+8%",
     "range_text": "about -12% to +28%",
-    "units_range_text": "-20u to +45u",
+    "units_range_text": "-19u to +46u",
     "label_key": "too_early",
     "label_text": "Too early to tell",
     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-    "se": 0.102297,
-    "se_iid": 0.085071,
-    "se_cluster": 0.102297,
+    "se": 0.100626,
+    "se_iid": 0.084737,
+    "se_cluster": 0.100626,
     "clusters": 40,
     "crit": 1.96,
-    "lo95": -0.124244,
-    "hi95": 0.276753,
-    "lo80": -0.054844,
-    "hi80": 0.207354,
-    "hit_wilson_lo95": 0.4299,
-    "hit_wilson_hi95": 0.5821
+    "lo95": -0.115301,
+    "hi95": 0.279146,
+    "lo80": -0.047035,
+    "hi80": 0.21088,
+    "hit_wilson_lo95": 0.4331,
+    "hit_wilson_hi95": 0.5848
    },
    "clv": {
     "n": 0,
-    "bets": 162,
+    "bets": 163,
     "coverage": 0.0,
     "hr_move_mean": null,
     "hr_beat_share": null,
@@ -46,7 +46,7 @@
     "text": null,
     "shown": false,
     "status_counts": {
-     "no_close_missing": 162
+     "no_close_missing": 163
     }
    }
   },
@@ -105,40 +105,40 @@
    {
     "key": "points",
     "label": "Points",
-    "w": 18,
+    "w": 19,
     "l": 19,
     "push": 0,
     "void": 0,
-    "units": 5.07,
-    "hit_rate": 0.4865,
-    "needed": 0.4397,
-    "n": 37,
+    "units": 6.07,
+    "hit_rate": 0.5,
+    "needed": 0.4413,
+    "n": 38,
     "ci": {
-     "n": 37,
+     "n": 38,
      "min_n": 30,
      "shown": true,
-     "roi": 0.136978,
-     "roi_text": "+14%",
-     "range_text": "about -29% to +57%",
-     "units_range_text": "-11u to +21u",
+     "roi": 0.159689,
+     "roi_text": "+16%",
+     "range_text": "about -25% to +57%",
+     "units_range_text": "-10u to +22u",
      "label_key": "too_early",
      "label_text": "Too early to tell",
      "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-     "se": 0.211446,
-     "se_iid": 0.198438,
-     "se_cluster": 0.211446,
-     "clusters": 14,
-     "crit": 2.0281,
-     "lo95": -0.291855,
-     "hi95": 0.565811,
-     "lo80": -0.139068,
-     "hi80": 0.413025,
-     "hit_wilson_lo95": 0.3345,
-     "hit_wilson_hi95": 0.6411
+     "se": 0.204117,
+     "se_iid": 0.194476,
+     "se_cluster": 0.204117,
+     "clusters": 15,
+     "crit": 2.0262,
+     "lo95": -0.253891,
+     "hi95": 0.57327,
+     "lo80": -0.106654,
+     "hi80": 0.426033,
+     "hit_wilson_lo95": 0.3485,
+     "hit_wilson_hi95": 0.6515
     },
     "clv": {
      "n": 0,
-     "bets": 37,
+     "bets": 38,
      "coverage": 0.0,
      "hr_move_mean": null,
      "hr_beat_share": null,
@@ -149,7 +149,7 @@
      "text": null,
      "shown": false,
      "status_counts": {
-      "no_close_missing": 37
+      "no_close_missing": 38
      }
     }
    }
@@ -248,14 +248,14 @@
      {
       "key": "edge_lt2",
       "label": "Under 2 pts",
-      "w": 26,
+      "w": 27,
       "l": 22,
       "push": 0,
       "void": 0,
-      "units": 8.95,
-      "hit_rate": 0.5417,
-      "needed": 0.4592,
-      "n": 48,
+      "units": 9.95,
+      "hit_rate": 0.551,
+      "needed": 0.46,
+      "n": 49,
       "exploratory": true
      },
      {
@@ -320,14 +320,14 @@
      {
       "key": "lineup",
       "label": "Lineup confirmed",
-      "w": 63,
+      "w": 64,
       "l": 61,
       "push": 0,
       "void": 0,
-      "units": 11.48,
-      "hit_rate": 0.5081,
-      "needed": 0.4696,
-      "n": 124,
+      "units": 12.48,
+      "hit_rate": 0.512,
+      "needed": 0.4698,
+      "n": 125,
       "exploratory": true
      }
     ]
@@ -366,14 +366,14 @@
      {
       "key": "plus",
       "label": "Even or plus money",
-      "w": 60,
+      "w": 61,
       "l": 61,
       "push": 0,
       "void": 0,
-      "units": 13.2,
-      "hit_rate": 0.4959,
-      "needed": 0.4477,
-      "n": 121,
+      "units": 14.2,
+      "hit_rate": 0.5,
+      "needed": 0.4481,
+      "n": 122,
       "exploratory": true
      }
     ]
@@ -382,11 +382,11 @@
   "days": [
    {
     "date": "2026-12-08",
-    "w": 0,
+    "w": 1,
     "l": 2,
     "push": 0,
     "void": 0,
-    "units": -2.0,
+    "units": -1.0,
     "n": 4,
     "graded": false
    },
@@ -786,9 +786,9 @@
   {
    "date": "2026-12-08",
    "graded": false,
-   "w": 0,
+   "w": 1,
    "l": 2,
-   "units": -2.0,
+   "units": -1.0,
    "entries": [
     {
      "id": "2026-12-08:2026020486:8483515:points:0.5:over",
@@ -807,9 +807,9 @@
        "at": "2026-12-08T17:33:57-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "W",
+     "actual": "had 2",
+     "units": 1.0,
      "pulled": null,
      "legs": []
     },
