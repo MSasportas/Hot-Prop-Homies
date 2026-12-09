@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-08",
- "generated_at": "2026-12-08T19:29:23-05:00",
- "status_at": "2026-12-08T19:29:23-05:00",
+ "generated_at": "2026-12-08T19:32:51-05:00",
+ "status_at": "2026-12-08T19:32:51-05:00",
  "valid_until": "2026-12-09T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-08T19:29:23-05:00",
+   "at": "2026-12-08T19:32:51-05:00",
    "failed_step": null
   },
   "pool": {
@@ -281,7 +281,7 @@
    "goalies": {
     "away": {
      "name": "Spencer Knight",
-     "status": "expected"
+     "status": "confirmed"
     },
     "home": {
      "name": "Sergei Murashov",
@@ -309,8 +309,8 @@
      "home": "2026-12-08T16:31:10-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -326,8 +326,8 @@
    },
    "goalies": {
     "away": {
-     "name": "Scott Wedgewood",
-     "status": "expected"
+     "name": "Ilya Nabokov",
+     "status": "confirmed"
     },
     "home": {
      "name": "Joel Hofer",
@@ -545,8 +545,8 @@
     "model_pct": 53.9
    },
    "rule": null,
-   "settled": "lineup",
-   "settled_label": "Lineup confirmed",
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
    "reason": "6 other books say 50.5%; Hard Rock's +105 only needs 48.8%. Our model agrees (our blend: 51.2%).",
    "link": "https://app.hardrock.bet/?deep_link_value=betslip/3747792758549643679",
    "links": {
