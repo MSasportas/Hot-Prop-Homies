@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-08",
- "started_at": "2026-12-08T22:08:06-05:00",
- "status_at": "2026-12-08T22:08:06-05:00",
- "finished_at": "2026-12-08T22:08:08-05:00",
- "last_ok_at": "2026-12-08T22:08:06-05:00",
+ "started_at": "2026-12-08T22:16:40-05:00",
+ "status_at": "2026-12-08T22:16:40-05:00",
+ "finished_at": "2026-12-08T22:16:42-05:00",
+ "last_ok_at": "2026-12-08T22:16:40-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "ok",
-   "note": "1 window(s) read, 12 team-games still missing"
+   "status": "skipped",
+   "note": "waiting to retry"
   },
   {
    "step": "lineups",
@@ -64,8 +64,8 @@
   },
   {
    "step": "grade",
-   "status": "skipped",
-   "note": "nothing to grade"
+   "status": "ok",
+   "note": "1 graded"
   },
   {
    "step": "live",
@@ -74,13 +74,13 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "37 graded"
   },
   {
    "step": "gg_grade",
    "status": "ok",
-   "note": "gap+guard: nothing new"
+   "note": "gap+guard: 1 grade"
   },
   {
    "step": "kill_gate",
@@ -94,13 +94,13 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "record.json"
   }
  ],
  "sources": {
@@ -166,14 +166,14 @@
  "lineups_at": "2026-12-08T21:47:36-05:00",
  "lineups_note": "Lineups posted for 18 of 20 teams checked so far.",
  "games_today": 10,
- "record_events": 496,
+ "record_events": 497,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48218379774",
+  "run_id": "48219522656",
   "iteration": 1,
-  "chain_link": 1009,
+  "chain_link": 1016,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-08T22:07:11-05:00"
+  "run_started_at": "2026-12-08T22:15:54-05:00"
  }
 }
