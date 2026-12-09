@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-08T19:00:54-05:00",
+ "generated_at": "2026-12-08T19:15:25-05:00",
  "slate": "2026-12-08",
  "active": true,
  "window": {
@@ -11,6 +11,40 @@
  },
  "tonight": {
   "flags": [
+   {
+    "id": "2026-12-08:2026020491:8477476:0.5:over",
+    "kind": "flag",
+    "slate": "2026-12-08",
+    "game_id": 2026020491,
+    "player": "A. Lehkonen",
+    "team": "COL",
+    "opp": "STL",
+    "game": "COL @ STL",
+    "start": "2026-12-08T20:00:00-05:00",
+    "side": "over",
+    "line": 0.5,
+    "bet": "OVER 0.5 points",
+    "price": 105,
+    "gap_pct": 3.6,
+    "final_pct": 5.0,
+    "market_fair_pct": 50.5,
+    "final_p_pct": 51.2,
+    "n_books": 6,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-08T19:15:25-05:00",
+    "read_pull": "C",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": 0.4,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": 50.5,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   },
    {
     "id": "2026-12-08:2026020486:8483515:0.5:over",
     "kind": "flag",
@@ -76,8 +110,8 @@
     "pulled": null,
     "locked": false,
     "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "close_fair_pct": 39.2,
+    "clv_pct": 3.9,
     "result": null,
     "units": null
    }
@@ -3236,8 +3270,8 @@
   }
  ],
  "nov2": {
-  "gaps_measured": 77,
-  "gaps_logged": 89,
+  "gaps_measured": 78,
+  "gaps_logged": 90,
   "graded_picks": 60,
   "w": 31,
   "l": 29,
@@ -3245,9 +3279,9 @@
   "units": 11.568181818181817,
   "wins_z": 0.7276179648447483,
   "clv_gaps": {
-   "n": 77,
-   "mean": 0.04453638063203894,
-   "lb80": 0.041975131761806006,
+   "n": 78,
+   "mean": 0.04446891057510408,
+   "lb80": 0.042041767671903436,
    "pos_share": 1.0
   },
   "clv_flags": {
@@ -3257,13 +3291,13 @@
    "pos_share": 1.0
   },
   "clv_vetoed": {
-   "n": 23,
-   "mean": 0.04274756867224847,
-   "lb80": 0.03825415683847274,
+   "n": 24,
+   "mean": 0.042602824818868124,
+   "lb80": 0.03826132879246962,
    "pos_share": 1.0
   },
   "clv_passed_mean": 0.045298282022320065,
-  "clv_vetoed_mean": 0.04274756867224847,
+  "clv_vetoed_mean": 0.042602824818868124,
   "nights": 40,
   "nights_with_flags": 24,
   "population_slope": null,
