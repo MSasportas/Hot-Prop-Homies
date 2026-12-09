@@ -1179,7 +1179,13 @@ function allSportsInPlay() {
   var by = S.slate.bySport, withPicks = Object.keys(by).filter(function (sp) { return arr(S.slate.picks).some(function (p) { return p.sport === sp; }); });
   return withPicks.length ? withPicks : Object.keys(by);
 }
-function expired(sp) { var m = slateMeta(sp), v = m ? ms(m.valid_until) : null; return v != null && now() > v; }
+/* In All with no sport given: expired when every sport on screen is; a single expired sport is flagged and its picks dropped (see expiredSports). */
+function expired(sp) {
+  if (!sp && S.slate && S.slate.bySport) return allSportsInPlay().every(expired);
+  var m = slateMeta(sp), v = m ? ms(m.valid_until) : null;
+  return v != null && now() > v;
+}
+function expiredSports() { return S.slate && S.slate.bySport ? Object.keys(S.slate.bySport).filter(expired) : []; }
 function statusAt(sp) {
   var m = slateMeta(sp);
   if (!m) return null;
@@ -1236,7 +1242,8 @@ function isWithdrawn(p) { return isObj(p.pulled) && p.pulled.code === 'rule_chan
 function evOf(p) { var d = payout(p.price), pn = num(p.p); return (d == null || pn == null) ? -1 : pn * (1 + d) - 1; }
 function split() { /* board (open + too late, not started) / started (Live) / scratched */
   var games = gameMap(), out = { games: games, open: [], late: [], started: [], pulled: [], scratched: [] };
-  var picks = arr(S.slate && S.slate.picks).filter(isObj), i, p;
+  var picks = arr(S.slate && S.slate.picks).filter(isObj), i, p, gone = expiredSports();
+  picks = picks.filter(function (q) { return gone.indexOf(q.sport) < 0; });
   for (i = 0; i < picks.length; i++) {
     p = picks[i];
     if (p.pulled && !isWithdrawn(p)) out.pulled.push(p);
@@ -1830,7 +1837,7 @@ var HR_SLIP = 'https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://be
 function slipUrl(u, prefix) { u = str(u); return (u.indexOf(prefix) === 0 && u.length < 600 && !/[\s<>"'\\]/.test(u)) ? u : null; }
 /* the pick's own Hard Rock link while it can still be bet (stale data is the caller's call) */
 function hrLink(p) {
-  if (p.pulled || isObj(p.result) || isObj(p.graded) || !/^(early|clear|starters|lineup)$/.test(str(p.state))) return null;
+  if (expired(p.sport) || p.pulled || isObj(p.result) || isObj(p.graded) || !/^(early|clear|starters|lineup)$/.test(str(p.state))) return null;
   var lk = isObj(p.links) ? p.links : {};
   return slipUrl(isObj(lk.hardrock) && lk.hardrock.url, HR_SLIP);
 }
@@ -1960,7 +1967,7 @@ function paintSlipBar() {
   var b = slipBar();
   b.root.classList.toggle('show', show);
   if (show) {
-    var picked = slipPicked(), links = picked.map(hrLink), n = slipIds(links).length, href = slipHref(links), old = picked.some(function (q) { return stale(q.sport); });
+    var picked = slipPicked(), links = picked.map(hrLink), n = slipIds(links).length, href = slipHref(links), onScreen = picked.length ? picked : SLIP_VIEW, old = onScreen.length ? onScreen.some(function (q) { return stale(q.sport); }) : stale();
     var m = S.slip.msg && Date.now() < S.slip.msg.until ? S.slip.msg : null, broken = n > 0 && !href && !old;
     var note = broken ? "Can't build the slip. Use each pick's button." : (n > 1 && !old ? 'You choose parlay or singles in Hard Rock.' : '');
     b.cnt.textContent = old ? 'Picks are old. Refresh before betting.' : (m ? m.text : (n ? n + ' selected' + (n >= SLIP_MAX ? ' (max)' : '') : 'Tap picks to select'));
@@ -2003,6 +2010,9 @@ function renderPicks() {
       "Today's picks aren't in yet. Don't bet these.",
       h('button', { class: 'linkbtn', type: 'button', on: { click: function () { go('record'); } } }, 'Results are in the Record', icon('right', 14))));
   }
+  if (!exp) expiredSports().forEach(function (sp) {
+    app.appendChild(banner('warn', 'The ' + SPORT_LABELS[sp] + ' slate is old.', "Today's " + SPORT_LABELS[sp] + " picks aren't in yet. Don't bet these."));
+  });
   if (S.fetchFail === 'file') app.appendChild(banner('warn', "The picks file couldn't be read.", 'Trying again. Showing what loaded at ' + (fTime(S.loadedAt) || 'an earlier time') + '.'));
   else if (S.fetchFail) app.appendChild(banner('warn', "Can't reach the picks right now.", 'Showing what loaded at ' + (fTime(S.loadedAt) || 'an earlier time') + '.'));
   var bl = arr(sl.banners);
