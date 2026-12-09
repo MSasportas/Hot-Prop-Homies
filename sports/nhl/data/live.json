@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-08",
- "generated_at": "2026-12-08T20:03:50-05:00",
+ "generated_at": "2026-12-08T20:08:46-05:00",
  "games": [
   {
    "game_id": 2026020486,
@@ -8,20 +8,20 @@
    "schedule_state": "OK",
    "period": 2,
    "period_type": "REG",
-   "clock": "20:00",
+   "clock": "16:52",
    "in_intermission": false,
-   "running": false,
+   "running": true,
    "away": {
     "abbrev": "VGK",
-    "score": 0,
-    "sog": 15
+    "score": 1,
+    "sog": 16
    },
    "home": {
     "abbrev": "MTL",
     "score": 0,
-    "sog": 13
+    "sog": 14
    },
-   "updated_at": "2026-12-08T20:03:50-05:00"
+   "updated_at": "2026-12-08T20:08:46-05:00"
   },
   {
    "game_id": 2026020487,
@@ -29,30 +29,30 @@
    "schedule_state": "OK",
    "period": 2,
    "period_type": "REG",
-   "clock": "20:00",
+   "clock": "18:22",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "ANA",
-    "score": 0,
+    "score": 1,
     "sog": 13
    },
    "home": {
     "abbrev": "OTT",
     "score": 1,
-    "sog": 7
+    "sog": 8
    },
-   "updated_at": "2026-12-08T20:03:50-05:00"
+   "updated_at": "2026-12-08T20:08:46-05:00"
   },
   {
    "game_id": 2026020490,
    "state": "LIVE",
    "schedule_state": "OK",
-   "period": 1,
+   "period": 2,
    "period_type": "REG",
-   "clock": "02:06",
-   "in_intermission": true,
-   "running": false,
+   "clock": "19:31",
+   "in_intermission": false,
+   "running": true,
    "away": {
     "abbrev": "NYR",
     "score": 0,
@@ -63,28 +63,28 @@
     "score": 2,
     "sog": 10
    },
-   "updated_at": "2026-12-08T20:03:50-05:00"
+   "updated_at": "2026-12-08T20:08:46-05:00"
   },
   {
    "game_id": 2026020491,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "20:00",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "COL",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "STL",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-08T20:03:50-05:00"
+   "updated_at": "2026-12-08T20:08:46-05:00"
   }
  ],
  "picks": {
@@ -106,7 +106,7 @@
   "2026-12-08:2026020491:8477476:points:0.5:over": {
    "game_id": 2026020491,
    "market": "points",
-   "stat": null
+   "stat": 0
   }
  }
 }
