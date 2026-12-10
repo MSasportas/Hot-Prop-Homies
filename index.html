@@ -1585,7 +1585,7 @@ function freshStrip() {
   if (!S.loaded) return null;
   var line;
   if (!S.slate) line = h('span', { class: 'grow statusline' }, h('i', { class: 'live bad', 'aria-hidden': 'true' }),
-    S.loadErr === 'file' ? "The picks file couldn't be read" : "Can't load the picks");
+    S.loadErr === 'file' ? "Couldn't load picks" : "Can't load the picks");
   else line = statusLineEl();
   return h('button', { class: 'rowbtn', type: 'button', 'aria-label': 'Update status. Opens Info.', on: { click: function () { go('info'); } } },
     line, h('span', { class: 'chev' }, icon('right', 16)));
@@ -1612,6 +1612,24 @@ function banner(level, strong, rest, extra) {
   var lv = level === 'stop' ? 'stop' : (level === 'info' ? 'info' : 'warn');
   var t = h('div', { class: 'txt' }, strong ? h('b', { text: strong }) : null, (strong && rest) ? ' ' : null, rest || null, extra || null);
   return h('div', { class: 'banner ' + lv, role: 'status' }, h('span', { class: 'ic' }, icon(lv === 'info' ? 'info' : (lv === 'stop' ? 'stop' : 'warn'), 18)), t);
+}
+/* Rule-on-trial lines (older data still carries the rule code and "short leash"): one plain banner, however many rules are on trial */
+var TRIAL_LINE = /^(?:[^:]*:\s*first (\d+) bets on a short leash \((\d+) so far\)|New rule, still on trial: first (\d+) bets \((\d+) so far\))\./;
+function trialBanner(lines) {
+  var counts = lines.map(function (m) { return m[2] || m[4]; }), limit = lines[0][1] || lines[0][3];
+  var so = counts.length > 1 ? counts.slice(0, -1).join(', ') + ' and ' + counts[counts.length - 1] : counts[0];
+  return banner('warn', 'New rule, still on trial.', 'First ' + limit + ' bets (' + so + ' so far).');
+}
+/* the engine's banners, with the on-trial lines gathered into one */
+function engineBanners(list) {
+  var trial = [], out = [];
+  list.forEach(function (b) {
+    var m = TRIAL_LINE.exec(noDK(str(isObj(b) ? b.text : b)));
+    if (m) { trial.push(m); return; }
+    var e = engineBanner(b); if (e) out.push(e);
+  });
+  if (trial.length) out.unshift(trialBanner(trial));
+  return out;
 }
 function engineBanner(b) {
   var text = noDK(str(isObj(b) ? b.text : b)); if (!text) return null;
@@ -2045,6 +2063,7 @@ function renderPicks() {
   var sl = S.slate, exp = expired(), d = split();
   if (exp) slipReset();
   top(TITLE, true);
+  var down = feedDownBanner('picks'); if (down) app.appendChild(down);
   if (exp) {
     app.appendChild(banner('warn', 'This slate is old' + (slateDay() ? ' (' + fDateShort(slateDay()) + ').' : '.'),
       "Today's picks aren't in yet. Don't bet these.",
@@ -2053,10 +2072,10 @@ function renderPicks() {
   if (!exp) expiredSports().forEach(function (sp) {
     app.appendChild(banner('warn', 'The ' + SPORT_LABELS[sp] + ' slate is old.', "Today's " + SPORT_LABELS[sp] + " picks aren't in yet. Don't bet these."));
   });
-  if (S.fetchFail === 'file') app.appendChild(banner('warn', "The picks file couldn't be read.", 'Trying again. Showing what loaded at ' + (fTime(S.loadedAt) || 'an earlier time') + '.'));
+  if (S.fetchFail === 'file') app.appendChild(banner('warn', "Couldn't load picks.", 'Trying again. Showing what loaded at ' + (fTime(S.loadedAt) || 'an earlier time') + '.'));
   else if (S.fetchFail) app.appendChild(banner('warn', "Can't reach the picks right now.", 'Showing what loaded at ' + (fTime(S.loadedAt) || 'an earlier time') + '.'));
   var bl = arr(sl.banners);
-  if (!exp) bl.forEach(function (b) { var e = engineBanner(b); if (e) app.appendChild(e); });
+  if (!exp) engineBanners(bl).forEach(function (e) { app.appendChild(e); });
   if (!exp && sl.safety_paused && !bl.some(function (b) { return isObj(b) && b.level === 'stop'; }))
     app.appendChild(banner('stop', 'New picks are stopped.', 'The Record is ' + safetyDown() + '. The team has to review first.'));
   if (exp) { app.appendChild(smallFoot()); return; }
@@ -2090,18 +2109,30 @@ function renderPicks() {
     else if (d.started.length) {
       var gs = arr(sl.games).filter(isObj), all = gs.length > 0 && gs.every(gameStarted);
       t = all ? 'Every game has started.' : 'No open picks right now.'; s2 = "Tonight's earlier picks are on the Live tab.";
-    } else t = 'No picks posted.';
+    } else t = 'No picks yet today.';
+    var sportNotes = [];
+    if (S.sport === 'all') {
+      var nexts = [];
+      arr(S.allResults).filter(function (r) { return r.slate.ok; }).forEach(function (r) {
+        var why = isObj(r.slate.v.empty) && r.slate.v.empty.why ? noDK(r.slate.v.empty.why) : null;
+        if (why) sportNotes.push(h('div', { class: 's' }, sportBadge(null, r.sport), why));
+        var at = isObj(r.slate.v.status) ? ms(r.slate.v.status.next_read_at) : null;
+        if (at != null) nexts.push(at);
+      });
+      if (nexts.length) nx = fStamp(Math.min.apply(null, nexts));
+    }
     if (!nx && !(emp && emp.text) && fStamp(isObj(sl.status) ? sl.status.next_read_at : null)) nx = fStamp(sl.status.next_read_at);
     /* P3: upcoming games */
     var upGames = arr(sl.games).filter(isObj).filter(function(g) { return !gameStarted(g) && g.away && g.home; });
     upGames.sort(function(a,b) { return (ms(a.start)||0) - (ms(b.start)||0); });
     var emptyCard = h('div', { class: 'card empty' }, h('div', { class: 't', text: t }), s2 ? h('div', { class: 's', text: s2 }) : null,
       nx ? h('div', { class: 's', text: 'Next check ' + nx }) : null);
+    sportNotes.forEach(function (n) { emptyCard.appendChild(n); });
     if (upGames.length) {
       var upBox = h('div', { class: 'upcoming' });
       upGames.forEach(function(g) {
         upBox.appendChild(h('div', { class: 'up-row' },
-          h('span', { class: 'up-teams', text: str(g.away) + ' vs ' + str(g.home) }),
+          h('span', { class: 'up-teams' }, S.sport === 'all' ? sportBadge(null, g.sport) : null, str(g.away) + ' vs ' + str(g.home)),
           h('span', { class: 'up-time', text: fTime(ms(g.start)) || 'TBD' })));
       });
       emptyCard.appendChild(upBox);
@@ -2140,11 +2171,21 @@ function renderPicks() {
     app.appendChild(smallFoot());
   }
 }
+/* All with one feed down: say so on every view instead of quietly showing half the picture */
+var FEED_DOWN_BODY = { picks: 'Showing {up} only.', live: 'Showing {up} only.', games: 'Showing {up} games only.', record: 'These totals are {up} only.' };
+function feedDownBanner(view) {
+  if (S.sport !== 'all' || !S.allResults) return null;
+  var down = arr(S.allResults).filter(function (r) { return !r.slate.ok; });
+  if (!down.length || down.length === S.allResults.length) return null;
+  var up = SPORT_LABELS[arr(S.allResults).filter(function (r) { return r.slate.ok; })[0].sport];
+  return banner('warn', SPORT_LABELS[down[0].sport] + " didn't load.", FEED_DOWN_BODY[view].replace('{up}', up),
+    h('div', null, h('button', { class: 'btn ghost', type: 'button', text: 'Retry', on: { click: function () { S.loaded = false; S.loadErr = false; render(); load().then(schedule); } } })));
+}
 function noSlate(title) {
   app.appendChild(header(title, null));
   if (title === 'Live') app.appendChild(trkSwitch());
   app.appendChild(h('div', { class: 'card empty', style: 'margin-top:12px' },
-    h('div', { class: 't', text: S.loadErr === 'file' ? "The picks file couldn't be read. Trying again." : "Can't load the picks. Check your connection." }),
+    h('div', { class: 't', text: S.loadErr === 'file' ? "Couldn't load picks. Trying again." : "Can't load the picks. Check your connection." }),
     h('div', { class: 's', text: 'No picks are shown rather than old ones.' }),
     h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn secondary', type: 'button', text: 'Try again',
       on: { click: function () { S.loaded = false; S.loadErr = false; render(); load().then(schedule); } } }))));
@@ -2733,6 +2774,7 @@ function renderGamesAll() {
   if (S.histGame) { renderHistGame(S.histGame); return; }
   top('Games', true);
   if (!S.allResults) { loadingView(); return; }
+  var down = feedDownBanner('games'); if (down) app.appendChild(down);
   var allGames = [];
   arr(S.allResults).forEach(function (r) {
     if (!r.slate.ok) return;
@@ -2780,6 +2822,7 @@ function renderLiveAll() {
   tu = Math.round(tu * 100) / 100;
   var old = okSports.length > 0 && allOld;
   top('Live', true, liveFresh(anyStarted, old));
+  var down = feedDownBanner('live'); if (down) app.appendChild(down);
   if (old) app.appendChild(oldSlateBanner(oldDay));
   app.appendChild(liveHead(old ? fDateShort(oldDay) : 'Today', tw, tl, tu, okSports.filter(function (sp) { return sportSt[sp]; }).map(function (sp) { return { sport: sp, w: sportSt[sp].w, l: sportSt[sp].l }; })));
   var anyOn = false;
@@ -2816,6 +2859,7 @@ function renderLiveAll() {
 function renderRecordAll() {
   top('Record', false);
   if (!S.allResults) { app.appendChild(h('div', { class: 'stack' }, h('div', { class: 'skel sm' }), h('div', { class: 'skel' }))); return; }
+  var down = feedDownBanner('record'); if (down) app.appendChild(down);
   /* build merged nights first (chips need entry data) */
   var nightMap = {}, mergedNights = [];
   arr(S.allResults).forEach(function (r) {
@@ -3510,7 +3554,7 @@ function renderHistPlayer(hp) {
   }
   var pData = isObj(doc.players) ? doc.players[str(hp.pid)] : null;
   if (!pData) {
-    app.appendChild(h('p', { class: 'ph-empty', text: 'No stats on file for this player.' }));
+    app.appendChild(h('p', { class: 'ph-empty', text: 'No stats for this player.' }));
     app.appendChild(smallFoot()); return;
   }
   var stat = glStatKey();
@@ -3859,7 +3903,7 @@ function renderRecord() {
   if (!S.loaded) { app.appendChild(h('div', { class: 'stack' }, h('div', { class: 'skel sm' }), h('div', { class: 'skel' }))); return; }
   if (!S.record) {
     app.appendChild(h('div', { class: 'card empty', style: 'margin-top:12px' },
-      h('div', { class: 't', text: S.recordErr === 'file' ? "The Record file couldn't be read. Trying again." : "Can't load the Record. Check your connection." }),
+      h('div', { class: 't', text: S.recordErr === 'file' ? "Couldn't load the Record. Trying again." : "Can't load the Record. Check your connection." }),
       h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn secondary', type: 'button', text: 'Try again', on: { click: function () { load().then(render); } } }))));
     app.appendChild(smallFoot()); return;
   }
@@ -4730,8 +4774,8 @@ function statusBody(body) {
   /* one row per feed, like a service status page: name + state dot, then the plain sentence; the header sums them up */
   var rows = [], nBad = 0;
   var row = function (k, v, bad, na) { if (bad) nBad++; rows.push(h('div', { class: 'kv' }, h('span', { class: 'k' }, h('i', { class: bad ? 'bad' : (na ? 'na' : null) }), k), h('span', { class: 'v' + (bad ? ' bad' : ''), text: v }))); };
-  if (!S.slate) row('Picks', S.loadErr === 'file' ? "The picks file couldn't be read. Trying again." : "Can't load the picks. Check your connection.", true);
-  if (S.fetchFail) row('Connection', (S.fetchFail === 'file' ? "The picks file couldn't be read. Trying again." : "Can't reach the picks right now.") + ' Showing what loaded at ' + (fTime(S.loadedAt) || 'an earlier time') + '.', true);
+  if (!S.slate) row('Picks', S.loadErr === 'file' ? "Couldn't load picks. Trying again." : "Can't load the picks. Check your connection.", true);
+  if (S.fetchFail) row('Connection', (S.fetchFail === 'file' ? "Couldn't load picks. Trying again." : "Can't reach the picks right now.") + ' Showing what loaded at ' + (fTime(S.loadedAt) || 'an earlier time') + '.', true);
   row('Page data', fStamp(statusAt()) ? 'Last update ' + fStamp(statusAt()) : 'Last update time not on file', false);
   var lr = isObj(st.last_run) ? st.last_run : null;
   if (lr) row('Last run', lr.ok === false ? 'The last update failed' + (fStamp(lr.at) ? ' at ' + fStamp(lr.at) : '') + '.' : 'Ran fine' + (fStamp(lr.at) ? ' at ' + fStamp(lr.at) : '') + '.', lr.ok === false);

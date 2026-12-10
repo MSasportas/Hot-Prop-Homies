@@ -301,7 +301,7 @@ class Suspension(LeashCase):
     def test_a_scope_on_probation_says_so_in_plain_words(self):
         self.write_cfg([dict(SCOPES[0], probation=True)] + SCOPES[1:])
         self.losses(3)
-        self.assertEqual(self.check()["probation_lines"], ["All picks: first 50 bets on a short leash (3 so far)."])
+        self.assertEqual(self.check()["probation_lines"], ["New rule, still on trial: first 50 bets (3 so far)."])
         self.write_cfg(SCOPES)
         self.assertEqual(self.check()["probation_lines"], [])
 
@@ -456,7 +456,7 @@ class RuleScopes(LeashCase):
         r = self.check()
         self.assertEqual(r["scopes"]["np1:*"]["n"], 0)
         self.assertEqual(r["scopes"]["np1:*"]["status"], leash.PROBATION)
-        self.assertEqual(r["probation_lines"], ["NP1: first 50 bets on a short leash (0 so far)."])
+        self.assertEqual(r["probation_lines"], ["New rule, still on trial: first 50 bets (0 so far)."])
 
     def test_the_original_scope_stays_the_headline_scope(self):
         self.losses(2, slate="2026-12-08")
