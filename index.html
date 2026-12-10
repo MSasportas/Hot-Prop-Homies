@@ -265,6 +265,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 /* live */
 .tonight{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:12px}
 .tonight-t{font:400 var(--fs-18)/24px var(--head);letter-spacing:.01em}
+.tonight-t.dated{font:600 var(--fs-18)/24px var(--body)}
 .tonight .nb{font:600 var(--fs-14)/20px var(--num)}
 .lvupd{margin-top:6px;font-size:12px;line-height:17px;color:var(--muted)}
 .lvupd.bad{color:var(--warn);font-weight:600}
@@ -1014,8 +1015,11 @@ function renderSwitcher() {
   var hdr = document.querySelector('.hdr');
   if (hdr && swEl.parentNode !== hdr) hdr.appendChild(swEl);
   while (swEl.firstChild) swEl.removeChild(swEl.firstChild);
+  var off = S.view === 'live' && TK.seg === 'tracker';  /* My Tracker always shows both sports, so the switch does nothing there */
+  swEl.classList.toggle('off', off);
+  if (off) swEl.setAttribute('aria-disabled', 'true'); else swEl.removeAttribute('aria-disabled');
   ['all', 'nba', 'nhl'].forEach(function (sp) {
-    swEl.appendChild(h('button', { type: 'button', 'aria-pressed': S.sport === sp ? 'true' : 'false', text: SPORT_LABELS[sp],
+    swEl.appendChild(h('button', { type: 'button', tabindex: off ? '-1' : null, 'aria-pressed': S.sport === sp ? 'true' : 'false', text: SPORT_LABELS[sp],
       on: { click: function () { setSport(sp); } } }));
   });
 }
@@ -1202,6 +1206,18 @@ function expired(sp) {
   if (!sp && S.slate && S.slate.bySport) return allSportsInPlay().every(expired);
   var m = slateMeta(sp), v = m ? ms(m.valid_until) : null;
   return v != null && now() > v;
+}
+/* a slate is old when its valid-until has passed or it is not for today (Eastern): its results are from an earlier night */
+/* run fn with the page pointed at one sport's own slate and record (All keeps both in S.allResults) */
+function inSport(r, fn) {
+  var sv = S.sport, sl = S.slate, sr = S.record;
+  S.sport = r.sport; S.slate = r.slate.v; S.record = r.record.ok ? r.record.v : null;
+  try { return fn(); } finally { S.sport = sv; S.slate = sl; S.record = sr; }
+}
+function slateIsOld(meta) {
+  if (!meta) return false;
+  var v = ms(meta.valid_until), day = str(meta.slate || meta.slate_date);
+  return (v != null && now() > v) || (day !== '' && day !== trkEtDay(now()));
 }
 function expiredSports() { return S.slate && S.slate.bySport ? Object.keys(S.slate.bySport).filter(expired) : []; }
 function statusAt(sp) {
@@ -1560,9 +1576,9 @@ function slateDateText() {
   return expired() ? fDay(now()) : (slateDay() ? fDateLong(slateDay()) : fDay(now()));
 }
 /* the top of every tab: title, then one line saying how fresh everything is (tap = Info) */
-function top(title, withDate) {
+function top(title, withDate, fresh) {
   app.appendChild(header(title, withDate ? slateDateText() : null));
-  var el = freshStrip(); if (el) app.appendChild(el);
+  var el = title === 'Live' ? fresh : freshStrip(); if (el) app.appendChild(el);
   if (title === 'Live') app.appendChild(trkSwitch());
 }
 function freshStrip() {
@@ -2451,6 +2467,24 @@ function livePoll() {
   });
 }
 function agoText(t) { var s = Math.max(0, Math.floor((Date.now() - t) / 1000)); return s < 60 ? s + 's ago' : Math.floor(s / 60) + 'm ' + (s % 60) + 's ago'; }
+/* the one freshness line on Live: the live feed's age, or the plain update line when nothing is on; tap = Info */
+function liveFresh(started, old) {
+  if (!S.loaded) return null;
+  if (old) return infoLine('Not updating', true);
+  if (!started) return freshStrip();
+  var la = liveAgo();
+  return infoLine(la.text, la.bad);
+}
+function infoLine(text, bad) {
+  return h('button', { class: 'rowbtn', type: 'button', 'aria-label': 'Update status. Opens Info.', on: { click: function () { go('info'); } } },
+    h('span', { id: 'lvupd', class: 'grow statusline' + (bad ? ' wt' : ''), role: 'status', text: text }), h('span', { class: 'chev' }, icon('right', 16)));
+}
+/* what the dots mean, said once per Live view */
+function liveLegend() {
+  var pip = app.querySelector('.picks-list .pip');
+  if (!pip) return;
+  app.insertBefore(h('p', { class: 'note', text: 'Dots count his stat. Green: counted. Yellow: used. Red ring: the one that loses it.' }), pip.closest('.picks-list'));
+}
 function liveAgo() {
   if (L.fail && L.lastTry != null) return { text: 'Live scores unavailable. Trying again every 10 seconds.', bad: true };
   if (L.at == null) return { text: 'Getting live scores', bad: false };
@@ -2460,7 +2494,7 @@ function liveTick() {
   if (S.view !== 'live' || document.hidden) return;
   var el = document.getElementById('lvupd'); if (!el) return;
   var a = liveAgo(); if (el.textContent !== a.text) el.textContent = a.text;
-  el.className = 'lvupd' + (a.bad ? ' bad' : '');
+  el.className = 'grow statusline' + (a.bad ? ' wt' : '');
 }
 function clockSec(c) { var s = str(c); if (!s) return 0; var m = /^(\d+):(\d+(?:\.\d+)?)$/.exec(s); if (m) return parseInt(m[1], 10) * 60 + parseFloat(m[2]); return parseFloat(s) || 0; }
 function gameProgress(lg) { if (!lg || lg.state === 'pre') return 0; var per = num(lg.period) || 0; return per * 10000 - (lg.in_break ? 0 : clockSec(str(lg.clock))); }
@@ -2509,10 +2543,10 @@ function tracker(p, s, fin, dnp) {
     el = h('span', { class: 'pips', 'aria-hidden': 'true' });
     if (side === 'over') {
       var T = Math.floor(ln) + 1;
-      for (i = 0; i < T; i++) el.appendChild(h('span', { class: 'pip' + (i < k ? ' on' : '') }));
+      for (i = 0; i < T; i++) el.appendChild(h('span', { class: 'pip' + (i < k ? ' on' : ''), title: i < k ? 'Counted' : 'Still needed' }));
     } else {
       var R = Math.floor(ln);
-      for (i = 0; i < R; i++) el.appendChild(h('span', { class: 'pip' + (i < k ? ' used' : '') }));
+      for (i = 0; i < R; i++) el.appendChild(h('span', { class: 'pip' + (i < k ? ' used' : ''), title: i < k ? 'Used' : 'Still free' }));
       el.appendChild(h('span', { class: 'pip lose' + (k > R ? ' on' : ''), title: 'This one loses it' }));
     }
   } else {
@@ -2603,24 +2637,29 @@ function liveCard(p, d, sport) {
 }
 /* the Live header: the word, then the night's W-L and units; per-sport W-L (All) follows */
 function liveHead(label, w, l, u, perSport) {
-  var none = !(w + l), el = h('div', { class: 'tonight' }, h('span', { class: 'tonight-t', text: label + (none ? ':' : '') }));
+  var none = !(w + l), el = h('div', { class: 'tonight' }, h('span', { class: 'tonight-t' + (/\d/.test(label) ? ' dated' : ''), text: label + (none ? ':' : '') }));
   if (none) { el.appendChild(h('span', { class: 'mu', text: 'no results yet' })); return el; }
   el.appendChild(h('span', { class: 'nu nu-m', text: w + '-' + l }));
   el.appendChild(nu(u, 'm'));
   arr(perSport).forEach(function (ss) { el.appendChild(h('span', { class: 'nb' }, sportBadge(null, ss.sport), ss.w + '-' + ss.l)); });
   return el;
 }
+function oldSlateBanner(day) {
+  return banner('warn', 'This slate is old' + (day ? ' (' + fDateShort(day) + ').' : '.'), 'Results below are from then.');
+}
 function renderLive() {
   if (S.sport === 'all') { renderLiveAll(); return; }
   if (!S.loaded) { loadingView(); return; }
   if (!S.slate) { noSlate('Live'); return; }
-  top('Live', true);
-  if (expired()) {
+  var d = split(), old = slateIsOld(S.slate);
+  top('Live', true, liveFresh(d.started.length > 0, old));
+  if (old && !d.started.length) {
+    app.appendChild(oldSlateBanner(slateDay()));
     app.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: 'No games on right now.' }),
       h('div', { class: 's', text: "Today's picks aren't in yet. Last night's results are on the Record tab." })));
     app.appendChild(smallFoot()); return;
   }
-  var d = split(), w = 0, l = 0, u = 0;
+  var w = 0, l = 0, u = 0;
   /* tonight so far: finished (graded) picks the Record counts, at the posted price; voids and pushes stay out of W-L */
   d.started.forEach(function (p) {
     var r = isObj(p.result) ? p.result : (isObj(p.graded) ? p.graded : null); if (!r) return;
@@ -2628,8 +2667,8 @@ function renderLive() {
     u += num(r.units) || 0;
   });
   u = Math.round(u * 100) / 100;
-  app.appendChild(liveHead('Today', w, l, u));
-  if (d.started.length) { var la = liveAgo(); app.appendChild(h('div', { id: 'lvupd', class: 'lvupd' + (la.bad ? ' bad' : ''), role: 'status', text: la.text })); }
+  if (old) app.appendChild(oldSlateBanner(slateDay()));
+  app.appendChild(liveHead(old ? fDateShort(slateDay()) : 'Today', w, l, u));
   var on = d.started.filter(function (p) { return !pickFinal(p); }), done = d.started.filter(pickFinal);
   var byStart = function (a, b) { return (pickStart(a, d.games) || 0) - (pickStart(b, d.games) || 0) || evOf(b) - evOf(a); };
   var byProgress = function (a, b) { var pa = pickProgress(a, d.games), pb = pickProgress(b, d.games); return pa !== pb ? pb - pa : byStart(a, b); };
@@ -2642,6 +2681,7 @@ function renderLive() {
     var list = h('div', { class: 'picks-list' });
     on.concat(done).forEach(function (p) { list.appendChild(liveCard(p, d)); });
     app.appendChild(list);
+    liveLegend();
   }
   app.appendChild(smallFoot());
 }
@@ -2717,13 +2757,14 @@ function renderGamesAll() {
   app.appendChild(smallFoot());
 }
 function renderLiveAll() {
-  top('Live', true);
-  if (!S.allResults) { loadingView(); return; }
+  if (!S.allResults) { top('Live', true); loadingView(); return; }
   /* today's running W/L/units for already-graded picks, with per-sport breakdown */
-  var sportSt = {}, tw = 0, tl = 0, tu = 0;
+  var sportSt = {}, tw = 0, tl = 0, tu = 0, okSports = [], oldDay = '', allOld = true, anyStarted = false;
   ['nba', 'nhl'].forEach(function(sp) {
     var r = null; arr(S.allResults).forEach(function(x) { if (x.sport === sp) r = x; });
     if (!r || !r.slate.ok) return;
+    okSports.push(sp);
+    if (slateIsOld(r.slate.v)) { var day = str(r.slate.v.slate || r.slate.v.slate_date); if (day > oldDay) oldDay = day; } else allOld = false;
     var sw = 0, sl = 0, su = 0;
     arr(r.slate.v.picks).filter(isObj).forEach(function(p) {
       var g = sp === 'nhl' ? (isObj(p.graded) ? p.graded : null) : (isObj(p.result) ? p.result : null);
@@ -2734,9 +2775,13 @@ function renderLiveAll() {
     su = Math.round(su * 100) / 100;
     if (sw + sl) sportSt[sp] = { w: sw, l: sl, u: su };
     tw += sw; tl += sl; tu += su;
+    if (inSport(r, function () { return split().started.length > 0; })) anyStarted = true;
   });
   tu = Math.round(tu * 100) / 100;
-  app.appendChild(liveHead('Today', tw, tl, tu, ['nba', 'nhl'].filter(function (sp) { return sportSt[sp]; }).map(function (sp) { return { sport: sp, w: sportSt[sp].w, l: sportSt[sp].l }; })));
+  var old = okSports.length > 0 && allOld;
+  top('Live', true, liveFresh(anyStarted, old));
+  if (old) app.appendChild(oldSlateBanner(oldDay));
+  app.appendChild(liveHead(old ? fDateShort(oldDay) : 'Today', tw, tl, tu, okSports.filter(function (sp) { return sportSt[sp]; }).map(function (sp) { return { sport: sp, w: sportSt[sp].w, l: sportSt[sp].l }; })));
   var anyOn = false;
   arr(S.allResults).forEach(function (r) {
     if (!r.slate.ok) return;
@@ -2765,6 +2810,7 @@ function renderLiveAll() {
     app.appendChild(list);
     S.sport = savedSport; S.slate = savedSlate; S.record = savedRecord;
   });
+  liveLegend();
   app.appendChild(smallFoot());
 }
 function renderRecordAll() {
@@ -5252,7 +5298,7 @@ function trkTrack(b, ev) {
   return tk;
 }
 function trkGameLine(b, ev) {
-  var g = ev.g, nhl = b.sport === 'nhl', away = b.home ? b.opp : b.team, home = b.home ? b.team : b.opp, st, start = g && g.start != null ? g.start : b.start, score = null;
+  var g = ev.g, nhl = b.sport === 'nhl', away = b.home ? b.opp : b.team, home = b.home ? b.team : b.opp, st, start = g && g.start != null ? g.start : (b.start != null ? b.start : trkSlateStart(b.sport, b.gameKey)), score = null;
   if (ev.past) st = b.settled && b.settled.why === 'unfinished' ? 'Game did not finish' : 'Final';
   else if (!g) st = fTime(start) ? 'Starts ' + fTime(start) : 'Game time not posted';
   else if (g.state === 'pre') st = fTime(start) ? 'Starts ' + fTime(start) : 'Starting';
@@ -5676,10 +5722,13 @@ function trkClearFinished() {
 }
 function renderTracker() {
   var it = trkItems(), sel = TK.select, today = it.today, el, la = trkAgo(), eligible = TK.bets.filter(trkEligible);
+  var healed = false;
+  TK.bets.forEach(function (b) { var t = b.start == null ? trkSlateStart(b.sport, b.gameKey) : null; if (t != null) { b.start = t; trkTouch(b); healed = true; } });
+  if (healed) trkSave();
   app.appendChild(header('Live', null));
   app.querySelector('.hdr').classList.add('trkhdr');
   app.appendChild(trkSwitch());
-  if (S.sport !== 'all') app.appendChild(h('p', { class: 'trkhelp', text: 'My Tracker shows both sports.' }));
+  app.appendChild(h('p', { class: 'trkhelp', text: 'My Tracker shows both sports.' }));
   app.appendChild(h('div', { class: 'trkban', role: 'note' }, sel ? 'Pick 2 or more bets for your parlay.' : [h('b', { text: 'MY TRACKER.' }), ' Your own notes. Not a Hot Prop Homies pick. Not on the Record.']));
   if (TK.mem) app.appendChild(banner('warn', null, "Can't save on this browser. Your tracker will be gone when you close this tab."));
   if (sel) { trkSelectView(eligible); return; }
@@ -5844,9 +5893,14 @@ function trkPickPlayer(p, gp) {
   trkSheetStep2(); trkGo(true);
 }
 /* a bet shaped from the sheet's choices; stat may be '' for the "right now" probe */
+/* the tip time the picks slate lists for a game (the scoreboard has none before the game starts), found by team pair */
+function trkSlateStart(sport, gameKey) {
+  var hit = sportGames(sport).filter(function (g) { return trkPair(sport, g.away, g.home) === gameKey; })[0];
+  return hit ? ms(hit.start) : null;
+}
 function trkSheetBet(stat, side, line) {
   var p = TK.sheet.player, g = TK.games[p.gameKey];
-  return { id: 'new', sport: p.sport, gameDay: trkDay(), gameKey: p.gameKey, pid: p.pid, name: p.name, team: p.team, opp: p.opp, home: p.home, start: g && g.start != null ? g.start : null,
+  return { id: 'new', sport: p.sport, gameDay: trkDay(), gameKey: p.gameKey, pid: p.pid, name: p.name, team: p.team, opp: p.opp, home: p.home, start: g && g.start != null ? g.start : trkSlateStart(p.sport, p.gameKey),
     stat: stat, side: side, line: line, createdAt: Date.now(), pastLine: false, parlayId: null, settled: null };
 }
 function trkCandidate() {
@@ -6072,13 +6126,10 @@ function renderTabs() {
       if (S.allResults) {
         arr(S.allResults).forEach(function (r) {
           if (!r.slate.ok) return;
-          var sv = S.sport, sl = S.slate, sr = S.record;
-          S.sport = r.sport; S.slate = r.slate.v; S.record = r.record.ok ? r.record.v : null;
-          if (split().started.length) hasLive = true;
-          S.sport = sv; S.slate = sl; S.record = sr;
+          if (!slateIsOld(r.slate.v) && inSport(r, function () { return split().started.length > 0; })) hasLive = true;
         });
       } else if (S.slate) {
-        hasLive = split().started.length > 0;
+        hasLive = !slateIsOld(S.slate) && split().started.length > 0;
       }
     }
     rail.liveDot.className = 'dot ok';
