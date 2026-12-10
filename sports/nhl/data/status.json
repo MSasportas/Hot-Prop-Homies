@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-10",
- "started_at": "2026-12-10T17:30:18-05:00",
- "status_at": "2026-12-10T17:30:18-05:00",
- "finished_at": "2026-12-10T17:30:20-05:00",
- "last_ok_at": "2026-12-10T17:30:18-05:00",
+ "started_at": "2026-12-10T17:33:18-05:00",
+ "status_at": "2026-12-10T17:33:18-05:00",
+ "finished_at": "2026-12-10T17:33:20-05:00",
+ "last_ok_at": "2026-12-10T17:33:18-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "Daily Faceoff did not answer: lineups not checked"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "8 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 11 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "book_probe",
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "275 line read(s) logged"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "0 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
@@ -113,7 +113,7 @@
   "nhl_stats": "ok",
   "odds": "ok",
   "dailyfaceoff": "failed",
-  "dailyfaceoff_goalies": "failed"
+  "dailyfaceoff_goalies": "ok"
  },
  "keys": [
   {
@@ -173,10 +173,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48661617146",
-  "iteration": 2,
-  "chain_link": 2409,
+  "run_id": "48663381015",
+  "iteration": 1,
+  "chain_link": 2410,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-10T17:22:30-05:00"
+  "run_started_at": "2026-12-10T17:32:26-05:00"
  }
 }
