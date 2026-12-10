@@ -70,6 +70,39 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .pos{color:var(--good)} .neg{color:var(--bad)}
 [hidden]{display:none!important}
 
+/* ===== design system: one button, one chip, one segmented control, one badge, one units style, one direction tag ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:var(--r-md);
+  background:transparent;color:var(--fg);font:700 var(--fs-14)/18px var(--body);letter-spacing:.02em;text-align:center;white-space:nowrap;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--cta);color:var(--on-primary)}
+.btn.secondary{border-color:var(--line2);color:var(--fg)}
+.btn.ghost{color:var(--accent)}
+.btn.my{background:var(--my-edge);color:var(--on-my)}
+.btn.block{display:flex;width:100%}
+.btn.lg{min-height:48px}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.btn:active{opacity:.85}
+.chipx{position:relative;isolation:isolate;flex:none;min-height:44px;padding:0 14px;border:0;background:none;color:var(--fg2);font:600 var(--fs-13)/18px var(--body);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chipx::before{content:'';position:absolute;z-index:-1;inset:4px 0;border:1px solid var(--line2);border-radius:var(--r-pill)}
+.chipx[aria-pressed=true],.chipx[aria-selected=true],.chipx.on,.chipx.active{color:var(--on-accent)}
+.chipx[aria-pressed=true]::before,.chipx[aria-selected=true]::before,.chipx.on::before,.chipx.active::before{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:2px;padding:2px;background:var(--line);border-radius:var(--r-pill);flex:none;align-items:center}
+.seg button{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:44px;min-width:44px;padding:0 12px;border-radius:var(--r-pill);color:var(--fg2);font:600 var(--fs-13)/18px var(--body);text-align:center}
+.seg button[aria-pressed=true],.seg button.active{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg.off{opacity:.45;pointer-events:none}
+.sp-badge{display:inline-flex;align-items:center;flex:none;height:16px;padding:0 6px;border-radius:var(--r-sm);font:700 var(--fs-11)/16px var(--body);letter-spacing:.04em;margin:0 6px 0 0;vertical-align:middle}
+.sp-badge.nba{background:rgba(232,24,122,.14);color:#F060A8;box-shadow:inset 0 0 0 1px rgba(232,24,122,.55)}
+.sp-badge.nhl{background:rgba(23,233,255,.10);color:#17E9FF;box-shadow:inset 0 0 0 1px rgba(23,233,255,.45)}
+.nu{font-family:var(--num);font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nu-s{font-size:var(--fs-14)} .nu-m{font-size:var(--fs-18)} .nu-l{font-size:var(--fs-26)}
+.dir{display:inline-flex;align-items:center;gap:4px;font:700 var(--fs-12)/16px var(--body);letter-spacing:.06em;color:var(--fg2);white-space:nowrap}
+.dir svg{flex:none}
+.px{font:700 var(--fs-18)/24px var(--num);color:var(--fg)}
+.px.best{color:var(--good)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.count{display:inline-flex;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:var(--r-pill);background:var(--raise);color:var(--fg2);font:600 var(--fs-12)/22px var(--num)}
+.avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;overflow:hidden;border-radius:50%;background:var(--raise);border:1.5px solid var(--line2);color:var(--fg2);font-family:var(--body);font-weight:600}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;background:var(--raise);object-fit:cover;object-position:50% 15%;border-radius:50%}
+
 /* page column: everything right of the rail */
 .wrap{max-width:560px;margin:0 0 0 calc(var(--w) + var(--sal));padding:0 14px max(calc(28px + var(--sab)),var(--slipH,0px));min-height:100vh}
 @media (min-width:640px){.wrap{margin-left:calc(var(--w) + 24px)}}
@@ -85,15 +118,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
   .hdr h1{flex:1 1 0;min-width:0}}  /* a long title (Player Stats) wraps onto two lines beside the switcher instead of pushing the page sideways */
 .tag-test{margin:0 -14px;padding:calc(var(--sat) + 3px) 14px 3px;font-size:11px;line-height:16px;color:var(--warn);background:var(--warn-soft);border-bottom:1px solid var(--line)}
 .tag-test+.hdr{padding-top:12px;top:0}
-/* sport switcher pill */
-/* 40px buttons; the negative block margin keeps the header the height it was */
-.sport-sw{display:flex;gap:2px;background:var(--line);border-radius:999px;padding:2px;flex:none;align-items:center;align-self:center;margin-block:-9px}
-.sport-sw button{display:flex;align-items:center;justify-content:center;min-height:40px;min-width:44px;padding:0 10px;border-radius:999px;font-size:12px;line-height:17px;font-weight:600;color:var(--muted)}
-.sport-sw button[aria-pressed=true]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sport-sw{align-self:center}
+.sport-sw button{padding:0 10px}
 /* sport badge on pick tiles in All mode */
-.sp-badge{display:inline-block;padding:1px 5px;border-radius:4px;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.04em;vertical-align:1px;margin-left:5px;flex:none}
-.sp-badge.nba{background:rgba(232,24,122,.14);color:#F060A8;box-shadow:inset 0 0 0 1px rgba(232,24,122,.55)}
-.sp-badge.nhl{background:rgba(23,233,255,.10);color:#17E9FF;box-shadow:inset 0 0 0 1px rgba(23,233,255,.45)}
 /* all-mode sport section headers */
 .sport-sec-h{display:flex;align-items:center;gap:6px;margin:16px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line2)}
 .sport-sec-h h2{font:400 14px/20px var(--head);margin:0}
@@ -137,9 +164,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .tile.open{grid-column:1 / -1;border-color:var(--primary);background:var(--selected-bg)}
 .tile.open .nm{color:var(--selected-text)}
 .tile .top{display:flex;gap:6px;align-items:center;min-width:0}
-.hs{flex:none;width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 15%;background:var(--raise);border:1px solid var(--line)}
-.tile .hs{width:26px;height:26px}
-.tile.open .hs{width:30px;height:30px}
 .tile .nm{display:block;flex:1;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
 .tile .nm .fn,.tile .nm .ln{display:block;min-width:0;overflow:hidden;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
 .tile .nm .fn{font:500 13px/15px var(--cond);color:var(--muted)}
@@ -178,7 +202,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .xp .stp{max-width:100%;white-space:normal}
 .xp .stp .trk{flex:none}
 .xp .stp .n{width:8px;height:8px} .xp .stp .c{width:10px}
-.chip.hollow{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line2);border-radius:4px;font-size:12px;color:var(--fg2)}
 /* opened tile */
 .xp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:19px;color:var(--fg2)}
 .xp>*+*{margin-top:8px}
@@ -197,9 +220,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .chance{font-size:14px;line-height:19px;color:var(--fg2)}
 .chance b{font-weight:700;color:var(--fg)}
 /* tap to bet */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;
-  border:1px solid var(--line2);color:var(--fg);font:600 14px/20px var(--body)}
-.btn.hr{width:100%;background:var(--cta);color:var(--on-primary);border-color:var(--cta);text-decoration:none;white-space:nowrap}
 /* select to slip: Select mode swaps each tile's photo for a check circle; a bar at the bottom adds the picks to Hard Rock */
 .sec-h.hasbtn{flex-wrap:wrap}
 .sec-h.hasbtn h2{flex:1 0 auto}
@@ -231,9 +251,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .slipbar .lk{display:flex;align-items:center;min-height:44px;margin:-12px 0;padding:0 8px;color:var(--accent);font:600 13px/18px var(--body)}
 .slipbar .lk:last-child{margin-right:-8px}
 .slipbar .note{margin-top:2px;font-size:12px;line-height:16px;color:var(--muted)}
-.slipbar .btn.hr{min-height:48px;margin-top:8px;font-size:16px}
-.slipbar .btn.hr:not([href]){opacity:.5;pointer-events:none}
-.slipbar .btn.dk{min-height:44px;margin-top:8px;width:100%;text-decoration:none;white-space:nowrap}
+.slipbar .btn.block{margin-top:8px}
+.slipbar .btn.primary:not([href]){opacity:.5;pointer-events:none}
 /* TOO LATE: off the board before tip. Solid Dugout Navy stamp, the tile dimmed under it; the price is not struck */
 .tile.late{border-color:var(--line)}
 .tile.late .dimmed{opacity:.5}
@@ -352,14 +371,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .picks-list{display:flex;flex-direction:column;gap:0;padding:10px 0 100px}
 .stat-pick{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
 .sp-header{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
-.sp-hs{width:38px;height:38px;border-radius:50%;background:var(--raise);border:1.5px solid var(--line2);flex-shrink:0;overflow:hidden}
-.sp-hs img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:50%}
 .sp-name{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}
 .sp-team{font:400 11px/13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .sp-rule{width:fit-content;max-width:calc(100% - 28px);margin:0 14px 8px;font:600 11px/14px var(--body);color:var(--warn);background:var(--warn-soft);border-radius:4px;padding:0 6px;text-transform:uppercase;letter-spacing:.06em;overflow-wrap:anywhere}
 .sp-player{font:600 16px/20px var(--body);color:var(--fg)}
 .sp-conf{text-align:right;flex-shrink:0}
-@media (max-width:359px){.stat-pick.selmode .sp-hs{display:none}}  /* the check circle takes the photo's place: with both, a long name gets ~50px beside the number */
+@media (max-width:359px){.stat-pick.selmode .avatar{display:none}}  /* the check circle takes the photo's place: with both, a long name gets ~50px beside the number */
 .sp-conf-pct{font:700 20px/28px var(--num);color:var(--good)}
 .sp-conf-pct.warn{color:var(--warn)}
 .sp-conf-pct.bad{color:var(--bad)}
@@ -485,9 +502,7 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .lab-b:last-child{border-bottom:0}
 /* lab cards: a dashed border means paper, solid means real picks */
 .lab-lede{margin:10px 0 0;font-size:13px;line-height:19px;color:var(--muted)}
-.lab-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.lab-chip{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--fg2);font:600 12px/16px var(--num);white-space:nowrap;cursor:pointer}
-.lab-chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.lab-chips{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}
 .lab-pipe{display:flex;gap:10px;margin:14px 0 0;max-width:560px}
 .lab-pipe-b{flex:1;min-height:60px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);text-align:left;cursor:pointer}
 .lab-pipe-b[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
@@ -613,10 +628,9 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .plain{margin:10px 0 0;padding:0 0 0 18px;font-size:14px;line-height:20px;color:var(--fg2)}
 .plain li{margin:0 0 6px}
 .fixed{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;line-height:19px;font-weight:600;color:var(--fg)}
-.cutsw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.cswb{flex:0 0 auto;min-height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);color:var(--fg2);font:inherit;font-size:13px}.cswb:first-letter{text-transform:uppercase}.cut h3{display:none}.cswb.on{background:var(--selected-bg);color:var(--selected-text);border-color:var(--selected-bg)}
-.rf-row{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px}
-.rf-btn{flex:0 0 auto;min-height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);color:var(--fg2);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}.rf-btn.on{background:var(--selected-bg);color:var(--selected-text);border-color:var(--selected-bg)}
-.rf-clr{margin-left:4px;flex:0 0 auto;min-height:32px;padding:0 10px;background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer}
+.cutsw{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}.cswb:first-letter{text-transform:uppercase}.cut h3{display:none}
+.rf-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0 0}
+.rf-clr{flex:none;min-height:44px;padding:0 10px;background:none;border:0;color:var(--muted);font-size:var(--fs-12);cursor:pointer}
 /* P1: confidence badge */
 .tagx.conf{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 5px;border-radius:4px}
 /* P2: 7-day W-L strip */
@@ -639,9 +653,8 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 
 /* My Tracker: Matt's own notes. Dashed purple edges and a MINE tag mark everything as his, never a pick. Nothing here is smaller than 13px. */
 :root{--my-edge:#8B7CF0;--my-text:#B9AEFF;--my-soft:rgba(139,124,240,.14);--on-my:#090812;--bad-text:#FF7A93}
-.trkseg{display:flex;gap:2px;margin-top:12px;padding:2px;border-radius:999px;background:var(--line)}
-.trkseg button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;border-radius:999px;font:600 14px/20px var(--body);color:var(--muted);text-align:center}
-.trkseg button[aria-pressed=true]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.trkseg{margin-top:12px}
+.trkseg button{flex:1 1 0}
 .trkfold{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;margin-top:10px;padding:6px 0;border-bottom:1px solid var(--line2);font:700 16px/22px var(--body);color:var(--fg)}
 .trkfold-t{display:flex;flex-direction:column;min-width:0}
 .trkfold-s{font:400 13px/18px var(--body);color:var(--fg2)}
@@ -652,7 +665,7 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .trkhelp{margin:8px 0 0;font:400 13px/18px var(--body);color:var(--muted)}
 .trkban{margin-top:10px;padding:10px 12px;border:1.5px dashed var(--my-edge);border-radius:8px;background:var(--my-soft);font:400 13px/18px var(--body);color:var(--fg)}
 .trkban b{color:var(--my-text);font-weight:700;letter-spacing:.02em}
-.trkadd{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--my-edge);color:var(--on-my);font:700 16px/22px var(--body);text-align:center}
+.trkadd{margin-top:12px}
 .trkadd:disabled{background:var(--raise);color:var(--fg2)}
 .trktally{margin-top:12px;font:400 14px/20px var(--body);color:var(--muted)}
 .trkpl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
@@ -665,11 +678,8 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .trk.fin{opacity:.85}
 .tile.trk.sel{border-style:solid;background:var(--my-soft)}
 .trktop{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px;min-width:0}
-.trktop .hs{width:30px;height:30px}
-.hs.ini{display:inline-flex;align-items:center;justify-content:center;font:700 13px/1 var(--cond);color:var(--fg2)}
 .trkn{display:flex;align-items:center;flex:1 1 96px;min-width:0;min-height:44px;margin:-9px 0;padding:0;font:600 16px/20px var(--cond);letter-spacing:.005em;color:var(--fg);text-align:left;overflow-wrap:normal;word-break:normal;hyphens:none}
 .trkbd{display:flex;flex:none;align-items:center;gap:6px;margin-left:auto}
-.trkbd .sp-badge{margin:0;padding:1px 6px;font-size:13px;line-height:18px;white-space:nowrap}
 .mine{display:inline-block;padding:0 5px;border:1px solid var(--my-edge);border-radius:4px;font:700 13px/18px var(--cond);letter-spacing:.08em;color:var(--my-text);white-space:nowrap}
 .trkbet{margin-top:6px;font:600 14px/20px var(--num);color:var(--fg2);overflow-wrap:anywhere}
 .trk .lvh,.trk .lvg2,.trk .lvn.st{font-size:13px;line-height:18px;white-space:normal}
@@ -738,7 +748,7 @@ body.trk-sel .wrap{padding-bottom:calc(88px + var(--sab))}
 body.trk-sel .trkt{bottom:calc(84px + var(--sab))}
 body.trk-toast .wrap{padding-bottom:calc(96px + var(--sab))}
 #trkupd{font-size:13px;line-height:18px}
-.trkhdr .sport-sw button{font-size:13px}
+.seg.off button{cursor:default}
 .trkbar{flex-wrap:nowrap;gap:6px}
 .trkbar .trkbtn{flex:none;padding:0 10px;font-size:14px}
 .trkcnt{min-width:0;font-size:14px}
@@ -761,10 +771,9 @@ body.trk-lock{overflow:hidden}
 .trks-f{flex:none;padding:10px 16px calc(10px + var(--sab));border-top:1px solid var(--line2);background:var(--surface)}
 .trks-f .trkhelp{margin:0 0 8px}
 .trks-f .trkhelp:empty{display:none}
-.trks-f .trkadd{margin-top:0;min-height:52px}
+.trks-f .trkadd{margin-top:0}
 .trkl{margin-top:4px}
 .trkgh{position:sticky;top:0;z-index:1;padding:12px 0 6px;background:var(--surface);font:700 13px/18px var(--body);color:var(--fg2)}
-.trkgh .sp-badge{margin-left:0;font-size:13px;line-height:18px}
 .trkpr{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line)}
 .trkpr.dim{opacity:.55}
 .trkpn{flex:1;min-width:0}
@@ -772,7 +781,6 @@ body.trk-lock{overflow:hidden}
 .trkpt{display:block;font:400 13px/18px var(--body);color:var(--muted)}
 .trksum{margin-top:4px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--raise)}
 .trksum-t{display:flex;align-items:center;gap:10px}
-.trksum-t .hs{width:40px;height:40px}
 .trksum-n{min-width:0;font:700 16px/22px var(--cond)}
 .trkrn{margin-top:6px;font:600 16px/22px var(--num)}
 .trkprev{margin-top:14px}
@@ -851,30 +859,20 @@ body.trk-lock{overflow:hidden}
 .ph-fade.at-end::after{opacity:0}
 .ph-stat-wrap{margin:10px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .ph-stat-wrap::after{bottom:10px}
-.ph-stat-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.ph-stat-tab{flex:none;height:32px;padding:0 12px;border-radius:999px;font:600 13px/18px var(--num);background:none;border:1px solid var(--line2);color:var(--fg2);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
-.ph-stat-tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.ph-stat-tabs{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .ph-game-strip{margin:0 -14px}
-.ph-game-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.ph-game-chip{flex:none;height:28px;padding:0 10px;border-radius:999px;font:600 11px/26px var(--num);white-space:nowrap;border:1px solid var(--line2);color:var(--muted);background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ph-game-chip.active{border:1.5px solid var(--accent);color:var(--accent);background:rgba(23,233,255,.08);line-height:25px}
-.ph-edge-toggle{display:flex;gap:6px;margin-top:10px}
-.ph-edge-chip{height:28px;padding:0 12px;border-radius:999px;font:600 11px/26px var(--cond);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line2);color:var(--fg2);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ph-edge-chip.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.ph-game-chips{display:flex;gap:4px;overflow-x:auto;padding:4px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ph-edge-toggle{display:flex;gap:4px;margin-top:6px}
 .ph-edge-empty{padding:16px 0;text-align:center;font:400 13px/18px var(--body);color:var(--muted)}
 .ph-team-hdr{font:700 11px/16px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;margin-top:4px;border-bottom:1px solid var(--line)}
 .ph-edge-toggle+.ph-team-hdr{margin-top:6px}
 .ph-rates{font:600 12px/16px var(--num);color:var(--accent);margin:8px 0 4px}
 .phf-filter-area{padding:6px 0 8px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
-.phf-row{display:flex;align-items:center;height:36px;overflow:hidden}
+.phf-row{display:flex;align-items:center;min-height:44px;overflow:hidden}
 .phf-label{flex:none;width:44px;font:700 11px/14px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;user-select:none;pointer-events:none}
-.phf-chips{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:5px 14px 5px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;flex:1;min-width:0}
+.phf-chips{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:0 14px 0 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;flex:1;min-width:0}
 .phf-chips::-webkit-scrollbar{display:none}
-.phf-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;height:26px;padding:0 9px;border-radius:999px;font:600 12px/16px var(--num);border:1px solid var(--line2);color:var(--muted);background:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .1s ease,border-color .1s ease,color .1s ease}
-.phf-chip.on{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
-.phf-chip.on[data-val="hot"]{background:var(--primary);border-color:var(--primary);color:#fff}
-.phf-chip:active{opacity:.7;transform:scale(.97);transition:none}
-@media(prefers-reduced-motion:reduce){.phf-chip{transition:none}}
+
 .ph-books{display:flex;gap:8px;margin:10px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .ph-book-cell{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
 .ph-book-label{font:700 10px/12px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
@@ -894,11 +892,9 @@ body.trk-lock{overflow:hidden}
 .ph-move-connector{flex:1;min-width:12px;height:1px;background:var(--line2)}
 /* Book selector */
 .ph-book-lbl{margin-top:10px;font:700 11px/14px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ph-book-sel{display:flex;gap:6px;margin:6px 0}
-.ph-book-tab{flex:1;min-height:44px;flex-direction:column;gap:3px;border-radius:4px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 11px/14px var(--cond);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s,border-color .1s,background .1s;display:flex;align-items:center;justify-content:center;text-align:center}
+.ph-book-sel{margin:6px 0}
+.ph-book-tab{flex-direction:column;gap:3px;letter-spacing:.05em;text-transform:uppercase;font-size:var(--fs-11);-webkit-tap-highlight-color:transparent}
 .ph-book-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.5}
-.ph-book-tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.ph-book-tab:active{opacity:.7;transition:none}
 /* Over / Under buttons */
 .ph-ou{display:flex;gap:8px;margin:12px 0 4px}
 .ph-ou-btn{flex:1;min-height:44px;border-radius:8px;border:1px solid var(--line2);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:border-color .1s,background .1s}
@@ -914,7 +910,6 @@ body.trk-lock{overflow:hidden}
 .ph-slip-bar{position:fixed;bottom:0;left:calc(var(--w) + var(--sal));right:0;z-index:48;background:var(--surface);border-top:1px solid var(--line2);display:flex;align-items:center;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:12px;transform:translateY(100%);transition:transform .22s cubic-bezier(0.32,0,0.08,1)}
 .ph-slip-bar.show{transform:translateY(0)}
 .ph-slip-count{font:700 13px/18px var(--body);color:var(--fg);flex:1}
-.ph-slip-open{min-height:40px;padding:0 16px;border-radius:8px;border:none;background:var(--accent);color:var(--bg);font:600 13px/18px var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 /* Slip sheet */
 .ph-slip-sheet{position:fixed;bottom:0;left:0;right:0;z-index:51;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--line2);max-height:85vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s cubic-bezier(0.32,0,0.08,1)}
 .ph-slip-sheet.open{transform:translateY(0)}
@@ -932,13 +927,9 @@ body.trk-lock{overflow:hidden}
 .ph-slip-side.under{background:rgba(244,63,94,.18);color:var(--bad)}
 .ph-slip-rm{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:-10px -10px -10px 0;color:var(--muted);background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ph-slip-actions{display:flex;flex-direction:column;gap:8px;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));flex:none;border-top:1px solid var(--line)}
-.ph-slip-build-hr{min-height:48px;border-radius:8px;border:none;background:var(--accent);color:var(--bg);font:600 14px/20px var(--body);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.ph-slip-build-dk{min-height:48px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--fg2);font:600 14px/20px var(--body);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.ph-slip-build-hr:active,.ph-slip-build-dk:active{opacity:.7;transform:scale(.98);transition:none}
-.ph-slip-clear{min-height:40px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--muted);font:600 13px/18px var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){.ph-slip-bar,.ph-slip-sheet{transition:none}}
 .phf-btn-wrap{flex:none;display:flex;align-items:center;margin-left:auto}
-.phf-filter-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:44px;padding:0 10px;border-radius:4px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s ease,border-color .1s ease}
+.phf-filter-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 10px;border-radius:var(--r-sm);border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s ease,border-color .1s ease}
 .phf-filter-btn.has-filter{color:var(--accent);border-color:var(--accent)}
 .phf-filter-btn:active{opacity:.7;transform:scale(.97);transition:none}
 .phf-sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .22s ease}
@@ -951,11 +942,11 @@ body.trk-lock{overflow:hidden}
 .phf-sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 16px 0;display:flex;flex-direction:column;gap:20px}
 .phf-sheet-sec{display:flex;flex-direction:column;gap:9px}
 .phf-sheet-sec-label{font:700 11px/14px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);user-select:none;pointer-events:none}
-.phf-sheet-chips{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.phf-sheet-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .phf-sheet-actions{display:flex;gap:10px;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));flex:none;border-top:1px solid var(--line)}
-.phf-btn-clear{flex:1;min-height:48px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--fg2);font:600 14px/20px var(--body);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.phf-btn-apply{flex:1;min-height:48px;border-radius:8px;border:none;background:var(--accent);color:var(--bg);font:600 14px/20px var(--body);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.phf-btn-clear:active,.phf-btn-apply:active{opacity:.7;transform:scale(.98);transition:none}
+.phf-sheet-actions .btn{flex:1}
+
+
 @media(prefers-reduced-motion:reduce){.phf-sheet{transition:none}.phf-sheet-backdrop{transition:none}.phf-filter-btn{transition:none}}
 </style>
 </head>
@@ -1018,7 +1009,7 @@ var app = document.getElementById('app');
 var tabsEl = document.getElementById('tabs');
 var swEl = null;
 function renderSwitcher() {
-  if (!swEl) swEl = h('div', { class: 'sport-sw', role: 'group', 'aria-label': 'Sport' });
+  if (!swEl) swEl = h('div', { class: 'seg sport-sw', role: 'group', 'aria-label': 'Sport' });
   /* re-attach if the header was rebuilt (render clears app on every render) */
   var hdr = document.querySelector('.hdr');
   if (hdr && swEl.parentNode !== hdr) hdr.appendChild(swEl);
@@ -1140,13 +1131,16 @@ function pctNear(v) { var n = num(v); return n == null ? null : Math.round(n * 1
 function pctGiven(v) { var n = num(v); return n == null ? null : Math.round(n) + '%'; }
 function pctP(o) { return pctGiven(o.p_pct) || pctDown(o.p); }
 function pctB(o) { return pctGiven(o.breakeven_pct) || pctNear(o.breakeven); }
-function units(v, dp) {
+var UNITS_DP = 2;
+function units(v) {
   var n = num(v); if (n == null) return null;
-  var s = Math.abs(n).toFixed(dp);
+  var s = Math.abs(n).toFixed(UNITS_DP);
   if (parseFloat(s) === 0) return s + ' units';
   return (n > 0 ? '+' : '-') + s + ' units';
 }
-function uShort(v, dp) { var u = units(v, dp); return u == null ? null : u.replace(/ units$/, 'u'); }
+function uShort(v) { var u = units(v); return u == null ? null : u.replace(/ units$/, 'u'); }
+/* units as the one signed number style: size is s, m or l (14, 18, 26px); text overrides the words (the Record hero says "units") */
+function nu(v, size, text) { var t = text != null ? text : uShort(v); return t == null ? null : h('span', { class: 'nu nu-' + size + ' ' + signCls(v), text: t }); }
 function signCls(v) { var n = num(v); return n == null || n === 0 ? '' : (n > 0 ? 'pos' : 'neg'); }
 function payout(a) { var n = num(a); if (n == null || n === 0) return null; return n > 0 ? n / 100 : 100 / Math.abs(n); }
 function comma(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
@@ -1276,14 +1270,24 @@ var HS_RES = { nba: /^https:\/\/a\.espncdn\.com\/i\/headshots\/nba\/players\/ful
 /* S.heads is keyed by sport ({nba: {id: url}, nhl: {...}}) so an NBA id and an NHL id can never show each other's photo */
 /* a pick's player id: NBA picks carry pid, NHL picks carry player_id */
 function playerId(p) { var v = p && (p.pid != null ? p.pid : p.player_id); return v != null ? str(v) : null; }
-function headshot(p, cls) {
+/* the initials circle for a name; the photo, when there is one, sits over it and a failed photo uncovers it, so a card never shows an empty circle */
+var TILE_AVATAR = 26, CARD_AVATAR = 38, TRACKER_AVATAR = 30, TRACKER_SHEET_AVATAR = 40;
+var AVATAR_FONT = { 26: 11, 30: 11, 38: 14, 40: 14 };  /* circle px -> initials px, both on the type scale */
+function initials(name) { var t = str(name).trim().split(/\s+/); return ((t[0] || '').charAt(0) + (t.length > 1 ? t[t.length - 1].charAt(0) : '')).toUpperCase(); }
+function avatar(name, url, size) {
+  var el = h('span', { class: 'avatar', 'aria-hidden': 'true', style: 'width:' + size + 'px;height:' + size + 'px;font-size:' + AVATAR_FONT[size] + 'px', text: initials(name) });
+  if (!url) return el;
+  var im = h('img', { src: url, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+  im.addEventListener('error', function () { if (im.parentNode) im.parentNode.removeChild(im); });
+  el.appendChild(im);
+  return el;
+}
+function photoUrl(p) {
   var sp = (p && p.sport) || S.sport, id = playerId(p), map = S.heads && S.heads[sp];
   var u = map && id ? str(map[id]) : '';
-  if (!HS_RES[sp] || !HS_RES[sp].test(u)) return null;
-  var im = h('img', { class: cls == null ? 'hs' : cls, src: u, alt: '', loading: 'lazy', decoding: 'async', width: '30', height: '30', referrerpolicy: 'no-referrer' });
-  im.addEventListener('error', function () { if (im.parentNode) im.parentNode.removeChild(im); });
-  return im;
+  return HS_RES[sp] && HS_RES[sp].test(u) ? u : null;
 }
+function pickAvatar(p, size) { return avatar(p.player, photoUrl(p), size); }
 
 /* ---------- fetch ---------- */
 function getJSON(path) {
@@ -1509,7 +1513,7 @@ function render() {
     app.appendChild(h('div', { class: 'card empty', style: 'margin-top:12px' },
       h('div', { class: 't', text: "This page didn't load right." }),
       h('div', { class: 's', text: 'Nothing is shown rather than something wrong.' }),
-      h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn', type: 'button', text: 'Try again', on: { click: function () { location.reload(); } } }))));
+      h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn secondary', type: 'button', text: 'Try again', on: { click: function () { location.reload(); } } }))));
     if (window.console) console.warn('render failed', err);
   }
   window.scrollTo(0, y);
@@ -1639,7 +1643,7 @@ function chanceVs(p) {
 /* Names never break inside a word. A closed tile stacks first name over last name and fits the last name to its room (fitNames):
    smaller type, then no suffix, then no photo, then an initial for the first name, then a wrap after a hyphen or space at 13px, then the tile takes the full row. */
 var NAME_SUFFIX = /^(jr\.?|sr\.?|ii|iii|iv|v)$/i;
-var NAME_SIZES = [15, 14, 13];
+var NAME_SIZES = [14, 13, 12];
 function splitName(full) {
   var t = str(full).trim().replace(/\s+/g, ' ').split(' ');
   if (t.length < 2) return { first: '', last: t[0], core: t[0] };
@@ -1655,7 +1659,7 @@ function nameBlock(full, closed) {
 }
 function fitsLine(el) { return el.scrollWidth <= el.clientWidth; }
 function fitName(nm) {
-  var tile = nm.closest('.tile'), top = nm.parentNode, im = top.querySelector('.hs, .ck'), fn = nm.querySelector('.fn'), ln = nm.querySelector('.ln');
+  var tile = nm.closest('.tile'), top = nm.parentNode, im = top.querySelector('.avatar, .ck'), fn = nm.querySelector('.fn'), ln = nm.querySelector('.ln');
   var first = nm.getAttribute('data-first'), last = nm.getAttribute('data-last'), core = nm.getAttribute('data-core');
   var fitFirst = function () { if (!fn) return; fn.textContent = first; if (!fitsLine(fn)) fn.textContent = first.charAt(0) + '.'; };
   var photo = function (on) { if (!im) return; if (im.classList.contains('ck')) top.classList.toggle('cr', !on); else im.style.display = on ? '' : 'none'; };
@@ -1695,11 +1699,11 @@ function fitLines() { Array.prototype.forEach.call(app.querySelectorAll('[data-f
 function fitNames() { Array.prototype.forEach.call(app.querySelectorAll('.tile .nm[data-last]'), fitName); fitLines(); }
 function tileTop(p, open, mark) {
   var full = str(p.player).trim();
-  return h('div', { class: 'top' }, mark || headshot(p), nameBlock(full || 'Player not named', !open && !!full));
+  return h('div', { class: 'top' }, mark || pickAvatar(p, TILE_AVATAR), nameBlock(full || 'Player not named', !open && !!full));
 }
 /* sport: the pick's sport where S.sport is not 'all' while the tile is built (Live in All sets S.sport per sport) */
 function sportBadge(p, sport) {
-  var sp = sport || (S.sport === 'all' ? p.sport : null);
+  var sp = sport || (S.sport === 'all' && p ? p.sport : null);
   return sp ? h('span', { class: 'sp-badge ' + sp, text: sp.toUpperCase() }) : null;
 }
 function tilePrice(p) {
@@ -1734,11 +1738,6 @@ function confBlock(p, l10) {
 }
 /* The head of a stat card (Picks and Live): photo (none when there is no link), "TEAM · POS · vs OPP", the full name. lead/trail sit before/after. */
 function cardHeader(p, d, lead, trail) {
-  var photo = headshot(p, ''), hsEl = null;
-  if (photo) {
-    hsEl = h('div', { class: 'sp-hs' }, photo);
-    photo.addEventListener('error', function () { if (hsEl.parentNode) hsEl.parentNode.removeChild(hsEl); });
-  }
   var teamStr = str(p.team || ''), oppStr = '';
   if (d && d.games) {
     var g = arr(d.games).filter(function(gm) { return isObj(gm) && Array.isArray(gm.teams) && gm.teams.indexOf(teamStr) >= 0; })[0];
@@ -1746,7 +1745,7 @@ function cardHeader(p, d, lead, trail) {
   }
   if (!oppStr) oppStr = str(p.opp || '');  /* NHL slates carry no games[].teams; the pick names its opponent */
   var contextStr = [teamStr, str(p.position || ''), oppStr ? 'vs ' + oppStr : ''].filter(Boolean).join(' · ');
-  return h('div', { class: 'sp-header' }, lead, hsEl,
+  return h('div', { class: 'sp-header' }, lead, pickAvatar(p, CARD_AVATAR),
     h('div', { class: 'sp-name' },
       contextStr ? h('span', { class: 'sp-team', text: contextStr }) : null,
       h('span', { class: 'sp-player', text: str(p.player).trim() || 'Player' })),
@@ -1845,16 +1844,6 @@ function hrLink(p) {
   var lk = isObj(p.links) ? p.links : {};
   return slipUrl(isObj(lk.hardrock) && lk.hardrock.url, HR_SLIP);
 }
-function betRow(p) {
-  var hr = stale(p.sport) ? null : hrLink(p);
-  if (!hr) return null;
-  var lk = p.links;
-  var stop = function (e) { e.stopPropagation(); };
-  var pr = num(lk.hardrock.price) != null ? lk.hardrock.price : p.price;
-  var a = h('a', { class: 'btn hr', href: hr, target: '_blank', rel: 'noopener noreferrer', text: 'Bet at Hard Rock' + (num(pr) != null ? ' ' + odds(pr) : '') });
-  a.addEventListener('click', stop); a.addEventListener('keydown', stop);
-  return a;
-}
 /* Select mode: pick several open picks, and one Hard Rock link puts them all on the slip (he chooses parlay or singles there).
    The link is HR_SLIP plus each pick's own digits-only id, comma-joined, in the order the picks are on screen. Memory only. */
 var SLIP_MAX = 20, SLIP_MAX_CHARS = 1500, SLIP_IDS = /^\d+(,\d+)*$/;
@@ -1949,8 +1938,8 @@ function paintSlipTiles() {
 }
 function slipBar() {
   if (slipEl) return slipEl;
-  var b = { cnt: h('span', { class: 'cnt' }), note: h('div', { class: 'note' }), go: h('a', { class: 'btn hr', target: '_blank', rel: 'noopener noreferrer' }),
-    dk: h('a', { class: 'btn dk', target: '_blank', rel: 'noopener noreferrer' }), dkNote: h('div', { class: 'note' }),
+  var b = { cnt: h('span', { class: 'cnt' }), note: h('div', { class: 'note' }), go: h('a', { class: 'btn primary lg block', target: '_blank', rel: 'noopener noreferrer' }),
+    dk: h('a', { class: 'btn secondary block', target: '_blank', rel: 'noopener noreferrer' }), dkNote: h('div', { class: 'note' }),
     all: h('button', { class: 'lk', type: 'button', text: 'Select all', on: { click: slipAll } }),
     clr: h('button', { class: 'lk', type: 'button', text: 'Clear', on: { click: slipClear } }) };
   b.root = h('div', { class: 'slipbar', role: 'region', 'aria-label': 'Hard Rock slip' }, h('div', { class: 'in' },
@@ -2110,7 +2099,7 @@ function noSlate(title) {
   app.appendChild(h('div', { class: 'card empty', style: 'margin-top:12px' },
     h('div', { class: 't', text: S.loadErr === 'file' ? "The picks file couldn't be read. Trying again." : "Can't load the picks. Check your connection." }),
     h('div', { class: 's', text: 'No picks are shown rather than old ones.' }),
-    h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn', type: 'button', text: 'Try again',
+    h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn secondary', type: 'button', text: 'Try again',
       on: { click: function () { S.loaded = false; S.loadErr = false; render(); load().then(schedule); } } }))));
   app.appendChild(smallFoot());
 }
@@ -2600,7 +2589,7 @@ function renderLive() {
     u += num(r.units) || 0;
   });
   u = Math.round(u * 100) / 100;
-  app.appendChild(h('div', { class: 'tonight' }, (w + l) ? ['Tonight ' + w + '-' + l + ' \u00b7 ', h('span', { class: signCls(u), text: uShort(u, 1) })] : 'Tonight: no results yet'));
+  app.appendChild(h('div', { class: 'tonight' }, (w + l) ? ['Tonight ' + w + '-' + l + ' \u00b7 ', h('span', { class: signCls(u), text: uShort(u) })] : 'Tonight: no results yet'));
   if (d.started.length) { var la = liveAgo(); app.appendChild(h('div', { id: 'lvupd', class: 'lvupd' + (la.bad ? ' bad' : ''), role: 'status', text: la.text })); }
   var on = d.started.filter(function (p) { return !pickFinal(p); }), done = d.started.filter(pickFinal);
   var byStart = function (a, b) { return (pickStart(a, d.games) || 0) - (pickStart(b, d.games) || 0) || evOf(b) - evOf(a); };
@@ -2679,7 +2668,7 @@ function renderGamesAll() {
       on: { click: function() { openHistGame(g); },
             keydown: function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openHistGame(g); } } } });
     gmA.appendChild(h('div', { class: 'g1' },
-      h('span', { class: 'sp-badge ' + g.sport, text: g.sport.toUpperCase(), style: 'margin-left:0' }),
+      sportBadge(null, g.sport),
       h('span', { class: 'mt', text: (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game' }),
       h('span', { class: 'pt', text: fTime(g.start) ? tipLabel + fTime(g.start) : 'time not posted' }),
       pc ? h('span', { class: 'gcnt', text: pc + (pc === 1 ? ' pick' : ' picks') }) : null,
@@ -2710,10 +2699,10 @@ function renderLiveAll() {
   });
   tu = Math.round(tu * 100) / 100;
   if (tw + tl) {
-    var parts = ['Today ' + tw + '-' + tl + ' · ', h('span', { class: signCls(tu), text: uShort(tu, 1) })];
+    var parts = ['Today ' + tw + '-' + tl + ' · ', h('span', { class: signCls(tu), text: uShort(tu) })];
     ['nba', 'nhl'].forEach(function(sp) {
       var ss = sportSt[sp]; if (!ss) return;
-      parts.push(' · '); parts.push(h('span', { class: 'nb' }, h('span', { class: 'sp-badge ' + sp, text: sp.toUpperCase() }), ' ' + ss.w + '-' + ss.l));
+      parts.push(' · '); parts.push(h('span', { class: 'nb' }, sportBadge(null, sp), ss.w + '-' + ss.l));
     });
     app.appendChild(h('div', { class: 'tonight' }, parts));
   }
@@ -2820,7 +2809,7 @@ function renderRecordAll() {
   if (totalN > 0) {
     app.appendChild(h('div', { class: 'big' },
       h('span', { class: 'wl', text: totalW + '-' + totalL }),
-      h('span', { class: 'un ' + signCls(totalUnits), text: units(totalUnits, 2) || '' })));
+      h('span', { class: 'un ' + signCls(totalUnits), text: units(totalUnits) || '' })));
     app.appendChild(h('div', { class: 'subline', text: totalN + ' graded across both sports · 1 unit each' }));
   }
   /* chip bar */
@@ -2828,7 +2817,7 @@ function renderRecordAll() {
     var rfRow = h('div', { class: 'rf-row', role: 'group', 'aria-label': 'Filter record' });
     allChips.forEach(function (chip) {
       var active = recFilters.indexOf(chip.key) >= 0;
-      rfRow.appendChild(h('button', { class: 'rf-btn' + (active ? ' on' : ''), type: 'button', 'aria-pressed': active ? 'true' : 'false', text: chip.label,
+      rfRow.appendChild(h('button', { class: 'chipx rf-btn' + (active ? ' on' : ''), type: 'button', 'aria-pressed': active ? 'true' : 'false', text: chip.label,
         on: { click: (function (ck) { return function () { var f = S.recFilters || [], idx = f.indexOf(ck); S.recFilters = idx >= 0 ? f.filter(function (k) { return k !== ck; }) : f.concat([ck]); rerender(); }; })(chip.key) } }));
     });
     if (recFilters.length > 0) rfRow.appendChild(h('button', { class: 'rf-clr', type: 'button', text: 'Clear', on: { click: function () { S.recFilters = []; rerender(); } } }));
@@ -3107,13 +3096,13 @@ function openFilterSheet() {
   }
   function chip(label, val, cur, setter) {
     var on = cur === val;
-    var el = h('button', { type: 'button', class: 'phf-chip' + (on ? ' on' : ''), 'data-val': val,
+    var el = h('button', { type: 'button', class: 'chipx phf-chip' + (on ? ' on' : ''), 'data-val': val,
       text: label, on: { click: function() { setter(on ? null : val); refreshSheet(); } } });
     return el;
   }
   var actions = h('div', { class: 'phf-sheet-actions' });
-  actions.appendChild(h('button', { type: 'button', class: 'phf-btn-clear', text: 'Clear', on: { click: function() { S.phfL10 = null; S.phfSzn = null; closeFilterSheet(); rerender(); } } }));
-  actions.appendChild(h('button', { type: 'button', class: 'phf-btn-apply', text: 'Apply', on: { click: function() { closeFilterSheet(); rerender(); } } }));
+  actions.appendChild(h('button', { type: 'button', class: 'btn ghost lg phf-btn-clear', text: 'Clear', on: { click: function() { S.phfL10 = null; S.phfSzn = null; closeFilterSheet(); rerender(); } } }));
+  actions.appendChild(h('button', { type: 'button', class: 'btn secondary lg phf-btn-apply', text: 'Apply', on: { click: function() { closeFilterSheet(); rerender(); } } }));
   function refreshSheet() {
     body.innerHTML = '';
     body.appendChild(makeSection('L10 Hit Rate', [
@@ -3155,7 +3144,7 @@ function renderStatTabs() {
   var activeTab = null;
   var current = glStatKey();
   glStats().forEach(function(s) {
-    var tab = h('button', { type: 'button', class: 'ph-stat-tab' + (current === s.key ? ' active' : ''),
+    var tab = h('button', { type: 'button', class: 'chipx ph-stat-tab' + (current === s.key ? ' active' : ''),
       text: s.label, on: { click: (function(sk) { return function() { S.histStat = sk; closeFilterSheet(); rerender(); }; })(s.key) } });
     if (current === s.key) activeTab = tab;
     bar.appendChild(tab);
@@ -3263,7 +3252,7 @@ var BOOK_TABS = [[HR_BOOK,'Hard Rock'],['dk','DraftKings'],['pin','Pinnacle']];
 function renderBookSelector() {
   var books = BOOK_TABS.filter(function(bt) { return glCfg().books.indexOf(bt[0]) >= 0; });
   if (books.length < 2) return null;
-  var row = h('div', { class: 'ph-book-sel' });
+  var row = h('div', { class: 'seg ph-book-sel' });
   books.forEach(function(bt) {
     var tab = h('button', { type: 'button', class: 'ph-book-tab' + (glBook() === bt[0] ? ' active' : ''),
       on: { click: (function(bk) { return function() { S.histBook = bk; rerender(); }; })(bt[0]) } });
@@ -3326,7 +3315,7 @@ function renderSlipBar() {
   }
   clear(_slipBarEl);
   _slipBarEl.appendChild(h('span', { class: 'ph-slip-count', text: 'Slip (' + n + ')' }));
-  _slipBarEl.appendChild(h('button', { type: 'button', class: 'ph-slip-open', text: 'View Slip',
+  _slipBarEl.appendChild(h('button', { type: 'button', class: 'btn primary ph-slip-open', text: 'View Slip',
     on: { click: openSlipSheet } }));
   requestAnimationFrame(function() { if (_slipBarEl) _slipBarEl.classList.add('show'); });
 }
@@ -3377,15 +3366,15 @@ function openSlipSheet() {
   var hrHref = slipBuildHr();
   var dkHref = slipBuildDk();
   if (hrHref) {
-    var hrA = h('a', { class: 'ph-slip-build-hr', href: hrHref, target: '_blank', rel: 'noopener noreferrer', text: 'Open in Hard Rock (' + S.betSlip.filter(function(p) { return p.hrUrl; }).length + ')' });
+    var hrA = h('a', { class: 'btn primary lg block ph-slip-build-hr', href: hrHref, target: '_blank', rel: 'noopener noreferrer', text: 'Open in Hard Rock (' + S.betSlip.filter(function(p) { return p.hrUrl; }).length + ')' });
     acts.appendChild(hrA);
   }
   if (dkHref) {
     var dkCount = S.betSlip.filter(function(p) { return p.dkUrl; }).length;
-    var dkA = h('a', { class: 'ph-slip-build-dk', href: dkHref, target: '_blank', rel: 'noopener noreferrer', text: 'Open in DraftKings (' + dkCount + ')' });
+    var dkA = h('a', { class: 'btn secondary lg block ph-slip-build-dk', href: dkHref, target: '_blank', rel: 'noopener noreferrer', text: 'Open in DraftKings (' + dkCount + ')' });
     acts.appendChild(dkA);
   }
-  acts.appendChild(h('button', { type: 'button', class: 'ph-slip-clear', text: 'Clear All',
+  acts.appendChild(h('button', { type: 'button', class: 'btn ghost block ph-slip-clear', text: 'Clear All',
     on: { click: function() { slipClear(); closeSlipSheet(); rerender(); } } }));
   sheet.appendChild(acts);
   document.body.appendChild(backdrop);
@@ -3493,7 +3482,7 @@ function renderPhFilters() {
     opts.forEach(function(val, i) {
       var lbl = valLabels[i];
       var active = S[stateKey] === val;
-      var chip = h('button', { type: 'button', class: 'phf-chip' + (active && val !== null ? ' on' : ''),
+      var chip = h('button', { type: 'button', class: 'chipx phf-chip' + (active && val !== null ? ' on' : ''),
         'aria-pressed': (S[stateKey] === val ? 'true' : 'false'),
         'data-val': val === null ? 'all' : String(val),
         text: lbl,
@@ -3543,7 +3532,7 @@ function renderGameStrip(active) {
   statGames().forEach(function(g) {
     var isActive = str(g.id) === str(active.id) && g.sport === glSport();
     var matchup = (g.away && g.home) ? str(g.away).toUpperCase() + ' · ' + str(g.home).toUpperCase() : 'GAME';
-    var chip = h('button', { type: 'button', class: 'ph-game-chip' + (isActive ? ' active' : ''), 'aria-pressed': isActive ? 'true' : 'false',
+    var chip = h('button', { type: 'button', class: 'chipx ph-game-chip' + (isActive ? ' active' : ''), 'aria-pressed': isActive ? 'true' : 'false',
       text: S.sport === 'all' ? g.sport.toUpperCase() + ' ' + matchup : matchup,
       on: { click: function() { openHistGame(g); } } });
     if (isActive) activeChip = chip;
@@ -3674,7 +3663,7 @@ function renderHistTeam(team, rows, stat, book, isCombo) {
   var showAll = !live || S.histEdgeAll[team] === true;  /* no lines, no edge plays: list everyone */
   var toggle = h('div', { class: 'ph-edge-toggle', role: 'group', 'aria-label': str(team) + ' view' });
   [['Edge', false], ['All', true]].forEach(function(m) {
-    toggle.appendChild(h('button', { type: 'button', class: 'ph-edge-chip' + (showAll === m[1] ? ' active' : ''),
+    toggle.appendChild(h('button', { type: 'button', class: 'chipx ph-edge-chip' + (showAll === m[1] ? ' active' : ''),
       'aria-pressed': showAll === m[1] ? 'true' : 'false', text: m[0],
       on: { click: function() { S.histEdgeAll[team] = m[1]; rerender(); } } }));
   });
@@ -3783,7 +3772,7 @@ function renderRecord() {
   if (!S.record) {
     app.appendChild(h('div', { class: 'card empty', style: 'margin-top:12px' },
       h('div', { class: 't', text: S.recordErr === 'file' ? "The Record file couldn't be read. Trying again." : "Can't load the Record. Check your connection." }),
-      h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn', type: 'button', text: 'Try again', on: { click: function () { load().then(render); } } }))));
+      h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn secondary', type: 'button', text: 'Try again', on: { click: function () { load().then(render); } } }))));
     app.appendChild(smallFoot()); return;
   }
   var sum = isObj(S.record.summary) ? S.record.summary : {}, hd = isObj(sum.headline) ? sum.headline : {};
@@ -3821,7 +3810,7 @@ function renderRecord() {
       h('div', { class: 't', text: 'No graded picks yet.' }), h('div', { class: 's', text: 'Results post once each game is final.' })));
   } else {
     app.appendChild(h('div', { class: 'big' }, h('span', { class: 'wl', text: (num(hd.w) || 0) + '-' + (num(hd.l) || 0) }),
-      h('span', { class: 'un ' + signCls(hd.units), text: units(hd.units, 2) || '' })));
+      h('span', { class: 'un ' + signCls(hd.units), text: units(hd.units) || '' })));
     var sub = [n + ' graded'];
     if (num(hd.push)) sub.push(hd.push + ' push'); if (num(hd.void)) sub.push(hd.void + ' void');
     sub.push('1 unit each, at the posted price');
@@ -3859,7 +3848,7 @@ function renderRecord() {
     var rfRow = h('div', { class: 'rf-row', role: 'group', 'aria-label': 'Filter record' });
     allChips.forEach(function(chip) {
       var active = recFilters.indexOf(chip.key) >= 0;
-      rfRow.appendChild(h('button', { class: 'rf-btn' + (active ? ' on' : ''), type: 'button', 'aria-pressed': active ? 'true' : 'false', text: chip.label,
+      rfRow.appendChild(h('button', { class: 'chipx rf-btn' + (active ? ' on' : ''), type: 'button', 'aria-pressed': active ? 'true' : 'false', text: chip.label,
         on: { click: (function(ck) { return function() { var f = S.recFilters || [], idx = f.indexOf(ck); S.recFilters = idx >= 0 ? f.filter(function(k) { return k !== ck; }) : f.concat([ck]); rerender(); }; })(chip.key) } }));
     });
     if (recFilters.length > 0) rfRow.appendChild(h('button', { class: 'rf-clr', type: 'button', text: 'Clear', on: { click: function() { S.recFilters = []; rerender(); } } }));
@@ -3882,7 +3871,7 @@ function renderRecord() {
     var ci = 0; cuts.forEach(function (c, i) { if (str(c.label) === S.cutSel) ci = i; });
     app.appendChild(h('div', { class: 'sec-h', style: 'margin-top:24px' }, h('h2', { text: 'Breakdown' })));
     app.appendChild(h('div', { class: 'cutsw', role: 'tablist' }, cuts.map(function (c, i) {
-      return h('button', { class: 'cswb' + (i === ci ? ' on' : ''), type: 'button', role: 'tab', 'aria-selected': i === ci ? 'true' : 'false',
+      return h('button', { class: 'chipx cswb' + (i === ci ? ' on' : ''), type: 'button', role: 'tab', 'aria-selected': i === ci ? 'true' : 'false',
         text: str(c.label).replace(/^By /, ''), on: { click: function () { S.cutSel = str(c.label); S.openCut = null; rerender(); } } });
     })));
     app.appendChild(cutTable(cuts[ci], few));
@@ -3902,7 +3891,7 @@ function renderRecord() {
   }
   var rp = isObj(S.record.replay) ? S.record.replay : null;
   if (rp && arr(rp.entries).length && !recFilters.length) {
-    var rtail = (num(rp.w) || 0) + '-' + (num(rp.l) || 0) + (units(rp.units, 2) ? ' \u00B7 ' + units(rp.units, 2) : '');
+    var rtail = (num(rp.w) || 0) + '-' + (num(rp.l) || 0) + (units(rp.units) ? ' \u00B7 ' + units(rp.units) : '');
     app.appendChild(h('div', { class: 'sec-h', style: 'margin-top:24px' }, h('h2', { text: 'Replay \u2014 not posted live' }), h('span', { class: 'mu', text: rtail })));
     app.appendChild(h('p', { class: 'note', style: 'margin-top:6px', text: 'The same rule run on price checks saved before it went live. Not in the Record above.' }));
     var rbox = h('section', { class: 'night' });
@@ -3918,7 +3907,7 @@ function allNights() {
 }
 function nightSection(nt, ents) {
   var wl = (num(nt.w) || 0) + (num(nt.l) || 0), tail = null;
-  if (wl || nt.graded) tail = (num(nt.w) || 0) + '-' + (num(nt.l) || 0) + (units(nt.units, 2) ? ' · ' + units(nt.units, 2) : '') + (nt.graded ? '' : ' so far');
+  if (wl || nt.graded) tail = (num(nt.w) || 0) + '-' + (num(nt.l) || 0) + (units(nt.units) ? ' · ' + units(nt.units) : '') + (nt.graded ? '' : ' so far');
   var sec = h('section', { class: 'night' }, h('h3', null, fDateLong(nt.date) + (tail ? ' · ' + tail : ''),
     nt.graded ? null : h('span', { class: 'mu', text: ' · results post when games end' })));
   ents.forEach(function (e) { sec.appendChild(entryRow(e)); });
@@ -3989,7 +3978,7 @@ function calendar(sum, filtNights) {
     var d = m[k]; mw += num(d.w)||0; ml += num(d.l)||0; mu += num(d.units)||0; mn += num(d.n)||0;
   });
   if (mn > 0) {
-    var us = uShort(mu, 2);
+    var us = uShort(mu);
     app.appendChild(h('div', { style: 'margin:4px 0 2px' },
       h('b', { text: mw + '-' + ml }),
       us ? ' · ' : null,
@@ -4010,7 +3999,7 @@ function calendar(sum, filtNights) {
     if (S.selDay === key) cls += ' sel';
     (function (k, dd, ww, uu) {
       cal.appendChild(h('button', { class: cls, type: 'button', style: style, 'aria-pressed': S.selDay === k ? 'true' : 'false',
-        'aria-label': fDateLong(k) + ': ' + (ww ? (dd.w || 0) + '-' + (dd.l || 0) + ', ' + units(uu, 2) : (dd.graded ? 'no W-L' : 'not graded yet')),
+        'aria-label': fDateLong(k) + ': ' + (ww ? (dd.w || 0) + '-' + (dd.l || 0) + ', ' + units(uu) : (dd.graded ? 'no W-L' : 'not graded yet')),
         on: { click: function () { S.selDay = S.selDay === k ? null : k; rerender(); } } },
         h('span', { text: String(+k.slice(8)) }),
         ww ? h('span', { class: 'wl-sm', text: (dd.w || 0) + '-' + (dd.l || 0) }) : null,
@@ -4057,9 +4046,9 @@ function entryRow(e, withDate) {
   if (e.game) l2.push(str(e.game));
   if (e.window) l2.push(str(e.window));
   if (!res) l2.push('Awaiting result');
-  else { if (e.actual) l2.push(str(e.actual)); if (units(e.units, 2)) l2.push(units(e.units, 2)); }
+  else { if (e.actual) l2.push(str(e.actual)); if (units(e.units)) l2.push(units(e.units)); }
   return h('div', { class: 'ent' }, tag, h('div', { class: 'bd' },
-    h('div', { class: 'e1' }, e.sport ? h('span', { class: 'sp-badge ' + e.sport, style: 'margin-left:0', text: e.sport.toUpperCase() }) : null, e.replay ? h('span', { class: 'ptag scr', text: 'REPLAY' }) : null, h('span', { class: 'pn', text: e.player || 'Player not named' }), ' ' + str(e.bet)),
+    h('div', { class: 'e1' }, e.sport ? sportBadge(null, e.sport) : null, e.replay ? h('span', { class: 'ptag scr', text: 'REPLAY' }) : null, h('span', { class: 'pn', text: e.player || 'Player not named' }), ' ' + str(e.bet)),
     h('div', { class: 'e2', text: l2.join(' · ') })));
 }
 /* ---------- Lab cards (display only: status, trend and dollars are read off the summary numbers, never fed back) ---------- */
@@ -4201,7 +4190,7 @@ function labFace(m) {
   }
   S.labSeen[m.id] = true;
   var head = h('button', { class: 'lc-h', type: 'button', 'aria-expanded': open ? 'true' : 'false' },
-    h('span', { class: 'lc-l1' }, t._sp ? h('span', { class: 'sp-badge ' + t._sp, style: 'margin-left:0', text: t._sp.toUpperCase() }) : null,
+    h('span', { class: 'lc-l1' }, t._sp ? sportBadge(null, t._sp) : null,
       h('span', { class: 'lc-pill ' + m.status, text: LAB_STATUS[m.status] })),
     h('span', { class: 'lc-nm', text: labName(t) }),
     str(t.plain) ? h('span', { class: 'lc-pl', text: str(t.plain) }) : null,
@@ -4209,7 +4198,7 @@ function labFace(m) {
       h('span', { class: 'lc-ml', text: labMeterText(m.st, m.k, m.need) }),
       h('span', { class: 'lc-rec' + (m.st ? '' : ' mu'), text: m.st ? m.w + '-' + m.l : '\u2014' }),
       meter,
-      m.st && m.u != null ? h('span', { class: 'lc-un ' + signCls(m.u), text: uShort(m.u, 2) }) : h('span')),
+      m.st && m.u != null ? h('span', { class: 'lc-un ' + signCls(m.u), text: uShort(m.u) }) : h('span')),
     h('span', { class: 'lc-l4' }, h('span', { class: 'lc-tag' + (paper ? '' : ' real') }, paper ? h('span', { class: 'lc-dash', 'aria-hidden': 'true' }) : null, labTag(t)),
       h('span', { class: 'lc-chev' + (open ? ' open' : ''), 'aria-hidden': 'true' }, icon('right', 16, '2'))));
   head.addEventListener('click', function () { labToggle(S.labOpen, m.id, 'card:' + m.id); if (S.labOpen[m.id]) labReveal(m.id); });
@@ -4232,9 +4221,9 @@ function labChip(label, value, sub, cls) {
 function labScore(m) {
   var chips = [], tr = labTrend(m.nights), pending = num(m.st.pending);
   chips.push(labChip('Wins', m.k ? (100 * m.w / m.k).toFixed(1) + '%' : '--', m.w + ' won, ' + m.l + ' lost'));
-  if (m.u != null) chips.push(labChip('Profit', uShort(m.u, 2), labSport(m.t) === 'nba' ? 'about ' + labDollars(m.u) + ' at $' + LAB_NBA_UNIT_USD + ' a pick' : null, signCls(m.u) || 'mu'));
+  if (m.u != null) chips.push(labChip('Profit', uShort(m.u), labSport(m.t) === 'nba' ? 'about ' + labDollars(m.u) + ' at $' + LAB_NBA_UNIT_USD + ' a pick' : null, signCls(m.u) || 'mu'));
   chips.push(labChip('Picks', m.need && m.k < m.need ? m.k + ' of ' + m.need : String(m.k), pending ? pending + ' still to play' : null));
-  if (tr) chips.push(labChip('Trend', tr.word, 'last ' + tr.n + ' nights: ' + uShort(tr.sum, 1), signCls(tr.sum) || 'mu'));
+  if (tr) chips.push(labChip('Trend', tr.word, 'last ' + tr.n + ' nights: ' + uShort(tr.sum), signCls(tr.sum) || 'mu'));
   return h('div', { class: 'lc-blk' }, h('div', { class: 'lc-bh', text: 'Scorecard' }), h('div', { class: 'lc-chips c' + chips.length }, chips), ciLine(m.t.ci));
 }
 function svgEl(name, attrs) {
@@ -4253,7 +4242,7 @@ function labSparkEl(m) {
   var anim = !S.labSpark[m.id];
   S.labSpark[m.id] = true;
   return h('div', { class: 'lc-blk' }, h('div', { class: 'lc-bh', text: 'Running profit' }),
-    h('div', { class: 'lc-spark' + (anim ? ' anim' : ''), role: 'img', 'aria-label': 'Cumulative units, from ' + fDateShort(first) + ' to ' + fDateShort(last) + ': ' + uShort(cum[0], 2) + ' to ' + uShort(end, 2) },
+    h('div', { class: 'lc-spark' + (anim ? ' anim' : ''), role: 'img', 'aria-label': 'Cumulative units, from ' + fDateShort(first) + ' to ' + fDateShort(last) + ': ' + uShort(cum[0]) + ' to ' + uShort(end) },
       svg, h('i', { class: 'dot ' + (end > 0 ? 'good' : (end < 0 ? 'bad' : '')), style: 'top:' + g.endY.toFixed(1) + '%' })),
     h('div', { class: 'lc-dates' }, h('span', { text: fDateShort(first) }), h('span', { text: fDateShort(last) })));
 }
@@ -4302,7 +4291,7 @@ function labDrawer(map, key, grow, label, body) {
 function labPicks(m) {
   var box = h('div', { class: 'lc-picks' }), all = !!S.labAllNights[m.id], nights = m.nights.slice().reverse();
   (all ? nights : nights.slice(0, LAB_NIGHTS_SHOWN)).forEach(function (n) {
-    box.appendChild(h('div', { class: 'lab-d' }, h('span', { text: fDateShort(n.date) || n.date }), h('span', { class: 'mu', text: n.w + '-' + n.l }), h('span', { class: signCls(n.u), text: units(n.u, 2) })));
+    box.appendChild(h('div', { class: 'lab-d' }, h('span', { text: fDateShort(n.date) || n.date }), h('span', { class: 'mu', text: n.w + '-' + n.l }), h('span', { class: signCls(n.u), text: units(n.u) })));
     n.rows.forEach(function (b) {
       var res = m.fade ? labFlipResult(str(b.result)) : str(b.result), pr = m.fade ? null : num(b.price), cls = res === 'W' ? 'pos' : (res === 'L' ? 'neg' : 'mu');
       var bet = str(b.bet).replace(/^OVER/, 'Over').replace(/^UNDER/, 'Under');
@@ -4347,7 +4336,7 @@ function labChips(models) {
   var counts = labCounts(models), row = h('div', { class: 'lab-chips', role: 'group', 'aria-label': 'Filter tests' });
   var add = function (key, text) {
     var on = (S.labFilter || null) === key;
-    row.appendChild(h('button', { class: 'lab-chip', type: 'button', 'aria-pressed': on ? 'true' : 'false', text: text, on: { click: function () { S.labFilter = on ? null : key; LAB_REDRAW(); } } }));
+    row.appendChild(h('button', { class: 'chipx lab-chip', type: 'button', 'aria-pressed': on ? 'true' : 'false', text: text, on: { click: function () { S.labFilter = on ? null : key; LAB_REDRAW(); } } }));
   };
   add(null, models.length + (models.length === 1 ? ' test' : ' tests'));
   LAB_CHIP_ORDER.forEach(function (s) { if (counts[s]) add(s, counts[s] + ' ' + LAB_STATUS[s].toLowerCase()); });
@@ -4530,7 +4519,7 @@ function labRetiredLine() {
   if (!Array.isArray(ev)) box.appendChild(h('div', { class: 'sm', text: ev === 'err' ? "Couldn't load the list." : 'Loading the list' }));
   else ev.forEach(function (e) {
     var f = isObj(e.final) ? e.final : {};
-    box.appendChild(h('div', { class: 'sm', text: (str(e.name) || labPlainTitle(str(e.title)) || str(e.id)) + ' · ' + (num(f.w) || 0) + '-' + (num(f.l) || 0) + ' ' + String(units(f.units, 2)).replace(/ units?$/, 'u') + ' · ' + (RETIRED_WHY[str(e.reason)] || 'retired') + ' · ' + fDateShort(str(e.ts).slice(0, 10)) }));
+    box.appendChild(h('div', { class: 'sm', text: (str(e.name) || labPlainTitle(str(e.title)) || str(e.id)) + ' · ' + (num(f.w) || 0) + '-' + (num(f.l) || 0) + ' ' + String(units(f.units)).replace(/ units?$/, 'u') + ' · ' + (RETIRED_WHY[str(e.reason)] || 'retired') + ' · ' + fDateShort(str(e.ts).slice(0, 10)) }));
   });
   return box;
 }
@@ -4570,7 +4559,7 @@ function renderInfoAll() {
   var st = h('section', { class: 'sec' }, h('div', { class: 'sec-h' }, h('h2', { text: 'Update status' })));
   arr(S.allResults).forEach(function (r) {
     var label = r.sport === 'nba' ? 'NBA' : 'NHL';
-    st.appendChild(h('div', { class: 'sport-sec-h', style: 'margin-top:12px' }, h('span', { class: 'sp-badge ' + r.sport, text: label })));
+    st.appendChild(h('div', { class: 'sport-sec-h', style: 'margin-top:12px' }, sportBadge(null, r.sport)));
     var sv = { slate: S.slate, fetchFail: S.fetchFail, loadErr: S.loadErr };
     S.slate = r.slate.ok ? r.slate.v : null;
     S.fetchFail = r.slate.ok ? false : (r.slate.kind || 'net');
@@ -4725,11 +4714,6 @@ function hqGate(cfg, pred) {
   var t = arr(cfg && cfg.tests).filter(isObj).filter(pred)[0];
   return t ? num(t.need) : null;
 }
-function hqFmt(v) { /* format units as "+0.37u" or "-2.0u" */
-  var n = num(v); if (n == null) return '—';
-  var s = Math.abs(n).toFixed(2).replace(/\.?0+$/, '') || '0';
-  return (n >= 0 ? '+' : '-') + s + 'u';
-}
 function hqUnitCls(v) { var n = num(v); if (n == null) return ''; return n > 0 ? 'pos' : (n < 0 ? 'neg' : ''); }
 
 function hqHealthDot(ok) {
@@ -4776,7 +4760,7 @@ function renderHQ() {
 
   function sportResultCol(sportLabel, sportCls, hd, days) {
     var col = h('div', { style: 'padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)' });
-    col.appendChild(h('span', { class: 'sp-badge ' + sportCls, text: sportLabel }));
+    col.appendChild(sportBadge(null, sportCls));
     if (!hd || !days.length) {
       col.appendChild(h('div', { style: 'margin-top:8px;color:var(--muted);font-size:13px', text: 'No data' }));
       return col;
@@ -4787,7 +4771,7 @@ function renderHQ() {
     if (!lastDay) { col.appendChild(h('div', { style: 'margin-top:8px;color:var(--muted);font-size:13px', text: 'No graded days yet' })); return col; }
     var dateStr = fDateShort(lastDay.date);
     var wl = (lastDay.w || 0) + '-' + (lastDay.l || 0);
-    var uStr = hqFmt(lastDay.units);
+    var uStr = (uShort(lastDay.units) || '—');
     var uCls = hqUnitCls(lastDay.units);
     var hrPct = lastDay.n ? Math.round((lastDay.w || 0) / lastDay.n * 100) + '%' : '—';
     var needed = num(hd.needed);
@@ -4824,7 +4808,7 @@ function renderHQ() {
     var needed = num(hd.needed);
     var hitCls = (needed != null) ? ((hd.hit_rate || 0) >= needed ? 'pos' : 'neg') : '';
     var wl = (hd.w || 0) + '-' + (hd.l || 0);
-    var un = hqFmt(hd.units);
+    var un = (uShort(hd.units) || '—');
     var unCls = hqUnitCls(hd.units);
     var labelEl = h('span', {}, label, h('small', { text: (hd.n || 0) + ' picks' }));
     return h('div', { class: 'tr' }, labelEl, h('span', { class: 'num', text: wl }), h('span', { class: 'num ' + hitCls, text: hrStr }), h('span', { class: 'num ' + unCls, text: un }));
@@ -4844,7 +4828,7 @@ function renderHQ() {
     dot.className = 'live' + (ok ? '' : ' bad');
     dot.setAttribute('aria-hidden', 'true');
     var card = h('div', { class: 'lab', style: 'margin-top:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 12px;display:flex;align-items:center;gap:8px' });
-    card.appendChild(h('span', { class: 'sp-badge ' + sportCls, text: sportLabel }));
+    card.appendChild(sportBadge(null, sportCls));
     card.appendChild(dot);
     card.appendChild(h('span', { style: 'font:600 13px/17px var(--cond);color:var(--fg)', text: ok ? 'Running' : 'Problem' }));
     return card;
@@ -4865,7 +4849,7 @@ function renderHQ() {
 
   function slateCol(sportLabel, sportCls, st, sl) {
     var col = h('div', { style: 'padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)' });
-    col.appendChild(h('span', { class: 'sp-badge ' + sportCls, text: sportLabel }));
+    col.appendChild(sportBadge(null, sportCls));
 
     var gamesT = st ? (num(st.games_today) != null ? st.games_today : (st.plan ? st.plan.games_today : null)) : null;
     col.appendChild(h('div', { style: 'margin-top:8px;font-size:13px;color:var(--fg2)' },
@@ -4900,7 +4884,7 @@ function renderHQ() {
 
   /* --- Refresh button --- */
   var refSec = h('div', { style: 'margin-top:18px;text-align:center' });
-  refSec.appendChild(h('button', { class: 'chip hollow', type: 'button', text: 'Refresh HQ', on: { click: function() {
+  refSec.appendChild(h('button', { class: 'btn secondary', type: 'button', text: 'Refresh HQ', on: { click: function() {
     S.hq = null; loadHQ();
   } } }));
   app.appendChild(refSec);
@@ -5067,7 +5051,6 @@ function trkBetText(b) { var st = trkStat(b.sport, b.stat); return (b.side === '
 /* a count with its stat word, singular for exactly one (1 goal, 0 goals, 2 goals; a combo keeps its name) */
 function trkCount(st, n) { return n + ' ' + (n === 1 && st.one ? st.one : st.noun); }
 function trkSub(b) { var st = trkStat(b.sport, b.stat); return st && st.sub ? st.sub.toLowerCase() : ''; }
-function trkInitials(name) { var t = str(name).trim().split(/\s+/); return ((t[0] || '').charAt(0) + (t.length > 1 ? t[t.length - 1].charAt(0) : '')).toUpperCase(); }
 function trkHaystack(p) {
   var teams = p.sport === 'nhl' ? TRK_TEAMS_NHL : TRK_TEAMS_NBA, m = new RegExp('(?:^|\\|)' + p.team + ' ([^|]*)').exec(teams);
   return normName(p.name) + ' ' + p.team.toLowerCase() + ' ' + (m ? m[1].toLowerCase() : '');
@@ -5503,15 +5486,11 @@ function trkReveal(id) {
   setTimeout(function () { var el = find(); if (TK.pulseId === id) TK.pulseId = ''; if (el) el.classList.remove('pulse'); }, TRK_PULSE_MS);
 }
 /* ----- tiles ----- */
-function trkAvatar(b) {
-  var ini = h('span', { class: 'hs ini', 'aria-hidden': 'true', text: trkInitials(b.name) }), im;
-  if (b.sport !== 'nba' || !/^\d+$/.test(str(b.pid))) return ini;
-  im = h('img', { class: 'hs', src: 'https://a.espncdn.com/i/headshots/nba/players/full/' + b.pid + '.png', alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
-  im.addEventListener('error', function () { if (im.parentNode) im.parentNode.replaceChild(ini, im); });
-  return im;
+function trkAvatar(b, size) {
+  return avatar(b.name, b.sport === 'nba' && /^\d+$/.test(str(b.pid)) ? 'https://a.espncdn.com/i/headshots/nba/players/full/' + b.pid + '.png' : null, size);
 }
 function trkBadges(b, mine) {
-  return h('span', { class: 'trkbd' }, h('span', { class: 'sp-badge ' + b.sport, text: b.sport.toUpperCase() }), mine ? h('span', { class: 'mine', text: 'MINE' }) : null);
+  return h('span', { class: 'trkbd' }, sportBadge(null, b.sport), mine ? h('span', { class: 'mine', text: 'MINE' }) : null);
 }
 function trkStepper(input) {
   var step = function (dir) { return h('button', { type: 'button', class: 'trkstp', 'aria-label': dir < 0 ? 'Lower the line' : 'Raise the line', text: dir < 0 ? '-' : '+',
@@ -5575,7 +5554,7 @@ function trkNode(b, o) {
   var live = !o.ro && !o.preview, nameEl = h(live && !o.sel ? 'button' : 'span', { class: 'trkn', type: live && !o.sel ? 'button' : null, 'aria-expanded': live && !o.sel ? (open ? 'true' : 'false') : null, text: b.name });
   var cls = (o.leg ? 'leg lv trk' : 'tile lv trk') + (ev.res ? ' fin' : '') + (open ? ' xo' : '') + (picked ? ' sel' : '') + (TK.pulseId === b.id && Date.now() < TK.pulseUntil ? ' pulse' : ''), node;
   node = h('div', { class: cls, 'data-id': o.preview ? null : b.id },
-    h('div', { class: 'trktop' }, o.sel ? h('span', { class: 'trkck' }, h('input', { type: 'checkbox', checked: picked, 'aria-label': 'Select ' + b.name + ' ' + trkBetText(b).toLowerCase() })) : null, trkAvatar(b), nameEl, trkBadges(b, !o.leg)),
+    h('div', { class: 'trktop' }, o.sel ? h('span', { class: 'trkck' }, h('input', { type: 'checkbox', checked: picked, 'aria-label': 'Select ' + b.name + ' ' + trkBetText(b).toLowerCase() })) : null, trkAvatar(b, TRACKER_AVATAR), nameEl, trkBadges(b, !o.leg)),
     h('div', { class: 'trkbet', text: trkBetText(b) }),
     trkSub(b) ? h('div', { class: 'trksub', text: trkSub(b) }) : null,
     trackBlock(tk, stamp, voidText),
@@ -5609,7 +5588,7 @@ function trkSwitch() {
   var mk = function (seg, label, n) {
     return h('button', { type: 'button', 'aria-pressed': TK.seg === seg ? 'true' : 'false', on: { click: function () { if (TK.seg !== seg) trkSetSeg(seg); } } }, h('span', { class: 'nb', text: label + (n ? ' ' + n : '') }));
   };
-  return h('div', { class: 'trkseg', role: 'group', 'aria-label': 'Live view' }, mk('picks', 'Our Picks', 0), mk('tracker', 'My Tracker', trkInPlay()));
+  return h('div', { class: 'seg trkseg', role: 'group', 'aria-label': 'Live view' }, mk('picks', 'Our Picks', 0), mk('tracker', 'My Tracker', trkInPlay()));
 }
 function trkItems() {
   var singles = TK.bets.filter(function (b) { return !b.parlayId; }), parlays = TK.parlays.filter(function (pl) { return trkLegs(pl).length; });
@@ -5659,7 +5638,7 @@ function renderTracker() {
   if (TK.mem) app.appendChild(banner('warn', null, "Can't save on this browser. Your tracker will be gone when you close this tab."));
   if (sel) { trkSelectView(eligible); return; }
   if (TK.bets.length) app.appendChild(trkFoldRow(trkSummaryText(today.map(trkItemWord))));
-  app.appendChild(h('button', { type: 'button', class: 'trkadd', text: '+ Track a stat', on: { click: trkOpenSheet } }));
+  app.appendChild(h('button', { type: 'button', class: 'btn my lg block trkadd', text: '+ Track a stat', on: { click: trkOpenSheet } }));
   if (TK.bets.length && TK.folded) { app.appendChild(smallFoot()); return; }
   if (TK.bets.length) app.appendChild(h('div', { id: 'trkupd', class: 'lvupd' + (la.bad ? ' bad' : ''), role: 'status', text: la.text }));
   if (!TK.bets.length) {
@@ -5767,11 +5746,11 @@ function trkGroups() {
 function trkGroupHead(gp) {
   var nhl = gp.sport === 'nhl', st = gp.g ? gp.g.state : 'pre', start = gp.g && gp.g.start != null ? fTime(gp.g.start) : null;
   var text = st === 'in' ? 'Live, ' + liveStatus(gp.g, nhl) : (st === 'post' ? 'Final' : (start ? 'Starts ' + start : 'Not started'));
-  return h('div', { class: 'trkgh' }, h('span', { class: 'sp-badge ' + gp.sport, text: gp.sport.toUpperCase() }), ' ' + gp.away + ' at ' + gp.home + '. ' + text);
+  return h('div', { class: 'trkgh' }, sportBadge(null, gp.sport), gp.away + ' at ' + gp.home + '. ' + text);
 }
 function trkPlayerRow(p, gp) {
   return h('button', { type: 'button', class: 'trkpr' + (gp.g && gp.g.state === 'post' ? ' dim' : ''), on: { click: function () { trkPickPlayer(p, gp); } } },
-    trkAvatar(p), h('span', { class: 'trkpn' }, h('span', { class: 'trkpname', text: p.name }), h('span', { class: 'trkpt', text: p.team })), h('span', { class: 'chev' }, icon('right', 16)));
+    trkAvatar(p, TRACKER_AVATAR), h('span', { class: 'trkpn' }, h('span', { class: 'trkpname', text: p.name }), h('span', { class: 'trkpt', text: p.team })), h('span', { class: 'chev' }, icon('right', 16)));
 }
 function trkSheetList() {
   var s = TK.sheet, groups, q, shown = 0, more = false, any = false, list;
@@ -5837,7 +5816,7 @@ function trkSheetSum() {
   probe = trkSheetBet(s.stat || trkStats(s.player.sport)[0].k, 'over', TRK_LINE_MIN); ev = trkEval(probe); gl = trkGameLine(probe, ev);
   text = gl.status + (gl.score ? ' · ' + gl.score.away + ' ' + gl.score.as + '-' + gl.score.hs + ' ' + gl.score.home : '');
   clear(s.sum);
-  s.sum.appendChild(h('div', { class: 'trksum-t' }, trkAvatar(s.player), h('span', { class: 'trksum-n', text: s.player.name })));
+  s.sum.appendChild(h('div', { class: 'trksum-t' }, trkAvatar(s.player, TRACKER_SHEET_AVATAR), h('span', { class: 'trksum-n', text: s.player.name })));
   s.sum.appendChild(h('div', { class: 'trkhelp', text: s.player.team + ' ' + (s.player.home ? 'vs ' : '@ ') + s.player.opp + '. ' + text }));
   st = s.stat ? trkStat(s.player.sport, s.stat) : null;
   if (st && ev.state === 'in' && ev.stat != null) s.sum.appendChild(h('div', { class: 'trkrn', text: 'Right now: ' + trkCount(st, ev.stat) }));
@@ -5883,7 +5862,7 @@ function trkSheetStep2() {
   s.lineIn = h('input', { class: 'trkin', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'e.g. 24.5', 'aria-label': 'Line', 'aria-describedby': 'trk-lh', value: s.line,
     on: { input: function () { s.line = s.lineIn.value; s.touched = true; trkSheetForm(); }, focus: function () { try { s.lineIn.scrollIntoView({ block: 'nearest' }); } catch (e) { /* older browser */ } } } });
   s.err = h('div', { class: 'trkerr', role: 'alert' }); s.start = h('div', { class: 'trkchips' }); s.prev = h('div', { class: 'trkprev' });
-  s.help = h('div', { class: 'trkhelp', role: 'status' }); s.add = h('button', { type: 'button', class: 'trkadd', text: 'Add to My Tracker', disabled: true });
+  s.help = h('div', { class: 'trkhelp', role: 'status' }); s.add = h('button', { type: 'button', class: 'btn my lg block trkadd', text: 'Add to My Tracker', disabled: true });
   s.body.appendChild(s.sum);
   trkStats(p.sport).forEach(function (st) {
     var grp = groups[st.grp] || (groups[st.grp] = h('div', { class: 'trkchips', role: 'group', 'aria-label': st.grp }));
