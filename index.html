@@ -452,7 +452,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .tr .num{font:600 14px/18px var(--num)}
 .tr .lbl small{display:block;font-size:11px;line-height:14px;color:var(--warn)}
 .tr .hv{font-size:12px;color:var(--fg2)}
-button.tr{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.tr{min-height:44px;align-content:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .tr .chev{display:inline-block;width:12px;color:var(--muted);font-weight:700;transition:transform .15s}
@@ -498,6 +498,7 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .ent .e1{font-size:14px;line-height:20px;overflow-wrap:anywhere}
 .ent .e1 .pn{font-weight:650}
 .ent .nu{flex:none;min-width:64px;text-align:right}
+@media (max-width:359px){.ent{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:8px}.ent .nu{grid-column:2;justify-self:end;min-width:0}}
 .ent .e2{font-size:12px;line-height:17px;color:var(--muted);overflow-wrap:anywhere}
 .ptag{display:inline-block;font:700 11px/15px var(--cond);letter-spacing:.07em;padding:0 4px;margin-right:6px;border:1px solid var(--warn);border-radius:4px;color:var(--warn);vertical-align:1px}
 .ptag.scr{border-color:var(--line2);color:var(--muted)}
@@ -532,6 +533,7 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .lc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .lc-l1{display:flex;align-items:center;gap:8px}
 .lc-nm{font:400 14px/19px var(--head);overflow-wrap:anywhere}
+.lc-nm.dated{font:600 14px/19px var(--body)}
 .lc-pill{flex:none;height:20px;padding:0 8px;border:1px solid var(--accent);border-radius:8px;font:600 11px/18px var(--num);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--accent)}
 .lc-pill.ready{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .lc-pill.check{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
@@ -2517,11 +2519,12 @@ function liveFresh(started, old) {
   if (old) return infoLine('Not updating', true);
   if (!started) return freshStrip();
   var la = liveAgo();
-  return infoLine(la.text, la.bad);
+  return infoLine(la.text, la.bad, true);
 }
-function infoLine(text, bad) {
+/* `ticking` marks the one line liveTick keeps current; the old-slate and plain update lines are fixed text it must leave alone */
+function infoLine(text, bad, ticking) {
   return h('button', { class: 'rowbtn', type: 'button', 'aria-label': 'Update status. Opens Info.', on: { click: function () { go('info'); } } },
-    h('span', { id: 'lvupd', class: 'grow statusline' + (bad ? ' wt' : ''), role: 'status', text: text }), h('span', { class: 'chev' }, icon('right', 16)));
+    h('span', { id: 'lvupd', class: 'grow statusline' + (bad ? ' wt' : ''), role: 'status', 'data-ticking': ticking ? '1' : null, text: text }), h('span', { class: 'chev' }, icon('right', 16)));
 }
 /* what the dots mean, said once per Live view */
 function liveLegend() {
@@ -2536,7 +2539,7 @@ function liveAgo() {
 }
 function liveTick() {
   if (S.view !== 'live' || document.hidden) return;
-  var el = document.getElementById('lvupd'); if (!el) return;
+  var el = document.getElementById('lvupd'); if (!el || !el.hasAttribute('data-ticking')) return;
   var a = liveAgo(); if (el.textContent !== a.text) el.textContent = a.text;
   el.className = 'grow statusline' + (a.bad ? ' wt' : '');
 }
@@ -3899,6 +3902,8 @@ function renderGames() {
 }
 
 /* ---------- Record ---------- */
+/* a Record row's label without the internal rule code an older data file still carries ("Rule NP1 pro books vs casual" -> "Rule: pro books vs casual") */
+function rowLabel(r) { return (str(r.label) || str(r.key)).replace(/^Rule (?:NP1|q24) /, 'Rule: '); }
 function sampleN(r) { var n = num(r.n); return n != null ? n : (num(r.w) || 0) + (num(r.l) || 0); }
 function renderRecord() {
   if (S.sport === 'all') { renderRecordAll(); return; }
@@ -3914,7 +3919,7 @@ function renderRecord() {
   var n = sampleN(hd), few = function (k) { return k < uiVal('small_sample_n'); };
   /* Record filter chips */
   var recFilters = S.recFilters || [];
-  var mktChips = arr(sum.rows).filter(function(r) { return isObj(r) && str(r.key).indexOf('window:') !== 0 && sampleN(r) > 0; }).map(function(r) { return { key: 'm:' + str(r.key), label: str(r.label || r.key) }; });
+  var mktChips = arr(sum.rows).filter(function(r) { return isObj(r) && str(r.key).indexOf('window:') !== 0 && sampleN(r) > 0; }).map(function(r) { return { key: 'm:' + str(r.key), label: rowLabel(r) }; });
   var sideCut = arr(sum.cuts).filter(isObj).filter(function(c) { return str(c.key) === 'side'; })[0];
   var sideChips = sideCut ? arr(sideCut.rows).filter(isObj).filter(function(r) { return sampleN(r) > 0; }).map(function(r) { return { key: 's:' + str(r.key), label: str(r.label || r.key) }; }) : [];
   var allChips = mktChips.concat(sideChips);
@@ -3956,7 +3961,7 @@ function renderRecord() {
     if (!recFilters.length) {
       [ciLine(hd.ci), clvLine(hd.clv)].forEach(function (x) { if (x) app.appendChild(x); });
       arr(sum.rows).filter(function (r) { return isObj(r) && str(r.key).indexOf(':') < 0 && r.key !== 'parlays' && isObj(r.ci) && r.ci.shown; }).forEach(function (r) {
-        app.appendChild(h('div', { class: 'subline ci' }, h('b', { text: str(r.label || r.key) + ' ' }), ciText(r.ci)));
+        app.appendChild(h('div', { class: 'subline ci' }, h('b', { text: rowLabel(r) + ' ' }), ciText(r.ci)));
       });
     }
     /* M3: start date context */
@@ -4069,7 +4074,7 @@ function cutTable(c, few) {
     var k = sampleN(r), u = num(r.units), ids = arr(r.ids).map(str), key = str(c.key || c.label) + '|' + str(r.key), open = S.openCut === key;
     var cells = [
       h('span', { class: 'lbl', role: 'cell' }, ids.length ? h('span', { class: 'chev' + (open ? ' on' : ''), 'aria-hidden': 'true', text: '\u203A' }) : null,
-        str(r.label) || str(r.key), few(k) ? h('small', { text: 'small sample' }) : null),
+        rowLabel(r), few(k) ? h('small', { text: 'small sample' }) : null),
       h('span', { class: 'num', role: 'cell', text: (num(r.w) || 0) + '-' + (num(r.l) || 0) }),
       h('span', { class: 'num ' + signCls(u), role: 'cell', text: u == null ? '\u2014' : (u > 0 ? '+' : u < 0 ? '-' : '') + Math.abs(u).toFixed(2) }),
       h('span', { class: 'hv', role: 'cell', text: k ? (pctNear(r.hit_rate) || '\u2014') + ' vs ' + (pctNear(r.needed) || '\u2014') : '\u2014' })];
@@ -4331,7 +4336,7 @@ function labFace(m) {
   var head = h('button', { class: 'lc-h', type: 'button', 'aria-expanded': open ? 'true' : 'false' },
     h('span', { class: 'lc-l1' }, t._sp ? sportBadge(null, t._sp) : null,
       h('span', { class: 'lc-pill ' + m.status, text: LAB_STATUS[m.status] })),
-    h('span', { class: 'lc-nm', text: labName(t) }),
+    h('span', { class: 'lc-nm' + (/\d/.test(labName(t)) ? ' dated' : ''), text: labName(t) }),
     str(t.plain) ? h('span', { class: 'lc-pl', text: str(t.plain) }) : null,
     h('span', { class: 'lc-l3' },
       h('span', { class: 'lc-ml', text: labMeterText(m.st, m.k, m.need) }),
@@ -4792,7 +4797,7 @@ function statusBody(body) {
   var row = function (k, v, bad, na) { if (bad) nBad++; rows.push(h('div', { class: 'kv' }, h('span', { class: 'k' }, h('i', { class: bad ? 'bad' : (na ? 'na' : null) }), k), h('span', { class: 'v' + (bad ? ' bad' : ''), text: v }))); };
   if (!S.slate) row('Picks', S.loadErr === 'file' ? "Couldn't load picks. Trying again." : "Can't load the picks. Check your connection.", true);
   if (S.fetchFail) row('Connection', (S.fetchFail === 'file' ? "Couldn't load picks. Trying again." : "Can't reach the picks right now.") + ' Showing what loaded at ' + (fTime(S.loadedAt) || 'an earlier time') + '.', true);
-  row('Page data', fStamp(statusAt()) ? 'Last update ' + fStamp(statusAt()) : 'Last update time not on file', false);
+  if (S.slate) row('Page data', fStamp(statusAt()) ? 'Last update ' + fStamp(statusAt()) : 'Last update time not on file', false);
   var lr = isObj(st.last_run) ? st.last_run : null;
   if (lr) row('Last run', lr.ok === false ? 'The last update failed' + (fStamp(lr.at) ? ' at ' + fStamp(lr.at) : '') + '.' : 'Ran fine' + (fStamp(lr.at) ? ' at ' + fStamp(lr.at) : '') + '.', lr.ok === false);
   if (fd) {

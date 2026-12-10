@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # the full sweep adds 340 and 430 and every tab; this covers Picks and Live at the two ends of the phone range inside the time budget
+      # the full sweep adds 340 and 430 and every tab; this covers Picks, Live, Games, Record and Info at the two ends of the phone range inside the time budget
       PAGE_CHECK_WIDTHS: "320,380"
-      PAGE_CHECK_VIEWS: "picks,live"
+      PAGE_CHECK_VIEWS: "picks,live,games,record,info"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

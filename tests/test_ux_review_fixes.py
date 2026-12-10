@@ -21,6 +21,7 @@ WIDTHS = tuple(int(w) for w in os.environ.get("PAGE_CHECK_WIDTHS", "").split(","
 SNAPSHOT = "real-snapshot-open"
 GAMES_FIXTURE = "games-nhl"
 RENDER_MS = 700
+OLD_SLATE_WAIT_MS = 4500  # longer than the one-second live tick plus a feed round trip, so the line has been rewritten if it is going to be
 MIN_TAP_PX = 44
 MIN_CALENDAR_CELL_WIDTH_PX = 28
 MIN_BADGE_GAP_PX = 6
@@ -32,7 +33,7 @@ SPORTS = ("all", "nba", "nhl")
 # the type scale (D1) plus the 10px chart numerals and rail labels; radii in px, 50% for circles, 999 for pills
 FONT_SIZES = {10, 11, 12, 13, 14, 16, 18, 20, 26, 38}
 RADII = {0, 4, 8, 16, 999}
-INTERNAL_CODES = re.compile(r"\b(NP1|Q24|q24|Probation)\b")
+INTERNAL_CODES = re.compile(r"\b(NP1|np1|Q24|q24|Probation)\b")
 
 TAP_TARGETS_JS = """() => [...document.querySelectorAll('#app button, #app a[href], #app [role=button], .tabs button, .tabs a')]
   .filter((e) => e.offsetParent !== null && !e.closest('.cal') && !e.closest('p') && !e.closest('.cd'))
@@ -141,6 +142,11 @@ class UxReviewFixes(unittest.TestCase):
                 self.assertNotRegex(page.inner_text("#app"), r"\bfile\b", "%s %dpx" % (kind, width))
             page = self.open("record", "all", width, down=("nba", "nhl"))
             self.assertNotRegex(page.inner_text("#app"), r"\bfile\b")
+            page = self.open("info", "all", width, down=("nba", "nhl"))
+            info = page.inner_text("#app")
+            self.assertNotRegex(info, r"\bfile\b")
+            self.assertNotIn("not on file", info)
+            self.assertRegex(info, r"(Couldn't load picks\. Trying again\.|Can't load the picks\. Check your connection\.)")
 
     def test_the_record_header_is_one_short_word_and_graded_matches_the_wl(self):
         for width in WIDTHS:
@@ -183,6 +189,36 @@ class UxReviewFixes(unittest.TestCase):
             self.assertEqual(sorted(set(audit["radii"]) - RADII), [], "%s radii" % view)
             self.assertEqual(audit["orbitronDigits"], [], "%s Orbitron digits" % view)
 
+    def test_record_breakdown_rows_are_tappable_at_every_phone_width(self):
+        for sport in SPORTS:
+            for width in PHONE_WIDTHS:
+                ctx = self.browser.new_context(viewport={"width": width, "height": 900})
+                self.addCleanup(ctx.close)
+                page = ctx.new_page()
+                page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
+                page.goto("http://127.0.0.1:%d/index.html#record" % self.server.server_address[1])
+                page.wait_for_timeout(RENDER_MS)
+                for i in range(page.locator(".cswb").count() or 1):
+                    if page.locator(".cswb").count():
+                        page.locator(".cswb").nth(i).click()
+                        page.wait_for_timeout(RENDER_MS // 2)
+                    rows = page.locator("button.tr.tap")
+                    for j in range(rows.count()):
+                        self.assertGreaterEqual(rows.nth(j).bounding_box()["height"], MIN_TAP_PX, "%s %dpx row %d" % (sport, width, j))
+
+    def test_lab_card_names_with_digits_do_not_use_orbitron(self):
+        for sport in SPORTS:
+            for width in WIDTHS:
+                ctx = self.browser.new_context(viewport={"width": width, "height": 900})
+                self.addCleanup(ctx.close)
+                page = ctx.new_page()
+                page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
+                page.goto("http://127.0.0.1:%d/index.html#lab" % self.server.server_address[1])
+                page.wait_for_timeout(RENDER_MS)
+                names = page.locator(".lc-nm")
+                self.assertGreater(names.count(), 0, "%s lab has cards" % sport)
+                self.assertEqual(page.evaluate(TYPE_AUDIT_JS)["orbitronDigits"], [], "%s %dpx" % (sport, width))
+
     def test_literal_scrim_and_deep_surface_colours_live_only_in_root(self):
         with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
             html = fh.read()
@@ -215,6 +251,22 @@ class UxReviewFixes(unittest.TestCase):
             self.assertNotRegex(text, INTERNAL_CODES)
             self.assertNotRegex(text, r"\b[OU] \d+(\.\d+)?\b")
             self.assertEqual(page.locator(".stat-pick .sp-line-row .dir").count(), page.locator(".stat-pick").count())
+
+    def test_no_view_shows_an_internal_rule_code_on_the_committed_data(self):
+        """The Record's by-rule rows carry the rule name from the data file; every tab, every sport, breakdown rows opened."""
+        for sport in SPORTS:
+            for view in TAB_VIEWS:
+                ctx = self.browser.new_context(viewport={"width": 380, "height": 900})
+                self.addCleanup(ctx.close)
+                page = ctx.new_page()
+                page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
+                page.goto("http://127.0.0.1:%d/index.html#%s" % (self.server.server_address[1], view))
+                page.wait_for_timeout(RENDER_MS)
+                for i in range(page.locator(".cswb").count() or 1):
+                    if page.locator(".cswb").count():
+                        page.locator(".cswb").nth(i).click()
+                        page.wait_for_timeout(RENDER_MS // 2)
+                    self.assertNotRegex(page.inner_text("#app"), INTERNAL_CODES, "%s %s" % (view, sport))
 
     def test_phone_actions_stack_at_320_and_share_a_row_above_it(self):
         for width in WIDTHS:
@@ -258,6 +310,15 @@ class UxReviewFixes(unittest.TestCase):
             self.assertNotIn("Today", head)
             self.assertNotIn("Tonight", head)
             self.assertRegex(head, r"^[A-Z][a-z]{2} \d+")
+
+    def test_an_old_slate_on_live_keeps_not_updating_and_no_live_dot_after_the_live_tick_runs(self):
+        for width in WIDTHS:
+            page = self.open("live", "all", width, now="2026-12-20T12:00:00-05:00")
+            page.wait_for_timeout(OLD_SLATE_WAIT_MS)
+            self.assertEqual(page.locator("#lvupd").inner_text(), "Not updating", "%dpx" % width)
+            self.assertEqual(page.locator("#app").inner_text().count("Getting live scores"), 0)
+            self.assertGreaterEqual(page.locator(".tab .dot.ok").count(), 1, "the Live dot is in the rail, hidden")
+            self.assertTrue(page.locator(".tab .dot.ok").evaluate_all("(els) => els.every((e) => e.hidden || e.offsetParent === null)"), "%dpx live dot" % width)
 
     def test_hq_has_no_pink_status_dot_and_no_empty_dash_rows(self):
         page = self.open("hq", "all", 380)

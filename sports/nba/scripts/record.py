@@ -217,7 +217,7 @@ def under_fair(sh):
 
 
 DEFAULT_RULE = "pin_solo"                       # a pick shown without a rule tag is the original rule's
-RULE_LABEL = {"pin_solo": "Pinnacle moves", "np1": "NP1 pro books vs casual"}      # the Record's "by rule" rows, in this order
+RULE_LABEL = {"pin_solo": "Pinnacle moves", "np1": "Pro books vs casual"}      # the Record's "by rule" rows, in this order
 
 
 def _rule_tag(sh):
@@ -407,7 +407,7 @@ def build_views(events, cfg):
     ruled = [r for r in RULE_LABEL if any(rule_of(e) == r and e["result"] for e in singles)]
     if len(ruled) > 1:
         for r in ruled:
-            rows.append(_row("rule:" + r, "Rule " + RULE_LABEL[r], [e for e in singles if rule_of(e) == r], need, extras))
+            rows.append(_row("rule:" + r, "Rule: " + RULE_LABEL[r], [e for e in singles if rule_of(e) == r], need, extras))
     # v2.5 (Matt, 2026-11-03): picks can be at Hard Rock or DraftKings; one row per book once a DraftKings pick is graded
     if any(e.get("book") == "draftkings" and e["result"] for e in singles):
         for bk, lab in (("hardrock", "Hard Rock"), ("draftkings", "DraftKings")):
