@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-09",
- "started_at": "2026-12-09T22:34:40-05:00",
- "status_at": "2026-12-09T22:34:40-05:00",
- "finished_at": "2026-12-09T22:34:42-05:00",
- "last_ok_at": "2026-12-09T22:34:40-05:00",
+ "started_at": "2026-12-09T22:52:51-05:00",
+ "status_at": "2026-12-09T22:52:51-05:00",
+ "finished_at": "2026-12-09T22:52:55-05:00",
+ "last_ok_at": "2026-12-09T22:52:51-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "waiting to retry"
+   "status": "ok",
+   "note": "1 window(s) read"
   },
   {
    "step": "lineups",
@@ -64,13 +64,13 @@
   },
   {
    "step": "grade",
-   "status": "ok",
-   "note": "1 graded"
+   "status": "skipped",
+   "note": "nothing to grade"
   },
   {
    "step": "live",
-   "status": "ok",
-   "note": "2 game(s), 1 read this run"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "gamelogs",
@@ -79,13 +79,13 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "35 graded"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
    "status": "ok",
-   "note": "gap+guard: 1 grade"
+   "note": "gap+guard: nothing new"
   },
   {
    "step": "kill_gate",
@@ -104,8 +104,8 @@
   },
   {
    "step": "record",
-   "status": "ok",
-   "note": "record.json"
+   "status": "skipped",
+   "note": "unchanged"
   }
  ],
  "sources": {
@@ -168,7 +168,7 @@
   "Marc McLaughlin"
  ],
  "excluded_teams": [],
- "stats_through": "2026-12-08",
+ "stats_through": "2026-12-09",
  "lineups_at": "2026-12-09T21:16:57-05:00",
  "lineups_note": "Lineups posted for 5 of 6 teams checked so far.",
  "games_today": 3,
@@ -176,10 +176,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48465296726",
+  "run_id": "48467618569",
   "iteration": 1,
-  "chain_link": 1805,
+  "chain_link": 1815,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-09T22:33:50-05:00"
+  "run_started_at": "2026-12-09T22:52:18-05:00"
  }
 }
