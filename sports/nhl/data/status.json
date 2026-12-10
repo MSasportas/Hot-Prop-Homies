@@ -1,10 +1,10 @@
 {
  "ok": true,
- "slate_date": "2026-12-09",
- "started_at": "2026-12-10T04:59:31-05:00",
- "status_at": "2026-12-10T04:59:31-05:00",
- "finished_at": "2026-12-10T04:59:31-05:00",
- "last_ok_at": "2026-12-10T04:59:31-05:00",
+ "slate_date": "2026-12-10",
+ "started_at": "2026-12-10T05:00:41-05:00",
+ "status_at": "2026-12-10T05:00:41-05:00",
+ "finished_at": "2026-12-10T05:00:45-05:00",
+ "last_ok_at": "2026-12-10T05:00:41-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -15,7 +15,7 @@
   {
    "step": "schedule",
    "status": "ok",
-   "note": "3 game(s) today"
+   "note": "11 game(s) today"
   },
   {
    "step": "stats",
@@ -70,12 +70,12 @@
   {
    "step": "live",
    "status": "skipped",
-   "note": "no change"
+   "note": "no started game with a pick"
   },
   {
    "step": "gamelogs",
    "status": "ok",
-   "note": "157 players"
+   "note": "567 players"
   },
   {
    "step": "shadow",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -154,32 +154,31 @@
   }
  ],
  "pool_total": 3329,
- "allowance": 21.8506,
+ "allowance": 22.0464,
  "tier": 4,
- "budget_today": 65,
- "budget_used_today": 36,
- "prices_state": "ok",
- "prices_at": "2026-12-09T20:45:32-05:00",
- "next_price_read_at": null,
+ "budget_today": 242,
+ "budget_used_today": 0,
+ "prices_state": "not_yet",
+ "prices_at": null,
+ "next_price_read_at": "2026-12-10T13:00:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
- "lineup_unmatched_names": [
-  "Ben Steeves",
-  "Marc McLaughlin"
- ],
+ "lineup_unmatched_names": [],
  "excluded_teams": [],
  "stats_through": "2026-12-09",
- "lineups_at": "2026-12-09T21:16:57-05:00",
- "lineups_note": "Lineups posted for 5 of 6 teams checked so far.",
- "games_today": 3,
+ "lineups_at": null,
+ "lineups_note": null,
+ "games_today": 11,
  "record_events": 506,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48520138489",
+  "run_id": "48520322418",
   "iteration": 1,
-  "chain_link": 2049,
+  "chain_link": 2050,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-10T04:58:59-05:00"
+  "run_started_at": "2026-12-10T05:00:00-05:00"
  }
 }
