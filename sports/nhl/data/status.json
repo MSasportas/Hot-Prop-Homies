@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-09",
- "started_at": "2026-12-09T21:34:47-05:00",
- "status_at": "2026-12-09T21:34:47-05:00",
- "finished_at": "2026-12-09T21:34:48-05:00",
- "last_ok_at": "2026-12-09T21:34:47-05:00",
+ "started_at": "2026-12-09T21:55:38-05:00",
+ "status_at": "2026-12-09T21:55:38-05:00",
+ "finished_at": "2026-12-09T21:55:40-05:00",
+ "last_ok_at": "2026-12-09T21:55:38-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -20,7 +20,7 @@
   {
    "step": "stats",
    "status": "skipped",
-   "note": "nothing new"
+   "note": "waiting to retry"
   },
   {
    "step": "lineups",
@@ -71,6 +71,11 @@
    "step": "live",
    "status": "ok",
    "note": "2 game(s), 2 read this run"
+  },
+  {
+   "step": "gamelogs",
+   "status": "ok",
+   "note": "155 players"
   },
   {
    "step": "shadow",
@@ -171,10 +176,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48457462893",
+  "run_id": "48460285223",
   "iteration": 1,
-  "chain_link": 1769,
+  "chain_link": 1783,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-09T21:33:53-05:00"
+  "run_started_at": "2026-12-09T21:55:04-05:00"
  }
 }
