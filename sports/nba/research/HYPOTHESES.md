@@ -350,3 +350,8 @@ Code: sports/nba/research/code/run43/nba_z43.py.
 
 ## Run 44 (Researcher, 2026-12-08 daily; registered before any test). PINNACLE HOLD LEVEL AS A CONFIDENCE FILTER ON THE PINNACLE EV GAP (NBA port of NHL Z44; counted as one variant)
 Ids Z44na (low hold), Z44nb (high hold). Not a re-run of R29b (that was HR's own hold). Population: read C, rebounds + threes (live markets), HR main line, Pinnacle two-sided same line (hold 0-15%). Side with EV >= +2% vs Pinnacle no-vig at HR price (-200..+200); split by Pinnacle hold <= population median vs above. First per player/market/night, 1u flat, graded from box. CLV_pin = last later Pinnacle read. Discovery through 2026-12-07; forward from 2026-12-08. Pass bar rule 4. Code: sports/nba/research/code/run44/nba_z44.py.
+
+## Run 45 (Researcher, 2026-12-10 daily; registered before any test). NBA PORT OF NHL Z45: RAW-PAYOUT GAP VS PINNACLE + C-READ TIME SPLIT OF THE PINNACLE GAP
+Ids Z45nc (HR decimal payout exceeds Pinnacle same-side decimal by >= 0.15, same line, either side, no de-vig), Z45na/Z45nb (Pinnacle EV >= +2% gap, C read before / at-after 19:00 ET as puck-time proxy; split fixed before looking). New: no closed NBA idea uses raw payout vs Pinnacle or time-of-day split.
+Population: read C, rebounds + threes, HR main line, Pinnacle two-sided same line (hold 0-15%), price -200..+200, first per player/market/night, 1u flat, graded from box. CLV_pin = last later Pinnacle read. Discovery through 2026-12-09; forward from 2026-12-10. Pass bar rule 4 (n >= 150 fwd, ROI > 0, CI > 0, CLV > 0). Discovery bar for forward + Lab card: n >= 150, ROI > 0, CI lo > 0.
+Code: sports/nba/research/code/run45/nba_z45.py.

@@ -1,3 +1,12 @@
+## 2026-12-10, Run 45 (Researcher scheduled daily; RAW PAYOUT VS PINNACLE + C-READ TIME SPLIT, NBA, priorities 2-3)
+Registered before any test: Z45na/nb/nc in HYPOTHESES.md (Run 45). Code research/code/run45/nba_z45.py, output nba_z45_results.txt. Stored data only (43 nights), no key. Forward from 2026-12-10 (none yet).
+- Z45na early C read (<19:00 ET), Pinnacle EV >= +2%: n 31, 20-11, +10.12u, ROI +32.6% [+9.8, +60.8], CLV_pin -1.6%, placebo p .68. Too small (n < 150), CLV negative.
+- Z45nb late: n 28, 12-16, -5.07u, ROI -18.1% [-47.2, +11.4], CLV +0.1%.
+- Z45nc HR raw payout beats Pinnacle by >= 0.15: n 113, 65-48, +24.51u, ROI +21.7% [+5.7, +38.0], CLV_pin -0.9% (n 107), placebo p .89 (random sets of same size match it often).
+**Verdict: NOT A CANDIDATE. Z45nc is the only positive but is below the n >= 150 discovery bar, CLV is negative and the placebo does not separate it; Z45na is a 31-bet split of a small base. Keep both on forward watch (scripts re-run nightly by hand); no Lab card. READY FOR SHARP: no.**
+Auto-scorer (latest entry AH9, 2026-12-10): 2-4 books following, forward n 492 graded ROI -10.1%, CLV -3.8%: BELOW BAR. Nothing READY FOR SHARP.
+Next: (1) re-run nba_z45.py once forward nights accrue; Z45nc needs n >= 150 AND CLV > 0 before a Lab card.
+
 ## 2026-12-08, Run 44 (Researcher scheduled daily; PINNACLE HOLD LEVEL AS CONFIDENCE FILTER, NBA, priority 2)
 
 ## 2026-12-10, AH9 (auto; 2-4 books following (consensus middle band))

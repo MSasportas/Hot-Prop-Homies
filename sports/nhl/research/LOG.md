@@ -1,3 +1,13 @@
+## 2026-12-10, Run 45 (Researcher daily; PUCK-TIME SPLIT OF THE PINNACLE GAP + RAW PAYOUT VS PINNACLE, shots, priorities 2-3)
+Registered before any test: Z45a/b/c in HYPOTHESES.md (Run 45). Code research/code/run45/z45.py, output z45_results.txt. Stored data only (57 odds nights), no key. Forward from 2026-12-10 (none yet).
+- Z45a early C read (<18:00 ET), EV >= +2% vs Pinnacle: n 44 graded, 16-28, -10.72u, ROI -24.4% [90% CI -48.3, +0.5].
+- Z45b late C read: n 287, 141-146, +0.85u, ROI +0.3% [-9.8, +10.0], placebo p .98.
+- Z45c HR raw payout beats Pinnacle by >= 0.15: n 466, 210-256, -23.00u, ROI -4.9% [-12.8, +3.2].
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED, all three. Time of day does not rescue the Pinnacle gap; raw-payout superiority loses. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward re-score (run_all.sh ran clean, nights through 2026-12-09): MM3a n131 -5.4%, MM5a n123 -14.7%, MM5b n113 -4.7%, NN2/NN4 negative; Q1 variants unchanged in kind (best Q16a n473 +11.3% p .007 and Q15a n420 +8.8% p .032 vs registered bar n >= 300 AND p < 0.0033 where applicable). Nothing READY FOR SHARP. Regenerated lab/fwd files not committed (lab_export TypeError still open with Engineer).
+Next: (1) Q16a is the closest to its bar, keep accruing; (2) no new NHL market stored beyond shots/points/saves; new-market ideas need a CEO proposal.
+
 ## 2026-12-08, Run 44 (Researcher scheduled daily; PINNACLE HOLD LEVEL AS CONFIDENCE FILTER, shots, priority 2)
 Registered before any test: Z44a/Z44b in HYPOTHESES.md (Run 44). Code research/code/run44/z44.py, output z44_results.txt. Stored data only (55 odds nights), no key. Discovery through 2026-12-07; forward from 2026-12-08 (none yet).
 - Population: HR shots main line, EV >= +2% vs Pinnacle fair at C: n 326 graded, 156-170, -7.07u, ROI -2.2% [90% CI -11.2, +6.5].
