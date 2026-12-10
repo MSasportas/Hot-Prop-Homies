@@ -1,26 +1,26 @@
 {
  "slate_date": "2026-12-10",
- "generated_at": "2026-12-10T18:05:36-05:00",
- "status_at": "2026-12-10T18:05:36-05:00",
+ "generated_at": "2026-12-10T18:47:00-05:00",
+ "status_at": "2026-12-10T18:47:00-05:00",
  "valid_until": "2026-12-11T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-10T17:30:18-05:00",
-  "next_price_read_at": "2026-12-10T18:15:00-05:00",
+  "prices_at": "2026-12-10T18:15:09-05:00",
+  "next_price_read_at": "2026-12-10T19:30:00-05:00",
   "stats_built_at": "2026-12-10T01:19:21-05:00",
   "stats_through": "2026-12-09",
-  "lineups_at": "2026-12-10T18:05:36-05:00",
+  "lineups_at": "2026-12-10T18:47:00-05:00",
   "goalies_at": null,
-  "lineups_note": "Lineups posted for 14 of 20 teams checked so far.",
+  "lineups_note": "Lineups posted for 15 of 22 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-10T18:05:36-05:00",
+   "at": "2026-12-10T18:47:00-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3296,
+   "pulls_left": 3277,
    "keys": 9,
    "game_days_left": 19,
    "days_left": 22,
@@ -40,7 +40,7 @@
  "empty": {
   "code": "none_qualified",
   "text": "No picks yet today",
-  "sub": "133 lines read, none cleared both checks. Next read at 6:15 PM."
+  "sub": "133 lines read, none cleared both checks. Next read at 7:30 PM."
  },
  "games": [
   {
@@ -71,19 +71,20 @@
      {
       "pull": "B",
       "at": "2026-12-10T17:30:18-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T18:15:09-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-10T16:00:44-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -116,19 +117,20 @@
      {
       "pull": "B",
       "at": "2026-12-10T17:30:18-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T18:15:09-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-10T16:00:44-05:00",
      "home": "2026-12-10T16:00:44-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -161,19 +163,20 @@
      {
       "pull": "B",
       "at": "2026-12-10T17:30:18-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T18:15:09-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": "2026-12-10T16:00:44-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -194,7 +197,7 @@
     },
     "home": {
      "name": "Andrei Vasilevskiy",
-     "status": "expected"
+     "status": "confirmed"
     }
    },
    "checks": {
@@ -206,19 +209,20 @@
      {
       "pull": "B",
       "at": "2026-12-10T17:30:18-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T18:15:09-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-10T16:00:44-05:00",
      "home": "2026-12-10T16:00:44-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -251,19 +255,20 @@
      {
       "pull": "B",
       "at": "2026-12-10T17:30:18-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T18:15:09-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": "2026-12-10T16:00:44-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -296,19 +301,20 @@
      {
       "pull": "B",
       "at": "2026-12-10T17:30:18-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T18:15:09-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-10T16:00:44-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -341,19 +347,20 @@
      {
       "pull": "B",
       "at": "2026-12-10T17:30:18-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T18:15:09-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-10T16:00:44-05:00",
      "home": "2026-12-10T16:00:44-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -386,19 +393,20 @@
      {
       "pull": "B",
       "at": "2026-12-10T17:30:18-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T18:15:09-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-10T16:00:44-05:00",
      "home": "2026-12-10T16:00:44-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -491,8 +499,8 @@
    "home": "SEA",
    "start": "2026-12-10T21:30:00-05:00",
    "lineups": {
-    "away": "not_checked",
-    "home": "not_checked"
+    "away": "waiting",
+    "home": "confirmed"
    },
    "goalies": {
     "away": {
@@ -517,7 +525,7 @@
     },
     "lineups_at": {
      "away": null,
-     "home": null
+     "home": "2026-12-10T18:30:20-05:00"
     }
    },
    "started": false,
