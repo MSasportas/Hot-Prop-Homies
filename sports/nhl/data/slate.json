@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-09",
- "generated_at": "2026-12-09T18:51:24-05:00",
- "status_at": "2026-12-09T18:51:24-05:00",
+ "generated_at": "2026-12-09T19:01:18-05:00",
+ "status_at": "2026-12-09T19:01:18-05:00",
  "valid_until": "2026-12-10T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-09T18:51:24-05:00",
+   "at": "2026-12-09T19:01:18-05:00",
    "failed_step": null
   },
   "pool": {
@@ -37,7 +37,11 @@
    "text": "Q24: first 50 bets on a short leash (0 so far)."
   }
  ],
- "empty": null,
+ "empty": {
+  "code": "none_qualified",
+  "text": "No picks yet today",
+  "sub": "29 lines read, none cleared both checks. Today's earlier pick is on the Live tab. Next read at 8:00 PM."
+ },
  "games": [
   {
    "id": 2026020496,
@@ -79,8 +83,8 @@
      "home": "2026-12-09T16:00:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -175,70 +179,6 @@
  ],
  "picks": [
   {
-   "id": "2026-12-09:2026020496:8481721:shots:2.5:over",
-   "price": 135,
-   "first_price": 135,
-   "first_price_at": "2026-12-09T18:16:03-05:00",
-   "worst_price": 135,
-   "p": 0.4395,
-   "breakeven": 0.4255,
-   "p_pct": 43,
-   "breakeven_pct": 43,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-09T18:16:03-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-09T18:16:03-05:00",
-     "price": 135
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020496,
-   "player": "A. Gritsyuk",
-   "player_id": 8481721,
-   "team": "NJD",
-   "opp": "DET",
-   "home": true,
-   "start": "2026-12-09T19:00:00-05:00",
-   "market": "shots",
-   "line": 2.5,
-   "side": "over",
-   "bet": "Over 2.5 shots on goal",
-   "price_at": "2026-12-09T18:16:03-05:00",
-   "gap_pct": 3.6,
-   "market_fair_pct": 44.1,
-   "n_books": 6,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 44.0,
-    "model_pct": 41.9
-   },
-   "rule": null,
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "6 other books say 44.1%; Hard Rock's +135 only needs 42.6%. Our model agrees (our blend: 44.0%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/2622233443150463393",
-   "links": {
-    "hardrock": {
-     "id": "2622233443150463393",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2622233443150463393"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 97,
-   "games_this_season": 31
-  },
-  {
    "id": "2026-12-09:2026020497:8478420:shots:2.5:under",
    "price": -115,
    "first_price": -115,
@@ -310,6 +250,74 @@
    "thin": false,
    "games_used": 93,
    "games_this_season": 29
+  },
+  {
+   "id": "2026-12-09:2026020496:8481721:shots:2.5:over",
+   "price": 135,
+   "first_price": 135,
+   "first_price_at": "2026-12-09T18:16:03-05:00",
+   "worst_price": 135,
+   "p": 0.4395,
+   "breakeven": 0.4255,
+   "p_pct": 43,
+   "breakeven_pct": 43,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-09T18:16:03-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-09T19:01:18-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-09T18:16:03-05:00",
+     "price": 135
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020496,
+   "player": "A. Gritsyuk",
+   "player_id": 8481721,
+   "team": "NJD",
+   "opp": "DET",
+   "home": true,
+   "start": "2026-12-09T19:00:00-05:00",
+   "market": "shots",
+   "line": 2.5,
+   "side": "over",
+   "bet": "Over 2.5 shots on goal",
+   "price_at": "2026-12-09T18:16:03-05:00",
+   "gap_pct": 3.6,
+   "market_fair_pct": 44.1,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 44.0,
+    "model_pct": 41.9
+   },
+   "rule": null,
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "6 other books say 44.1%; Hard Rock's +135 only needs 42.6%. Our model agrees (our blend: 44.0%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/2622233443150463393",
+   "links": {
+    "hardrock": {
+     "id": "2622233443150463393",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2622233443150463393"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 97,
+   "games_this_season": 31
   }
  ],
  "parlays": [],
