@@ -22,7 +22,7 @@ SEG_KEY = "hph.live.seg"
 FOLD_KEY = "hph.tracker.fold"
 RULE_FNS = ("str", "num", "arr", "isObj", "cnt", "tri", "nhlTeam", "normName", "nhlNameKey", "trkStats", "trkStat", "trkTeam", "trkNameKey", "trkValue", "trkResult",
             "trkLineCheck", "trkStepLine", "trkSamePlayer", "trkSameStat", "trkDuplicate", "trkConflict", "trkParlayStatus", "trkDayAdd", "trkPairTeams", "trkSanitize",
-            "trkBoxIndex", "trkRowFor", "trkMatches", "trkHaystack", "trkBetText", "trkInitials", "trkSummaryText", "trkSub", "trkCount", "trkMergeList")
+            "trkBoxIndex", "trkRowFor", "trkMatches", "trkHaystack", "trkBetText", "initials", "trkSummaryText", "trkSub", "trkCount", "trkMergeList")
 RULE_VARS = ("TRK_NBA", "TRK_NHL", "TRK_MAX_BETS", "TRK_MAX_PARLAYS", "TRK_KEEP_DAYS", "TRK_LINE_MIN", "TRK_LINE_MAX", "TRK_LINE_STEP", "TRK_NAME_MAX",
              "TRK_TEAMS_NBA", "TRK_TEAMS_NHL", "NBA_TRI", "NHL_TEAM")
 
@@ -477,7 +477,7 @@ class Screens(unittest.TestCase):
         page = self.open(seg=None)
         self.assertEqual(page.get_attribute(".trkseg button:nth-child(1)", "aria-pressed"), "true")
         self.assertEqual(page.locator("#app .mine").count(), 0)
-        self.assertIn("Tonight", self.text(page, ".tonight"))
+        self.assertRegex(self.text(page, ".tonight"), r"^(Today|[A-Z][a-z]{2} \d+)")
         page.click(".trkseg button:nth-child(2)")
         page.wait_for_selector(".trkban")
         self.assertEqual(page.evaluate("localStorage.getItem('%s')" % SEG_KEY), "tracker")
@@ -485,6 +485,7 @@ class Screens(unittest.TestCase):
         page.wait_for_selector(".trkban")
         page.click(".trkseg button:nth-child(1)")
         page.wait_for_selector(".tonight")
+        self.assertNotEqual(page.get_attribute(".sport-sw", "aria-disabled"), "true")
         self.assertEqual(page.evaluate("localStorage.getItem('%s')" % SEG_KEY), "picks")
 
     def test_the_tracker_deep_link_opens_my_tracker(self):
@@ -496,8 +497,10 @@ class Screens(unittest.TestCase):
         page = self.open(query="&trk=demo")
         self.assertIn("MY TRACKER. Your own notes. Not a Hot Prop Homies pick. Not on the Record.", self.text(page, ".trkban"))
         self.assertIn("My Tracker shows both sports.", self.text(page))
+        self.assertEqual(page.get_attribute(".sport-sw", "aria-disabled"), "true")
         page = self.open(query="&trk=demo", sport="all")
-        self.assertNotIn("My Tracker shows both sports.", self.text(page))
+        self.assertIn("My Tracker shows both sports.", self.text(page))
+        self.assertEqual(page.get_attribute(".sport-sw", "aria-disabled"), "true")
         app = self.text(page)
         self.assertEqual(page.locator("#app .tile.trk, #app .pcard").first.evaluate("e => getComputedStyle(e).borderTopStyle"), "dashed")
         for word in ("EV", "units", "Hard Rock", "%"):

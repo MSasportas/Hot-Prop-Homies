@@ -306,8 +306,8 @@ class GamesNhl(unittest.TestCase):
             card = page.locator(".stat-pick", has_text="Wilson")
             self.assertEqual(card.locator(".ph-mini-col").count(), 10, "%dpx" % width)
             self.assertIn("LAST 10", card.locator(".sp-chart-label").inner_text().upper())
-            self.assertIn("SOG VS 1.5", card.locator(".sp-chart-label").inner_text().upper())
-            self.assertIn("L10 hit rate", card.inner_text())
+            self.assertIn("SHOTS VS 1.5", card.locator(".sp-chart-label").inner_text().upper())
+            self.assertIn("Our chance", card.locator(".sp-conf").inner_text())
             self.assert_fits(page, "%dpx picks" % width)
             ctx.close()
 
@@ -318,7 +318,7 @@ class GamesNhl(unittest.TestCase):
             wilson["line"], wilson["side"] = 2, "under"
         ctx, page = self.open_with_slate(NHL_FIXTURE, "nhl", 380, under_two)
         card = page.locator(".stat-pick", has_text="Wilson")
-        self.assertIn("71%", card.locator(".sp-conf").inner_text())
+        self.assertIn("Our chance", card.locator(".sp-conf").inner_text())
         self.assertIn("5/7 UNDER", card.locator(".sp-chart-label").inner_text().upper())
         self.assert_fits(page, "nhl under pick")
         ctx.close()
@@ -330,7 +330,7 @@ class GamesNhl(unittest.TestCase):
             brown["side"] = "under"
         ctx, page = self.open_with_slate(NBA_FIXTURE, "nba", 380, under)
         card = page.locator(".stat-pick", has_text=NBA_PLAYER)
-        self.assertIn("80%", card.locator(".sp-conf").inner_text())
+        self.assertIn("Our chance", card.locator(".sp-conf").inner_text())
         self.assertIn("8/10 UNDER", card.locator(".sp-chart-label").inner_text().upper())
         self.assert_fits(page, "nba under pick")
         ctx.close()

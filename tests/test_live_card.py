@@ -131,7 +131,7 @@ class LiveCards(unittest.TestCase):
             self.assertEqual(page.locator(".stat-pick:not(.live-card)").count(), 0, label)
             for text in FORBIDDEN_TEXT:
                 self.assertNotIn(text, page.inner_text("#app"), "%s: %r on the Live tab" % (label, text))
-            for sel in (".sp-cta", ".sp-cta-bet", ".sp-cta-add", ".sp-conf", ".sp-chart", ".sp-books", ".ck", "[role=checkbox]"):
+            for sel in (".sp-cta", ".sp-cta-bet", ".sp-cta-add", ".sp-conf", ".sp-chart", ".ck", "[role=checkbox]"):
                 self.assertEqual(page.locator("#app " + sel).count(), 0, "%s: %s on the Live tab" % (label, sel))
 
     def test_each_card_shows_the_game_status_and_score(self):

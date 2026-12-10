@@ -16,7 +16,8 @@ SHOT_DIR = os.environ.get("PROBATION_SHOT_DIR")
 PHONE_WIDTHS = (380, 320)
 PAGE_OVERFLOW_WIDTH = 380
 PHONE_HEIGHT = 900
-TAGS = ("Probation · NP1", "Probation · q24")
+SHOWN_TAG = "on trial"
+TAGS = ("NP1", "q24")
 SLATE_URL_GLOB = "**/sports/nba/data/slate.json*"
 SPORT_KEY = "pc_sport"
 
@@ -58,8 +59,10 @@ class ProbationTag(unittest.TestCase):
         page.goto(self.url)
         page.wait_for_selector(".sp-rule")
         shown = [t.strip().lower() for t in page.locator(".sp-rule").all_inner_texts()]
-        for tag in TAGS:
-            self.assertIn(tag.lower(), shown, "%s missing at %dpx" % (tag, width))
+        self.assertEqual(shown, [SHOWN_TAG] * len(TAGS), "tag text at %dpx" % width)
+        codes = page.locator(".sp-rule").evaluate_all("(els) => els.map((e) => e.getAttribute('data-rule'))")
+        self.assertEqual(sorted(codes), sorted(TAGS), "rule codes at %dpx" % width)
+        self.assertNotRegex(page.inner_text("#app"), r"NP1|q24|Probation", "an internal code is on screen at %dpx" % width)
         for el in page.locator(".sp-rule").all():
             self.assertTrue(el.is_visible())
             self.assertLessEqual(el.bounding_box()["x"] + el.bounding_box()["width"], width, "tag clipped at %dpx" % width)
