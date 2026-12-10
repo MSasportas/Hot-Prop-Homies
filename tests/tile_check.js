@@ -1,4 +1,4 @@
-/* Runs in the page. Returns one entry per problem found on the rendered view: any ellipsis, clipped or sideways-scrolling text,
+/* Runs in the page. Visually hidden text (.sr, .vh) is skipped: it is for screen readers and clipped by design. Returns one entry per problem found on the rendered view: any ellipsis, clipped or sideways-scrolling text,
    a line cut by an overflow:hidden ancestor, a word split across two lines (a break after a hyphen between two letters is allowed; a record like 2-3 or a number like 1-800 is not), a pill left on a different line from the number after it, text inside a tile's padding, or the page scrolling sideways. */
 () => {
   const out = [];
@@ -14,7 +14,7 @@
   if (root.scrollWidth > root.clientWidth) out.push({ kind: 'page-scrolls-sideways', where: 'html', text: '', detail: root.scrollWidth + '>' + root.clientWidth });
 
   for (const el of document.querySelectorAll('#app *, #tabs *, #trk-sheet *, #trk-toast *, #trk-bar *')) {
-    if (el.closest('.sr, [hidden]')) continue;
+    if (el.closest('.sr, .vh, [hidden]')) continue;
     const cs = getComputedStyle(el), box = el.getBoundingClientRect();
     if (cs.display === 'none' || cs.visibility === 'hidden' || (!box.width && !box.height) || el.tagName === 'IMG') continue;  /* a photo holds no words, and its border makes it read as clipped while it loads */
     const own = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join('');
@@ -62,7 +62,7 @@
     const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const el = n.parentElement;
-      if (!el || el.closest('.sr, [hidden]')) continue;
+      if (!el || el.closest('.sr, .vh, [hidden]')) continue;
       const cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
       const re = /\S{3,}/g;
