@@ -2650,7 +2650,6 @@ function gameChecks(g) {
   return ul;
 }
 function renderGamesAll() {
-  if (!S.histGame && S.allResults) S.histGame = defaultStatGame();
   if (S.histPlayer) { renderHistPlayer(S.histPlayer); return; }
   if (S.histGame) { renderHistGame(S.histGame); return; }
   top('Games', true);
@@ -3513,6 +3512,10 @@ function renderPhFilters() {
   area.appendChild(makeRow('TRD', PHF_TREND_OPTS, 'phfTrend', ['All', 'Hot', 'Cold']));
   return area;
 }
+function closeHistGame() {
+  S.histGame = null; S.histPlayer = null; S.histStat = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null;
+  rerender();
+}
 function openHistGame(g) {
   S.histGame = g; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null;
   rerender();
@@ -3553,6 +3556,7 @@ function renderGameStrip(active) {
 }
 function renderHistGame(g) {
   top('Player Stats', false);
+  app.appendChild(h('button', { class: 'ph-back', type: 'button', on: { click: closeHistGame } }, icon('left', 16), 'All games'));
   app.appendChild(renderGameStrip(g));
   app.appendChild(renderStatTabs());
   var doc = glDoc();
@@ -3733,14 +3737,8 @@ function renderHistCard(r, stat, book, isCombo) {
   return card;
 }
 
-/* The Games tab opens straight on a game: the next one to start, else the last. */
-function defaultStatGame() {
-  var games = statGames();
-  return games.filter(function(g) { return !gameStarted(g); })[0] || games[games.length - 1] || null;
-}
 function renderGames() {
   if (S.sport === 'all') { renderGamesAll(); return; }
-  if (S.sport !== 'all' && !S.histGame && S.slate && !expired()) S.histGame = defaultStatGame();
   /* history drill-in */
   if (S.histPlayer) { renderHistPlayer(S.histPlayer); return; }
   if (S.histGame) { renderHistGame(S.histGame); return; }
@@ -6075,7 +6073,10 @@ function renderTabs() {
 var HASH_VIEWS = { '#live': 'live', '#tracker': 'live', '#games': 'games', '#record': 'record', '#lab': 'lab', '#backstage': 'lab', '#info': 'info', '#status': 'info', '#hq': 'hq' };
 function viewFromHash() { return HASH_VIEWS[location.hash] || 'picks'; }
 function go(v) {
-  if (v === S.view) { window.scrollTo(0, 0); return; }
+  if (v === S.view) {
+    if (v === 'games' && (S.histGame || S.histPlayer)) closeHistGame();
+    window.scrollTo(0, 0); return;
+  }
   try {
     if (v !== 'picks') history.pushState(null, '', location.pathname + location.search + '#' + v);
     else history.pushState(null, '', location.pathname + location.search);
