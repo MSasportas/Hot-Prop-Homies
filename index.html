@@ -151,6 +151,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .sec-h{display:flex;align-items:baseline;gap:8px;margin:0;padding-bottom:6px;border-bottom:1px solid var(--line2)}
 .sec-h h2{font:400 16px/22px var(--head);letter-spacing:.01em;margin:0;flex:1;min-width:0}
 .sec-h .mu{font-size:12px;line-height:16px}
+.sec-h h2 .count{margin-left:6px;vertical-align:2px}
+.sec-h .linkbtn{margin:-11px 0}
 .card.empty{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .empty .t{font-size:14px;line-height:21px;font-weight:650;color:var(--fg)}
 .empty .s{font-size:13px;line-height:19px;color:var(--muted);margin-top:4px}
@@ -184,7 +186,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .tagx.new{color:var(--warn);font-weight:700;letter-spacing:.04em}
 .tile.isnew,.stat-pick.isnew{border-color:var(--warn)}
 .tile .ft .sp-badge,.stat-pick .ft .sp-badge{margin-left:auto}
-.stat-pick .ft{margin-top:0;padding:6px 14px 10px}
+.stat-pick .ft{margin-top:0;padding:0 14px 10px}
 .seen-div{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--muted)}
 .seen-div::before,.seen-div::after{content:"";flex:1;height:1px;background:var(--line2)}
 .tagx svg{flex:none}
@@ -261,7 +263,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .tile.late .keep{margin-top:8px;font-size:12px;line-height:16px;color:var(--fg2)}
 
 /* live */
-.tonight{margin-top:12px;font:400 18px/24px var(--head);letter-spacing:.01em}
+.tonight{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:12px}
+.tonight-t{font:400 var(--fs-18)/24px var(--head);letter-spacing:.01em}
+.tonight .nb{font:600 var(--fs-14)/20px var(--num)}
 .lvupd{margin-top:6px;font-size:12px;line-height:17px;color:var(--muted)}
 .lvupd.bad{color:var(--warn);font-weight:600}
 /* A Live tile is a Picks tile (.tile.lv): same shell, name, bet and price; it adds a tracker and a game block. Nothing here clips: fitLines() steps the text down. */
@@ -373,39 +377,40 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .sp-header{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
 .sp-name{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}
 .sp-team{font:400 11px/13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.sp-rule{width:fit-content;max-width:calc(100% - 28px);margin:0 14px 8px;font:600 11px/14px var(--body);color:var(--warn);background:var(--warn-soft);border-radius:4px;padding:0 6px;text-transform:uppercase;letter-spacing:.06em;overflow-wrap:anywhere}
+.sp-rule{width:fit-content;max-width:calc(100% - 28px);margin:0 14px 8px;font:600 11px/14px var(--body);color:var(--warn);background:var(--warn-soft);border-radius:4px;padding:0 6px;letter-spacing:.02em;overflow-wrap:anywhere}
 .sp-player{font:600 16px/20px var(--body);color:var(--fg)}
 .sp-conf{text-align:right;flex-shrink:0}
 @media (max-width:359px){.stat-pick.selmode .avatar{display:none}}  /* the check circle takes the photo's place: with both, a long name gets ~50px beside the number */
-.sp-conf-pct{font:700 20px/28px var(--num);color:var(--good)}
-.sp-conf-pct.warn{color:var(--warn)}
-.sp-conf-pct.bad{color:var(--bad)}
-.sp-conf-lbl{font:400 11px/13px var(--body);color:var(--muted)}
-.sp-conf-need{font:400 11px/13px var(--num);color:var(--muted)}
+.sp-conf-pct{font:700 var(--fs-20)/24px var(--num);color:var(--fg)}
+.sp-conf-pct.short{color:var(--warn)}
+.sp-conf-lbl{font:400 var(--fs-11)/14px var(--body);color:var(--muted)}
+.sp-conf-need{font:400 var(--fs-11)/14px var(--num);color:var(--muted)}
+.sp-conf.l10 .sp-conf-pct{color:var(--fg2)}
 .sp-chart{padding:0 14px 10px;background:linear-gradient(var(--surface),rgba(23,233,255,.03))}
 .sp-chart-label{font:600 11px/13px var(--num);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between}
-.sp-chart-label span{font-weight:400;color:var(--muted)}
+.sp-chart-label span{font-weight:400;color:var(--fg2)}
 .sp-chart .ph-mini{height:52px;display:flex;align-items:flex-end;gap:4px;position:relative}
 .sp-chart .ph-mini-col{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
 .sp-chart .ph-mini-bar{width:100%;border-radius:4px 4px 0 0}
 .sp-chart .ph-mini-tline{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(240,237,248,.3);pointer-events:none}
 .sp-chart .ph-mini-val{position:absolute;font:600 10px/10px var(--num);letter-spacing:.03em}
-.sp-line-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line)}
-.sp-bet{font:700 14px/18px var(--num);color:var(--fg)}
-.sp-books{display:flex;gap:12px}
-.sp-book{text-align:center}
-.sp-book-name{font:600 11px/12px var(--num);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.sp-book-odds{font:700 13px/16px var(--num);color:var(--fg2)}
-.sp-book-odds.best{color:var(--warn)}
-.sp-cta{display:flex;border-top:1px solid var(--line)}
-.sp-cta-bet{flex:2;min-height:48px;border:0;background:var(--primary);color:#fff;font:700 14px/18px var(--body);letter-spacing:.04em;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
-.sp-cta-bet:hover{opacity:.88}
-.sp-cta-add{flex:1;min-height:48px;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--accent);font:600 13px/18px var(--body);cursor:pointer}
+.sp-line-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.sp-bet{display:flex;flex-direction:column;gap:2px;min-width:0;color:var(--fg);overflow-wrap:anywhere}
+.sp-num{font:600 var(--fs-20)/24px var(--num);color:var(--fg)}
+.sp-noun{margin-left:6px;font:400 var(--fs-14)/20px var(--body);color:var(--fg2)}
+.sp-books{display:flex;flex-direction:column;align-items:flex-end;flex:none;text-align:right}
+.sp-books-lbl{font:400 var(--fs-11)/14px var(--body);color:var(--muted)}
+.sp-alt{padding:0 14px 10px;text-align:right;font:400 var(--fs-12)/16px var(--num);color:var(--muted)}
+.sp-alt .best{color:var(--good)}
+.nopx{font:400 var(--fs-14)/20px var(--body);color:var(--muted)}
+.sp-cta{display:flex;gap:8px;padding:4px 14px 14px}
+.sp-cta .btn{flex:1}
+.sp-cta .sp-cta-add{flex:none}
+.sp-cta-add .l{display:none}
+@media (max-width:359px){.sp-cta{flex-direction:column}.sp-cta .sp-cta-add{flex:1}.sp-cta-add .s{display:none}.sp-cta-add .l{display:inline}}
 .sp-cta-add.in-slip{color:var(--good)}
 /* Live card: a Direction C card whose content is the game in progress (score, his number so far, stamp). No bet buttons, no chance block. */
-.live-card .sp-line-row{align-items:baseline;gap:10px}
-.live-card .sp-bet{min-width:0;overflow-wrap:anywhere}
-.live-card .sp-price{font:700 13px/16px var(--num);color:var(--fg2);flex:none}
+.live-card .sp-line-row{align-items:center}
 .live-card .lvg,.live-card .trk2{padding:10px 14px 12px;margin:0;border-top:1px solid var(--line)}
 .live-card .ft{padding-top:0}
 .live-card.fin .sp-player,.live-card.fin .sp-bet{color:var(--fg2)}
@@ -1080,7 +1085,9 @@ var ICONS = {
   pass: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M8.3 12.3l2.7 2.7 4.7-5.4'],
   hq: ['M3 3h8v8H3z', 'M13 3h8v8h-8z', 'M3 13h8v8H3z', 'M13 13h8v8h-8z'],
   sliders: ['M4 6h16', 'M4 12h16', 'M4 18h16', 'M8 4v4', 'M16 10v4', 'M10 16v4'],
-  x: ['M6 6l12 12', 'M18 6L6 18']
+  x: ['M6 6l12 12', 'M18 6L6 18'],
+  up: ['M12 19V5', 'M5 12l7-7 7 7'],
+  down: ['M12 5v14', 'M19 12l-7 7-7-7']
 };
 function icon(name, size, sw) {
   var s = document.createElementNS(SVGNS, 'svg'), d = ICONS[name] || ICONS.info;
@@ -1145,11 +1152,31 @@ function signCls(v) { var n = num(v); return n == null || n === 0 ? '' : (n > 0 
 function payout(a) { var n = num(a); if (n == null || n === 0) return null; return n > 0 ? n / 100 : 100 / Math.abs(n); }
 function comma(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 var NOUN = { rebounds: 'reb', points: 'pts', assists: 'ast', threes: 'threes', shots: 'SOG', goals: 'goals' };
-/* "Over 9.5 rebounds" -> "O 9.5 reb" for a tile; anything else as posted */
+var NOUN_FULL = { rebounds: 'rebounds', points: 'points', assists: 'assists', threes: 'threes', shots: 'shots', goals: 'goals' };
+/* the bet's number and what it counts: "9.5 rebounds" */
+function betNoun(p) { var ln = num(p.line), n = NOUN_FULL[str(p.market)]; return ln != null && n ? ln + ' ' + n : null; }
+function isSide(sd) { return sd === 'over' || sd === 'under'; }
+/* a tile's one-line bet: "Over 9.5 rebounds"; anything else as posted */
 function betShort(p) {
-  var ln = num(p.line), sd = str(p.side), n = NOUN[str(p.market)];
-  if (ln != null && n && (sd === 'over' || sd === 'under')) return (sd === 'over' ? 'O ' : 'U ') + ln + ' ' + n;
+  var nn = betNoun(p), sd = str(p.side);
+  if (nn && isSide(sd)) return (sd === 'over' ? 'Over ' : 'Under ') + nn;
   return str(p.bet) || 'Bet not posted';
+}
+/* direction is a word and an arrow, never a colour: green and red are kept for results */
+function dirTag(side) {
+  var over = side === 'over';
+  return h('span', { class: 'dir ' + (over ? 'over' : 'under') }, icon(over ? 'up' : 'down', 10, 3), h('span', { text: over ? 'OVER' : 'UNDER' }));
+}
+/* one pick line, the same on Picks and Live: direction and number on the left, the Hard Rock price on the right */
+function pickLine(p, price, best) {
+  var nn = betNoun(p), sd = str(p.side);
+  var left = nn && isSide(sd)
+    ? h('span', { class: 'sp-bet' }, dirTag(sd), h('span', null, h('span', { class: 'sp-num', text: String(num(p.line)) }), h('span', { class: 'sp-noun', text: NOUN_FULL[str(p.market)] })))
+    : h('span', { class: 'sp-bet', text: str(p.bet) || 'Bet not posted' });
+  var right = h('div', { class: 'sp-books' }, h('span', { class: 'sp-books-lbl', text: 'Hard Rock' }),
+    price == null ? h('span', { class: 'nopx', text: 'No price' })
+      : h('span', { class: 'px' + (best ? ' best' : ''), text: odds(price) }, best ? h('span', { class: 'vh', text: ' best price' }) : null));
+  return h('div', { class: 'sp-line-row' }, left, right);
 }
 
 /* ---------- data access ---------- */
@@ -1725,16 +1752,18 @@ function isNewPick(id, d, lat) { return !stale() && !expired() && !!(S.newIds[id
 /* Direction C — premium stat pick card (always expanded) */
 /* Rules still on probation (a leash scope with probation true): their picks carry this tag on the card. Keyed by the pick's rule id. */
 var PROBATION_RULES = { np1: 'NP1', q24: 'q24' };
-/* The card's top-right number: the last-10 hit rate when gamelogs can give one, else the model's own chance (with what the price needs); nothing when neither exists */
+/* The card's top-right number, the same on every card: the model's chance with what the price needs. Only a pick without a chance falls back to the last-10 hit rate, in plain colour. */
+function pctOf(o, given, frac) { var g = num(o[given]); if (g != null) return g; var f = num(o[frac]); return f == null ? null : f * 100; }
 function confBlock(p, l10) {
-  if (l10) {
-    var cls = l10.pct >= 60 ? '' : (l10.pct >= 50 ? ' warn' : ' bad');
-    return h('div', { class: 'sp-conf' }, h('div', { class: 'sp-conf-pct' + cls, text: l10.pct + '%' }), h('div', { class: 'sp-conf-lbl', text: 'L10 hit rate' }));
-  }
   var chance = pctP(p), need = pctB(p);
-  if (!chance) return null;
-  return h('div', { class: 'sp-conf' }, h('div', { class: 'sp-conf-pct', text: chance }), h('div', { class: 'sp-conf-lbl', text: 'Our chance' }),
-    need ? h('div', { class: 'sp-conf-need', text: 'needs ' + need }) : null);
+  if (chance) {
+    var cn = pctOf(p, 'p_pct', 'p'), bn = pctOf(p, 'breakeven_pct', 'breakeven');
+    return h('div', { class: 'sp-conf' }, h('div', { class: 'sp-conf-lbl', text: 'Our chance' }),
+      h('div', { class: 'sp-conf-pct' + (cn != null && bn != null && cn < bn ? ' short' : ''), text: chance }),
+      need ? h('div', { class: 'sp-conf-need', text: 'needs ' + need }) : null);
+  }
+  if (!l10) return null;
+  return h('div', { class: 'sp-conf l10' }, h('div', { class: 'sp-conf-lbl', text: 'L10 hit rate' }), h('div', { class: 'sp-conf-pct', text: l10.pct + '%' }));
 }
 /* The head of a stat card (Picks and Live): photo (none when there is no link), "TEAM · POS · vs OPP", the full name. lead/trail sit before/after. */
 function cardHeader(p, d, lead, trail) {
@@ -1752,7 +1781,7 @@ function cardHeader(p, d, lead, trail) {
     trail);
 }
 function probationTag(p) {
-  return Object.prototype.hasOwnProperty.call(PROBATION_RULES, str(p.rule)) ? h('div', { class: 'sp-rule', text: 'Probation · ' + PROBATION_RULES[str(p.rule)] }) : null;
+  return Object.prototype.hasOwnProperty.call(PROBATION_RULES, str(p.rule)) ? h('div', { class: 'sp-rule', 'data-rule': PROBATION_RULES[str(p.rule)], text: 'On trial' }) : null;
 }
 function statPickCard(p, d, lat) {
   var id = str(p.id);
@@ -1778,14 +1807,14 @@ function statPickCard(p, d, lat) {
   var rule = probationTag(p);
   if (rule) card.appendChild(rule);
   if (logs.length && glStat) {
-    var noun = NOUN[str(p.market)] || str(p.market);
+    var noun = NOUN_FULL[str(p.market)] || str(p.market);
     var sideStr = str(p.side) === 'over' ? 'over' : (str(p.side) === 'under' ? 'under' : '');
     var hitsStr = l10 ? l10.hits + '/' + l10.n + ' ' + sideStr : '';
     var miniChart = phMiniChartGl(logs, glStat, line);
     if (miniChart) {
       card.appendChild(h('div', { class: 'sp-chart' },
         h('div', { class: 'sp-chart-label' },
-          'Last 10 \u2014 ' + noun.toUpperCase() + (line != null ? ' vs ' + line : ''),
+          'Last 10 \u00b7 ' + noun + (line != null ? ' vs ' + line : ''),
           hitsStr ? h('span', { text: hitsStr }) : null),
         miniChart));
     }
@@ -1794,27 +1823,41 @@ function statPickCard(p, d, lat) {
   if (hrPrice == null) hrPrice = num(p.price);
   var dkPrice = num(isObj(p.links) && isObj(p.links.draftkings) ? p.links.draftkings.price : null);
   var pinPrice = num(p.pin_price_before);
-  var prices = [hrPrice, dkPrice, pinPrice].filter(function(x) { return x != null; });
-  var bestPrice = prices.length ? prices.reduce(function(a, b) { return b > a ? b : a; }) : null;
-  card.appendChild(h('div', { class: 'sp-line-row' },
-    h('span', { class: 'sp-bet', text: betShort(p) }),
-    h('div', { class: 'sp-books' },
-      hrPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'HR' }), h('div', { class: 'sp-book-odds' + (hrPrice === bestPrice ? ' best' : ''), text: odds(hrPrice) })) : null,
-      dkPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'DK' }), h('div', { class: 'sp-book-odds' + (dkPrice === bestPrice ? ' best' : ''), text: odds(dkPrice) })) : null,
-      pinPrice != null ? h('div', { class: 'sp-book' }, h('div', { class: 'sp-book-name', text: 'PIN' }), h('div', { class: 'sp-book-odds' + (pinPrice === bestPrice ? ' best' : ''), text: odds(pinPrice) })) : null)));
+  var others = [['DK', dkPrice], ['PIN', pinPrice]].filter(function (b) { return b[1] != null; });
+  var bestPrice = Math.max.apply(null, [hrPrice].concat(others.map(function (b) { return b[1]; })).filter(function (x) { return x != null; }));
+  var compared = hrPrice != null && others.length > 0;
+  card.appendChild(pickLine(p, hrPrice, compared && hrPrice === bestPrice));
+  if (others.length) {
+    var alt = h('div', { class: 'sp-alt' });
+    others.forEach(function (b, i) {
+      if (i) alt.appendChild(node(' \u00b7 '));
+      alt.appendChild(h('span', { class: b[1] === bestPrice ? 'best' : null }, b[0] + ' ' + odds(b[1]), b[1] === bestPrice ? h('span', { class: 'vh', text: ' best price' }) : null));
+    });
+    card.appendChild(alt);
+  }
+  var pev = evOf(p), pconf = pev >= 0.03 ? 'HIGH' : (pev >= 0.01 ? 'MED' : null);
+  card.appendChild(h('div', { class: 'ft' },
+    isNew ? h('span', { class: 'tagx new', text: 'NEW' }) : null,
+    stateChip(p.state, true, p),
+    p.price_final ? h('span', { class: 'tagx ok' }, icon('check', 12), 'Price final') : null,
+    pconf ? h('span', { class: 'tagx conf', text: pconf }) : null,
+    sportBadge(p)));
   var hr = stale(p.sport) ? null : hrLink(p);
   var ctaRow = h('div', { class: 'sp-cta' });
   if (hr) {
-    var hrBtn = h('a', { class: 'sp-cta-bet', href: hr, target: '_blank', rel: 'noopener noreferrer', text: 'Bet on Hard Rock' });
+    var hrBtn = h('a', { class: 'btn primary lg sp-cta-bet', href: hr, target: '_blank', rel: 'noopener noreferrer', text: 'Bet on Hard Rock' });
     hrBtn.addEventListener('click', function(e) { e.stopPropagation(); });
     ctaRow.appendChild(hrBtn);
   } else {
-    ctaRow.appendChild(h('span', { class: 'sp-cta-bet', style: 'opacity:.4;cursor:default', text: 'Not available' }));
+    ctaRow.appendChild(h('span', { class: 'btn primary lg sp-cta-bet', 'aria-disabled': 'true', text: 'Not available' }));
   }
   if (pid && glStat) {
     var slipKey2 = slipPickKey(pid, glStat, str(p.side));
     var inSlip = slipHasKey(slipKey2);
-    var addBtn = h('button', { type: 'button', class: 'sp-cta-add' + (inSlip ? ' in-slip' : ''), text: inSlip ? '\u2713 In Slip' : '+ Add to Slip' });
+    var slipLabel = str(p.side) + ' ' + line;
+    var addBtn = h('button', { type: 'button', class: 'btn secondary lg sp-cta-add' + (inSlip ? ' in-slip' : ''), 'aria-pressed': inSlip ? 'true' : 'false',
+      'aria-label': (inSlip ? 'Remove ' : 'Add ') + full + ' ' + slipLabel + (inSlip ? ' from slip' : ' to slip') },
+      h('span', { class: 's', text: inSlip ? '\u2713 In slip' : '+ Slip' }), h('span', { class: 'l', text: inSlip ? '\u2713 In Slip' : '+ Add to Slip' }));
     (function(sk, pFull, pStat, pLine, pSide, pHr, pDk) {
       addBtn.addEventListener('click', function(e) {
         e.stopPropagation();
@@ -1825,13 +1868,6 @@ function statPickCard(p, d, lat) {
     ctaRow.appendChild(addBtn);
   }
   if (!sm) card.appendChild(ctaRow);  /* select mode: the whole card is the checkbox, so no buttons inside it */
-  var pev = evOf(p), pconf = pev >= 0.03 ? 'HIGH' : (pev >= 0.01 ? 'MED' : null);
-  card.appendChild(h('div', { class: 'ft' },
-    isNew ? h('span', { class: 'tagx new', text: 'NEW' }) : null,
-    stateChip(p.state, true, p),
-    p.price_final ? h('span', { class: 'tagx ok' }, icon('check', 12), 'Price final') : null,
-    pconf ? h('span', { class: 'tagx conf', text: pconf }) : null,
-    sportBadge(p)));
   return card;
 }
 
@@ -2034,8 +2070,8 @@ function renderPicks() {
   }
   var emp = isObj(sl.empty) ? sl.empty : null, nOpen = d.open.length;
   var canSel = S.slip.on || SLIP_VIEW.some(function (p) { return !stale(p.sport); });
-  var sec = h('section', { class: 'sec', id: 'picks' }, h('div', { class: 'sec-h' + (canSel ? ' hasbtn' : '') }, h('h2', { text: 'Picks (' + nOpen + (d.late.length ? ' open' : '') + ')' }),
-    d.started.length ? h('button', { class: 'linkbtn', type: 'button', style: 'min-height:0;font-size:12px', on: { click: function () { go('live'); } } }, d.started.length + ' on Live', icon('right', 12)) : null,
+  var sec = h('section', { class: 'sec', id: 'picks' }, h('div', { class: 'sec-h' + (canSel ? ' hasbtn' : '') }, h('h2', null, 'Picks', h('span', { class: 'count', text: String(nOpen) }), d.late.length ? h('span', { class: 'mu', text: ' open' }) : null),
+    d.started.length ? h('button', { class: 'linkbtn', type: 'button', on: { click: function () { go('live'); } } }, d.started.length + ' on Live', icon('right', 12)) : null,
     canSel ? h('button', { class: 'selbtn', type: 'button', text: S.slip.on ? 'Done' : 'Select', on: { click: slipMode } }) : null));
   if (!d.board.length) {
     var t, s2 = null, nx = null;
@@ -2561,8 +2597,7 @@ function liveCard(p, d, sport) {
   card.appendChild(cardHeader(p, d, null, null));
   var rule = probationTag(p);
   if (rule) card.appendChild(rule);
-  card.appendChild(h('div', { class: 'sp-line-row' }, h('span', { class: 'sp-bet', text: betShort(p) }),
-    h('span', { class: 'sp-price', text: num(p.price) == null ? 'No price' : odds(p.price), title: 'Hard Rock price' })));
+  card.appendChild(pickLine(p, num(p.price)));
   card.appendChild(gameBlock(gameLine(p, d)));
   var voided = result === 'VOID' ? (r && str(r.actual)) || 'Void' : null;
   var track = trackBlock(tk, liveStamp(result, tk), voided);
@@ -2570,6 +2605,15 @@ function liveCard(p, d, sport) {
   var late = p.pulled ? h('span', { class: 'lvtl', text: 'TOO LATE', title: 'Came off the board before tip. Still counts on the Record.' }) : null, badge = sportBadge(p, sport);
   if (late || badge) card.appendChild(h('div', { class: 'ft' }, late, badge));
   return card;
+}
+/* the Live header: the word, then the night's W-L and units; per-sport W-L (All) follows */
+function liveHead(label, w, l, u, perSport) {
+  var none = !(w + l), el = h('div', { class: 'tonight' }, h('span', { class: 'tonight-t', text: label + (none ? ':' : '') }));
+  if (none) { el.appendChild(h('span', { class: 'mu', text: 'no results yet' })); return el; }
+  el.appendChild(h('span', { class: 'nu nu-m', text: w + '-' + l }));
+  el.appendChild(nu(u, 'm'));
+  arr(perSport).forEach(function (ss) { el.appendChild(h('span', { class: 'nb' }, sportBadge(null, ss.sport), ss.w + '-' + ss.l)); });
+  return el;
 }
 function renderLive() {
   if (S.sport === 'all') { renderLiveAll(); return; }
@@ -2589,7 +2633,7 @@ function renderLive() {
     u += num(r.units) || 0;
   });
   u = Math.round(u * 100) / 100;
-  app.appendChild(h('div', { class: 'tonight' }, (w + l) ? ['Tonight ' + w + '-' + l + ' \u00b7 ', h('span', { class: signCls(u), text: uShort(u) })] : 'Tonight: no results yet'));
+  app.appendChild(liveHead('Today', w, l, u));
   if (d.started.length) { var la = liveAgo(); app.appendChild(h('div', { id: 'lvupd', class: 'lvupd' + (la.bad ? ' bad' : ''), role: 'status', text: la.text })); }
   var on = d.started.filter(function (p) { return !pickFinal(p); }), done = d.started.filter(pickFinal);
   var byStart = function (a, b) { return (pickStart(a, d.games) || 0) - (pickStart(b, d.games) || 0) || evOf(b) - evOf(a); };
@@ -2698,14 +2742,7 @@ function renderLiveAll() {
     tw += sw; tl += sl; tu += su;
   });
   tu = Math.round(tu * 100) / 100;
-  if (tw + tl) {
-    var parts = ['Today ' + tw + '-' + tl + ' · ', h('span', { class: signCls(tu), text: uShort(tu) })];
-    ['nba', 'nhl'].forEach(function(sp) {
-      var ss = sportSt[sp]; if (!ss) return;
-      parts.push(' · '); parts.push(h('span', { class: 'nb' }, sportBadge(null, sp), ss.w + '-' + ss.l));
-    });
-    app.appendChild(h('div', { class: 'tonight' }, parts));
-  }
+  app.appendChild(liveHead('Today', tw, tl, tu, ['nba', 'nhl'].filter(function (sp) { return sportSt[sp]; }).map(function (sp) { return { sport: sp, w: sportSt[sp].w, l: sportSt[sp].l }; })));
   var anyOn = false;
   arr(S.allResults).forEach(function (r) {
     if (!r.slate.ok) return;
