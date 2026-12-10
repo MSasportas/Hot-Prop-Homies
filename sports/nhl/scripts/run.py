@@ -24,6 +24,7 @@ Steps, in order, each allowed to fail without stopping the others:
     engine    flags -> picks: show / pull / lock                     -> appends to the Record
     grade     results for games that are final                       -> appends to the Record
     shadow    the model on every two-way line, graded after the game  -> data/shadow/<date>.json (internal)
+    gamelogs  data/gamelogs.json: the Games tab's player stats (display only)
     slate     data/slate.json
     record    data/record.json and month files
     status    data/status.json
@@ -50,6 +51,7 @@ import live        # noqa: E402
 import lineups     # noqa: E402
 import market_menu  # noqa: E402
 import featured  # noqa: E402
+import gamelogs  # noqa: E402
 import book_probe   # noqa: E402
 import names       # noqa: E402
 import nhl         # noqa: E402
@@ -63,8 +65,8 @@ import stats       # noqa: E402
 import kill_gate   # noqa: E402
 
 STEPS = ["rules", "schedule", "stats", "lineups", "lineup_history", "odds", "market_menu", "featured", "book_probe", "gapguard", "engine", "grade",
-         "live", "shadow", "gg_grade", "kill_gate", "slate", "record", "status"]
-SOFT = ("lineup_history", "market_menu", "featured", "book_probe", "live", "shadow", "gg_grade", "kill_gate")  # team logs: a failure is a "warn", never a failed run
+         "live", "gamelogs", "shadow", "gg_grade", "kill_gate", "slate", "record", "status"]
+SOFT = ("lineup_history", "market_menu", "featured", "book_probe", "live", "gamelogs", "shadow", "gg_grade", "kill_gate")  # team logs: a failure is a "warn", never a failed run
 
 
 def save_headshots(people):
@@ -382,6 +384,19 @@ class Run:
         if self.readonly:
             return {"status": "skipped", "note": "read only"}
         return live.step(self.now, self.slate, self.games, self.load_events())
+
+    def do_gamelogs(self):
+        """data/gamelogs.json for the page's Games tab: last-10 and season logs plus today's Hard Rock lines. Display only."""
+        self.load_schedule()
+        self.load_stats()
+        if self.readonly or not self.games or not self.store:
+            return {"status": "skipped", "note": "no games or no stats"}
+        doc = gamelogs.build(self.slate, self.games, self.season, self.store, self.people_for,
+                             self.odds_doc or common.read_json(odds.odds_path(self.slate)))
+        if doc is None:
+            return {"status": "skipped", "note": "no player stats for today's teams"}
+        gamelogs.publish(doc)
+        return {"note": "%d players" % len(doc["players"])}
 
     # ---- facts shared by slate.json and status.json
     def facts(self, last_run):
@@ -712,6 +727,7 @@ def run(only=None, dry_run=False):
     r.step("engine", r.do_engine)
     r.step("grade", r.do_grade)
     r.soft_step("live", r.do_live)                          # page's Live tab, from the boxes grade just read (display only)
+    r.soft_step("gamelogs", r.do_gamelogs)                   # the page's Games tab player stats (display only)
     r.soft_step("shadow", r.do_shadow)                      # after odds, engine and grade (TEAM.md item 17)
     r.soft_step("gg_grade", r.do_gg_grade)                  # the research log grades from the shadow results just written
     r.soft_step("kill_gate", r.do_kill_gate)
