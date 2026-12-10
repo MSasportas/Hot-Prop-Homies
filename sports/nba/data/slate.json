@@ -27,7 +27,7 @@
   "last_read_at": "2026-12-10T18:30:04-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-10T18:30:04-05:00"
+   "at": "2026-12-10T18:35:25-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,9 +35,12 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-10T18:30:04-05:00",
+    "at": "2026-12-10T18:35:25-05:00",
     "confirmed": [
-     "NY"
+     "NY",
+     "ORL",
+     "PHI",
+     "WSH"
     ]
    },
    "grade": true
@@ -114,7 +117,7 @@
    "detail": "12/10 - 7:00 PM EST",
    "lineups": {
     "away": "expected",
-    "home": "expected"
+    "home": "confirmed"
    },
    "read_at": "2026-12-10T18:30:04-05:00",
    "picks": 0,
@@ -175,7 +178,7 @@
    "detail": "12/10 - 7:00 PM EST",
    "lineups": {
     "away": "expected",
-    "home": "expected"
+    "home": "confirmed"
    },
    "read_at": "2026-12-10T18:30:04-05:00",
    "picks": 0,
@@ -236,7 +239,7 @@
    "detail": "12/10 - 7:00 PM EST",
    "lineups": {
     "away": "expected",
-    "home": "expected"
+    "home": "confirmed"
    },
    "read_at": "2026-12-10T18:30:04-05:00",
    "picks": 0,
@@ -435,7 +438,7 @@
    "next_check_read": "X75",
    "paused": false,
    "injury_clear": {
-    "away": false,
+    "away": true,
     "home": true
    }
   },
@@ -807,6 +810,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-10T18:30:04-05:00",
- "status_at": "2026-12-10T18:30:04-05:00"
+ "generated_at": "2026-12-10T18:35:25-05:00",
+ "status_at": "2026-12-10T18:35:25-05:00"
 }
