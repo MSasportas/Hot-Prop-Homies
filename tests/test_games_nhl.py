@@ -22,6 +22,7 @@ NHL_FIXTURE = "games-nhl"
 NBA_FIXTURE = "open-picks"
 NHL_STAT_TABS = ["SOG", "PTS", "GOALS"]
 NHL_GAME_CHIP = "WSH · VAN"
+GAME_ROW = ".gl .gm"
 NHL_PLAYERS = {"WSH": 4, "VAN": 4}
 SLIP_BAR = ".ph-slip-bar.show"
 PNG_1X1 = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6300010000000500010d0a2db40000000049454e44ae426082")
@@ -54,13 +55,17 @@ class GamesNhl(unittest.TestCase):
         cls.play.stop()
         cls.server.shutdown()
 
-    def open_page(self, fixture, sport, view, width):
+    def open_page(self, fixture, sport, view, width, open_game=True):
+        """The fixture page. On Games it lands on the list of games; open_game taps the first one, as a person would."""
         ctx = self.browser.new_context(viewport={"width": width, "height": 900})
         ctx.route("**/*", lambda route: route.fulfill(status=200, content_type="image/png", body=PNG_1X1) if route.request.resource_type == "image" else route.continue_())
         page = ctx.new_page()
         page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
         page.goto("http://127.0.0.1:%d/index.html?fixture=%s#%s" % (self.server.server_address[1], fixture, view))
         page.wait_for_timeout(RENDER_MS)
+        if view == "games" and open_game:
+            page.locator(GAME_ROW).first.click()
+            page.wait_for_selector(".ph-game-chip")
         return ctx, page
 
     def open_old_gamelogs(self, fixture, sport, width):
@@ -81,6 +86,7 @@ class GamesNhl(unittest.TestCase):
         page = ctx.new_page()
         page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
         page.goto("http://127.0.0.1:%d/index.html?fixture=%s#games" % (self.server.server_address[1], fixture))
+        page.locator(GAME_ROW).first.click()
         page.wait_for_selector(".ph-game-chip")
         page.wait_for_timeout(RENDER_MS)
         return ctx, page
@@ -132,6 +138,7 @@ class GamesNhl(unittest.TestCase):
             page = ctx.new_page()
             page.add_init_script("localStorage.setItem('pc_sport', 'nhl')")
             page.goto("http://127.0.0.1:%d/index.html?fixture=%s&now=%s#games" % (self.server.server_address[1], NHL_FIXTURE, STOPPED_NOW))
+            page.locator(GAME_ROW).first.click()
             page.wait_for_selector(".ph-game-chip")
             page.wait_for_timeout(RENDER_MS)
             self.assert_lines_hidden(page, "%dpx" % width)
@@ -143,7 +150,7 @@ class GamesNhl(unittest.TestCase):
         self.assertGreater(page.locator(".ph-pcard-btn").count(), 0)
         ctx.close()
 
-    def open_all(self, width):
+    def open_all(self, width, open_game=True):
         """All view: the NHL fixture and the NBA fixture routed in as the two sports, at the NHL fixture's clock (the NBA game has tipped, the NHL one has not)."""
         nhl, nba = read_fixture(NHL_FIXTURE, "slate.json"), read_fixture(NBA_FIXTURE, "slate.json")
         nhl["fixture"] = nba["fixture"] = False
@@ -166,8 +173,11 @@ class GamesNhl(unittest.TestCase):
         page.add_init_script("localStorage.setItem('pc_sport', 'all')")
         stamp = nhl["fixture_now"].replace("+", "%2B")
         page.goto("http://127.0.0.1:%d/index.html?now=%s#games" % (self.server.server_address[1], stamp))
-        page.wait_for_selector(".ph-game-chip")
+        page.wait_for_selector(GAME_ROW)
         page.wait_for_timeout(RENDER_MS)
+        if open_game:
+            page.locator(GAME_ROW, has_text="NHL").click()
+            page.wait_for_selector(".ph-game-chip")
         return ctx, page
 
     def show_every_player(self, page):
@@ -178,7 +188,7 @@ class GamesNhl(unittest.TestCase):
     def assert_fits(self, page, label):
         self.assertTrue(page.evaluate(NO_SIDEWAYS_SCROLL), label)
 
-    def test_games_opens_on_the_next_nhl_game_with_stat_tabs_and_both_teams(self):
+    def test_tapping_the_nhl_game_opens_its_stat_tabs_and_both_teams(self):
         for width in PHONE_WIDTHS:
             ctx, page = self.open_page(NHL_FIXTURE, "nhl", "games", width)
             label = "%dpx" % width
@@ -191,6 +201,56 @@ class GamesNhl(unittest.TestCase):
             self.assertNotIn("NBA-only", page.inner_text("#app"), label)
             self.assert_fits(page, label)
             ctx.close()
+
+    def test_games_opens_on_the_list_and_a_game_tap_opens_that_games_sport(self):
+        for width in PHONE_WIDTHS:
+            ctx, page = self.open_all(width, open_game=False)
+            label = "%dpx" % width
+            self.assertEqual(page.locator(GAME_ROW).count(), 2, label)
+            self.assertEqual(page.locator(".ph-stat-tab, .ph-game-chip").count(), 0, "%s: list first, no stats" % label)
+            self.assert_fits(page, "%s list" % label)
+            page.locator(GAME_ROW, has_text="NHL").click()
+            page.wait_for_selector(".ph-stat-tab")
+            self.assertEqual([t.upper() for t in page.locator(".ph-stat-tab").all_inner_texts()], NHL_STAT_TABS, label)
+            self.assertEqual(page.locator(".ph-edge-chip, .ph-pcard").count() > 0, True, label)
+            page.locator(".ph-back", has_text="All games").click()
+            self.assertEqual(page.locator(GAME_ROW).count(), 2, "%s: back lands on the list" % label)
+            self.assertEqual(page.locator(".ph-stat-tab").count(), 0, label)
+            ctx.close()
+
+    def test_back_steps_player_to_game_to_list_without_bouncing(self):
+        ctx, page = self.open_page(NHL_FIXTURE, "nhl", "games", 380)
+        self.show_every_player(page)
+        page.locator(".ph-pcard", has_text=NHL_PLAYER).first.click()
+        page.wait_for_selector(".ph-chart")
+        page.locator(".ph-back").click()
+        self.assertGreater(page.locator(".ph-pcard").count(), 0)
+        page.locator(".ph-back", has_text="All games").click()
+        self.assertEqual(page.locator(GAME_ROW).count(), 1)
+        self.assertEqual(page.locator(".ph-stat-tab").count(), 0)
+        ctx.close()
+
+    def test_single_sport_games_open_on_the_list(self):
+        for fixture, sport in ((NHL_FIXTURE, "nhl"), (NBA_FIXTURE, "nba")):
+            ctx, page = self.open_page(fixture, sport, "games", 380, open_game=False)
+            self.assertGreater(page.locator(GAME_ROW).count(), 0, sport)
+            self.assertEqual(page.locator(".ph-stat-tab").count(), 0, sport)
+            ctx.close()
+
+    def test_tapping_the_games_tab_again_returns_to_the_list(self):
+        ctx, page = self.open_page(NHL_FIXTURE, "nhl", "games", 380)
+        page.locator("#tabs button[aria-label=Games]").click()
+        self.assertEqual(page.locator(".ph-stat-tab").count(), 0)
+        self.assertEqual(page.locator(GAME_ROW).count(), 1)
+        ctx.close()
+
+    def test_switching_the_sport_chip_lands_on_the_list(self):
+        ctx, page = self.open_all(380)
+        page.locator(".sport-sw button", has_text="NHL").click()
+        page.wait_for_timeout(RENDER_MS)
+        self.assertEqual(page.locator(".ph-stat-tab").count(), 0)
+        self.assertGreater(page.locator(GAME_ROW).count(), 0)
+        ctx.close()
 
     def test_every_phone_width_fits_on_every_stat_tab_and_the_player_view(self):
         for width in PHONE_WIDTHS:
@@ -315,11 +375,12 @@ class GamesNhl(unittest.TestCase):
         page = ctx.new_page()
         page.add_init_script("localStorage.setItem('pc_sport', 'nhl')")
         page.goto("http://127.0.0.1:%d/index.html?fixture=%s#games" % (self.server.server_address[1], NHL_FIXTURE))
+        page.locator(GAME_ROW).first.click()
         page.wait_for_selector(".ph-stat-tab")
         self.assertEqual([t.upper() for t in page.locator(".ph-stat-tab").all_inner_texts()], NHL_STAT_TABS[:2])
         ctx.close()
 
-    def test_all_opens_on_the_next_game_of_either_sport_and_each_chip_shows_its_own_players(self):
+    def test_all_opens_the_tapped_game_and_each_chip_shows_its_own_players(self):
         for width in PHONE_WIDTHS:
             ctx, page = self.open_all(width)
             label = "%dpx" % width
