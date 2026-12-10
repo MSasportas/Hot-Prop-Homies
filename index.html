@@ -309,10 +309,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 
 /* games */
 .gl{margin-top:4px}
-.gm{padding:10px 0;border-bottom:1px solid var(--line)}
-.gm .g1{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
-.gm .mt{flex:1 0 auto;max-width:100%;font:600 16px/22px var(--cond);letter-spacing:.01em}
-.gm .pt{flex:none;font-size:13px;color:var(--fg2);white-space:nowrap}
+.gm{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.gm .gt{display:flex;flex-direction:column;flex:1;min-width:0}
+.gm .mt{font:600 var(--fs-16)/22px var(--cond);letter-spacing:.01em}
+.gm .pt{font-size:var(--fs-13);line-height:18px;color:var(--fg2)}
 .ck{margin:6px 0 0;padding:0;list-style:none;font-size:12px;line-height:18px;color:var(--fg2)}
 .ck li{display:flex;gap:6px;align-items:flex-start;padding:1px 0}
 .ck li .i{flex:none;display:flex;width:14px;height:18px;align-items:center;color:var(--accent)}
@@ -654,7 +654,7 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 .chev{display:inline-block;margin-right:4px;transition:transform .2s;font-style:normal}
 .chev.on{transform:rotate(90deg)}
 /* Q3: pick count badge on game rows */
-.gcnt{display:inline-block;padding:1px 7px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;margin-left:auto}
+.gcnt{display:inline-block;padding:1px 7px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap}
 
 /* My Tracker: Matt's own notes. Dashed purple edges and a MINE tag mark everything as his, never a pick. Nothing here is smaller than 13px. */
 :root{--my-edge:#8B7CF0;--my-text:#B9AEFF;--my-soft:rgba(139,124,240,.14);--on-my:#090812;--bad-text:#FF7A93}
@@ -811,26 +811,23 @@ body.trk-lock{overflow:hidden}
 .ph-pcard:active{opacity:.82}
 .ph-pcard.dir-over{--dir:var(--good)}
 .ph-pcard.dir-under{--dir:var(--bad)}
-.ph-pcard.lean{--dir-op:.6}
-.ph-pcard[class*=dir-]::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dir);opacity:var(--dir-op,1)}
-.ph-pcard-head{display:flex;align-items:center;gap:6px;min-width:0}
-.ph-pcard-dir{flex:none;padding:0 6px;border:1px solid var(--dir);border-radius:4px;font:700 11px/16px var(--cond);letter-spacing:.06em;color:var(--dir);opacity:var(--dir-op,1)}
+.ph-pcard.lean .ph-pcard-dir{border-style:dashed}
+.ph-pcard[class*=dir-]::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dir)}
+.ph-pcard-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.ph-pcard-dir{flex:none;display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--dir);border-radius:4px;font:700 var(--fs-11)/16px var(--body);letter-spacing:.06em;color:var(--dir)}
 .ph-pcard-l10{margin-top:2px;font:700 13px/18px var(--num);color:var(--dir,var(--fg2))}
 .ph-pcard.in-slip{border-color:rgba(23,233,255,.30)}
 .ph-pcard-main{display:flex;align-items:flex-start;padding:10px 12px 6px;gap:8px}
 .ph-pcard-info{flex:1;min-width:0}
 .ph-pcard-actions{flex:none;display:flex;flex-direction:column;align-items:center;width:44px;align-self:center}
-.ph-pcard-name{font:600 14px/20px var(--cond);color:var(--fg);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-pcard-name{font:600 var(--fs-14)/20px var(--cond);color:var(--fg);min-width:0;overflow-wrap:anywhere}
 .ph-pcard-badge{font:500 11px/14px var(--cond);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-top:1px}
-.ph-pcard-btn{position:relative;width:44px;height:44px;background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent;font:400 13px/1 var(--body);display:flex;align-items:center;justify-content:center;transition:color .15s}
-.ph-pcard-btn::after{content:'';position:absolute;inset:10px;border:1px solid;border-radius:4px;pointer-events:none;transition:background .15s,border-color .15s}
+.ph-pcard-btn{position:relative;width:44px;height:44px;background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;color:var(--fg2);transition:color .15s}
+.ph-pcard-btn::after{content:'';position:absolute;inset:6px;border:1px solid var(--line2);border-radius:var(--r-md);pointer-events:none;transition:background .15s,border-color .15s}
 .ph-pcard-btn:active{opacity:.7;transition:none}
-.ph-pcard-btn.over{color:var(--good)}
-.ph-pcard-btn.over::after{border-color:var(--good)}
-.ph-pcard-btn.under{color:var(--bad)}
-.ph-pcard-btn.under::after{border-color:var(--bad)}
-.ph-pcard-btn.in-slip.over::after{background:rgba(34,197,94,.18)}
-.ph-pcard-btn.in-slip.under::after{background:rgba(244,63,94,.18)}
+.ph-pcard-btn.in-slip{color:var(--accent)}
+.ph-pcard-btn.in-slip::after{background:var(--accent-soft);border-color:var(--accent)}
+.ph-legend{margin:8px 0 0;font:400 var(--fs-12)/16px var(--body);color:var(--muted)}
 .ph-pcard-line-hero{font:700 20px/26px var(--num);color:var(--accent);margin:3px 0 2px}
 .ph-pcard-pin-line{padding:12px 14px 8px;font:700 20px/28px var(--num);color:var(--accent)}
 .ph-pcard-szn{font:400 11px/16px var(--body);color:var(--muted)}
@@ -845,26 +842,23 @@ body.trk-lock{overflow:hidden}
 .ph-mini-tick{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,0.65);pointer-events:none}
 .ph-mini-tline{position:absolute;left:0;right:0;border-top:1px dashed var(--accent);pointer-events:none}
 .ph-mini-val{position:absolute;width:100%;text-align:center;font:700 10px/11px var(--num);color:var(--fg);pointer-events:none;white-space:nowrap}
-.ph-chart-wrap{position:relative;margin-top:12px}
+.ph-chart-wrap{position:relative;margin-top:12px;padding-left:28px;max-width:560px}
 .ph-chart{position:relative;height:220px;display:flex;align-items:flex-end;gap:3px}
 .ph-col{position:relative;flex:1;height:100%;display:flex;align-items:flex-end}
 .ph-bar{width:100%;border-radius:4px 4px 0 0}
 .ph-tick{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,0.7);pointer-events:none}
 .ph-tline{position:absolute;left:0;right:0;border-top:1.5px dashed var(--accent);pointer-events:none;z-index:1}
-.ph-tline-lbl{position:absolute;right:0;font:600 11px/14px var(--num);color:var(--accent);transform:translateY(-100%);padding:0 2px;background:var(--bg);white-space:nowrap}
+.ph-tline-lbl{position:absolute;left:-28px;top:0;width:28px;text-align:center;font:600 var(--fs-11)/14px var(--num);color:var(--accent);transform:translateY(-50%);white-space:nowrap}
 .ph-val{position:absolute;width:100%;text-align:center;font:600 10px/13px var(--num);color:var(--fg);pointer-events:none}
 .ph-dates{display:flex;gap:3px;margin-top:4px}
 .ph-date{flex:1;min-width:0;text-align:center;font:400 10px/12px var(--num);color:var(--muted)}
-@media (max-width:340px){.ph-date:nth-child(even){visibility:hidden}}  /* ten dates do not fit the narrowest phone: every other one, so none overlap or push the page sideways */
+@media (max-width:399px){.ph-date:nth-child(even){visibility:hidden}}  /* ten dates do not fit a phone: every other one, so none touch or push the page sideways */
 .ph-bet-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line2);border-radius:4px;font:600 12px/18px var(--num);color:var(--fg2);margin-top:8px}
 .ph-empty{margin-top:16px;font-size:13px;line-height:18px;color:var(--muted)}
 .ph-no-history{font-size:11px;line-height:15px;color:var(--muted);margin-top:4px;font-style:italic}
-.ph-fade{position:relative}
-.ph-fade::after{content:'';position:absolute;top:0;right:0;bottom:0;width:20px;background:linear-gradient(to right,transparent,var(--bg));pointer-events:none;transition:opacity .15s}
-.ph-fade.at-end::after{opacity:0}
-.ph-stat-wrap{margin:10px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.ph-stat-wrap::after{bottom:10px}
-.ph-stat-tabs{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ph-stat-wrap{display:flex;align-items:center;gap:4px;margin:10px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
+.ph-stat-tabs{display:flex;flex:1;min-width:0;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .ph-game-strip{margin:0 -14px}
 .ph-game-chips{display:flex;gap:4px;overflow-x:auto;padding:4px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .ph-edge-toggle{display:flex;gap:4px;margin-top:6px}
@@ -880,7 +874,7 @@ body.trk-lock{overflow:hidden}
 
 .ph-books{display:flex;gap:8px;margin:10px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .ph-book-cell{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
-.ph-book-label{font:700 10px/12px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ph-book-label{font:700 11px/12px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .ph-book-line{font:700 14px/18px var(--num);color:var(--fg)}
 .ph-book-line.diff{color:var(--primary)}
 .ph-book-price{font:400 11px/14px var(--num);color:var(--muted)}
@@ -890,7 +884,7 @@ body.trk-lock{overflow:hidden}
 .ph-move::-webkit-scrollbar{display:none}
 .ph-move-tick{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
 .ph-move-line{font:700 11px/14px var(--num);color:var(--fg)}
-.ph-move-time{font:400 10px/12px var(--num);color:var(--muted);white-space:nowrap}
+.ph-move-time{font:400 11px/12px var(--num);color:var(--muted);white-space:nowrap}
 .ph-move-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 .ph-move-dot.up{background:var(--good)}
 .ph-move-dot.dn{background:var(--bad)}
@@ -904,13 +898,12 @@ body.trk-lock{overflow:hidden}
 .ph-ou{display:flex;gap:8px;margin:12px 0 4px}
 .ph-ou-btn{flex:1;min-height:44px;border-radius:8px;border:1px solid var(--line2);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:border-color .1s,background .1s}
 .ph-ou-btn:active{opacity:.7;transition:none}
-.ph-ou-lbl{font:700 10px/12px var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.ph-ou-lbl{display:flex}
 .ph-ou-line{font:700 14px/18px var(--num)}
 .ph-ou-price{font:400 11px/14px var(--num);color:var(--muted)}
-.ph-ou-btn.over .ph-ou-lbl{color:var(--good)}
-.ph-ou-btn.under .ph-ou-lbl{color:var(--bad)}
 .ph-ou-btn.in-slip{border-color:var(--accent);background:rgba(23,233,255,.10)}
-.ph-ou-btn.in-slip .ph-ou-lbl{color:var(--accent)}
+.ph-ou-btn .dir{font-size:var(--fs-11)}
+.ph-ou-btn.in-slip .dir{color:var(--accent)}
 /* Floating slip bar */
 .ph-slip-bar{position:fixed;bottom:0;left:calc(var(--w) + var(--sal));right:0;z-index:48;background:var(--surface);border-top:1px solid var(--line2);display:flex;align-items:center;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:12px;transform:translateY(100%);transition:transform .22s cubic-bezier(0.32,0,0.08,1)}
 .ph-slip-bar.show{transform:translateY(0)}
@@ -933,7 +926,7 @@ body.trk-lock{overflow:hidden}
 .ph-slip-rm{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:-10px -10px -10px 0;color:var(--muted);background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ph-slip-actions{display:flex;flex-direction:column;gap:8px;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));flex:none;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.ph-slip-bar,.ph-slip-sheet{transition:none}}
-.phf-btn-wrap{flex:none;display:flex;align-items:center;margin-left:auto}
+.phf-btn-wrap{flex:none;display:flex;align-items:center}
 .phf-filter-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 10px;border-radius:var(--r-sm);border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s ease,border-color .1s ease}
 .phf-filter-btn.has-filter{color:var(--accent);border-color:var(--accent)}
 .phf-filter-btn:active{opacity:.7;transform:scale(.97);transition:none}
@@ -1298,7 +1291,7 @@ var HS_RES = { nba: /^https:\/\/a\.espncdn\.com\/i\/headshots\/nba\/players\/ful
 /* a pick's player id: NBA picks carry pid, NHL picks carry player_id */
 function playerId(p) { var v = p && (p.pid != null ? p.pid : p.player_id); return v != null ? str(v) : null; }
 /* the initials circle for a name; the photo, when there is one, sits over it and a failed photo uncovers it, so a card never shows an empty circle */
-var TILE_AVATAR = 26, CARD_AVATAR = 38, TRACKER_AVATAR = 30, TRACKER_SHEET_AVATAR = 40;
+var TILE_AVATAR = 26, CARD_AVATAR = 38, TRACKER_AVATAR = 30, TRACKER_SHEET_AVATAR = 40, GAMES_AVATAR = 30;
 var AVATAR_FONT = { 26: 11, 30: 11, 38: 14, 40: 14 };  /* circle px -> initials px, both on the type scale */
 function initials(name) { var t = str(name).trim().split(/\s+/); return ((t[0] || '').charAt(0) + (t.length > 1 ? t[t.length - 1].charAt(0) : '')).toUpperCase(); }
 function avatar(name, url, size) {
@@ -2681,6 +2674,18 @@ function gameChecks(g) {
   } else if (!arr(g.checks).length) ul.appendChild(ckItem('wait', 'dash', 'No price check planned yet'));
   return ul;
 }
+/* one row of the Games list: [sport badge] teams over time, [N picks], chevron */
+function gameRow(g, picks, tipLabel, sport) {
+  var open = function () { openHistGame(g); };
+  return h('div', { class: 'gm' + (gameStarted(g) ? ' started' : ''), role: 'button', tabindex: '0',
+    on: { click: open, keydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } } } },
+    sport ? sportBadge(null, sport) : null,
+    h('span', { class: 'gt' },
+      h('span', { class: 'mt', text: (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game' }),
+      h('span', { class: 'pt', text: fTime(g.start) ? tipLabel + fTime(g.start) : 'time not posted' })),
+    picks ? h('span', { class: 'gcnt', text: picks + (picks === 1 ? ' pick' : ' picks') }) : null,
+    icon('right', 14));
+}
 function renderGamesAll() {
   if (S.histPlayer) { renderHistPlayer(S.histPlayer); return; }
   if (S.histGame) { renderHistGame(S.histGame); return; }
@@ -2705,20 +2710,7 @@ function renderGamesAll() {
     arr(r.slate.v.picks).filter(isObj).forEach(function(p) { if (p.game_id != null) { var gid = String(p.game_id); pgCountAll[gid] = (pgCountAll[gid] || 0) + 1; } });
   });
   var gl = h('div', { class: 'gl' });
-  allGames.forEach(function (g) {
-    var tipLabel = g.sport === 'nhl' ? 'Puck drop ' : 'Tip ';
-    var pc = g.id != null ? (pgCountAll[String(g.id)] || 0) : 0;
-    var gmA = h('div', { class: 'gm' + (gameStarted(g) ? ' started' : ''), style: 'cursor:pointer', role: 'button', tabindex: '0',
-      on: { click: function() { openHistGame(g); },
-            keydown: function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openHistGame(g); } } } });
-    gmA.appendChild(h('div', { class: 'g1' },
-      sportBadge(null, g.sport),
-      h('span', { class: 'mt', text: (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game' }),
-      h('span', { class: 'pt', text: fTime(g.start) ? tipLabel + fTime(g.start) : 'time not posted' }),
-      pc ? h('span', { class: 'gcnt', text: pc + (pc === 1 ? ' pick' : ' picks') }) : null,
-      icon('right', 14)));
-    gl.appendChild(gmA);
-  });
+  allGames.forEach(function (g) { gl.appendChild(gameRow(g, g.id != null ? (pgCountAll[String(g.id)] || 0) : 0, g.sport === 'nhl' ? 'Puck drop ' : 'Tip ', g.sport)); });
   app.appendChild(gl);
   app.appendChild(smallFoot());
 }
@@ -3019,9 +3011,9 @@ function l10Edge(logs, stat, line) {
 }
 function edgeDirection(edge) {
   if (edge.over >= EDGE_STRONG_COUNT) return { side: 'over', lean: false, label: 'OVER' };
-  if (edge.over >= EDGE_LEAN_COUNT) return { side: 'over', lean: true, label: 'LEAN O' };
+  if (edge.over >= EDGE_LEAN_COUNT) return { side: 'over', lean: true, label: 'LEAN OVER' };
   if (edge.under >= EDGE_STRONG_COUNT) return { side: 'under', lean: false, label: 'UNDER' };
-  if (edge.under >= EDGE_LEAN_COUNT) return { side: 'under', lean: true, label: 'LEAN U' };
+  if (edge.under >= EDGE_LEAN_COUNT) return { side: 'under', lean: true, label: 'LEAN UNDER' };
   return null;
 }
 /* The side a Games-tab player is read on: the last-10 edge direction when there is one, else over. */
@@ -3043,8 +3035,8 @@ function glBookLine(bLines, stat) {
   return total;
 }
 /* Scroll row with a right-edge fade that clears at the end; centres the active chip. */
-function fadeScroller(wrap, scroller, activeEl) {
-  function sync() { wrap.classList.toggle('at-end', scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1); }
+function fadeScroller(scroller, activeEl) {
+  function sync() { scroller.classList.toggle('fade-r', scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 1); }
   scroller.addEventListener('scroll', sync);
   requestAnimationFrame(function() {
     if (activeEl) scroller.scrollLeft = activeEl.offsetLeft - (scroller.clientWidth - activeEl.offsetWidth) / 2;
@@ -3189,9 +3181,8 @@ function renderStatTabs() {
   var hasFilter = S.phfL10 != null || S.phfSzn != null;
   var btn = h('button', { type: 'button', class: 'phf-filter-btn' + (hasFilter ? ' has-filter' : ''), 'aria-label': 'Filter players', on: { click: openFilterSheet } });
   btn.appendChild(icon('sliders', 16));
-  bar.appendChild(h('div', { class: 'phf-btn-wrap' }, btn));
-  var wrap = h('div', { class: 'ph-fade ph-stat-wrap' }, bar);
-  fadeScroller(wrap, bar, activeTab);
+  var wrap = h('div', { class: 'ph-stat-wrap' }, bar, h('div', { class: 'phf-btn-wrap' }, btn));
+  fadeScroller(bar, activeTab);
   return wrap;
 }
 function glPickLine(pid, stat) {
@@ -3450,11 +3441,9 @@ function renderOverUnder(pid, stat, pData) {
         }
         rerender();
       }; })(key, side, linkUrl, hrUrl, dkUrl) } });
-    btn.appendChild(h('span', { class: 'ph-ou-lbl', text: side.toUpperCase() }));
-    btn.appendChild(h('span', { class: 'ph-ou-line', text: 'o' + line }));
-    if (linkUrl) {
-      var priceSrc = book === 'hr' ? (isObj(bl[side]) ? null : null) : null;
-    }
+    btn.setAttribute('aria-label', (side === 'over' ? 'Over ' : 'Under ') + line + ', ' + (inSlip ? 'remove from slip' : 'add to slip'));
+    btn.appendChild(h('span', { class: 'ph-ou-lbl' }, dirTag(side)));
+    btn.appendChild(h('span', { class: 'ph-ou-line', text: String(line) }));
     row.appendChild(btn);
   });
   return row;
@@ -3463,7 +3452,7 @@ function renderOverUnder(pid, stat, pData) {
 function renderHistPlayer(hp) {
   top('Player Stats', false);
   app.appendChild(h('button', { class: 'ph-back', type: 'button',
-    on: { click: function() { S.histPlayer = null; rerender(); } } },
+    on: { click: closePlayer } },
     icon('left', 16), str(hp.name)));
   app.appendChild(renderStatTabs());
   var doc = glDoc();
@@ -3545,12 +3534,26 @@ function renderPhFilters() {
   area.appendChild(makeRow('TRD', PHF_TREND_OPTS, 'phfTrend', ['All', 'Hot', 'Cold']));
   return area;
 }
-function closeHistGame() {
-  S.histGame = null; S.histPlayer = null; S.histStat = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null;
+/* Games drill-in history: opening a game or a player pushes an entry, so the phone's Back goes player -> game -> list -> the tab before */
+function histState() { var hs = history.state; return hs && hs.v === 'games' ? hs : null; }
+function histSig(g, pl) { return JSON.stringify([g ? [g.sport, g.id] : null, pl ? pl.pid : null]); }
+function histWrite(push) {
+  var st = { v: 'games', g: S.histGame, p: S.histPlayer }, url = location.pathname + location.search + '#games';
+  try { if (push) history.pushState(st, '', url); else history.replaceState(st, '', url); } catch (e) { /* no history API: Back just leaves Games */ }
+}
+function histClear() { S.histGame = null; S.histPlayer = null; S.histStat = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; }
+/* the in-page back buttons walk the same history the phone's Back does, so the two never disagree */
+function histBack(clearAll) {
+  if (histState()) { history.back(); return; }
+  if (clearAll) histClear(); else S.histPlayer = null;
   rerender();
 }
+function closeHistGame() { histBack(true); }
+function closePlayer() { histBack(false); }
 function openHistGame(g) {
+  var inDrill = !!S.histGame;
   S.histGame = g; S.histPlayer = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null;
+  histWrite(!inDrill);
   rerender();
 }
 function slateGames(slate) {
@@ -3583,8 +3586,8 @@ function renderGameStrip(active) {
     if (isActive) activeChip = chip;
     chips.appendChild(chip);
   });
-  var strip = h('div', { class: 'ph-fade ph-game-strip' }, chips);
-  fadeScroller(strip, chips, activeChip);
+  var strip = h('div', { class: 'ph-game-strip' }, chips);
+  fadeScroller(chips, activeChip);
   return strip;
 }
 function renderHistGame(g) {
@@ -3685,6 +3688,7 @@ function renderHistGame(g) {
   });
   var curTeam = null, teamRows = [];
   function flushTeam() { if (curTeam !== null) renderHistTeam(curTeam, teamRows, stat, book, !!glCombo); }
+  if (rows.length && book !== 'pin' && !glCombo && glLive(glSport())) app.appendChild(h('p', { class: 'ph-legend', text: '\u25B2 Over  \u25BC Under  \u00b7 tap to add to slip' }));
   rows.forEach(function(r) {
     if (r.p.team !== curTeam) { flushTeam(); curTeam = r.p.team; teamRows = []; }
     teamRows.push(r);
@@ -3725,7 +3729,7 @@ function renderHistCard(r, stat, book, isCombo) {
   var overKey = slipPickKey(pid, stat, 'over');
   var underKey = slipPickKey(pid, stat, 'under');
   var anyInSlip = slipHasKey(overKey) || slipHasKey(underKey);
-  function openPlayer() { S.histPlayer = { pid: p.pid, name: p.name, team: p.team, pos: p.pos, sport: glSport() }; rerender(); }
+  function openPlayer() { S.histPlayer = { pid: p.pid, name: p.name, team: p.team, pos: p.pos, sport: glSport() }; histWrite(true); rerender(); }
   var card = h('div', {
     class: 'ph-pcard' + (anyInSlip ? ' in-slip' : '') + (dir ? ' dir-' + dir.side + (dir.lean ? ' lean' : '') : ''),
     tabindex: '0', role: 'button',
@@ -3735,12 +3739,12 @@ function renderHistCard(r, stat, book, isCombo) {
     }
   });
   var badge = str(p.team) + (p.pos ? ' · ' + str(p.pos) : '');
-  var mainRow = h('div', { class: 'ph-pcard-main' });
+  var mainRow = h('div', { class: 'ph-pcard-main' }, avatar(p.name, photoUrl({ sport: glSport(), pid: p.pid }), GAMES_AVATAR));
   var infoCol = h('div', { class: 'ph-pcard-info' });
   var nameEl = h('div', { class: 'ph-pcard-head' });
   nameEl.appendChild(h('span', { class: 'ph-pcard-name', text: str(p.name) }));
   if (p.starter === true) { nameEl.appendChild(h('span', { class: 'ph-pcard-starter', 'aria-label': 'Starter' })); }
-  if (dir) nameEl.appendChild(h('span', { class: 'ph-pcard-dir', text: dir.label }));
+  if (dir) nameEl.appendChild(h('span', { class: 'ph-pcard-dir' }, icon(dir.side === 'over' ? 'up' : 'down', 10, 3), dir.label));
   infoCol.appendChild(nameEl);
   infoCol.appendChild(h('div', { class: 'ph-pcard-badge', text: badge }));
   if (line != null) infoCol.appendChild(h('div', { class: 'ph-pcard-line-hero', text: str(line) }));
@@ -3753,14 +3757,16 @@ function renderHistCard(r, stat, book, isCombo) {
   if (line != null && !isCombo && book !== 'pin') {
     var bl = isObj(pData && pData.bet_links) ? (pData.bet_links[stat] || {}) : {};
     var actCol = h('div', { class: 'ph-pcard-actions' });
-    [['over', overKey, '+', 'Over'], ['under', underKey, '\u2212', 'Under']].forEach(function(sd) {
+    [['over', overKey, 'up', 'Over'], ['under', underKey, 'down', 'Under']].forEach(function(sd) {
       var sideData = isObj(bl[sd[0]]) ? bl[sd[0]] : {};
-      actCol.appendChild(h('button', { type: 'button', class: 'ph-pcard-btn ' + sd[0] + (slipHasKey(sd[1]) ? ' in-slip' : ''), 'aria-label': sd[3], text: sd[2],
+      var arrowBtn = h('button', { type: 'button', class: 'ph-pcard-btn ' + sd[0] + (slipHasKey(sd[1]) ? ' in-slip' : ''), 'aria-label': sd[3],
         on: { click: function(e) {
           e.stopPropagation();
           if (slipHasKey(sd[1])) { slipRemove(sd[1]); } else { slipAdd({ key: sd[1], pid: str(pid), name: str(p.name), stat: stat, side: sd[0], line: line, hrUrl: sideData.hr || null, dkUrl: sideData.dk || null }); }
           rerender();
-        } } }));
+        } } });
+      arrowBtn.appendChild(icon(sd[2], 16, 2.5));
+      actCol.appendChild(arrowBtn);
     });
     mainRow.appendChild(actCol);
   }
@@ -3792,18 +3798,7 @@ function renderGames() {
   var dg = split(), pgCount = {};
   dg.board.concat(dg.started).forEach(function(p) { if (p.game_id != null) { var gid = String(p.game_id); pgCount[gid] = (pgCount[gid] || 0) + 1; } });
   var gl = h('div', { class: 'gl' }), tipLabel = S.sport === 'nhl' ? 'Puck drop ' : 'Tip ';
-  games.forEach(function (g) {
-    var pc = g.id != null ? (pgCount[String(g.id)] || 0) : 0;
-    var gm = h('div', { class: 'gm' + (gameStarted(g) ? ' started' : ''), style: 'cursor:pointer', role: 'button', tabindex: '0',
-      on: { click: function() { openHistGame(g); },
-            keydown: function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openHistGame(g); } } } });
-    gm.appendChild(h('div', { class: 'g1' },
-      h('span', { class: 'mt', text: (g.away && g.home) ? str(g.away) + ' at ' + str(g.home) : 'Game' }),
-      h('span', { class: 'pt', text: fTime(g.start) ? tipLabel + fTime(g.start) : 'time not posted' }),
-      pc ? h('span', { class: 'gcnt', text: pc + (pc === 1 ? ' pick' : ' picks') }) : null,
-      icon('right', 14)));
-    gl.appendChild(gm);
-  });
+  games.forEach(function (g) { gl.appendChild(gameRow(g, g.id != null ? (pgCount[String(g.id)] || 0) : 0, tipLabel, null)); });
   app.appendChild(gl);
   app.appendChild(smallFoot());
 }
@@ -6097,7 +6092,7 @@ var HASH_VIEWS = { '#live': 'live', '#tracker': 'live', '#games': 'games', '#rec
 function viewFromHash() { return HASH_VIEWS[location.hash] || 'picks'; }
 function go(v) {
   if (v === S.view) {
-    if (v === 'games' && (S.histGame || S.histPlayer)) closeHistGame();
+    if (v === 'games' && (S.histGame || S.histPlayer)) { histClear(); try { history.replaceState(null, '', location.pathname + location.search + '#games'); } catch (e) { /* the entry stays */ } rerender(); }
     window.scrollTo(0, 0); return;
   }
   try {
@@ -6107,11 +6102,15 @@ function go(v) {
   route();
 }
 function route() {
-  var v = viewFromHash();
+  var v = viewFromHash(), hs = v === 'games' ? histState() : null;
+  if (v === 'games' && v === S.view && histSig(S.histGame, S.histPlayer) !== histSig(hs && hs.g, hs && hs.p)) {
+    S.histGame = hs ? hs.g : null; S.histPlayer = hs ? hs.p : null; S.histStat = null; render();
+  }
   if (location.hash === '#tracker' && TK.seg !== 'tracker') { TK.seg = 'tracker'; trkSegSave('tracker'); if (v === S.view) trkRerender(); }
   if (v !== S.view) {
     S.scroll[S.view] = window.scrollY || 0; S.view = v; S.labFilter = null; S.labBucket = null;
-    if (v !== 'games') { S.histGame = null; S.histPlayer = null; S.histStat = null; S.phfL10 = null; S.phfSzn = null; S.phfTrend = null; }
+    if (v !== 'games') histClear();
+    else if (hs) { S.histGame = hs.g; S.histPlayer = hs.p; }
     render(); window.scrollTo(0, S.scroll[v] || 0);
     if (v === 'live' || v === 'lab') liveGo(true); else liveStop();
     if (v === 'live') trkGo(true); else trkStop();
