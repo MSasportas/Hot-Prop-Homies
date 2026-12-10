@@ -2979,29 +2979,31 @@ function seasonHitRate(season, stat, line, side) {
   return sideHitRate(arr(season[stat]), line, side);
 }
 var L10_GAMES = 10;
-var L10_NEUTRAL = L10_GAMES / 2;
+var L5_GAMES = 5;
 var EDGE_MIN_STRENGTH = 2;
 var EDGE_STRONG_COUNT = 8;
 var EDGE_LEAN_COUNT = 6;
-/* Last-10 games at or over the line. Null when the player has fewer than ten games or no line. */
+/* Last ten games against the line, counted the way every hit rate is: over is v > line, under is v < line, and a push
+   (v == line) is neither. Null when the player has fewer than ten games or no line. */
 function l10Edge(logs, stat, line) {
   if (line == null) return null;
   var vals = arr(logs).slice(-L10_GAMES).map(function(l) { return getStatVal(l, stat); }).filter(function(v) { return v != null; });
   if (vals.length < L10_GAMES) return null;
-  var count = vals.filter(function(v) { return v >= line; }).length;
-  return { count: count, strength: Math.abs(count - L10_NEUTRAL) };
+  var over = vals.filter(function(v) { return v > line; }).length;
+  var under = vals.filter(function(v) { return v < line; }).length;
+  return { over: over, under: under, strength: Math.abs(over - under) / 2 };
 }
-function edgeDirection(count) {
-  if (count >= EDGE_STRONG_COUNT) return { side: 'over', lean: false, label: 'OVER' };
-  if (count >= EDGE_LEAN_COUNT) return { side: 'over', lean: true, label: 'LEAN O' };
-  if (L10_GAMES - count >= EDGE_STRONG_COUNT) return { side: 'under', lean: false, label: 'UNDER' };
-  if (L10_GAMES - count >= EDGE_LEAN_COUNT) return { side: 'under', lean: true, label: 'LEAN U' };
+function edgeDirection(edge) {
+  if (edge.over >= EDGE_STRONG_COUNT) return { side: 'over', lean: false, label: 'OVER' };
+  if (edge.over >= EDGE_LEAN_COUNT) return { side: 'over', lean: true, label: 'LEAN O' };
+  if (edge.under >= EDGE_STRONG_COUNT) return { side: 'under', lean: false, label: 'UNDER' };
+  if (edge.under >= EDGE_LEAN_COUNT) return { side: 'under', lean: true, label: 'LEAN U' };
   return null;
 }
 /* The side a Games-tab player is read on: the last-10 edge direction when there is one, else over. */
 function gamesSide(logs, stat, line) {
   var edge = l10Edge(logs, stat, line);
-  var dir = edge ? edgeDirection(edge.count) : null;
+  var dir = edge ? edgeDirection(edge) : null;
   return dir ? dir.side : 'over';
 }
 function edgeSznDeviation(szn) { return szn ? Math.abs(szn.pct - 50) : 0; }
@@ -3469,23 +3471,16 @@ function renderHistPlayer(hp) {
   app.appendChild(smallFoot());
   renderSlipBar();
 }
-function l5HitRate(logs, stat, line) {
+function l5HitRate(logs, stat, line, side) {
   if (line == null) return null;
-  var vals = arr(logs).slice(-5).map(function(l) { return getStatVal(l, stat); }).filter(function(v) { return v != null; });
-  if (!vals.length) return null;
-  var hits = vals.filter(function(v) { return v > line; }).length;
-  return { hits: hits, n: vals.length, pct: Math.round(hits / vals.length * 100) };
+  return sideHitRate(arr(logs).slice(-L5_GAMES).map(function(l) { return getStatVal(l, stat); }), line, side);
 }
-function isTrending(logs, season, stat, line, dir) {
-  if (line == null) return false;
-  var l5 = l5HitRate(logs, stat, line);
-  if (!l5) return false;
-  var sznVals = arr(season && season[stat]).filter(function(v) { return v != null; });
-  if (!sznVals.length) return false;
-  var sznHits = sznVals.filter(function(v) { return v > line; }).length;
-  var sznPct = Math.round(sznHits / sznVals.length * 100);
-  if (dir === 'hot') return l5.pct > sznPct;
-  if (dir === 'cold') return l5.pct < sznPct;
+function isTrending(logs, season, stat, line, side, dir) {
+  var l5 = l5HitRate(logs, stat, line, side);
+  var szn = seasonHitRate(season, stat, line, side);
+  if (!l5 || !szn) return false;
+  if (dir === 'hot') return l5.pct > szn.pct;
+  if (dir === 'cold') return l5.pct < szn.pct;
   return false;
 }
 var PHF_L10_OPTS = [null, 50, 60, 70, 80, 90];
@@ -3688,7 +3683,7 @@ function renderHistTeam(team, rows, stat, book, isCombo) {
 }
 function renderHistCard(r, stat, book, isCombo) {
   var p = r.p, pid = p.pid, line = r.line, szn = r.szn, logs = arr(p.logs);
-  var dir = r.edge ? edgeDirection(r.edge.count) : null;
+  var dir = r.edge ? edgeDirection(r.edge) : null;
   var pData = isObj(glDoc().players) ? glDoc().players[pid] : null;
   var overKey = slipPickKey(pid, stat, 'over');
   var underKey = slipPickKey(pid, stat, 'under');
@@ -3713,8 +3708,8 @@ function renderHistCard(r, stat, book, isCombo) {
   infoCol.appendChild(h('div', { class: 'ph-pcard-badge', text: badge }));
   if (line != null) infoCol.appendChild(h('div', { class: 'ph-pcard-line-hero', text: str(line) }));
   if (r.edge) {
-    var overRate = dir && dir.side === 'under' ? L10_GAMES - r.edge.count : r.edge.count;
-    infoCol.appendChild(h('div', { class: 'ph-pcard-l10', text: overRate + '/' + L10_GAMES + (dir && dir.side === 'under' ? ' under' : ' over') }));
+    var underSide = dir && dir.side === 'under';
+    infoCol.appendChild(h('div', { class: 'ph-pcard-l10', text: (underSide ? r.edge.under : r.edge.over) + '/' + L10_GAMES + (underSide ? ' under' : ' over') }));
   }
   if (szn) infoCol.appendChild(h('div', { class: 'ph-pcard-szn', text: 'Season: ' + szn.pct + '% ' + (dir ? dir.side : 'over') }));
   mainRow.appendChild(infoCol);

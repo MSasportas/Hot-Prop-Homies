@@ -6,6 +6,7 @@ import os
 import threading
 import unittest
 from datetime import datetime
+from urllib.parse import urlparse
 
 from browser_guard import launch_chromium, require_playwright
 
@@ -24,9 +25,13 @@ FULL_WIDTH_SHARE = 0.9  # a card spans at least this much of its list: one colum
 LOAD_ERROR_TEXTS = ("couldn't be read", "Can't load the picks")
 HEADSHOT_HOSTS = ("**/assets.nhle.com/**", "**/a.espncdn.com/**")
 PNG_1X1 = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6300010000000500010d0a2db40000000049454e44ae426082")
-REAL_DATA = ""  # no ?fixture: the page reads the committed sports/*/data files, as the live site does
-# (fixture, sport): the committed data in each sport view, and the fixtures that hold the cases the data may not (long names, no photo, no gamelogs)
-CASES = ((REAL_DATA, "nba"), (REAL_DATA, "nhl"), (REAL_DATA, "all"), ("open-picks", "nba"), ("open-picks-nhl", "nhl"))
+# Real bot data moves every ten minutes, so the real-data cases read frozen copies of it, served at the URLs the live page fetches, under a fixed clock.
+# open: two NHL picks before their games (18:42 ET); locked: the same slate after puck drop, one pick locked and one pulled (20:13 ET).
+SNAPSHOTS = ("real-snapshot-open", "real-snapshot-locked")
+SNAPSHOT_FILES = ("slate.json", "headshots.json", "rules.json", "record.json")
+# (fixture, sport): the frozen real data in each sport view, and the fixtures that hold the cases it may not (long names, no photo, no gamelogs)
+CASES = (("real-snapshot-open", "nba"), ("real-snapshot-open", "nhl"), ("real-snapshot-open", "all"),
+         ("real-snapshot-locked", "nhl"), ("real-snapshot-locked", "all"), ("open-picks", "nba"), ("open-picks-nhl", "nhl"))
 SPORT_FILES = {"nba": ("nba",), "nhl": ("nhl",), "all": ("nba", "nhl")}
 
 
@@ -37,16 +42,23 @@ def read_json(*parts):
 
 def data_dirs(fixture, sport):
     """Where this case's slate and headshot files live, for the sports on screen."""
-    if fixture:
-        return [os.path.join("fixtures", fixture)]
-    return [os.path.join("sports", sp, "data") for sp in SPORT_FILES[sport]]
+    if fixture in SNAPSHOTS:
+        return [os.path.join("fixtures", fixture, sp) for sp in SPORT_FILES[sport]]
+    return [os.path.join("fixtures", fixture)]
 
 
 def page_clock(fixture, sport):
-    """The moment the page is told it is: the committed slate's write time for real data, none for a fixture."""
-    if fixture:
+    """The moment the page is told it is: the snapshot's NHL slate write time (the same for every sport view), none for a ?fixture page."""
+    if fixture not in SNAPSHOTS:
         return None
-    return read_json("sports", SPORT_FILES[sport][0], "data", "slate.json")["generated_at"]
+    return read_json("fixtures", fixture, "nhl", "slate.json")["generated_at"]
+
+
+def is_started(pick, now):
+    """The page's own rule: a locked or graded pick is started whatever the clock says, otherwise its start has passed."""
+    if str(pick.get("state")).startswith("locked") or pick.get("result") or pick.get("graded"):
+        return True
+    return bool(now and pick.get("start") and datetime.fromisoformat(pick["start"]) <= now)
 
 
 def expected_picks(fixture, sport):
@@ -57,14 +69,13 @@ def expected_picks(fixture, sport):
     for folder in data_dirs(fixture, sport):
         heads = read_json(folder, "headshots.json")
         for pick in read_json(folder, "slate.json")["picks"]:
-            started = now and pick.get("start") and datetime.fromisoformat(pick["start"]) <= now
-            if not pick.get("pulled") and not started:
+            if not pick.get("pulled") and not is_started(pick, now):
                 out[str(pick["id"])] = (pick, heads)
     return out
 
 
 def now_param(fixture, sport):
-    """Real data goes stale overnight; the page is told it is the moment the committed slate was written."""
+    """The page is told it is the moment the frozen slate was written, so the snapshot never goes stale."""
     clock = page_clock(fixture, sport)
     return "&now=" + clock.replace("+", "%2B") if clock else ""
 
@@ -92,17 +103,30 @@ class PickCards(unittest.TestCase):
         cls.play.stop()
         cls.server.shutdown()
 
+    def serve_snapshot(self, ctx, fixture):
+        """Answer the live page's sports/<sport>/data requests from the frozen copy; every other sports/ file is absent, as for a page that has none."""
+        def answer(route):
+            parts = urlparse(route.request.url).path.strip("/").split("/")
+            path = os.path.join(ROOT, "fixtures", fixture, parts[1], parts[-1]) if parts[2] == "data" and parts[-1] in SNAPSHOT_FILES else None
+            if path and os.path.exists(path):
+                route.fulfill(status=200, content_type="application/json", path=path)
+            else:
+                route.fulfill(status=404, body="")
+        ctx.route("**/sports/**", answer)
+
     def open_picks(self, fixture, sport, width):
         ctx = self.browser.new_context(viewport={"width": width, "height": 900})
         ctx.route("**/*", lambda route: route.fulfill(status=200, content_type="image/png", body=PNG_1X1) if route.request.resource_type == "image" else route.continue_())
         page = ctx.new_page()
         page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
-        query = ("?fixture=" + fixture if fixture else "?") + now_param(fixture, sport)
+        if fixture in SNAPSHOTS:
+            self.serve_snapshot(ctx, fixture)
+        query = ("?" if fixture in SNAPSHOTS else "?fixture=" + fixture) + now_param(fixture, sport)
         page.goto("http://127.0.0.1:%d/index.html%s#picks" % (self.server.server_address[1], query))
         page.wait_for_timeout(RENDER_MS)
         app_text = page.inner_text("#app")
         for text in LOAD_ERROR_TEXTS:
-            self.assertNotIn(text, app_text, "%s %s %dpx landed on the load-error screen" % (fixture or "real-data", sport, width))
+            self.assertNotIn(text, app_text, "%s %s %dpx landed on the load-error screen" % (fixture, sport, width))
         return ctx, page
 
     def each_case(self, widths=(380,)):
@@ -110,7 +134,7 @@ class PickCards(unittest.TestCase):
             for width in widths:
                 ctx, page = self.open_picks(fixture, sport, width)
                 try:
-                    yield "%s %s %dpx" % (fixture or "real-data", sport, width), fixture, sport, page
+                    yield "%s %s %dpx" % (fixture, sport, width), fixture, sport, page
                 finally:
                     ctx.close()
 
@@ -118,7 +142,7 @@ class PickCards(unittest.TestCase):
         for label, fixture, sport, page in self.each_case():
             want = expected_picks(fixture, sport)
             shown = page.locator(".stat-pick").evaluate_all("(els) => els.map((e) => e.getAttribute('data-id'))")
-            if fixture:
+            if fixture not in SNAPSHOTS:
                 self.assertTrue(want, "%s: the fixture has no picks" % label)
             self.assertCountEqual(shown, list(want), label)
 
