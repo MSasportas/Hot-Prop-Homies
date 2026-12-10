@@ -1,5 +1,14 @@
 ## 2026-12-08, Run 44 (Researcher scheduled daily; PINNACLE HOLD LEVEL AS CONFIDENCE FILTER, NBA, priority 2)
 
+## 2026-12-10, AH9 (auto; 2-4 books following (consensus middle band))
+Filter: MOVES where 2-4 other books moved >= 1 pt the same way. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 41 nights): n 723 graded 704 364-340 -25.97u ROI -3.7% CLV_pin -3.9% (n 609)
+Discovery FAIR (ev_pin>=0): n 74 graded 71 36-35 +0.01u ROI +0.0% CLV_pin -0.5% (n 60)
+Forward (>=2026-11-10, 28 nights): n 507 graded 492 238-254 -49.71u ROI -10.1% CLV_pin -3.8% (n 427)
+Forward FAIR: n 54 graded 51 22-29 -9.05u ROI -17.7% CLV_pin -0.5% (n 44)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
+
 ## 2026-12-09, AH8 (auto; Unders in last 90 min)
 Filter: MOVES where side = under AND window in last 90 min. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
 Discovery (<2026-11-10, 20 nights): n 130 graded 130 82-48 +18.59u ROI +14.3% CLV_pin -3.0% (n 89)

@@ -1,15 +1,15 @@
 {
- "finished_at": "2026-12-10T04:30:00-05:00",
- "slate": "2026-12-09",
+ "finished_at": "2026-12-10T05:00:00-05:00",
+ "slate": "2026-12-10",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.1
+   "sec": 3.9
   },
   "rosters": {
    "ok": true,
-   "sec": 0.0
+   "sec": 5.0
   },
   "injuries": {
    "ok": true,
@@ -17,11 +17,11 @@
   },
   "lineups": {
    "ok": true,
-   "sec": 0.0
+   "sec": 0.3
   },
   "odds": {
    "ok": true,
-   "sec": 0.0
+   "sec": 2.3
   },
   "engine": {
    "ok": true,
@@ -108,23 +108,47 @@
   }
  ],
  "pool_left": 4656,
- "plan": null,
+ "plan": {
+  "allowance": 28.39,
+  "reads": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "spare": [],
+  "extra": [
+   "X135",
+   "X180",
+   "X240",
+   "X30",
+   "X360",
+   "X60",
+   "X75"
+  ],
+  "pool_at_plan": 4656,
+  "games_left": 164,
+  "games_today": 13,
+  "key_count": 13,
+  "made_at": "2026-12-10T05:00:00-05:00",
+  "cost_per_read": 4
+ },
  "spent_today": 0,
- "odds_note": "no games today",
+ "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
  "graded_now": 0,
  "sources": {
   "espn": {
-   "ok": 2,
+   "ok": 49,
    "failed": 0
   },
   "rotowire": {
-   "ok": 0,
+   "ok": 1,
    "failed": 0
   },
   "odds": {
-   "ok": 0,
+   "ok": 13,
    "failed": 0
   }
  },
@@ -132,15 +156,15 @@
  "unmatched": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48510897298",
+  "run_id": "48515646043",
   "iteration": 2,
-  "chain_link": 86,
+  "chain_link": 87,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
-  "run_started_at": "2026-12-10T04:06:07-05:00"
+  "run_started_at": "2026-12-10T04:34:00-05:00"
  },
- "thin_streak": 0,
+ "thin_streak": 1,
  "thin_alert": false,
- "thin_last_slate": "2026-12-09",
+ "thin_last_slate": "2026-12-10",
  "kill_gate": {
   "active": false,
   "rule": "pin_solo",
@@ -151,7 +175,7 @@
   "roi_pct": 5.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-10T04:30:00-05:00",
+  "at": "2026-12-10T05:00:00-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
