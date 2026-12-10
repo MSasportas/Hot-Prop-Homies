@@ -937,7 +937,7 @@ body.trk-lock{overflow:hidden}
 .phf-filter-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 10px;border-radius:var(--r-sm);border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .1s ease,border-color .1s ease}
 .phf-filter-btn.has-filter{color:var(--accent);border-color:var(--accent)}
 .phf-filter-btn:active{opacity:.7;transform:scale(.97);transition:none}
-.phf-sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.phf-sheet-backdrop{position:fixed;inset:0;z-index:50;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .22s ease}
 .phf-sheet-backdrop.open{opacity:1;pointer-events:auto}
 .phf-sheet{position:fixed;bottom:0;left:0;right:0;z-index:51;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--line2);max-height:85vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s cubic-bezier(0.32,0,0.08,1)}
 .phf-sheet.open{transform:translateY(0)}
@@ -1880,7 +1880,7 @@ function hrLink(p) {
   var lk = isObj(p.links) ? p.links : {};
   return slipUrl(isObj(lk.hardrock) && lk.hardrock.url, HR_SLIP);
 }
-/* Select mode: pick several open picks, and one Hard Rock link puts them all on the slip (he chooses parlay or singles there).
+/* Select mode: pick several open picks, and one Hard Rock link puts them all on the slip (each is still bet as a single).
    The link is HR_SLIP plus each pick's own digits-only id, comma-joined, in the order the picks are on screen. Memory only. */
 var SLIP_MAX = 20, SLIP_MAX_CHARS = 1500, SLIP_IDS = /^\d+(,\d+)*$/;
 var SLIP_SAY_MS = 3000, SLIP_GONE_MS = 8000, SLIP_PAD = 16;
@@ -1998,17 +1998,17 @@ function paintSlipBar() {
   if (show) {
     var picked = slipPicked(), links = picked.map(hrLink), n = slipIds(links).length, href = slipHref(links), onScreen = picked.length ? picked : SLIP_VIEW, old = onScreen.length ? onScreen.some(function (q) { return stale(q.sport); }) : stale();
     var m = S.slip.msg && Date.now() < S.slip.msg.until ? S.slip.msg : null, broken = n > 0 && !href && !old;
-    var note = broken ? "Can't build the slip. Use each pick's button." : (n > 1 && !old ? 'You choose parlay or singles in Hard Rock.' : '');
+    var note = broken ? "Can't build the slip. Use each pick's button." : (n > 1 && !old ? 'Opens these picks in Hard Rock. Bet each one as a single.' : '');
     b.cnt.textContent = old ? 'Picks are old. Refresh before betting.' : (m ? m.text : (n ? n + ' selected' + (n >= SLIP_MAX ? ' (max)' : '') : 'Tap picks to select'));
     b.cnt.className = 'cnt' + (old || m ? ' warn' : (n ? '' : ' mu'));
     b.all.hidden = picked.length === SLIP_VIEW.length; b.clr.hidden = !picked.length;
     b.note.textContent = note; b.note.hidden = !note; b.note.className = 'note' + (broken ? ' warn' : '');
     if (href && !old) { b.go.setAttribute('href', href); b.go.removeAttribute('aria-disabled'); } else { b.go.removeAttribute('href'); b.go.setAttribute('aria-disabled', 'true'); }
-    b.go.textContent = old ? 'Picks are old' : (href ? 'Add ' + n + ' to Hard Rock slip' : 'Add to Hard Rock slip');
+    b.go.textContent = old ? 'Picks are old' : (href ? 'Open ' + n + ' in Hard Rock' : 'Open in Hard Rock');
     var dkLinks = picked.map(dkUrl).filter(Boolean), dkRef = old || !dkLinks.length ? null : dkHref(dkLinks), skipped = picked.length - dkLinks.length;
     var dkNote = !dkLinks.length || old ? '' : (!dkRef ? "Can't build the DraftKings slip." : (skipped ? skipped + ' skipped, no matching line.' : ''));
     b.dk.hidden = !dkRef;
-    if (dkRef) { b.dk.setAttribute('href', dkRef); b.dk.textContent = 'Add ' + (skipped ? dkLinks.length + ' of ' + picked.length : dkLinks.length) + ' to DraftKings'; }
+    if (dkRef) { b.dk.setAttribute('href', dkRef); b.dk.textContent = 'Open ' + (skipped ? dkLinks.length + ' of ' + picked.length : dkLinks.length) + ' in DraftKings'; }
     b.dkNote.textContent = dkNote; b.dkNote.hidden = !dkNote;
   }
   slipPad();
@@ -3118,7 +3118,7 @@ function openFilterSheet() {
   var sheet = h('div', { class: 'phf-sheet' });
   var hdr = h('div', { class: 'phf-sheet-hdr' });
   hdr.appendChild(h('span', { class: 'phf-sheet-title', text: 'Filter' }));
-  var closeBtn = h('button', { type: 'button', class: 'phf-sheet-close', on: { click: closeFilterSheet } });
+  var closeBtn = h('button', { type: 'button', class: 'phf-sheet-close', 'aria-label': 'Close filter', on: { click: closeFilterSheet } });
   closeBtn.appendChild(icon('x', 20));
   hdr.appendChild(closeBtn);
   sheet.appendChild(hdr);
@@ -3187,7 +3187,7 @@ function renderStatTabs() {
     bar.appendChild(tab);
   });
   var hasFilter = S.phfL10 != null || S.phfSzn != null;
-  var btn = h('button', { type: 'button', class: 'phf-filter-btn' + (hasFilter ? ' has-filter' : ''), on: { click: openFilterSheet } });
+  var btn = h('button', { type: 'button', class: 'phf-filter-btn' + (hasFilter ? ' has-filter' : ''), 'aria-label': 'Filter players', on: { click: openFilterSheet } });
   btn.appendChild(icon('sliders', 16));
   bar.appendChild(h('div', { class: 'phf-btn-wrap' }, btn));
   var wrap = h('div', { class: 'ph-fade ph-stat-wrap' }, bar);
@@ -3357,6 +3357,14 @@ function renderSlipBar() {
   requestAnimationFrame(function() { if (_slipBarEl) _slipBarEl.classList.add('show'); });
 }
 
+/* Escape closes whichever sheet is open and gives focus back to the button that opened it */
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var opener;
+  if (_slipSheetEl) { closeSlipSheet(); opener = document.querySelector('.ph-slip-open'); }
+  else if (_filterSheetEl) { closeFilterSheet(); opener = document.querySelector('.phf-filter-btn'); }
+  if (opener) opener.focus();
+});
 function closeSlipSheet() {
   if (!_slipSheetEl) return;
   _slipSheetEl.classList.remove('open');
@@ -3376,7 +3384,7 @@ function openSlipSheet() {
   sheet._backdrop = backdrop;
   var hdr = h('div', { class: 'ph-slip-sheet-hdr' });
   hdr.appendChild(h('span', { class: 'ph-slip-sheet-title', text: 'Bet Slip (' + S.betSlip.length + ')' }));
-  var closeBtn = h('button', { type: 'button', class: 'ph-slip-sheet-close', on: { click: closeSlipSheet } });
+  var closeBtn = h('button', { type: 'button', class: 'ph-slip-sheet-close', 'aria-label': 'Close slip', on: { click: closeSlipSheet } });
   closeBtn.appendChild(icon('x', 20));
   hdr.appendChild(closeBtn);
   sheet.appendChild(hdr);
@@ -3389,7 +3397,7 @@ function openSlipSheet() {
     info.appendChild(h('div', { class: 'ph-slip-detail', text: statLabel + ' · Line: ' + pick.line }));
     row.appendChild(info);
     row.appendChild(h('span', { class: 'ph-slip-side ' + str(pick.side), text: str(pick.side).toUpperCase() }));
-    var rmBtn = h('button', { type: 'button', class: 'ph-slip-rm',
+    var rmBtn = h('button', { type: 'button', class: 'ph-slip-rm', 'aria-label': 'Remove ' + str(pick.name) + ' from slip',
       on: { click: (function(k) { return function() { slipRemove(k); closeSlipSheet(); rerender(); }; })(pick.key) } });
     rmBtn.appendChild(icon('x', 16));
     row.appendChild(rmBtn);
