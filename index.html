@@ -1174,6 +1174,7 @@ function uiVal(k, sp) {
 }
 function isFixture() { return !!FIX || (S.slate && S.slate.fixture === true); }
 function slateDay() { return S.slate ? str(S.slate.slate || S.slate.slate_date) : ''; }
+function slateDayOf(sp) { var m = slateMeta(sp); return m ? str(m.slate || m.slate_date) : ''; }
 /* A sport's own slate fields. In All the merged slate keeps each sport's under bySport, so freshness is judged per sport, never from another sport's slate. */
 function slateMeta(sp) { return S.slate && sp && S.slate.bySport ? S.slate.bySport[sp] || null : S.slate; }
 /* The sports whose freshness the All view reports: those with picks on screen, else every sport that loaded. */
@@ -1384,7 +1385,7 @@ function loadAll() {
         arr(r.slate.v.picks).forEach(function (p) { merged.picks.push(Object.assign({}, p, { sport: r.sport })); });
         arr(r.slate.v.games).forEach(function (g) { merged.games.push(Object.assign({}, g, { sport: r.sport })); });
         if (!merged.date) merged.date = r.slate.v.date;
-        merged.bySport[r.sport] = { status_at: r.slate.v.status_at, generated_at: r.slate.v.generated_at, valid_until: r.slate.v.valid_until, ui: r.slate.v.ui };
+        merged.bySport[r.sport] = { slate: r.slate.v.slate || r.slate.v.slate_date, status_at: r.slate.v.status_at, generated_at: r.slate.v.generated_at, valid_until: r.slate.v.valid_until, ui: r.slate.v.ui };
         if (!merged.slate) merged.slate = r.slate.v.slate || r.slate.v.slate_date;
       }
     });
@@ -2911,6 +2912,12 @@ function glSport() {
 }
 function glCfg() { return GL_SPORT[glSport()]; }
 function glDoc() { return S.gamelogs[glSport()] || null; }
+/* Today's lines and bet links in gamelogs are good only while the file is from the sport's current slate day and updates are still arriving; otherwise the logs and charts stay and the lines go. */
+function glLive(sp) {
+  var d = S.gamelogs[sp], day = slateDayOf(sp);
+  return !!d && !!day && str(d.date) === day && !stale(sp) && !expired(sp);
+}
+function glStaleNote() { return glLive(glSport()) ? null : h('p', { class: 'ph-empty ph-lines-note', text: 'Lines update after the next run.' }); }
 function glStatKey() {
   var keys = glCfg().stats.map(function(s) { return s.key; });
   return keys.indexOf(S.histStat) >= 0 ? S.histStat : keys[0];
@@ -3150,6 +3157,7 @@ function glPickLine(pid, stat) {
     for (var i = 0; i < comboParts.length; i++) { var v = glPickLine(pid, comboParts[i]); if (v == null) return null; total += v; }
     return total;
   }
+  if (!glLive(glSport())) return null;
   // Prefer gamelogs lines (covers all players, not just picks)
   var doc = glDoc();
   if (doc && isObj(doc.players)) {
@@ -3169,7 +3177,7 @@ function glPickLine(pid, stat) {
   return null;
 }
 function ltPlayerData(pid, stat) {
-  if (!glCfg().trends || !S.lineTrends || !isObj(S.lineTrends.players)) return null;
+  if (!glCfg().trends || !glLive(glSport()) || !S.lineTrends || !isObj(S.lineTrends.players)) return null;
   var pd = S.lineTrends.players[str(pid)];
   return (pd && isObj(pd[stat])) ? pd[stat] : null;
 }
@@ -3370,7 +3378,7 @@ function openSlipSheet() {
 
 function renderOverUnder(pid, stat, pData) {
   var book = glBook();
-  if (book === 'pin' || GL_COMBO[stat]) return null;
+  if (book === 'pin' || GL_COMBO[stat] || !glLive(glSport())) return null;
   var bl = isObj(pData.bet_links) ? (pData.bet_links[stat] || {}) : {};
   var bLines = isObj(pData.lines) ? pData.lines[GL_BOOK_KEY[book]] : null;
   var line = isObj(bLines) ? glBookLine(bLines, stat) : null;
@@ -3423,6 +3431,8 @@ function renderHistPlayer(hp) {
   var szn = seasonHitRate(pData.season, stat, line);
   var bookSel = renderBookSelector();
   if (bookSel) app.appendChild(bookSel);
+  var note = glStaleNote();
+  if (note) app.appendChild(note);
   var bookRow = renderBookComparison(hp.pid, stat);
   if (bookRow) app.appendChild(bookRow);
   var moveChart = renderLineMovement(hp.pid, stat);
@@ -3546,7 +3556,8 @@ function renderHistGame(g) {
   var gSlate = S.sport === 'all' ? sportSlate(glSport()) : S.slate;
   // Seed from gamelogs lines for selected book (covers all players, not just picks)
   var glCombo = GL_COMBO[stat];
-  if (isObj(doc.players)) {
+  var live = glLive(glSport());
+  if (live && isObj(doc.players)) {
     Object.keys(doc.players).forEach(function(pid) {
       var pData = doc.players[pid];
       var bLines = pData && isObj(pData.lines) ? pData.lines[bookKey] : null;
@@ -3556,7 +3567,7 @@ function renderHistGame(g) {
     });
   }
   // Picks-based lines take precedence (may have more precise/fresher lines)
-  if (gSlate && market && !glCombo) {
+  if (live && gSlate && market && !glCombo) {
     arr(gSlate.picks).filter(isObj).forEach(function(p) {
       if (str(p.game_id) === gid && str(p.market) === market) pickLines[str(pickPid(p))] = num(p.line);
     });
@@ -3598,13 +3609,15 @@ function renderHistGame(g) {
   }
   var bookSel = renderBookSelector();
   if (bookSel) app.appendChild(bookSel);
-  // Filter: hide players where selected book has no line for this market
-  players = players.filter(function(p) {
+  var note = glStaleNote();
+  if (note) app.appendChild(note);
+  // Filter: hide players where selected book has no line for this market (only when today's lines are live)
+  if (live) players = players.filter(function(p) {
     var pData = isObj(doc.players) ? doc.players[str(p.pid)] : null;
     var bLines = pData && isObj(pData.lines) ? pData.lines[bookKey] : null;
     return isObj(bLines) && glBookLine(bLines, stat) != null;
   });
-  if (!players.length) {
+  if (live && !players.length) {
     var bookLabel = { hr: 'Hard Rock', dk: 'DraftKings', pin: 'Pinnacle' }[book] || book.toUpperCase();
     app.appendChild(h('p', { class: 'ph-empty', text: 'No lines yet for ' + bookLabel + ' ' + (market || stat) + '.' }));
     app.appendChild(smallFoot()); return;
@@ -3639,14 +3652,15 @@ function histCardLine(pid, stat, book, pickLines) {
   return pickLines[pid] != null ? pickLines[pid] : null;
 }
 function renderHistTeam(team, rows, stat, book, isCombo) {
-  var showAll = S.histEdgeAll[team] === true;
+  var live = glLive(glSport());
+  var showAll = !live || S.histEdgeAll[team] === true;  /* no lines, no edge plays: list everyone */
   var toggle = h('div', { class: 'ph-edge-toggle', role: 'group', 'aria-label': str(team) + ' view' });
   [['Edge', false], ['All', true]].forEach(function(m) {
     toggle.appendChild(h('button', { type: 'button', class: 'ph-edge-chip' + (showAll === m[1] ? ' active' : ''),
       'aria-pressed': showAll === m[1] ? 'true' : 'false', text: m[0],
       on: { click: function() { S.histEdgeAll[team] = m[1]; rerender(); } } }));
   });
-  app.appendChild(toggle);
+  if (live) app.appendChild(toggle);
   app.appendChild(h('div', { class: 'ph-team-hdr', text: str(team) }));
   var shown = showAll ? rows : rows.filter(function(r) { return r.edge && r.edge.strength >= EDGE_MIN_STRENGTH; });
   if (!shown.length) { app.appendChild(h('p', { class: 'ph-edge-empty', text: 'No strong edge plays for this game.' })); return; }

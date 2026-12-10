@@ -25,6 +25,10 @@ NHL_GAME_CHIP = "WSH · VAN"
 NHL_PLAYERS = {"WSH": 4, "VAN": 4}
 SLIP_BAR = ".ph-slip-bar.show"
 PNG_1X1 = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6300010000000500010d0a2db40000000049454e44ae426082")
+OLD_GAMELOGS_DATE = "2026-12-06"
+STOPPED_NOW = "2026-12-07T23:45:00-05:00".replace("+", "%2B")  # four hours after the fixture slate, inside the 10 AM to 1 AM update window
+STALE_NOTE = "Lines update after the next run"
+NBA_PLAYER = "Kobe Brown"
 NO_SIDEWAYS_SCROLL = "() => document.documentElement.scrollWidth <= window.innerWidth"
 
 
@@ -57,6 +61,64 @@ class GamesNhl(unittest.TestCase):
         page.goto("http://127.0.0.1:%d/index.html?fixture=%s#%s" % (self.server.server_address[1], fixture, view))
         page.wait_for_timeout(RENDER_MS)
         return ctx, page
+
+    def open_old_gamelogs(self, fixture, sport, width):
+        """The fixture page with its gamelogs.json dated before the slate day, as after a failed run."""
+        old = read_fixture(fixture, "gamelogs.json")
+        old["date"] = OLD_GAMELOGS_DATE
+
+        def serve(route):
+            if urlparse(route.request.url).path.endswith("/%s/gamelogs.json" % fixture):
+                route.fulfill(status=200, content_type="application/json", body=json.dumps(old))
+            elif route.request.resource_type == "image":
+                route.fulfill(status=200, content_type="image/png", body=PNG_1X1)
+            else:
+                route.continue_()
+
+        ctx = self.browser.new_context(viewport={"width": width, "height": 900})
+        ctx.route("**/*", serve)
+        page = ctx.new_page()
+        page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
+        page.goto("http://127.0.0.1:%d/index.html?fixture=%s#games" % (self.server.server_address[1], fixture))
+        page.wait_for_selector(".ph-game-chip")
+        page.wait_for_timeout(RENDER_MS)
+        return ctx, page
+
+    def assert_lines_hidden(self, page, label):
+        self.assertIn(STALE_NOTE, page.inner_text("#app"), label)
+        self.assertEqual(page.locator(".ph-pcard-line-hero, .ph-pcard-btn, .ph-ou-btn, .ph-tline, .ph-books, .ph-move-wrap").count(), 0, label)
+        self.assert_fits(page, label)
+
+    def test_old_gamelogs_keep_the_logs_and_hide_lines_and_bet_buttons(self):
+        for fixture, sport, player in ((NHL_FIXTURE, "nhl", "Tom Wilson"), (NBA_FIXTURE, "nba", NBA_PLAYER)):
+            for width in PHONE_WIDTHS:
+                label = "%s %dpx" % (sport, width)
+                ctx, page = self.open_old_gamelogs(fixture, sport, width)
+                self.assertGreater(page.locator(".ph-pcard").count(), 0, label)
+                self.assertGreater(page.locator(".ph-pcard .ph-mini-col").count(), 0, "%s: the charts stay" % label)
+                self.assert_lines_hidden(page, label)
+                page.locator(".ph-pcard", has_text=player).first.click()
+                page.wait_for_selector(".ph-chart")
+                self.assertEqual(page.locator(".ph-col").count(), 10, label)
+                self.assert_lines_hidden(page, "%s player view" % label)
+                ctx.close()
+
+    def test_a_slate_that_stopped_updating_hides_lines_like_the_pick_cards_do(self):
+        for width in PHONE_WIDTHS:
+            ctx = self.browser.new_context(viewport={"width": width, "height": 900})
+            page = ctx.new_page()
+            page.add_init_script("localStorage.setItem('pc_sport', 'nhl')")
+            page.goto("http://127.0.0.1:%d/index.html?fixture=%s&now=%s#games" % (self.server.server_address[1], NHL_FIXTURE, STOPPED_NOW))
+            page.wait_for_selector(".ph-game-chip")
+            page.wait_for_timeout(RENDER_MS)
+            self.assert_lines_hidden(page, "%dpx" % width)
+            ctx.close()
+
+    def test_current_gamelogs_show_no_stale_note(self):
+        ctx, page = self.open_page(NHL_FIXTURE, "nhl", "games", 380)
+        self.assertNotIn(STALE_NOTE, page.inner_text("#app"))
+        self.assertGreater(page.locator(".ph-pcard-btn").count(), 0)
+        ctx.close()
 
     def open_all(self, width):
         """All view: the NHL fixture and the NBA fixture routed in as the two sports, at the NHL fixture's clock (the NBA game has tipped, the NHL one has not)."""
