@@ -29,6 +29,7 @@ OLD_GAMELOGS_DATE = "2026-12-06"
 STOPPED_NOW = "2026-12-07T23:45:00-05:00".replace("+", "%2B")  # four hours after the fixture slate, inside the 10 AM to 1 AM update window
 STALE_NOTE = "Lines update after the next run"
 NBA_PLAYER = "Kobe Brown"
+NHL_PLAYER = "Tom Wilson"
 NO_SIDEWAYS_SCROLL = "() => document.documentElement.scrollWidth <= window.innerWidth"
 
 
@@ -81,6 +82,28 @@ class GamesNhl(unittest.TestCase):
         page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
         page.goto("http://127.0.0.1:%d/index.html?fixture=%s#games" % (self.server.server_address[1], fixture))
         page.wait_for_selector(".ph-game-chip")
+        page.wait_for_timeout(RENDER_MS)
+        return ctx, page
+
+    def open_with_slate(self, fixture, sport, width, mutate):
+        """The fixture's picks page with its slate.json changed by mutate (a pick flipped to the under, say)."""
+        slate = read_fixture(fixture, "slate.json")
+        mutate(slate)
+
+        def serve(route):
+            if urlparse(route.request.url).path.endswith("/%s/slate.json" % fixture):
+                route.fulfill(status=200, content_type="application/json", body=json.dumps(slate))
+            elif route.request.resource_type == "image":
+                route.fulfill(status=200, content_type="image/png", body=PNG_1X1)
+            else:
+                route.continue_()
+
+        ctx = self.browser.new_context(viewport={"width": width, "height": 900})
+        ctx.route("**/*", serve)
+        page = ctx.new_page()
+        page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
+        page.goto("http://127.0.0.1:%d/index.html?fixture=%s#picks" % (self.server.server_address[1], fixture))
+        page.wait_for_selector(".stat-pick")
         page.wait_for_timeout(RENDER_MS)
         return ctx, page
 
@@ -227,6 +250,74 @@ class GamesNhl(unittest.TestCase):
             self.assertIn("L10 hit rate", card.inner_text())
             self.assert_fits(page, "%dpx picks" % width)
             ctx.close()
+
+    def test_an_under_pick_shows_the_under_rate_and_leaves_pushes_out(self):
+        """Last 10 shots [1,2,3,1,0,2,2,1,3,1] against 2: 5 under, 2 over, 3 pushes, so 5 of 7 (71%) under, not the over rate."""
+        def under_two(slate):
+            wilson = [p for p in slate["picks"] if p["player"] == "T. Wilson"][0]
+            wilson["line"], wilson["side"] = 2, "under"
+        ctx, page = self.open_with_slate(NHL_FIXTURE, "nhl", 380, under_two)
+        card = page.locator(".stat-pick", has_text="Wilson")
+        self.assertIn("71%", card.locator(".sp-conf").inner_text())
+        self.assertIn("5/7 UNDER", card.locator(".sp-chart-label").inner_text().upper())
+        self.assert_fits(page, "nhl under pick")
+        ctx.close()
+
+    def test_an_nba_under_pick_shows_the_under_rate(self):
+        """Last 10 points [20,0,0,9,3,16,0,0,0,4] against 15.5: 8 of 10 (80%) under, where the over rate is 20%."""
+        def under(slate):
+            brown = [p for p in slate["picks"] if p["player"] == NBA_PLAYER][0]
+            brown["side"] = "under"
+        ctx, page = self.open_with_slate(NBA_FIXTURE, "nba", 380, under)
+        card = page.locator(".stat-pick", has_text=NBA_PLAYER)
+        self.assertIn("80%", card.locator(".sp-conf").inner_text())
+        self.assertIn("8/10 UNDER", card.locator(".sp-chart-label").inner_text().upper())
+        self.assert_fits(page, "nba under pick")
+        ctx.close()
+
+    def test_all_games_each_game_drives_its_own_sports_stats_and_players(self):
+        for width in PHONE_WIDTHS:
+            ctx, page = self.open_all(width)
+            label = "%dpx" % width
+            page.locator(".ph-game-chip", has_text="NBA").click()
+            page.wait_for_timeout(150)
+            page.locator(".ph-stat-tab", has_text="Pts+Reb").click()
+            self.show_every_player(page)
+            self.assertIn(NBA_PLAYER, page.inner_text("#app"), label)
+            self.assertNotIn(NHL_PLAYER, page.inner_text("#app"), label)
+            page.locator(".ph-game-chip", has_text="NHL").click()
+            page.wait_for_timeout(150)
+            self.assertEqual([t.upper() for t in page.locator(".ph-stat-tab").all_inner_texts()], NHL_STAT_TABS, label)
+            self.assertEqual(page.locator(".ph-stat-tab.active").inner_text().upper(), NHL_STAT_TABS[0], label)
+            self.show_every_player(page)
+            self.assertIn(NHL_PLAYER, page.inner_text("#app"), label)
+            self.assertNotIn(NBA_PLAYER, page.inner_text("#app"), label)
+            page.locator(".ph-pcard", has_text=NHL_PLAYER).first.click()
+            page.wait_for_selector(".ph-chart")
+            self.assertIn(NHL_PLAYER, page.inner_text("#app"), label)
+            self.assertEqual(page.locator(".ph-stat-tab", has_text="SOG").count(), 1, label)
+            self.assert_fits(page, label)
+            ctx.close()
+
+    def test_the_goals_tab_is_hidden_when_no_goals_lines_are_posted(self):
+        no_goals = read_fixture(NHL_FIXTURE, "gamelogs.json")
+        for player in no_goals["players"].values():
+            player["lines"]["hardrock"].pop("g", None)
+
+        def serve(route):
+            if urlparse(route.request.url).path.endswith("/%s/gamelogs.json" % NHL_FIXTURE):
+                route.fulfill(status=200, content_type="application/json", body=json.dumps(no_goals))
+            else:
+                route.continue_()
+
+        ctx = self.browser.new_context(viewport={"width": 380, "height": 900})
+        ctx.route("**/*", serve)
+        page = ctx.new_page()
+        page.add_init_script("localStorage.setItem('pc_sport', 'nhl')")
+        page.goto("http://127.0.0.1:%d/index.html?fixture=%s#games" % (self.server.server_address[1], NHL_FIXTURE))
+        page.wait_for_selector(".ph-stat-tab")
+        self.assertEqual([t.upper() for t in page.locator(".ph-stat-tab").all_inner_texts()], NHL_STAT_TABS[:2])
+        ctx.close()
 
     def test_all_opens_on_the_next_game_of_either_sport_and_each_chip_shows_its_own_players(self):
         for width in PHONE_WIDTHS:
