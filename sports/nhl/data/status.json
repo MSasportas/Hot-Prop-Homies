@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-10",
- "started_at": "2026-12-11T04:40:52-05:00",
- "status_at": "2026-12-11T04:40:52-05:00",
- "finished_at": "2026-12-11T04:40:53-05:00",
- "last_ok_at": "2026-12-11T04:40:52-05:00",
+ "started_at": "2026-12-11T04:57:13-05:00",
+ "status_at": "2026-12-11T04:57:13-05:00",
+ "finished_at": "2026-12-11T04:57:14-05:00",
+ "last_ok_at": "2026-12-11T04:57:13-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -176,10 +176,79 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48756176503",
+  "run_id": "48758806370",
   "iteration": 1,
-  "chain_link": 73,
+  "chain_link": 84,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-11T04:39:55-05:00"
+  "run_started_at": "2026-12-11T04:56:20-05:00"
+ },
+ "kill_gate": {
+  "active": false,
+  "rule": "gap_guard",
+  "probation_lines": [],
+  "n": 167,
+  "roi_pct": 7.9,
+  "consec_l": null,
+  "trigger": null,
+  "at": "2026-12-11T04:57:13-05:00",
+  "suspended_scopes": [],
+  "scopes": {
+   "gap_guard:*": {
+    "n": 167,
+    "units": 13.27,
+    "S": 1.2824,
+    "S_max": 1.8844,
+    "h": 2.4,
+    "C": 0.0,
+    "clv_closes": 0,
+    "clv_baseline": null,
+    "status": "ACTIVE",
+    "live_from": "2026-10-20",
+    "suspended": false,
+    "held": false
+   },
+   "gap_guard:shots": {
+    "n": 127,
+    "units": 7.15,
+    "S": 1.5572,
+    "S_max": 1.7804,
+    "h": 2.8,
+    "C": 0.0,
+    "clv_closes": 0,
+    "clv_baseline": null,
+    "status": "ACTIVE",
+    "live_from": "2026-10-20",
+    "suspended": false,
+    "held": false
+   },
+   "gap_guard:points": {
+    "n": 40,
+    "units": 6.12,
+    "S": 0.1082,
+    "S_max": 0.8454,
+    "h": 2.8,
+    "C": 0.0,
+    "clv_closes": 0,
+    "clv_baseline": null,
+    "status": "ACTIVE",
+    "live_from": "2026-10-20",
+    "suspended": false,
+    "held": false
+   },
+   "q24:*": {
+    "n": 0,
+    "units": 0,
+    "S": 0.0,
+    "S_max": 0.0,
+    "h": 1.4,
+    "C": 0.0,
+    "clv_closes": 0,
+    "clv_baseline": null,
+    "status": "PROBATION",
+    "live_from": "2026-12-08",
+    "suspended": false,
+    "held": true
+   }
+  }
  }
 }
