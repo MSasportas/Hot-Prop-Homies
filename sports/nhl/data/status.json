@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-10",
- "started_at": "2026-12-11T01:39:43-05:00",
- "status_at": "2026-12-11T01:39:43-05:00",
- "finished_at": "2026-12-11T01:39:45-05:00",
- "last_ok_at": "2026-12-11T01:39:43-05:00",
+ "started_at": "2026-12-11T01:41:07-05:00",
+ "status_at": "2026-12-11T01:41:07-05:00",
+ "finished_at": "2026-12-11T01:41:23-05:00",
+ "last_ok_at": "2026-12-11T01:41:07-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "waiting to retry"
+   "status": "ok",
+   "note": "1 window(s) read"
   },
   {
    "step": "lineups",
@@ -75,7 +75,7 @@
   {
    "step": "gamelogs",
    "status": "ok",
-   "note": "570 players"
+   "note": "571 players"
   },
   {
    "step": "shadow",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -168,7 +168,7 @@
   "Oscar Fisker M\u00f8lgaard"
  ],
  "excluded_teams": [],
- "stats_through": "2026-12-09",
+ "stats_through": "2026-12-10",
  "lineups_at": "2026-12-10T21:25:05-05:00",
  "lineups_note": "Lineups posted for 19 of 22 teams checked so far.",
  "games_today": 11,
@@ -176,10 +176,10 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48729895382",
+  "run_id": "48730105411",
   "iteration": 1,
-  "chain_link": 2643,
+  "chain_link": 2644,
   "chain_started_at": "2026-12-07T17:50:32-05:00",
-  "run_started_at": "2026-12-11T01:38:43-05:00"
+  "run_started_at": "2026-12-11T01:40:21-05:00"
  }
 }
