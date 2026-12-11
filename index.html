@@ -516,16 +516,46 @@ button.tr.open{background:var(--selected-bg);border-bottom-color:transparent}
 /* lab cards: a dashed border means paper, solid means real picks */
 .lab-lede{margin:10px 0 0;font-size:13px;line-height:19px;color:var(--muted)}
 .lab-chips{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}
-.lab-pipe{display:flex;gap:10px;margin:14px 0 0;max-width:560px}
-.lab-pipe-b{flex:1;min-height:60px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);text-align:left;cursor:pointer}
-.lab-pipe-b[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
-.lab-pipe-b:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.lab-pipe-n{display:block;font:700 26px/32px var(--num);color:var(--fg)}
-.lab-pipe-b.ready .lab-pipe-n{color:var(--accent)}
-.lab-pipe-b.ready.zero .lab-pipe-n{color:var(--muted)}
-.lab-pipe-b[aria-pressed=true] .lab-pipe-n{color:var(--accent)}
-.lab-pipe-l{display:block;margin-top:4px;font:600 11px/14px var(--num);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.lab-pipe .skel.sm{flex:1;width:auto;height:60px;margin-top:0;border-radius:8px}
+/* lab pipeline: one full-width row per stage, in the order an idea travels */
+.pipe{display:flex;flex-direction:column;gap:8px;margin:14px 0 0;max-width:560px}
+.pipe-row{--tone:var(--line2);display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;column-gap:10px;width:100%;min-height:56px;padding:10px;border:1px solid var(--line);border-left:3px solid var(--tone);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.pipe-row.bare{grid-template-columns:minmax(0,1fr) 16px}
+.pipe-row.idea{--tone:var(--line2)} .pipe-row.test{--tone:var(--accent)} .pipe-row.ready{--tone:var(--good)} .pipe-row.trial{--tone:var(--warn)} .pipe-row.done{--tone:var(--muted)}
+.pipe-row.zero{--tone:var(--line)}
+.pipe-row[aria-pressed=true],.pipe-row[aria-expanded=true]{border-color:var(--accent);border-left-color:var(--tone);box-shadow:0 0 0 1px var(--accent)}
+.pipe-row:disabled{cursor:default}
+.pipe-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pipe-n{font:700 26px/32px var(--num);text-align:center}
+.pipe-row.ready .pipe-n{color:var(--good)} .pipe-row.trial .pipe-n{color:var(--warn)} .pipe-row.zero .pipe-n{color:var(--muted)}
+.pipe-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pipe-t{font:600 14px/20px var(--body)}
+.pipe-nm{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;min-width:0;font-size:13px;line-height:18px;color:var(--fg2)}
+.pipe-row.zero .pipe-nm{color:var(--muted)}
+.pipe-w{min-width:0;overflow-wrap:anywhere}
+.pipe-pg{white-space:nowrap}
+.pipe-pg::before{content:"\00b7\00a0"}
+.pipe-more,.pipe-hint{font-size:12px;line-height:17px;color:var(--muted)}
+.pipe-chev{display:flex;color:var(--muted);transition:transform .15s}
+.pipe-row[aria-expanded=true] .pipe-chev{transform:rotate(90deg)}
+.pipe-open{margin:-4px 0 0;padding:2px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.pipe-it{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pipe-it:last-child{border-bottom:0}
+.pipe-it-t{font:600 14px/20px var(--body);overflow-wrap:anywhere}
+.pipe-it-t .sp-badge{margin-right:6px}
+.pipe-it-m{font-size:12px;line-height:17px;color:var(--muted)}
+.pipe-it .lc-meter{height:4px;margin:4px 0 2px}
+.pipe-open .lab-ret{margin-top:0}
+.pipe-all{margin-top:8px}
+.pipe-foot{margin:8px 0 0;font-size:12px;line-height:17px;color:var(--muted)}
+.pipe-upd{color:var(--fg2)}
+.pipe .skel.sm{height:56px;margin:0;border:1px solid var(--line);border-radius:8px}
+@media (max-width:359px){
+  .pipe-row{grid-template-columns:32px minmax(0,1fr) 16px;column-gap:8px}
+  .pipe-row.bare{grid-template-columns:minmax(0,1fr) 16px}
+  .pipe-pg{flex-basis:100%}
+  .pipe-pg::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){.pipe-chev{transition:none}}
 .lab-chip:focus-visible,.lc-dh:focus-visible,.lc-more:focus-visible,.lab-link:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .lab-list{max-width:560px}
 .lc{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;scroll-margin-top:72px}
@@ -1021,7 +1051,7 @@ var _storedSport = (function() { try { var v = localStorage.getItem('pc_sport');
 var S = {
   sport: _storedSport,
   slate: null, record: null, rules: null, recordErr: null, lab: null, labSum: {}, labErr: null, heads: null,
-  loaded: false, loadErr: false, fetchFail: false, loadedAt: null, busy: false,
+  loaded: false, loadErr: false, fetchFail: false, loadedAt: null, busy: false, pipe: null, pipeOpen: null, labAll: false,
   view: 'picks', expanded: {}, slip: { on: false, ids: {}, msg: null },
   months: {}, calMonth: null, selDay: null,
   newIds: {}, since: null, seenDone: false, key: '', scroll: {},
@@ -1354,7 +1384,7 @@ function photoUrl(p) {
 function pickAvatar(p, size) { return avatar(p.player, photoUrl(p), size); }
 
 /* ---------- fetch ---------- */
-function getJSON(path) {
+function getJSON(path, asList) {
   var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   var tm = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
   var sep = path.indexOf('?') >= 0 ? '&' : '?';
@@ -1363,8 +1393,14 @@ function getJSON(path) {
       if (!r.ok) throw fileErr('http ' + r.status);
       return r.text().then(function (t) { try { return JSON.parse(t); } catch (e) { throw fileErr('parse'); } });
     }, function () { var x = new Error('net'); x.kind = 'net'; throw x; })
-    .then(function (j) { if (tm) clearTimeout(tm); if (!isObj(j)) throw fileErr('shape'); return j; },
+    .then(function (j) { if (tm) clearTimeout(tm); if (asList ? !Array.isArray(j) : !isObj(j)) throw fileErr('shape'); return j; },
           function (e) { if (tm) clearTimeout(tm); if (!e || !e.kind) { var x = new Error('net'); x.kind = 'net'; throw x; } throw e; });
+}
+/* a .jsonl file (one JSON object per line) as a list of objects */
+function getEvents(path) {
+  return fetch(path + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw fileErr('http ' + r.status); return r.text(); }, function () { var x = new Error('net'); x.kind = 'net'; throw x; })
+    .then(function (t) { try { return t.split('\n').filter(Boolean).map(function (ln) { return JSON.parse(ln); }).filter(isObj); } catch (e) { throw fileErr('parse'); } });
 }
 /* 'file' = the network answered but the file was missing or unreadable; 'net' = the request itself failed */
 function fileErr(m) { var e = new Error(m); e.kind = 'file'; return e; }
@@ -1395,7 +1431,7 @@ function load() {
       else S.loadErr = r[0].kind;
       maybeRender();
       if (!L.next && !L.busy) liveGo(L.lastTry == null);
-      return loadLab();
+      return Promise.all([loadLab(), loadPipe()]);
     }, function () { S.busy = false; });
 }
 /* each Lab entry's own summary file (its numbers come live from there) */
@@ -1457,22 +1493,23 @@ function loadAll() {
       }
     });
     /* Lab in All: both sports' ideas in one list, each tagged with its sport */
-    var labTests = [], labOk = false, labUpd = '';
+    var labTests = [], labQueued = [], labOk = false, labUpd = '';
     results.forEach(function (r) {
       if (!r.lab.ok) return;
       labOk = true; labUpd += str(r.lab.v.updated);
+      arr(r.lab.v.queued).filter(isObj).forEach(function (q) { labQueued.push(Object.assign({}, q, { _sp: r.sport })); });
       arr(r.lab.v.tests).filter(isObj).forEach(function (t) {
         labTests.push(Object.assign({}, t, { _sp: r.sport, id: r.sport + ':' + str(t.id), title: str(t.title) || 'Untitled idea' }));
       });
     });
-    if (labOk) { S.lab = { tests: labTests, updated: labUpd }; S.labErr = null; } else if (!S.lab) S.labErr = 'net';
+    if (labOk) { S.lab = { tests: labTests, queued: labQueued, updated: labUpd }; S.labErr = null; } else if (!S.lab) S.labErr = 'net';
     var nbaSlate = results[0].slate;
     S.loadErr = (!nbaSlate.ok && !results[1].slate.ok) ? nbaSlate.kind : false;
     S.fetchFail = false;
     if (!S.loadErr) { S.slate = merged; }
     maybeRender();
     if (!L.next && !L.busy) liveGo(L.lastTry == null);
-    return loadLab();
+    return Promise.all([loadLab(), loadPipe()]);
   }, function () { S.busy = false; });
 }
 /* switch sport: reset state, reload */
@@ -1491,7 +1528,7 @@ function setSport(sp) {
   var h1 = document.getElementById('sport-title');
   if (h1) h1.textContent = sp === 'all' ? 'Hot Prop Homies' : 'HPH · ' + SPORT_LABELS[sp];
   document.title = sp === 'all' ? TITLE : TITLE + ' · ' + SPORT_LABELS[sp];
-  S.lab = null; S.labSum = {}; S.labErr = null;
+  S.lab = null; S.labSum = {}; S.labErr = null; S.pipe = null; S.pipeOpen = null;
   /* rebuild rail (Lab visibility changes) */
   rail.el = null;
   render();
@@ -1533,7 +1570,7 @@ function writeSeen() {
 function calcKey() {
   var d = S.slate ? split() : null, ls = Object.keys(S.labSum).map(function (k) { var x = S.labSum[k]; return k + (x && (x.updated_at || x._err)); }).join();
   return JSON.stringify([S.loaded, S.loadErr, S.fetchFail, S.recordErr, S.slate && (S.slate.bySport || [S.slate.generated_at, S.slate.status_at]), S.record && S.record.generated_at,
-    L.ver, L.fail, L.at == null, TK.ver, TK.seg, ls, S.lab && S.lab.updated, S.view, !!S.heads,
+    L.ver, L.fail, L.at == null, TK.ver, TK.seg, ls, S.lab && S.lab.updated, S.pipe && S.pipe.ver, S.view, !!S.heads,
     S.rules && S.rules.version, S.rules && S.rules.updated, S.slate && expired(), S.slate && stale(),
     d ? [d.open.length, d.late.length, d.started.length] : 0, Math.floor(now() / 60000),
     S.hq && S.hq.loadedAt, S.hq && S.hq.loading, S.hq && S.hq.err]);
@@ -4289,7 +4326,6 @@ var LAB_FAIL_PAPER = 'We retire it. Nothing changes for you.';
 var LAB_FAIL_REAL = 'We turn the extra checks off.';
 var LAB_LUCK_NOTE = 'Early results can be luck. It has to hold up.';
 var LAB_NO_LIST = 'Pick-by-pick list is coming. The totals above are live.';
-var LAB_LEDE = ['Paper tests. We pretend-bet ideas to see if they would make money.', 'None of these are in your picks unless the card says REAL PICKS.'];
 function labName(t) { return str(t.name) || str(t.title) || 'Untitled idea'; }
 /* a retired line has only its title: drop a trailing note like "(data mining)" */
 function labPlainTitle(s) { return s.replace(/\s*\([^)]*\)$/, ''); }
@@ -4560,30 +4596,13 @@ function labChips(models) {
   return row;
 }
 var LAB_NONE_READY = 'No tests ready to promote yet.';
-var LAB_BUCKETS = [
-  { key: 'testing', label: 'TESTING', tail: 'still building', has: function (m) { return m.status !== 'ready'; } },
-  { key: 'ready', label: 'READY TO PROMOTE', tail: 'ready to promote', has: function (m) { return m.status === 'ready'; } }
-];
-function labBucketHas(m) {
-  var b = LAB_BUCKETS.filter(function (x) { return x.key === S.labBucket; })[0];
-  return !b || b.has(m);
-}
-function labPipeLabel(b, n, on) {
-  if (!n && b.key === 'ready' && !on) return LAB_NONE_READY;
-  return n + ' test' + (n === 1 ? '' : 's') + ' ' + b.tail + '. ' + (on ? 'Active filter. Tap to clear.' : 'Tap to filter.');
-}
-/* pipeline strip: tests still building next to tests ready to promote; each block filters the list */
-function renderLabPipeline(models) {
-  var row = h('div', { class: 'lab-pipe', role: 'group', 'aria-label': 'Lab pipeline' });
-  LAB_BUCKETS.forEach(function (b) {
-    var n = models.filter(b.has).length, on = S.labBucket === b.key;
-    row.appendChild(h('button', {
-      class: 'lab-pipe-b ' + b.key + (n ? '' : ' zero'), type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': labPipeLabel(b, n, on),
-      on: { click: function () { S.labBucket = on ? null : b.key; S.labFilter = null; LAB_REDRAW(); } }
-    }, h('span', { class: 'lab-pipe-n', text: String(n) }), h('span', { class: 'lab-pipe-l', text: b.label })));
-  });
-  app.appendChild(row);
-}
+/* a test whose rule already has a live scope on the leash has left the paper stages */
+function labRawId(t) { return t._sp ? str(t.id).slice(t._sp.length + 1) : str(t.id); }
+function labOnLeash(t) { var set = pipeRuleSet(labSport(t)); return !!set && !!set[labRawId(t).toLowerCase()]; }
+function labIsReady(m) { return m.status === 'ready' && labIsPaper(m.t) && !labOnLeash(m.t); }
+function labIsTesting(m) { return m.status !== 'ready' && labIsPaper(m.t) && !labOnLeash(m.t); }
+var LAB_BUCKETS = { testing: labIsTesting, ready: labIsReady };
+function labBucketHas(m) { return !S.labBucket || LAB_BUCKETS[S.labBucket](m); }
 function LAB_REDRAW() { render(); }
 
 /* ---------- Lab Tonight: today's paper picks with live tracking ---------- */
@@ -4712,15 +4731,14 @@ var RETIRED_WHY = { fail_full: 'failed its test', fail_early: 'losing clearly, s
 function labRetiredSources() {
   var sports = S.sport === 'all' ? arr(S.allResults).filter(function (r) { return r.lab.ok; }).map(function (r) { return { sp: r.sport, n: num(r.lab.v.retired_count) || 0 }; })
     : [{ sp: S.sport, n: S.lab ? num(S.lab.retired_count) || 0 : 0 }];
-  return sports.filter(function (s) { return s.n > 0; }).map(function (s) { s.url = (BASE_FIX ? '' : SPORT_BASES[s.sp]) + 'config/lab_retired.jsonl'; return s; });
+  return sports.filter(function (s) { return s.n > 0; }).map(function (s) { s.url = pipeRoot(s.sp) + 'config/lab_retired.jsonl'; return s; });
 }
 function loadRetired(sources) {
   S.labRetiredEv = 'loading';
   return Promise.all(sources.map(function (s) {
-    return fetch(s.url + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
-      .then(function (t) { return t.split('\n').filter(Boolean).map(function (ln) { var e = JSON.parse(ln); e._sp = s.sp; return e; }); });
+    return getEvents(s.url).then(function (evs) { return evs.map(function (e) { return Object.assign({ _sp: s.sp }, e); }); });
   })).then(function (xs) {
-    S.labRetiredEv = [].concat.apply([], xs).filter(function (e) { return isObj(e) && e.event === 'retired'; }).sort(function (a, b) { return str(a.ts) < str(b.ts) ? 1 : -1; });
+    S.labRetiredEv = [].concat.apply([], xs).filter(function (e) { return e.event === 'retired'; }).sort(function (a, b) { return str(a.ts) < str(b.ts) ? 1 : -1; });
   }, function () { S.labRetiredEv = 'err'; }).then(LAB_REDRAW);
 }
 /* one muted "N retired" line at the bottom of the Lab; a tap lists them */
@@ -4740,33 +4758,273 @@ function labRetiredLine() {
   });
   return box;
 }
+/* ---------- Lab pipeline: the path an idea travels, one row per stage (what is coming, not every test) ---------- */
+var PIPE_SPORTS = ['nba', 'nhl'];
+var PIPE_DONE_DAYS = 30;
+var PIPE_DAY_MS = 24 * 3600 * 1000;
+var PIPE_NAMES_SHOWN = 2;
+var PIPE_RECENT_SHOWN = 5;
+var PIPE_SEEN_KEY = 'hph.lab.seen';
+var PIPE_LIVE_EVENTS = ['auto_promoted'];
+var PIPE_TRIAL_SUFFIX = /\s*\(live trial\)\s*$/i;
+var PIPE_UNTITLED = 'New rule';
+var PIPE_SUBTITLE = "What we're testing before it touches your picks.";
+var PIPE_STAGES = {
+  ideas: { tone: 'idea', title: 'Ideas waiting in line', noun: 'ideas', none: 'No ideas waiting.' },
+  testing: { tone: 'test', title: 'Testing on paper', noun: 'on paper', none: 'Nothing is being tracked on paper right now.' },
+  ready: { tone: 'ready', title: 'Ready for review', noun: 'ready', none: 'Nothing waiting on the Sharp.' },
+  trial: { tone: 'trial', title: 'On trial with real bets', noun: 'on trial', none: 'Nothing on trial.' },
+  done: { tone: 'done', title: 'Done lately', noun: '', none: 'Nothing finished lately.' }
+};
+var PIPE_HELD_NOTE = 'On hold, being tuned';
+var PIPE_PAUSED_NOTE = 'Paused, being checked';
+var PIPE_UNLOADED = 'Not loaded';
+function pipeRoot(sp) { return BASE_FIX && S.sport !== 'all' ? BASE_FIX : SPORT_BASES[sp]; }
+function pipeSports() { return S.sport === 'all' ? PIPE_SPORTS : [S.sport]; }
+/* the leash, the status file, the promoted-rules list and the Lab's event log of each sport; a file that fails keeps what it said before */
+function loadPipe() {
+  var asked = S.sport;
+  return Promise.all(pipeSports().map(function (sp) {
+    var root = pipeRoot(sp);
+    return Promise.all([settle(getJSON(root + 'config/leash.json')), settle(getJSON(root + 'data/status.json')),
+      settle(getJSON(root + 'config/lab_promote_pending.json', true)), settle(getEvents(root + 'config/lab_retired.jsonl'))])
+      .then(function (r) { return { sp: sp, files: { leash: r[0], status: r[1], pending: r[2], events: r[3] } }; });
+  })).then(function (list) {
+    if (asked !== S.sport) return;
+    var by = {}, prev = S.pipe ? S.pipe.by : {};
+    list.forEach(function (d) {
+      by[d.sp] = {};
+      Object.keys(d.files).forEach(function (k) {
+        var old = prev[d.sp] && prev[d.sp][k];
+        by[d.sp][k] = d.files[k].ok || !(old && old.ok) ? d.files[k] : old;
+      });
+    });
+    var sig = JSON.stringify(by);
+    S.pipe = { by: by, sig: sig, ver: S.pipe ? S.pipe.ver + (S.pipe.sig === sig ? 0 : 1) : 1 };
+    maybeRender();
+  });
+}
+function pipeFile(sp, key) { var d = S.pipe && S.pipe.by[sp]; return d && d[key].ok ? d[key].v : null; }
+/* the rules (lower case) that have a scope on the leash: already live or on trial, so no longer waiting for review */
+function pipeRuleSet(sp) {
+  var leash = pipeFile(sp, 'leash'); if (!leash) return null;
+  var set = {};
+  arr(leash.scopes).filter(function (sc) { return isObj(sc) && sc.rule; }).forEach(function (sc) { set[str(sc.rule).toLowerCase()] = true; });
+  return set;
+}
+function pipeClean(name) { return str(name).replace(PIPE_TRIAL_SUFFIX, ''); }
+/* the plain name of a rule on the leash: its Lab card, else its entry in the promoted list; never its code */
+function pipeRuleName(sp, rule, models) {
+  var key = str(rule).toLowerCase();
+  var m = models.filter(function (x) { return labSport(x.t) === sp && labRawId(x.t).toLowerCase() === key; })[0];
+  if (m) return pipeClean(labName(m.t));
+  var pend = arr(pipeFile(sp, 'pending')).filter(function (e) { return isObj(e) && str(e.id).toLowerCase() === key; })[0];
+  return pend && str(pend.title) ? pipeClean(pend.title) : PIPE_UNTITLED;
+}
+/* leash scope of one sport on trial, held, paused or live, with the page's own count when the status file carries it */
+function pipeScopeState(sc, prog, limit) {
+  if (prog && prog.held === true) return 'held';
+  if (prog && (prog.suspended === true || prog.status === 'SUSPENDED')) return 'paused';
+  if (!sc.probation) return 'live';
+  if (prog && limit != null && num(prog.n) != null && prog.n > limit) return 'live';
+  return 'trial';
+}
+/* every stage of the pipeline, per sport: what is in it and which files could not be read */
+function labPipe() {
+  var models = arr(S.lab.tests).filter(isObj).map(labModel), out = { ideas: [], testing: [], ready: [], trial: [], held: [], live: [], dropped: [], unread: { ready: {}, trial: {}, done: {} } };
+  var cutoff = now() - PIPE_DONE_DAYS * PIPE_DAY_MS;
+  var mine = function (sp) { return function (m) { return labSport(m.t) === sp; }; };
+  pipeSports().forEach(function (sp) {
+    var leash = pipeFile(sp, 'leash'), status = pipeFile(sp, 'status'), events = pipeFile(sp, 'events'), pending = arr(pipeFile(sp, 'pending')).filter(isObj);
+    var gate = status && isObj(status.kill_gate) && isObj(status.kill_gate.scopes) ? status.kill_gate.scopes : {};
+    var limit = leash && isObj(leash.units) ? num(leash.units.probation_bets) : null;
+    var sportModels = models.filter(mine(sp));
+    arr(S.lab.queued).filter(function (q) { return isObj(q) && (q._sp || S.sport) === sp; })
+      .forEach(function (q) { out.ideas.push({ sp: sp, name: pipeClean(str(q.title) || 'Untitled idea'), since: str(q.first_seen), need: num(q.need) }); });
+    sportModels.filter(labIsTesting).forEach(function (m) { out.testing.push({ sp: sp, name: pipeClean(labName(m.t)), k: m.k, need: m.need, started: !!m.st }); });
+    if (!leash) { out.unread.ready[sp] = true; out.unread.trial[sp] = true; }
+    else sportModels.filter(labIsReady).forEach(function (m) {
+      var pend = pending.filter(function (e) { return str(e.id).toLowerCase() === labRawId(m.t).toLowerCase(); })[0];
+      out.ready.push({ sp: sp, name: pipeClean(labName(m.t)), since: str(m.t.ready_at) || str(pend && pend.ready_at) });
+    });
+    var wentLive = {}, heldRules = {};
+    arr(leash && leash.scopes).filter(function (sc) { return isObj(sc) && sc.rule; }).forEach(function (sc) {
+      var prog = isObj(gate[sc.id]) ? gate[sc.id] : null, state = pipeScopeState(sc, prog, limit), name = pipeRuleName(sp, sc.rule, models);
+      var item = { sp: sp, name: name, n: prog ? num(prog.n) : null, limit: limit, since: str(sc.live_from), state: state };
+      if (state === 'trial') out.trial.push(item); else if (state === 'held' || state === 'paused') out.held.push(item);
+      if (state === 'held') heldRules[str(sc.rule).toLowerCase()] = true;
+      else wentLive[str(sc.rule).toLowerCase()] = { sp: sp, name: name, at: str(sc.live_from) };
+    });
+    if (!leash || !events) { out.unread.done[sp] = true; return; }
+    events.forEach(function (e) {
+      var title = pipeClean(str(e.name) || labPlainTitle(str(e.title)) || 'Untitled idea');
+      if (e.event === 'retired') out.dropped.push({ sp: sp, name: title, at: str(e.ts) });
+      else if (PIPE_LIVE_EVENTS.indexOf(e.event) >= 0 && !heldRules[str(e.id).toLowerCase()]) wentLive[str(e.id).toLowerCase()] = { sp: sp, name: title, at: str(e.ts) };
+    });
+    Object.keys(wentLive).forEach(function (k) { out.live.push(wentLive[k]); });
+  });
+  var recent = function (x) { return ms(x.at) != null && ms(x.at) >= cutoff; };
+  out.live = out.live.filter(recent); out.dropped = out.dropped.filter(recent);
+  out.ideas.sort(function (a, b) { return str(a.since) < str(b.since) ? -1 : 1; });
+  out.testing.sort(function (a, b) { return (b.need ? b.k / b.need : 0) - (a.need ? a.k / a.need : 0) || (a.name < b.name ? -1 : 1); });
+  return out;
+}
+/* the newest thing in the pipeline: when it is newer than the last visit, the Lab tab shows its dot */
+function labNewest() {
+  if (!S.lab || !S.pipe) return '';
+  var p = labPipe(), stamps = [];
+  p.ideas.forEach(function (x) { stamps.push(x.since); });
+  p.ready.forEach(function (x) { stamps.push(x.since); });
+  p.live.concat(p.dropped).forEach(function (x) { stamps.push(x.at); });
+  return stamps.filter(Boolean).sort().pop() || '';
+}
+function labSeenAt() { try { return localStorage.getItem(PIPE_SEEN_KEY) || ''; } catch (e) { return ''; } }
+function labMarkSeen() {
+  var newest = labNewest();
+  if (newest && newest > labSeenAt()) { try { localStorage.setItem(PIPE_SEEN_KEY, newest); } catch (e) { /* the dot may show again next visit */ } }
+}
+function labAttention() { var newest = labNewest(); return !!newest && newest > labSeenAt(); }
+function pipeUpdated() {
+  var xs = S.sport === 'all' ? arr(S.allResults).filter(function (r) { return r.lab.ok; }).map(function (r) { return str(r.lab.v.updated); }) : [str(S.lab && S.lab.updated)];
+  return xs.filter(Boolean).sort()[0] || '';
+}
+function pipeLines(items, fmt) {
+  var shown = items.slice(0, PIPE_NAMES_SHOWN).map(fmt);
+  if (items.length > PIPE_NAMES_SHOWN) shown.push(h('span', { class: 'pipe-more', text: '+' + (items.length - PIPE_NAMES_SHOWN) + ' more' }));
+  return shown;
+}
+function pipeName(x, note) {
+  return h('span', { class: 'pipe-nm' }, h('span', { class: 'pipe-w' }, S.sport === 'all' ? sportBadge(null, x.sp) : null, x.name), note ? h('span', { class: 'pipe-pg', text: note }) : null);
+}
+function pipeBadgeName(x) { return h('span', { class: 'pipe-it-t' }, S.sport === 'all' ? sportBadge(null, x.sp) : null, h('span', { text: x.name })); }
+function pipeSince(x) { return x.since ? fDateShort(x.since) : ''; }
+function pipeTrialNote(x) {
+  if (x.state === 'held') return PIPE_HELD_NOTE;
+  if (x.state === 'paused') return PIPE_PAUSED_NOTE;
+  return x.n != null && x.limit != null ? x.n + ' of ' + x.limit + ' bets' : 'On trial';
+}
+function pipeToggle(key) {
+  var on = S.pipeOpen === key;
+  S.pipeOpen = on ? null : key; S.labBucket = null; S.labFilter = null;
+  LAB_REDRAW();
+}
+function pipeFilter(key) {
+  var on = S.labBucket === key;
+  S.labBucket = on ? null : key; S.labFilter = null; S.pipeOpen = null;
+  LAB_REDRAW();
+  if (!on) { var list = document.getElementById('lab-all'); if (list) list.scrollIntoView({ block: 'start' }); }
+}
+/* one stage: the count, its title, up to two names; a stage whose file did not load says so and cannot be tapped */
+function pipeRow(key, count, lines, o) {
+  var st = PIPE_STAGES[key], unread = o.unread, zero = !unread && !count, inert = unread || (!o.filter && !o.openable);
+  var attrs = { class: 'pipe-row ' + st.tone + (zero || unread ? ' zero' : ''), type: 'button', disabled: inert || null, 'aria-label': o.label };
+  if (o.filter) attrs['aria-pressed'] = S.labBucket === key ? 'true' : 'false';
+  else if (!inert) { attrs['aria-expanded'] = S.pipeOpen === key ? 'true' : 'false'; attrs['aria-controls'] = 'pipe-open-' + key; }
+  attrs.on = { click: function () { if (o.filter) pipeFilter(key); else pipeToggle(key); } };
+  var body = h('span', { class: 'pipe-b' }, h('span', { class: 'pipe-t', text: st.title }));
+  if (unread) body.appendChild(h('span', { class: 'pipe-nm' }, h('span', { class: 'pipe-w', text: PIPE_UNLOADED })));
+  else if (!lines.length) body.appendChild(h('span', { class: 'pipe-nm' }, h('span', { class: 'pipe-w', text: st.none })));
+  else lines.forEach(function (ln) { body.appendChild(ln); });
+  if (!unread && o.hint) body.appendChild(h('span', { class: 'pipe-hint', text: o.hint }));
+  var row = h('button', attrs, o.bare ? null : h('span', { class: 'pipe-n', text: unread ? '—' : String(count) }), body, h('span', { class: 'pipe-chev', 'aria-hidden': 'true' }, icon('right', 16, '2')));
+  if (o.bare) row.classList.add('bare');
+  return row;
+}
+function pipeLabel(key, count, names, unread) {
+  var st = PIPE_STAGES[key];
+  if (unread) return st.title + '. Not loaded.';
+  return st.title + '. ' + count + (st.noun ? ' ' + st.noun : '') + '. ' + (names.length ? names.join(', ') + '. ' : '') + 'Tap to see.';
+}
+function pipeIdeaItems(p) {
+  return p.ideas.map(function (x) {
+    return h('div', { class: 'pipe-it' }, pipeBadgeName(x),
+      h('span', { class: 'pipe-it-m', text: [x.since ? 'Waiting since ' + pipeSince(x) : '', x.need ? 'needs ' + x.need + ' bets to prove' : ''].filter(Boolean).join(' · ') }));
+  });
+}
+function pipeTrialItems(p) {
+  return p.trial.concat(p.held).map(function (x) {
+    var meter = null;
+    if (x.state === 'trial' && x.n != null && x.limit) {
+      var key = 'pipe:' + x.sp + x.name, fill = h('i', { class: S.labSeen[key] ? '' : 'anim' });
+      S.labSeen[key] = true;
+      fill.style.width = Math.min(100, x.n / x.limit * 100) + '%';
+      meter = h('div', { class: 'lc-meter', role: 'img', 'aria-label': x.n + ' of ' + x.limit + ' bets' }, fill);
+    }
+    return h('div', { class: 'pipe-it' }, pipeBadgeName(x), h('span', { class: 'pipe-it-m', text: pipeTrialNote(x) }), meter,
+      x.since ? h('span', { class: 'pipe-it-m', text: 'Started ' + pipeSince(x) }) : null);
+  });
+}
+function pipeDoneItems(p) {
+  var all = p.live.map(function (x) { return Object.assign({ word: 'Went live' }, x); }).concat(p.dropped.map(function (x) { return Object.assign({ word: 'Dropped' }, x); }))
+    .sort(function (a, b) { return ms(b.at) - ms(a.at); });
+  var items = all.slice(0, PIPE_RECENT_SHOWN).map(function (x) {
+    return h('div', { class: 'pipe-it' }, pipeBadgeName(x), h('span', { class: 'pipe-it-m', text: x.word + ' · ' + fDateShort(x.at) }));
+  });
+  var more = labRetiredLine();
+  if (more) items.push(more);
+  return items;
+}
+function renderPipeline() {
+  var p = labPipe(), un = p.unread, sports = pipeSports(), block = h('div', { class: 'pipe', role: 'group', 'aria-label': 'Lab pipeline' });
+  var allUnread = function (map) { return sports.every(function (sp) { return map[sp]; }); };
+  var names = function (items, fn) { return items.slice(0, PIPE_NAMES_SHOWN).map(function (x) { return x.name + (fn ? ', ' + fn(x) : ''); }); };
+  var progress = function (x) { return x.started ? x.k + ' of ' + x.need : 'starting up'; };
+  var trialAll = p.trial.concat(p.held), doneN = p.live.length + p.dropped.length;
+  var add = function (key, row, panelKey, panel) {
+    block.appendChild(row);
+    if (panelKey && S.pipeOpen === panelKey) block.appendChild(h('div', { class: 'pipe-open', id: 'pipe-open-' + panelKey }, panel(p)));
+  };
+  add('ideas', pipeRow('ideas', p.ideas.length, pipeLines(p.ideas, function (x) { return pipeName(x); }),
+    { openable: p.ideas.length > 0, label: pipeLabel('ideas', p.ideas.length, names(p.ideas)) }), 'ideas', pipeIdeaItems);
+  add('testing', pipeRow('testing', p.testing.length, pipeLines(p.testing, function (x) { return pipeName(x, progress(x)); }),
+    { filter: true, label: pipeLabel('testing', p.testing.length, names(p.testing, progress)) }));
+  var sinceNote = function (x) { return x.since ? 'since ' + pipeSince(x) : ''; };
+  add('ready', pipeRow('ready', p.ready.length, pipeLines(p.ready, function (x) { return pipeName(x, sinceNote(x)); }),
+    { filter: true, unread: allUnread(un.ready), hint: p.ready.length ? 'The Sharp decides next.' : null, label: pipeLabel('ready', p.ready.length, names(p.ready, sinceNote), allUnread(un.ready)) }));
+  add('trial', pipeRow('trial', p.trial.length, pipeLines(trialAll, function (x) { return pipeName(x, pipeTrialNote(x)); }),
+    { openable: trialAll.length > 0, unread: allUnread(un.trial), label: pipeLabel('trial', p.trial.length, names(trialAll, pipeTrialNote), allUnread(un.trial)) }), 'trial', pipeTrialItems);
+  var doneLines = doneN ? [h('span', { class: 'pipe-nm' }, h('span', { class: 'pipe-w', text: p.live.length + ' went live \u00b7 ' + p.dropped.length + ' dropped' }))] : [];
+  add('done', pipeRow('done', doneN, doneLines, { bare: true, openable: doneN > 0, unread: allUnread(un.done),
+    label: PIPE_STAGES.done.title + '. ' + (doneN ? p.live.length + ' went live, ' + p.dropped.length + ' dropped. Tap to see.' : PIPE_STAGES.done.none) }), 'done', pipeDoneItems);
+  app.appendChild(block);
+  var gaps = {};
+  [un.ready, un.trial, un.done].forEach(function (map) { Object.keys(map).forEach(function (sp) { gaps[sp] = true; }); });
+  if (S.sport === 'all') arr(S.allResults).forEach(function (r) { if (!r.lab.ok) gaps[r.sport] = true; });
+  var notLoaded = Object.keys(gaps).sort();
+  if (S.sport === 'all' && notLoaded.length) app.appendChild(h('p', { class: 'pipe-foot', text: notLoaded.map(function (sp) { return sp.toUpperCase() + ' not loaded.'; }).join(' ') }));
+}
+function pipeSkeleton() {
+  var rows = h('div', { class: 'pipe' });
+  Object.keys(PIPE_STAGES).forEach(function () { rows.appendChild(h('div', { class: 'skel sm' })); });
+  return rows;
+}
+function labRetry() { load(); }
 function renderLab() {
-  app.appendChild(backToInfo());
   top('Lab', false);
-  app.appendChild(h('p', { class: 'lab-lede' }, LAB_LEDE[0], h('br'), LAB_LEDE[1]));
-  if (!S.loaded) {
-    app.appendChild(h('div', { class: 'lab-pipe' }, h('div', { class: 'skel sm' }), h('div', { class: 'skel sm' })));
-    app.appendChild(h('div', { class: 'stack' }, h('div', { class: 'skel' })));
-    return;
-  }
-  renderLabToday();
-  var tests = S.lab ? arr(S.lab.tests).filter(isObj) : [];
+  var stale = S.lab && S.loaded && now() - ms(pipeUpdated()) > LAB_STALE_MS;
+  app.appendChild(h('p', { class: 'lab-lede' }, PIPE_SUBTITLE, stale ? h('span', { class: 'pipe-upd', text: ' Updated ' + fDateShort(pipeUpdated()) + '.' }) : null));
+  if (!S.loaded || (S.lab && !S.pipe)) { app.appendChild(pipeSkeleton()); return; }
   if (!S.lab) {
-    app.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: S.labErr === 'file' ? 'Nothing is being tracked on paper right now.' : "Can't load the Lab right now." })));
+    var missing = S.labErr === 'file';
+    app.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: missing ? PIPE_STAGES.testing.none : "Can't load the Lab right now." }),
+      missing ? null : h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn secondary', type: 'button', text: 'Try again', on: { click: labRetry } }))));
     app.appendChild(smallFoot()); return;
   }
-  if (!tests.length) app.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: 'Nothing is being tracked on paper right now.' })));
   ['labOpen', 'labMath', 'labPicksOpen', 'labAllNights', 'labSeen', 'labSpark'].forEach(function (k) { S[k] = S[k] || {}; });
-  var models = tests.map(labModel);
-  if (models.length) renderLabPipeline(models);
-  var scoped = models.filter(labBucketHas);
-  if (scoped.length) app.appendChild(labChips(scoped));
-  else if (S.labBucket === 'ready') app.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: LAB_NONE_READY })));
-  var list = h('div', { class: 'lab-list' });
-  labSortModels(scoped.filter(function (m) { return !S.labFilter || m.status === S.labFilter; })).forEach(function (m) { list.appendChild(labCard(m)); });
-  app.appendChild(list);
-  var retLine = labRetiredLine();
-  if (retLine) app.appendChild(retLine);
+  labMarkSeen();
+  renderPipeline();
+  app.appendChild(h('button', { class: 'btn ghost pipe-all', type: 'button', 'aria-expanded': S.labAll ? 'true' : 'false', text: S.labAll ? 'Hide all tests' : 'Show all tests',
+    on: { click: function () { S.labAll = !S.labAll; S.labBucket = null; S.labFilter = null; LAB_REDRAW(); } } }));
+  renderLabToday();
+  if (S.labAll || S.labBucket) {
+    var models = arr(S.lab.tests).filter(isObj).map(labModel), scoped = models.filter(labBucketHas), box = h('div', { id: 'lab-all' });
+    if (scoped.length) box.appendChild(labChips(scoped));
+    else if (S.labBucket === 'ready') box.appendChild(h('div', { class: 'card empty' }, h('div', { class: 't', text: LAB_NONE_READY })));
+    var list = h('div', { class: 'lab-list' });
+    labSortModels(scoped.filter(function (m) { return !S.labFilter || m.status === S.labFilter; })).forEach(function (m) { list.appendChild(labCard(m)); });
+    box.appendChild(list);
+    app.appendChild(box);
+  }
   app.appendChild(smallFoot());
 }
 
@@ -6188,8 +6446,8 @@ function trkInit() {
 /* ---------- side rail dock + routing ---------- */
 /* Side rail dock: built once so the accent bar can slide; each render only updates which item is current and the status
    dot (on Info). Labels slide out on hover (mouse) and keyboard focus; on touch only the current item's caption shows. */
-/* Direction C: Lab and HQ removed from rail; still accessible via ?view=lab / ?view=hq URL */
-var RAIL = [['picks', 'Picks', 'ticket'], ['live', 'Live', 'pulse'], ['games', 'Games', 'court'], ['record', 'Record', 'ledger']];
+/* HQ is not on the rail; it opens from Info (and #hq) */
+var RAIL = [['picks', 'Picks', 'ticket'], ['live', 'Live', 'pulse'], ['games', 'Games', 'court'], ['record', 'Record', 'ledger'], ['lab', 'Lab', 'flask']];
 var RAIL_BOTTOM = [['info', 'Info', 'info']];
 var rail = { el: null, ind: null, btns: {}, dot: null, at: null };
 function freshLevel() {
@@ -6219,6 +6477,7 @@ function buildRail() {
     rail.btns[r[0]] = b; main.appendChild(b);
   });
   rail.liveDot = h('span', { class: 'dot', 'aria-hidden': 'true' }); rail.liveDot.hidden = true; rail.btns.live.appendChild(rail.liveDot);
+  rail.labDot = h('span', { class: 'dot ok', 'aria-hidden': 'true' }); rail.labDot.hidden = true; rail.btns.lab.appendChild(rail.labDot);
   rail.cnt = h('span', { class: 'cnt', 'aria-hidden': 'true' }); rail.cnt.hidden = true; rail.btns.picks.appendChild(rail.cnt);
   /* Direction C: Info tab pushed to bottom */
   var bottom = h('div', { class: 'grp grp-bottom' });
@@ -6273,6 +6532,12 @@ function renderTabs() {
     }
     rail.liveDot.className = 'dot ok';
     rail.liveDot.hidden = !hasLive;
+  }
+  /* something new in the Lab since this phone last opened it */
+  if (rail.labDot) {
+    var fresh = labAttention();
+    rail.labDot.hidden = !fresh;
+    rail.btns.lab.setAttribute('aria-label', fresh ? 'Lab, something new' : 'Lab');
   }
   /* open picks for the chosen sport (All = both: S.slate is the merged slate), the same number as the "Picks (N)" heading.
      Nothing while loading, with no slate, on an old slate, or at zero. */

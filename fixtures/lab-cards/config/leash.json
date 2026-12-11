@@ -1,0 +1,39 @@
+{
+ "_about": "Fixture.",
+ "version": 1,
+ "units": {
+  "r0": 0.0,
+  "r1": -0.2,
+  "h_rule": 2.4,
+  "h_rule_probation": 1.4,
+  "h_market": 2.8,
+  "h_market_probation": 1.8,
+  "probation_bets": 50,
+  "min_bets": 10,
+  "min_bets_market": 20
+ },
+ "scopes": [
+  {
+   "id": "base:*",
+   "markets": "*",
+   "live_from": "2026-10-28",
+   "probation": false
+  },
+  {
+   "id": "zp1:*",
+   "markets": "*",
+   "rule": "zp1",
+   "rule_path": "/zp1",
+   "live_from": "2026-12-08",
+   "probation": true
+  },
+  {
+   "id": "zh2:*",
+   "markets": "*",
+   "rule": "zh2",
+   "rule_path": "/zh2",
+   "live_from": "2026-12-08",
+   "probation": true
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "note": "Fixture for the Lab page check. Made-up data.",
+ "summary_max_age_hours": 36,
+ "gate": {
+  "min_k": 40,
+  "min_nights": 5,
+  "z_min": 1.28
+ },
+ "updated": "2026-12-11",
+ "tests": [
+  {
+   "id": "FXR",
+   "title": "Pro books vs casual books (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "FXR",
+   "need": 150,
+   "gate": "Made-up gate for the page check.",
+   "name": "Pro books vs casual books",
+   "plain": "Made-up plain words for pro books vs casual books.",
+   "why": "Made-up reason it might work.",
+   "outcome": "review",
+   "status": "ready_for_sharp",
+   "ready_at": "2026-12-07"
+  },
+  {
+   "id": "ZP1",
+   "title": "Soft books lag the pros (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "ZP1",
+   "need": 150,
+   "gate": "Made-up gate for the page check.",
+   "name": "Soft books lag the pros",
+   "plain": "Made-up plain words for soft books lag the pros.",
+   "why": "Made-up reason it might work.",
+   "outcome": "review",
+   "status": "ready_for_sharp",
+   "ready_at": "2026-12-01"
+  },
+  {
+   "id": "FXN",
+   "title": "Pinnacle far from pack",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/missing.json",
+   "stats": "FXN",
+   "need": 150,
+   "gate": "Made-up gate for the page check.",
+   "plain": "Made-up plain words for pinnacle far from pack.",
+   "why": "Made-up reason it might work.",
+   "outcome": "review"
+  },
+  {
+   "id": "FXS",
+   "title": "Starters flipped late (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "FXS",
+   "need": 150,
+   "gate": "Made-up gate for the page check.",
+   "name": "Starters flipped late",
+   "plain": "Made-up plain words for starters flipped late.",
+   "why": "Made-up reason it might work.",
+   "outcome": "review"
+  },
+  {
+   "id": "FXP",
+   "title": "Big move, unders only (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "FXP",
+   "need": 150,
+   "gate": "Made-up gate for the page check.",
+   "name": "Big move, unders only",
+   "plain": "Made-up plain words for big move, unders only.",
+   "why": "Made-up reason it might work.",
+   "outcome": "filter"
+  },
+  {
+   "id": "FXF",
+   "title": "Fade the late chasers (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "FXF",
+   "need": 150,
+   "gate": "Made-up gate for the page check.",
+   "name": "Fade the late chasers",
+   "plain": "Made-up plain words for fade the late chasers.",
+   "why": "Made-up reason it might work.",
+   "outcome": "filter",
+   "direction": "fade"
+  },
+  {
+   "id": "FXM",
+   "title": "Home dogs after a road trip (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "FXM",
+   "need": 150,
+   "gate": "Made-up gate for the page check.",
+   "name": "Home dogs after a road trip",
+   "plain": "Made-up plain words for home dogs after a road trip.",
+   "why": "Made-up reason it might work.",
+   "outcome": "matt"
+  },
+  {
+   "id": "FXL",
+   "title": "Fast checks (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "FXL",
+   "need": 150,
+   "gate": "Made-up gate for the page check.",
+   "name": "Fast checks",
+   "plain": "Made-up plain words for fast checks.",
+   "why": "Made-up reason it might work.",
+   "outcome": "live",
+   "paper": false
+  },
+  {
+   "id": "FXG",
+   "title": "Late line moves, bench overs (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "FXG",
+   "need": 300,
+   "gate": "Made-up gate for the page check.",
+   "name": "Late line moves, bench overs",
+   "plain": "Made-up plain words for late line moves, bench overs.",
+   "why": "Made-up reason it might work.",
+   "outcome": "review"
+  }
+ ],
+ "retired_count": 4,
+ "queued": [
+  {
+   "id": "Q1",
+   "title": "Back-to-back unders",
+   "first_seen": "2026-11-22",
+   "need": 150
+  },
+  {
+   "id": "Q3",
+   "title": "Late steam, Hard Rock flat",
+   "first_seen": "2026-11-23",
+   "need": 150
+  },
+  {
+   "id": "Q2",
+   "title": "Teammates of a newly Out starter (overs) when the line barely moves",
+   "first_seen": "2026-11-24",
+   "need": 150
+  }
+ ],
+ "queued_note": "Made-up."
+}
