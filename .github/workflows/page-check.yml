@@ -30,8 +30,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright
-      - run: python -m playwright install --with-deps chromium
+          cache: pip
+          cache-dependency-path: tests/requirements.txt   # a new playwright pin in this file is a new cache
+      - run: pip install -r tests/requirements.txt
+      - name: Browser cache (keyed on the playwright pin)
+        id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/requirements.txt') }}
+      - name: Install Chromium (download only on a cache miss)
+        run: |
+          if [ "${{ steps.browsers.outputs.cache-hit }}" = "true" ]; then
+            python -m playwright install-deps chromium
+          else
+            python -m playwright install --with-deps chromium
+          fi
       - name: Picks and Live cards, select mode and tile fit
         working-directory: tests
         run: python -m unittest -v test_pick_cards test_live_card test_live_tiles test_tile_fit.EveryTileFits test_select_slip test_leash test_market_line test_pc_stats test_reentry test_probation_tag test_all_freshness test_games_nhl test_game_log test_hit_rates

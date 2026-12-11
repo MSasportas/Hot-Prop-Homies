@@ -131,6 +131,10 @@ git add -A data
 for f in config/rules.json config/lab.json config/lab_retired.jsonl config/lab_state.json config/lab_promote_pending.json research/fwd; do   # the live leash may suspend a scope in rules.json; nightly Lab re-score and retirement
   if [ -e "$f" ]; then git add "$f"; fi
 done
+# a Lab re-score that only moved its clock stamp is not worth a commit (scripts/skip_stamp_only.py: kept when the committed stamp is over an hour old)
+if [ -f ../../scripts/skip_stamp_only.py ]; then
+  "$PY" -I ../../scripts/skip_stamp_only.py config/lab_state.json research/fwd/lab.json research/fwd/q24.json || say "stamp-only filter failed; committing as is"
+fi
 if git diff --cached --quiet; then
   say "nothing changed, nothing pushed"
   PC_NOTIFY_NO_WAIT=1 notify_live
