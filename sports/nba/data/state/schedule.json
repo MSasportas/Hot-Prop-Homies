@@ -222,13 +222,13 @@
     "start": "2026-12-10T21:00:00-05:00",
     "away": "OKC",
     "home": "PHX",
-    "state": "in",
-    "completed": false,
-    "status_name": "STATUS_IN_PROGRESS",
-    "detail": "4:56 - 4th",
+    "state": "post",
+    "completed": true,
+    "status_name": "STATUS_FINAL",
+    "detail": "Final",
     "score": {
-     "OKC": "110",
-     "PHX": "94"
+     "OKC": "123",
+     "PHX": "104"
     }
    },
    {
@@ -239,11 +239,11 @@
     "home": "GS",
     "state": "in",
     "completed": false,
-    "status_name": "STATUS_HALFTIME",
-    "detail": "Halftime",
+    "status_name": "STATUS_IN_PROGRESS",
+    "detail": "9:06 - 3rd",
     "score": {
-     "DEN": "55",
-     "GS": "61"
+     "DEN": "61",
+     "GS": "73"
     }
    },
    {
@@ -269,11 +269,11 @@
     "home": "SAC",
     "state": "in",
     "completed": false,
-    "status_name": "STATUS_HALFTIME",
-    "detail": "Halftime",
+    "status_name": "STATUS_IN_PROGRESS",
+    "detail": "8:51 - 3rd",
     "score": {
-     "MIN": "52",
-     "SAC": "50"
+     "MIN": "54",
+     "SAC": "56"
     }
    },
    {
@@ -285,10 +285,10 @@
     "state": "in",
     "completed": false,
     "status_name": "STATUS_IN_PROGRESS",
-    "detail": "7:49 - 2nd",
+    "detail": "4:19 - 2nd",
     "score": {
-     "HOU": "51",
-     "LAC": "35"
+     "HOU": "57",
+     "LAC": "45"
     }
    }
   ]
