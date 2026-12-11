@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-10T20:10:03-05:00",
+ "generated_at": "2026-12-10T20:16:30-05:00",
  "slate": "2026-12-10",
  "active": true,
  "window": {
@@ -37,11 +37,15 @@
     "settled": "Lineup confirmed",
     "frozen_settled": "Lineup confirmed",
     "move30_pct": null,
-    "pulled": null,
+    "pulled": {
+     "reason": "model guard fails",
+     "detail": "final EV +1.4%",
+     "at": "2026-12-10T20:16:30-05:00"
+    },
     "locked": false,
-    "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "state": "pulled",
+    "close_fair_pct": 37.6,
+    "clv_pct": 3.4,
     "result": null,
     "units": null
    }
@@ -3447,7 +3451,7 @@
   }
  ],
  "nov2": {
-  "gaps_measured": 82,
+  "gaps_measured": 83,
   "gaps_logged": 95,
   "graded_picks": 62,
   "w": 33,
@@ -3456,15 +3460,15 @@
   "units": 13.618181818181817,
   "wins_z": 0.9648643531454625,
   "clv_gaps": {
-   "n": 82,
-   "mean": 0.04401324157199657,
-   "lb80": 0.04167068264740118,
+   "n": 83,
+   "mean": 0.0438904873430792,
+   "lb80": 0.04157956124431938,
    "pos_share": 1.0
   },
   "clv_flags": {
-   "n": 54,
-   "mean": 0.045298282022320065,
-   "lb80": 0.04232364010632595,
+   "n": 55,
+   "mean": 0.04508967035958433,
+   "lb80": 0.042064945463161946,
    "pos_share": 1.0
   },
   "clv_vetoed": {
@@ -3473,7 +3477,7 @@
    "lb80": 0.03799116564017276,
    "pos_share": 1.0
   },
-  "clv_passed_mean": 0.045298282022320065,
+  "clv_passed_mean": 0.04508967035958433,
   "clv_vetoed_mean": 0.04153494927494412,
   "nights": 42,
   "nights_with_flags": 25,

@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-10",
- "generated_at": "2026-12-10T20:10:03-05:00",
- "status_at": "2026-12-10T20:10:03-05:00",
+ "generated_at": "2026-12-10T20:16:30-05:00",
+ "status_at": "2026-12-10T20:16:30-05:00",
  "valid_until": "2026-12-11T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-10T20:01:44-05:00",
-  "next_price_read_at": "2026-12-10T20:15:00-05:00",
+  "prices_at": "2026-12-10T20:16:30-05:00",
+  "next_price_read_at": "2026-12-10T20:45:00-05:00",
   "stats_built_at": "2026-12-10T01:19:21-05:00",
   "stats_through": "2026-12-09",
   "lineups_at": "2026-12-10T20:10:03-05:00",
@@ -16,11 +16,11 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-10T20:10:03-05:00",
+   "at": "2026-12-10T20:16:30-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3265,
+   "pulls_left": 3258,
    "keys": 9,
    "game_days_left": 19,
    "days_left": 22,
@@ -37,7 +37,11 @@
    "text": "New rule, still on trial: first 50 bets (0 so far)."
   }
  ],
- "empty": null,
+ "empty": {
+  "code": "none_qualified",
+  "text": "No picks yet today",
+  "sub": "179 lines read, none cleared both checks. Next read at 8:45 PM."
+ },
  "games": [
   {
    "id": 2026020499,
@@ -435,19 +439,20 @@
      {
       "pull": "B",
       "at": "2026-12-10T19:32:39-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T20:16:30-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T20:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-10T18:05:36-05:00",
      "home": "2026-12-10T19:49:46-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -480,20 +485,21 @@
      {
       "pull": "B",
       "at": "2026-12-10T19:32:39-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-10T20:16:30-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-10T20:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-10T18:05:36-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 1,
+   "reads_done": true,
+   "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -559,6 +565,10 @@
     {
      "at": "2026-12-10T19:32:39-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-10T20:16:30-05:00",
+     "text": "Pulled: Hard Rock moved it to +170"
     }
    ],
    "prices": [
@@ -567,10 +577,15 @@
      "price": 175
     }
    ],
-   "pulled": null,
+   "pulled": {
+    "at": "2026-12-10T20:16:30-05:00",
+    "reason": "Hard Rock moved it to +170",
+    "if_bet": "Got +175? Still a good bet. Don't bet it at +170.",
+    "code": "guard_fails"
+   },
    "price_final": false,
    "graded": null,
-   "rank": 1,
+   "rank": null,
    "tier": "main",
    "game_id": 2026020508,
    "player": "F. Forsberg",
