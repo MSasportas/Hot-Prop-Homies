@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 4108,
+   "pool_left": 4080,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-10T21:15:00-05:00",
-  "last_read_at": "2026-12-10T21:00:05-05:00",
+  "next_read_at": "2026-12-10T21:30:00-05:00",
+  "last_read_at": "2026-12-10T21:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-10T21:10:01-05:00"
+   "at": "2026-12-10T21:20:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-10T21:10:01-05:00",
+    "at": "2026-12-10T21:20:01-05:00",
     "confirmed": [
      "BKN",
      "CHA",
@@ -67,7 +67,7 @@
    "away": "NYK",
    "home": "CHA",
    "state": "in",
-   "detail": "9:23 - 4th",
+   "detail": "6:07 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -132,7 +132,7 @@
    "away": "CHI",
    "home": "ORL",
    "state": "in",
-   "detail": "4:50 - 4th",
+   "detail": "2:03 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -197,7 +197,7 @@
    "away": "IND",
    "home": "WAS",
    "state": "in",
-   "detail": "5:37 - 4th",
+   "detail": "37.4 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -261,8 +261,8 @@
    "start": "2026-12-10T19:00:00-05:00",
    "away": "DET",
    "home": "PHI",
-   "state": "in",
-   "detail": "4:14 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -327,7 +327,7 @@
    "away": "NOP",
    "home": "BKN",
    "state": "in",
-   "detail": "6:06 - 3rd",
+   "detail": "1:13 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -392,7 +392,7 @@
    "away": "CLE",
    "home": "MIA",
    "state": "in",
-   "detail": "5:25 - 3rd",
+   "detail": "1:15 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -518,7 +518,7 @@
    "away": "POR",
    "home": "DAL",
    "state": "in",
-   "detail": "2:54 - 2nd",
+   "detail": "Halftime",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -578,8 +578,8 @@
    "start": "2026-12-10T21:00:00-05:00",
    "away": "OKC",
    "home": "PHX",
-   "state": "pre",
-   "detail": "12/10 - 9:00 PM EST",
+   "state": "in",
+   "detail": "6:00 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -649,7 +649,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-10T21:00:05-05:00",
+   "read_at": "2026-12-10T21:20:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -679,12 +679,16 @@
     {
      "read": "X60",
      "at": "2026-12-10T21:00:05-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-10T21:20:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-10T21:00:05-05:00",
+   "last_check_at": "2026-12-10T21:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-10T21:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-10T21:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -702,7 +706,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-10T21:00:05-05:00",
+   "read_at": "2026-12-10T21:20:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -732,12 +736,16 @@
     {
      "read": "X60",
      "at": "2026-12-10T21:00:05-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-10T21:20:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-10T21:00:05-05:00",
+   "last_check_at": "2026-12-10T21:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-10T21:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-10T21:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -755,7 +763,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-10T21:00:05-05:00",
+   "read_at": "2026-12-10T21:20:01-05:00",
    "picks": 1,
    "checks": [
     {
@@ -785,12 +793,16 @@
     {
      "read": "X60",
      "at": "2026-12-10T21:00:05-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-10T21:20:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-10T21:00:05-05:00",
+   "last_check_at": "2026-12-10T21:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-10T21:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-10T21:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -808,7 +820,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-10T21:00:05-05:00",
+   "read_at": "2026-12-10T21:20:01-05:00",
    "picks": 1,
    "checks": [
     {
@@ -830,12 +842,16 @@
     {
      "read": "B",
      "at": "2026-12-10T21:00:05-05:00"
+    },
+    {
+     "read": "X75",
+     "at": "2026-12-10T21:20:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-10T21:00:05-05:00",
+   "last_check_at": "2026-12-10T21:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-10T21:15:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-10T21:30:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -1102,6 +1118,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-10T21:10:01-05:00",
- "status_at": "2026-12-10T21:10:01-05:00"
+ "generated_at": "2026-12-10T21:20:01-05:00",
+ "status_at": "2026-12-10T21:20:01-05:00"
 }
