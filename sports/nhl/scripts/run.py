@@ -658,6 +658,7 @@ class Run:
             "games_today": len(self.games), "record_events": len(self.events) if self.events is not None else None,
             "odds_notes": sorted(set((self.odds_res or {}).get("errors", [])))[:6],
             "runner": runner_info(),
+            "kill_gate": getattr(self, "_kill_gate_result", None),
         }
         if old and _essence(old) == _essence(st) and not self._heartbeat_due(old.get("finished_at")):
             return
@@ -692,6 +693,8 @@ def _essence(doc):
         d["steps"] = [(s["step"], s["note"]) for s in d["steps"] if s["status"] == "failed"]
     if isinstance(d.get("sources"), dict):                  # ... and neither is a source nobody needed this run
         d["sources"] = sorted(k for k, v in d["sources"].items() if v in ("failed", "partly"))
+    if isinstance(d.get("kill_gate"), dict):               # the leash's own check time moves every run
+        d["kill_gate"].pop("at", None)
     if isinstance(d.get("status"), dict):
         lr = d["status"].get("last_run")
         if isinstance(lr, dict):

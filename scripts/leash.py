@@ -128,6 +128,14 @@ def losing_streak(bets):
     return streak
 
 
+def rule_held(rules, rule_path):
+    """True when the rule's own switch is off (`active` false): built and on the leash, but not making picks (held for tuning)."""
+    block = rules
+    for part in [p for p in rule_path.strip("/").split("/") if p]:
+        block = block.get(part) if isinstance(block, dict) else None
+    return isinstance(block, dict) and block.get("active") is False
+
+
 def scope_label(scope_id):
     """Plain words for the page: "gap_guard:points" -> "points", "gap_guard:*" -> "all picks", "np1:*" -> "NP1"."""
     rule, market = scope_id.split(":", 1) if ":" in scope_id else (scope_id, scope_id)
@@ -232,6 +240,7 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
     state = common.read_json(state_path, {}) or {}
     st_scopes = state.get("scopes") if isinstance(state.get("scopes"), dict) else {}
     rules_path = os.path.join(base, "config", "rules.json")
+    rules_doc = common.read_json(rules_path, {}) or {}
     out_scopes, new_state, changed_rules = {}, {}, False
     rules = None
     rule_bets = []
@@ -271,6 +280,7 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
                 post(watch_text(sport, sid, res["h"]))
                 st["last_warn_at"] = common.iso(now)
         res["suspended"] = bool(st.get("suspended"))
+        res["held"] = rule_held(rules_doc, scope.get("rule_path") or env["rule_path"])
         res.pop("trigger"), res.pop("warn")
         out_scopes[sid] = res
         new_state[sid] = st
@@ -283,7 +293,7 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
     roi = round(top.get("units", 0.0) / top["n"] * 100, 1) if top.get("n") else 0.0
     suspended = [sid for sid, r in out_scopes.items() if r["suspended"]]
     probation = [probation_text(r["n"], cfg["units"]["probation_bets"]) for sid, r in out_scopes.items()
-                 if r["status"] == PROBATION]
+                 if r["status"] == PROBATION and not r["held"]]
     return {"active": bool(suspended), "rule": rule_id, "probation_lines": probation, "n": top.get("n", 0), "roi_pct": roi,
             "consec_l": streak if streak >= STREAK_INFO_MIN else None,
             "trigger": ("leash: %s" % ", ".join(suspended)) if suspended else None, "at": common.iso(now),

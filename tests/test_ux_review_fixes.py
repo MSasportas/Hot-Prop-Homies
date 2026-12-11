@@ -215,6 +215,7 @@ class UxReviewFixes(unittest.TestCase):
                 page.add_init_script("localStorage.setItem('pc_sport', '%s')" % sport)
                 page.goto("http://127.0.0.1:%d/index.html#lab" % self.server.server_address[1])
                 page.wait_for_timeout(RENDER_MS)
+                page.locator(".pipe-all").click()
                 names = page.locator(".lc-nm")
                 self.assertGreater(names.count(), 0, "%s lab has cards" % sport)
                 self.assertEqual(page.evaluate(TYPE_AUDIT_JS)["orbitronDigits"], [], "%s %dpx" % (sport, width))
@@ -287,7 +288,7 @@ class UxReviewFixes(unittest.TestCase):
         page.wait_for_selector(".ph-slip-sheet", state="detached")
         self.assertEqual(page.evaluate("document.activeElement.className"), "btn primary ph-slip-open")
 
-    def test_info_links_to_lab_and_hq_and_each_has_a_way_back(self):
+    def test_info_links_to_lab_and_hq_and_hq_has_a_way_back(self):
         for width in WIDTHS:
             page = self.open("info", "all", width)
             row = page.locator(".more-row")
@@ -299,6 +300,10 @@ class UxReviewFixes(unittest.TestCase):
                 link.click()
                 page.wait_for_timeout(300)
                 self.assertTrue(page.url.endswith(hash_))
+                if name == "Lab":
+                    self.assertEqual(page.locator(".back-info").count(), 0, "Lab is a rail tab: it has no Back to Info")
+                    self.assertEqual(page.locator(".tab[data-view=lab]").get_attribute("aria-current"), "page")
+                    continue
                 page.locator(".back-info").click()
                 page.wait_for_timeout(300)
                 self.assertTrue(page.url.endswith("#info"))

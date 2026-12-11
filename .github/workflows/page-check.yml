@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # the full sweep adds 340 and 430 and every tab; this covers Picks, Live, Games, Record and Info at the two ends of the phone range inside the time budget
+      # the full sweep adds 340 and 430 and HQ; this covers Picks, Live, Games, Record, Info and Lab at the two ends of the phone range inside the time budget
       PAGE_CHECK_WIDTHS: "320,380"
-      PAGE_CHECK_VIEWS: "picks,live,games,record,info"
+      PAGE_CHECK_VIEWS: "picks,live,games,record,info,lab"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,3 +38,6 @@ jobs:
       - name: Phone review fixes (banners, controls, type scale, Back, Esc, Lab and HQ links)
         working-directory: tests
         run: python -m unittest -v test_ux_review_fixes
+      - name: Lab pipeline and Lab cards (rail tab, five stages, tap behaviour, states)
+        working-directory: tests
+        run: python -m unittest -v test_lab_pipeline test_lab_cards

@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "slate": "2026-12-07",
+ "kill_gate": {
+  "active": false,
+  "rule": "base",
+  "scopes": {
+   "zp1:*": {
+    "n": 1,
+    "units": 0.87,
+    "status": "PROBATION",
+    "live_from": "2026-12-08",
+    "suspended": false,
+    "held": false
+   },
+   "zh2:*": {
+    "n": 0,
+    "units": 0.0,
+    "status": "PROBATION",
+    "live_from": "2026-12-08",
+    "suspended": false,
+    "held": true
+   }
+  }
+ }
+}

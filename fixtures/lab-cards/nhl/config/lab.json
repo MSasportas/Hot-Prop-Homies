@@ -1,0 +1,48 @@
+{
+ "note": "Fixture for the Lab page check. Made-up data.",
+ "summary_max_age_hours": 36,
+ "gate": {
+  "min_k": 40,
+  "min_nights": 5,
+  "z_min": 1.28
+ },
+ "updated": "2026-12-11",
+ "tests": [
+  {
+   "id": "FXA",
+   "title": "Gap lasts to the 45-minute read (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "FXA",
+   "need": 300,
+   "gate": "Made-up gate for the page check.",
+   "name": "Gap lasts to the 45-minute read",
+   "plain": "Made-up plain words for gap lasts to the 45-minute read.",
+   "why": "Made-up reason it might work.",
+   "outcome": "review"
+  },
+  {
+   "id": "FXB",
+   "title": "Hard Rock beats the middle (test)",
+   "rule": "Made-up rule text for the page check. Not a real rule.",
+   "summary": "research/summary.json",
+   "stats": "FXB",
+   "need": 300,
+   "gate": "Made-up gate for the page check.",
+   "name": "Hard Rock beats the middle",
+   "plain": "Made-up plain words for hard rock beats the middle.",
+   "why": "Made-up reason it might work.",
+   "outcome": "review"
+  }
+ ],
+ "retired_count": 2,
+ "queued": [
+  {
+   "id": "Q9",
+   "title": "Skater rest, reversed",
+   "first_seen": "2026-11-21",
+   "need": 300
+  }
+ ],
+ "queued_note": "Made-up."
+}

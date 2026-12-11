@@ -244,6 +244,15 @@ class Modes(unittest.TestCase):
             self.assertNotIn(k, rules["values"], k)                       # the old rules are gone, not kept as options
         self.assertEqual(rules["values"]["min_sample"], 30)
 
+    def test_status_publishes_the_leash_for_the_page(self):
+        self.s.at("09:00")
+        gate = self.s.status()["kill_gate"]
+        leash_cfg = common.read_json(os.path.join(common.ROOT, "config", "leash.json"))
+        self.assertEqual(sorted(gate["scopes"]), sorted(sc["id"] for sc in leash_cfg["scopes"]))
+        for scope in gate["scopes"].values():
+            self.assertIsInstance(scope["held"], bool)
+            self.assertIn(scope["status"], ("ACTIVE", "PROBATION", "WATCH", "SUSPENDED"))
+
     def test_slate_shape(self):
         sl = open_day(self.s)
         self.assertEqual(sorted(sl), ["banners", "empty", "games", "generated_at", "parlays", "parlays_note", "picks",

@@ -7,6 +7,7 @@ import os
 import shutil
 import sys
 import tempfile
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.join(os.path.dirname(HERE), "scripts")
@@ -73,8 +74,11 @@ class Sim:
         self.last = None
         self.output = ""
         self.prev_log = b""
+        self.no_lab_retire = mock.patch.object(run.Run, "do_lab_retire", self.skip_lab_retire)
+        self.no_lab_retire.start()
 
     def close(self):
+        self.no_lab_retire.stop()
         for k, v in self.saved.items():
             if v is None:
                 os.environ.pop(k, None)
@@ -97,6 +101,11 @@ class Sim:
         assert log.startswith(self.prev_log), "the Record was changed in place (not append-only)"
         self.prev_log = log
         return self.slate()
+
+    @staticmethod
+    def skip_lab_retire(_run):
+        """The Lab's nightly pass reads and rewrites the repo's own config/lab files; a test day must not touch them."""
+        return {"status": "skipped", "note": "not in tests"}
 
     def set_states(self, states):
         p = os.path.join(self.w["nhl"], "schedule_%s.json" % world.SLATE)
