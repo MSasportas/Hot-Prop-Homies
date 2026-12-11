@@ -3,7 +3,7 @@
 This is `sports/nhl/` in Hot-Prop-Homies. The root `CLAUDE.md` covers the CEO role, phone-first, pull/push rules and when to come to Matt.
 
 ## Start of every session
-1. Pull/push rules: see root. A timer commits about every 10 minutes, so the local copy is always behind.
+1. Pull/push rules: see root. A timer cycle runs every 10 minutes and commits whenever data changed (hundreds a day), so the local copy is always behind.
 2. Read `sports/nhl/TEAM.md` (core: sections 1-3, 6 and the loading map). Its map says which `team/` files to load BEFORE any decision that depends on them (rules and edge: 04; pipeline: 05; gaps: 07; rule change: 04 + 08). Priority order for conflicts: `config/rules.json` (executable truth on any rule state or value; docs follow it) > TEAM.md > this file. "Fixed" beats all, including rules.json. If TEAM.md and rules.json disagree, flag it and update TEAM.md.
 3. Update TEAM.md last (docs only, whoever the session is): a one-line entry at the top of `team/09-session-log.md`, known gaps in `team/07-gaps-risks.md`, and on any rule change also the 04 LIVE STATE box and sections 1-3 in the same PR. The CEO never edits files; the Engineer commits.
 4. If a push is refused for lack of access, say so in one line and continue read-only.
