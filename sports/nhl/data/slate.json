@@ -1,34 +1,34 @@
 {
  "slate_date": "2026-12-10",
- "generated_at": "2026-12-10T19:28:50-05:00",
- "status_at": "2026-12-10T19:28:50-05:00",
+ "generated_at": "2026-12-10T19:32:39-05:00",
+ "status_at": "2026-12-10T19:32:39-05:00",
  "valid_until": "2026-12-11T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-10T18:15:09-05:00",
-  "next_price_read_at": "2026-12-10T19:30:00-05:00",
+  "prices_at": "2026-12-10T19:32:39-05:00",
+  "next_price_read_at": "2026-12-10T20:00:00-05:00",
   "stats_built_at": "2026-12-10T01:19:21-05:00",
   "stats_through": "2026-12-09",
-  "lineups_at": "2026-12-10T19:28:50-05:00",
+  "lineups_at": "2026-12-10T19:32:39-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 17 of 22 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-10T19:28:50-05:00",
+   "at": "2026-12-10T19:32:39-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3277,
+   "pulls_left": 3270,
    "keys": 9,
    "game_days_left": 19,
    "days_left": 22,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 133,
-  "flag_reads": 8,
+  "lines_checked": 163,
+  "flag_reads": 10,
   "tier": 4
  },
  "banners": [
@@ -37,11 +37,7 @@
    "text": "New rule, still on trial: first 50 bets (0 so far)."
   }
  ],
- "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "133 lines read, none cleared both checks. Next read at 7:30 PM."
- },
+ "empty": null,
  "games": [
   {
    "id": 2026020499,
@@ -435,11 +431,15 @@
      {
       "pull": "A",
       "at": "2026-12-10T13:01:53-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-10T19:32:39-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-10T19:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-10T20:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-10T18:05:36-05:00",
@@ -476,11 +476,15 @@
      {
       "pull": "A",
       "at": "2026-12-10T13:01:53-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-10T19:32:39-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-10T19:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-10T20:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-10T18:05:36-05:00",
@@ -489,7 +493,7 @@
    },
    "started": false,
    "reads_done": false,
-   "picks": 0,
+   "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -535,7 +539,72 @@
    "excluded_teams": []
   }
  ],
- "picks": [],
+ "picks": [
+  {
+   "id": "2026-12-10:2026020508:8476887:points:1.5:over",
+   "price": 175,
+   "first_price": 175,
+   "first_price_at": "2026-12-10T19:32:39-05:00",
+   "worst_price": 175,
+   "p": 0.3783,
+   "breakeven": 0.3636,
+   "p_pct": 37,
+   "breakeven_pct": 36,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-10T19:32:39-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-10T19:32:39-05:00",
+     "price": 175
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": 1,
+   "tier": "main",
+   "game_id": 2026020508,
+   "player": "F. Forsberg",
+   "player_id": 8476887,
+   "team": "NSH",
+   "opp": "VAN",
+   "home": false,
+   "start": "2026-12-10T21:00:00-05:00",
+   "market": "points",
+   "line": 1.5,
+   "side": "over",
+   "bet": "Over 1.5 points",
+   "price_at": "2026-12-10T19:32:39-05:00",
+   "gap_pct": 4.3,
+   "market_fair_pct": 37.9,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 37.8,
+    "model_pct": 35.7
+   },
+   "rule": null,
+   "settled": "lineup",
+   "settled_label": "Lineup confirmed",
+   "reason": "6 other books say 37.9%; Hard Rock's +175 only needs 36.4%. Our model agrees (our blend: 37.8%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5628693275723563399",
+   "links": {
+    "hardrock": {
+     "id": "5628693275723563399",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5628693275723563399"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 113,
+   "games_this_season": 31
+  }
+ ],
  "parlays": [],
  "parlays_note": "Parlays are not offered: there is no evidence for them yet."
 }

@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-10T19:25:55-05:00",
+ "generated_at": "2026-12-10T19:32:39-05:00",
  "slate": "2026-12-10",
  "active": true,
  "window": {
@@ -10,7 +10,42 @@
   "checkpoint": "2026-11-02"
  },
  "tonight": {
-  "flags": [],
+  "flags": [
+   {
+    "id": "2026-12-10:2026020508:8476887:1.5:over",
+    "kind": "flag",
+    "slate": "2026-12-10",
+    "game_id": 2026020508,
+    "player": "F. Forsberg",
+    "team": "NSH",
+    "opp": "VAN",
+    "game": "NSH @ VAN",
+    "start": "2026-12-10T21:00:00-05:00",
+    "side": "over",
+    "line": 1.5,
+    "bet": "OVER 1.5 points",
+    "price": 175,
+    "gap_pct": 4.3,
+    "final_pct": 4.0,
+    "market_fair_pct": 37.9,
+    "final_p_pct": 37.8,
+    "n_books": 6,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-10T19:32:39-05:00",
+    "read_pull": "B",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": null,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": null,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "vetoes": [
    {
     "id": "2026-12-10:2026020506:8478398:1.5:over",
@@ -3413,7 +3448,7 @@
  ],
  "nov2": {
   "gaps_measured": 82,
-  "gaps_logged": 94,
+  "gaps_logged": 95,
   "graded_picks": 62,
   "w": 33,
   "l": 29,
@@ -3441,7 +3476,7 @@
   "clv_passed_mean": 0.045298282022320065,
   "clv_vetoed_mean": 0.04153494927494412,
   "nights": 42,
-  "nights_with_flags": 24,
+  "nights_with_flags": 25,
   "population_slope": null,
   "checkpoint": "2026-11-02"
  }
