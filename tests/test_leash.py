@@ -458,6 +458,18 @@ class RuleScopes(LeashCase):
         self.assertEqual(r["scopes"]["np1:*"]["status"], leash.PROBATION)
         self.assertEqual(r["probation_lines"], ["New rule, still on trial: first 50 bets (0 so far)."])
 
+    def test_a_rule_switched_off_is_held_and_never_called_on_trial(self):
+        with open(self.rules_path, "w") as fh:
+            json.dump({"ops": {"gap_guard": {"active": True}}, "np1": {"active": False}}, fh)
+        r = self.check()
+        self.assertEqual((r["scopes"]["np1:*"]["held"], r["scopes"]["gap_guard:*"]["held"]), (True, False))
+        self.assertEqual(r["probation_lines"], [])
+
+    def test_a_rule_that_is_switched_on_is_not_held(self):
+        r = self.check()
+        self.assertFalse(r["scopes"]["np1:*"]["held"])
+        self.assertEqual(len(r["probation_lines"]), 1)
+
     def test_the_original_scope_stays_the_headline_scope(self):
         self.losses(2, slate="2026-12-08")
         self.assertEqual(self.check()["n"], 2)
