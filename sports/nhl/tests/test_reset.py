@@ -16,6 +16,9 @@ REPO = os.path.dirname(helpers.SCRIPTS)
 A = b'{"at":"t1","id":"a","t":"shown"}\n'
 B = b'{"at":"t2","id":"a","t":"locked"}\n'
 C = b'{"at":"t3","id":"n","t":"shown"}\n'
+# run.py as the timer runs it, minus the nightly Lab pass, which would rewrite the repo's own config/lab files
+RUN_WITHOUT_LAB_RETIRE = ("import sys; sys.path.insert(0, sys.argv[1]); import run; "
+                          "run.Run.do_lab_retire = lambda self: {'status': 'skipped', 'note': 'not in tests'}; sys.exit(run.main([]))")
 EV, RS, ARC = "data/record/events.jsonl", "data/record/resets.json", "archive/record_x/events.jsonl"
 
 
@@ -287,7 +290,7 @@ class TheRealReset(unittest.TestCase):
         env = {k: v for k, v in os.environ.items() if k not in helpers.ENV and not k.startswith("PC_")}
         env.update(PC_DATA_DIR=data, PC_NOW="2026-10-11T21:00:00-04:00", PC_NHL_FIXTURE_DIR=w["nhl"],
                    PC_ODDS_FIXTURE_DIR=w["odds"], PC_LINEUP_FIXTURE_DIR=w["lineups"])
-        r = subprocess.run([sys.executable, "-I", os.path.join(helpers.SCRIPTS, "run.py")], env=env, capture_output=True,
+        r = subprocess.run([sys.executable, "-I", "-c", RUN_WITHOUT_LAB_RETIRE, helpers.SCRIPTS], env=env, capture_output=True,
                            text=True, timeout=300)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         st = json.load(open(os.path.join(data, "status.json")))

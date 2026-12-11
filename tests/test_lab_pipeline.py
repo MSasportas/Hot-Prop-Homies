@@ -317,16 +317,23 @@ class LabPipeline(unittest.TestCase):
         self.assertIn("On trial", trial)
         self.assertNotRegex(trial, r"\d+ of \d+ bets")
 
-    def test_a_held_rule_is_never_counted_or_called_on_trial_or_live(self):
-        page = self.open("nba")
-        row = self.row(page, "trial").inner_text()
-        self.assertEqual(self.count_of(page, "trial"), "1")
-        self.assertIn("Slow starters, first half", row)
-        self.assertIn("On hold, being tuned", row)
-        page = self.open("nba", replace={"config/leash.json": HELD_ONLY_LEASH})
+    def test_a_held_rule_is_on_hold_even_before_the_status_file_publishes_the_leash(self):
+        """NHL's real shape: a probation scope, no kill_gate in status.json, and the rule switched off in config/rules.json."""
+        page = self.open("nhl", replace={"config/rules.json": {"zn1": {"active": False}}})
         self.assertEqual(self.count_of(page, "trial"), "0")
         self.assertIn("On hold, being tuned", self.row(page, "trial").inner_text())
         self.assertIn("0 went live", self.row(page, "done").inner_text())
+        page = self.open("all", replace={"sports/nhl/config/rules.json": {"zn1": {"active": False}}})
+        self.assertEqual(self.count_of(page, "trial"), "1")
+        self.assertIn("1 went live", self.row(page, "done").inner_text())
+
+    def test_a_test_past_its_bar_but_still_testing_reads_as_waiting_not_as_a_contradiction(self):
+        with open(os.path.join(FIXTURE, "research", "summary.json"), encoding="utf-8") as fh:
+            summary = json.load(fh)
+        summary["FXS"] = {"w": 100, "l": 60, "units": 9.0}
+        row = self.row(self.open("nba", replace={"research/summary.json": summary}), "testing").inner_text()
+        self.assertIn("150 of 150 \u00b7 waiting for review", row)
+        self.assertNotIn("160 of 150", row)
 
     def test_a_test_with_a_leash_scope_is_not_waiting_for_review(self):
         page = self.open("nba")

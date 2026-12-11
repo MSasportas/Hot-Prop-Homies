@@ -4776,6 +4776,7 @@ var PIPE_STAGES = {
   trial: { tone: 'trial', title: 'On trial with real bets', noun: 'on trial', none: 'Nothing on trial.' },
   done: { tone: 'done', title: 'Done lately', noun: '', none: 'Nothing finished lately.' }
 };
+var PIPE_PAST_BAR = ' \u00b7 waiting for review';
 var PIPE_HELD_NOTE = 'On hold, being tuned';
 var PIPE_PAUSED_NOTE = 'Paused, being checked';
 var PIPE_UNLOADED = 'Not loaded';
@@ -4787,8 +4788,8 @@ function loadPipe() {
   return Promise.all(pipeSports().map(function (sp) {
     var root = pipeRoot(sp);
     return Promise.all([settle(getJSON(root + 'config/leash.json')), settle(getJSON(root + 'data/status.json')),
-      settle(getJSON(root + 'config/lab_promote_pending.json', true)), settle(getEvents(root + 'config/lab_retired.jsonl'))])
-      .then(function (r) { return { sp: sp, files: { leash: r[0], status: r[1], pending: r[2], events: r[3] } }; });
+      settle(getJSON(root + 'config/lab_promote_pending.json', true)), settle(getEvents(root + 'config/lab_retired.jsonl')), settle(getJSON(root + 'config/rules.json'))])
+      .then(function (r) { return { sp: sp, files: { leash: r[0], status: r[1], pending: r[2], events: r[3], rules: r[4] } }; });
   })).then(function (list) {
     if (asked !== S.sport) return;
     var by = {}, prev = S.pipe ? S.pipe.by : {};
@@ -4821,9 +4822,16 @@ function pipeRuleName(sp, rule, models) {
   var pend = arr(pipeFile(sp, 'pending')).filter(function (e) { return isObj(e) && str(e.id).toLowerCase() === key; })[0];
   return pend && str(pend.title) ? pipeClean(pend.title) : PIPE_UNTITLED;
 }
+/* a rule whose own switch is off (`active` false) at its path in the sport's rules: built and on the leash, but not making picks.
+   Same test as rule_held in scripts/leash.py, read from the rules file so it does not wait on a status publish */
+function pipeRuleHeld(rules, path) {
+  var block = rules;
+  str(path).split('/').filter(Boolean).forEach(function (part) { block = isObj(block) ? block[part] : null; });
+  return isObj(block) && block.active === false;
+}
 /* leash scope of one sport on trial, held, paused or live, with the page's own count when the status file carries it */
-function pipeScopeState(sc, prog, limit) {
-  if (prog && prog.held === true) return 'held';
+function pipeScopeState(sc, prog, limit, rules) {
+  if (pipeRuleHeld(rules, sc.rule_path) || (prog && prog.held === true)) return 'held';
   if (prog && (prog.suspended === true || prog.status === 'SUSPENDED')) return 'paused';
   if (!sc.probation) return 'live';
   if (prog && limit != null && num(prog.n) != null && prog.n > limit) return 'live';
@@ -4837,7 +4845,7 @@ function labPipe() {
   pipeSports().forEach(function (sp) {
     var leash = pipeFile(sp, 'leash'), status = pipeFile(sp, 'status'), events = pipeFile(sp, 'events'), pending = arr(pipeFile(sp, 'pending')).filter(isObj);
     var gate = status && isObj(status.kill_gate) && isObj(status.kill_gate.scopes) ? status.kill_gate.scopes : {};
-    var limit = leash && isObj(leash.units) ? num(leash.units.probation_bets) : null;
+    var limit = leash && isObj(leash.units) ? num(leash.units.probation_bets) : null, rules = pipeFile(sp, 'rules');
     var sportModels = models.filter(mine(sp));
     arr(S.lab.queued).filter(function (q) { return isObj(q) && (q._sp || S.sport) === sp; })
       .forEach(function (q) { out.ideas.push({ sp: sp, name: pipeClean(str(q.title) || 'Untitled idea'), since: str(q.first_seen), need: num(q.need) }); });
@@ -4849,7 +4857,7 @@ function labPipe() {
     });
     var wentLive = {}, heldRules = {};
     arr(leash && leash.scopes).filter(function (sc) { return isObj(sc) && sc.rule; }).forEach(function (sc) {
-      var prog = isObj(gate[sc.id]) ? gate[sc.id] : null, state = pipeScopeState(sc, prog, limit), name = pipeRuleName(sp, sc.rule, models);
+      var prog = isObj(gate[sc.id]) ? gate[sc.id] : null, state = pipeScopeState(sc, prog, limit, rules), name = pipeRuleName(sp, sc.rule, models);
       var item = { sp: sp, name: name, n: prog ? num(prog.n) : null, limit: limit, since: str(sc.live_from), state: state };
       if (state === 'trial') out.trial.push(item); else if (state === 'held' || state === 'paused') out.held.push(item);
       if (state === 'held') heldRules[str(sc.rule).toLowerCase()] = true;
@@ -4968,7 +4976,7 @@ function renderPipeline() {
   var p = labPipe(), un = p.unread, sports = pipeSports(), block = h('div', { class: 'pipe', role: 'group', 'aria-label': 'Lab pipeline' });
   var allUnread = function (map) { return sports.every(function (sp) { return map[sp]; }); };
   var names = function (items, fn) { return items.slice(0, PIPE_NAMES_SHOWN).map(function (x) { return x.name + (fn ? ', ' + fn(x) : ''); }); };
-  var progress = function (x) { return x.started ? x.k + ' of ' + x.need : 'starting up'; };
+  var progress = function (x) { return !x.started ? 'starting up' : x.need && x.k >= x.need ? x.need + ' of ' + x.need + PIPE_PAST_BAR : x.k + ' of ' + x.need; };
   var trialAll = p.trial.concat(p.held), doneN = p.live.length + p.dropped.length;
   var add = function (key, row, panelKey, panel) {
     block.appendChild(row);
