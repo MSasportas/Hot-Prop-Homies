@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-10T20:16:30-05:00",
+ "generated_at": "2026-12-11T00:26:05-05:00",
  "summary": {
   "headline": {
    "w": 85,
-   "l": 81,
+   "l": 82,
    "push": 0,
    "void": 0,
-   "units": 14.27,
-   "hit_rate": 0.512,
-   "needed": 0.4731,
-   "n": 166,
+   "units": 13.27,
+   "hit_rate": 0.509,
+   "needed": 0.4725,
+   "n": 167,
    "ci": {
-    "n": 166,
+    "n": 167,
     "min_n": 30,
     "shown": true,
-    "roi": 0.085981,
-    "roi_text": "+9%",
-    "range_text": "about -11% to +28%",
-    "units_range_text": "-18u to +46u",
+    "roi": 0.079478,
+    "roi_text": "+8%",
+    "range_text": "about -11% to +27%",
+    "units_range_text": "-19u to +45u",
     "label_key": "too_early",
     "label_text": "Too early to tell",
     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-    "se": 0.098203,
-    "se_iid": 0.083797,
-    "se_cluster": 0.098203,
-    "clusters": 41,
+    "se": 0.098303,
+    "se_iid": 0.083547,
+    "se_cluster": 0.098303,
+    "clusters": 42,
     "crit": 1.96,
-    "lo95": -0.106494,
-    "hi95": 0.278456,
-    "lo80": -0.039871,
-    "hi80": 0.211834,
-    "hit_wilson_lo95": 0.4366,
-    "hit_wilson_hi95": 0.587
+    "lo95": -0.113193,
+    "hi95": 0.27215,
+    "lo80": -0.046502,
+    "hi80": 0.205459,
+    "hit_wilson_lo95": 0.4338,
+    "hit_wilson_hi95": 0.5837
    },
    "clv": {
     "n": 0,
-    "bets": 166,
+    "bets": 167,
     "coverage": 0.0,
     "hr_move_mean": null,
     "hr_beat_share": null,
@@ -46,7 +46,7 @@
     "text": null,
     "shown": false,
     "status_counts": {
-     "no_close_missing": 166
+     "no_close_missing": 167
     }
    }
   },
@@ -106,39 +106,39 @@
     "key": "points",
     "label": "Points",
     "w": 20,
-    "l": 19,
+    "l": 20,
     "push": 0,
     "void": 0,
-    "units": 7.12,
-    "hit_rate": 0.5128,
-    "needed": 0.4425,
-    "n": 39,
+    "units": 6.12,
+    "hit_rate": 0.5,
+    "needed": 0.4405,
+    "n": 40,
     "ci": {
-     "n": 39,
+     "n": 40,
      "min_n": 30,
      "shown": true,
-     "roi": 0.182518,
-     "roi_text": "+18%",
-     "range_text": "about -22% to +59%",
-     "units_range_text": "-9u to +23u",
+     "roi": 0.152955,
+     "roi_text": "+15%",
+     "range_text": "about -25% to +56%",
+     "units_range_text": "-10u to +22u",
      "label_key": "too_early",
      "label_text": "Too early to tell",
      "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-     "se": 0.200488,
-     "se_iid": 0.190795,
-     "se_cluster": 0.200488,
-     "clusters": 15,
-     "crit": 2.0244,
-     "lo95": -0.223349,
-     "hi95": 0.588385,
-     "lo80": -0.078965,
-     "hi80": 0.444,
-     "hit_wilson_lo95": 0.362,
-     "hit_wilson_hi95": 0.6613
+     "se": 0.200351,
+     "se_iid": 0.188299,
+     "se_cluster": 0.200351,
+     "clusters": 16,
+     "crit": 2.0227,
+     "lo95": -0.252294,
+     "hi95": 0.558204,
+     "lo80": -0.108231,
+     "hi80": 0.414141,
+     "hit_wilson_lo95": 0.352,
+     "hit_wilson_hi95": 0.648
     },
     "clv": {
      "n": 0,
-     "bets": 39,
+     "bets": 40,
      "coverage": 0.0,
      "hr_move_mean": null,
      "hr_beat_share": null,
@@ -149,7 +149,7 @@
      "text": null,
      "shown": false,
      "status_counts": {
-      "no_close_missing": 39
+      "no_close_missing": 40
      }
     }
    }
@@ -249,13 +249,13 @@
       "key": "edge_lt2",
       "label": "Under 2 pts",
       "w": 27,
-      "l": 23,
+      "l": 24,
       "push": 0,
       "void": 0,
-      "units": 8.95,
-      "hit_rate": 0.54,
-      "needed": 0.4593,
-      "n": 50,
+      "units": 7.95,
+      "hit_rate": 0.5294,
+      "needed": 0.4574,
+      "n": 51,
       "exploratory": true
      },
      {
@@ -321,13 +321,13 @@
       "key": "lineup",
       "label": "Lineup confirmed",
       "w": 66,
-      "l": 62,
+      "l": 63,
       "push": 0,
       "void": 0,
-      "units": 13.4,
-      "hit_rate": 0.5156,
-      "needed": 0.4701,
-      "n": 128,
+      "units": 12.4,
+      "hit_rate": 0.5116,
+      "needed": 0.4693,
+      "n": 129,
       "exploratory": true
      }
     ]
@@ -367,13 +367,13 @@
       "key": "plus",
       "label": "Even or plus money",
       "w": 62,
-      "l": 62,
+      "l": 63,
       "push": 0,
       "void": 0,
-      "units": 14.25,
-      "hit_rate": 0.5,
-      "needed": 0.4482,
-      "n": 124,
+      "units": 13.25,
+      "hit_rate": 0.496,
+      "needed": 0.4476,
+      "n": 125,
       "exploratory": true
      }
     ]
@@ -383,12 +383,12 @@
    {
     "date": "2026-12-10",
     "w": 0,
-    "l": 0,
+    "l": 1,
     "push": 0,
     "void": 0,
-    "units": 0,
+    "units": -1.0,
     "n": 1,
-    "graded": false
+    "graded": true
    },
    {
     "date": "2026-12-09",
@@ -805,10 +805,10 @@
  "nights": [
   {
    "date": "2026-12-10",
-   "graded": false,
+   "graded": true,
    "w": 0,
-   "l": 0,
-   "units": 0,
+   "l": 1,
+   "units": -1.0,
    "entries": [
     {
      "id": "2026-12-10:2026020508:8476887:points:1.5:over",
@@ -827,9 +827,9 @@
        "at": "2026-12-10T19:32:39-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "L",
+     "actual": "had 0",
+     "units": -1.0,
      "pulled": {
       "at": "2026-12-10T20:16:30-05:00",
       "reason": "Hard Rock moved it to +170"
