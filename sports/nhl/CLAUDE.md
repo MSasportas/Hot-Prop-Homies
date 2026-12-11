@@ -7,13 +7,13 @@ Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page 
 ## Start of every session (do this before anything else)
 1. `git pull --rebase origin main`. A GitHub Actions timer commits about every 10 minutes, so the local copy is always behind.
 2. Read `sports/nhl/TEAM.md` (core: sections 1-3, 6 and the loading map). It is the operating document; its map says which `team/` files to load for your task, and you load them BEFORE any decision that depends on them (rules and edge: 04; pipeline: 05; gaps: 07; rule change: 04 + 08). Priority order for conflicts:
-   1. `config/rules.json` — executable truth on any rule value
+   1. `config/rules.json` — executable truth on any rule state or value (live or off, on or off, thresholds); docs follow it, never the reverse
    2. TEAM.md — operating document
    3. This file
    Exception: "Fixed" items in this file (Matt's betting constraints) override everything, including rules.json.
    If TEAM.md and rules.json disagree, flag the discrepancy and update TEAM.md.
 3. Before every push: `git pull --rebase origin main`, then push. Never force-push. Never rewrite history.
-4. Update TEAM.md last (a one-line entry at the top of `team/09-session-log.md`, plus any known gaps in `team/07-gaps-risks.md`), then hand it to the Engineer to commit and push.
+4. Update TEAM.md last (documentation only, whoever the session is: a one-line entry at the top of `team/09-session-log.md`, plus any known gaps in `team/07-gaps-risks.md`; on any rule change also the 04 LIVE STATE box and sections 1-3 in the same PR), then hand it to the Engineer to commit and push. Responsibilities are unchanged: the CEO never edits files and the Engineer makes every commit.
 5. If a push is refused for lack of access, say so in one line and continue read-only.
 
 ## Context

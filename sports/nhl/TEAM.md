@@ -24,12 +24,12 @@ Live page: https://msasportas.github.io/Hot-Prop-Homies/ · Repo: MSasportas/Hot
 
 ## 1. The product
 Every NHL game day: every leg that qualifies at a real Hard Rock (`hardrockbet`) price, ranked best first, each
-with the price, our chance vs the price's break-even and a one-line reason, plus 2-3 leg parlays from the top legs.
+with the price, our chance vs the price's break-even and a one-line reason. (Parlays are off.)
 The page updates through the day; each pick shows how settled it is (Early / Lineup confirmed / Locked), and
 pulled picks stay visible with the reason. Dark, phone first (~380px). The Record is the scoreboard.
 
-**Customer facts (fixed):** Matt; Hard Rock Florida only; no leg worse than -200 (plus money fine); parlays 2-3 legs;
-markets are player shots on goal and goalie saves only (no sides, totals or other props); bets any time from morning to puck drop. **2026-10-28 (Matt): the second market is now PLAYER POINTS, not goalie saves, research-only until it shows an edge (item 28); shots stays the only live market.** **2026-11-03 (Matt): sides and totals (moneyline, puck line, game total) are TRACKED from the same books, research only, never picks (`data/featured/`, section 5).**
+**Customer facts (fixed):** Matt; Hard Rock Florida only; no leg worse than -200 (plus money fine); parlays OFF;
+live markets are player shots on goal and player points only (no goalie saves, sides, totals or other props); bets any time from morning to puck drop. **2026-10-28 (Matt): the second market became PLAYER POINTS, not goalie saves; 2026-11-12 (Matt): points went LIVE (section 4, section 8). Shots and points are the live markets.** **2026-11-03 (Matt): sides and totals (moneyline, puck line, game total) are TRACKED from the same books, research only, never picks (`data/featured/`, section 5).**
 **Fixed:** the Record. Every pick and parlay exactly as shown, graded after the game at the posted price,
 append-only, pulled picks kept and marked. Nothing edited or dropped. It is the only reporting Matt wants.
 **Come to Matt only for:** more odds keys, paying for something, a GitHub setting we can't reach. Exact taps, one

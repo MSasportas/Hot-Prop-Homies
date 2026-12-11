@@ -7,7 +7,7 @@ Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page 
 ## Start of every session
 1. `git pull --rebase origin main` before reading any data files.
 2. Read `sports/nba/TEAM.md` (core: sections 1-3, 6 and the loading map) — it is the operating document and source of truth. Its map says which `team/` files to load for your task; load them BEFORE any decision that depends on them (rules and edge: 04; pipeline: 05; gaps: 07; rule change: 04 + 08).
-3. When TEAM.md and `config/rules.json` disagree on any rule value, `config/rules.json` is the executable truth — flag the discrepancy and update TEAM.md.
+3. `config/rules.json` is the executable truth on any rule state or value (on/off, thresholds); docs follow it, never the reverse. Priority: rules.json, then TEAM.md, then this file ("Fixed" items in Matt's betting constraints beat all). If TEAM.md disagrees, flag it and update TEAM.md (the LIVE STATE box in 04 and sections 1-3 in the same PR as any rule change). The CEO does not edit files; the Engineer commits.
 4. Before every push: `git pull --rebase origin main`, then push. Never force-push.
 
 ## Current state — keep current with TEAM.md
