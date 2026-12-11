@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-10T19:20:02-05:00",
+ "finished_at": "2026-12-10T19:27:07-05:00",
  "slate": "2026-12-10",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.3
+   "sec": 0.1
   },
   "rosters": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.3
+   "sec": 0.4
   },
   "lineups": {
    "ok": true,
@@ -21,11 +21,11 @@
   },
   "odds": {
    "ok": true,
-   "sec": 2.3
+   "sec": 0.4
   },
   "engine": {
    "ok": true,
-   "sec": 2.6
+   "sec": 1.9
   },
   "grade": {
    "ok": true,
@@ -134,7 +134,7 @@
   "cost_per_read": 4
  },
  "spent_today": 452,
- "odds_note": "2 game(s) priced",
+ "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
  "graded_now": 0,
@@ -148,7 +148,7 @@
    "failed": 0
   },
   "odds": {
-   "ok": 3,
+   "ok": 0,
    "failed": 0
   }
  },
@@ -156,11 +156,11 @@
  "unmatched": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48673380570",
-  "iteration": 6,
-  "chain_link": 107,
+  "run_id": "48681339033",
+  "iteration": 1,
+  "chain_link": 108,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
-  "run_started_at": "2026-12-10T18:34:03-05:00"
+  "run_started_at": "2026-12-10T19:26:04-05:00"
  },
  "thin_streak": 1,
  "thin_alert": false,
@@ -169,13 +169,13 @@
   "active": false,
   "rule": "pin_solo",
   "probation_lines": [
-   "NP1: first 50 bets on a short leash (1 so far)."
+   "New rule, still on trial: first 50 bets (1 so far)."
   ],
   "n": 160,
   "roi_pct": 5.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-10T19:20:02-05:00",
+  "at": "2026-12-10T19:27:07-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
