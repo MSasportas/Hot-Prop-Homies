@@ -1,3 +1,10 @@
+## 2026-12-10, Run 46 (Researcher; SHR1 registration, NBA, paper Lab test)
+Matt approved (Yes look at it): a forward test of the backtest lead. Registered before any 2026-12-11 odds. Full rule, pass bar and kill bar: HYPOTHESES.md (Run 46).
+- Lead (backtest, not forward): assists OVER, season hit rate over the same line >= 55%, 10+ prior games. 513 bets, 59.1% vs 56.0% BE, +5.3% ROI, p about 0.09 uncorrected, picked from about 100 cells. Capped (-200 or better): 510 bets, +5.4%. Streak sub-cut (5/5 + 8/10): 31 bets, 23-8.
+- Forward: first slate 2026-12-11. Gating track = capped. Companion = all prices. Sub-cut = streak. Forward n 0.
+- Status: ACTIVE. Not a live pick. READY FOR SHARP: no. No Discord, page-pick or Record effect.
+- Blocked on an Engineer change: the scorer (research/lab_shr.json) does not exist yet, so the Lab card will show no numbers until it ships.
+
 ## 2026-12-10, Run 45 (Researcher scheduled daily; RAW PAYOUT VS PINNACLE + C-READ TIME SPLIT, NBA, priorities 2-3)
 Registered before any test: Z45na/nb/nc in HYPOTHESES.md (Run 45). Code research/code/run45/nba_z45.py, output nba_z45_results.txt. Stored data only (43 nights), no key. Forward from 2026-12-10 (none yet).
 - Z45na early C read (<19:00 ET), Pinnacle EV >= +2%: n 31, 20-11, +10.12u, ROI +32.6% [+9.8, +60.8], CLV_pin -1.6%, placebo p .68. Too small (n < 150), CLV negative.
