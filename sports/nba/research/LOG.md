@@ -1,8 +1,9 @@
 ## 2026-12-10, Run 46 (Researcher; SHR1 registration, NBA, paper Lab test)
 Matt approved (Yes look at it): a forward test of the backtest lead. Registered before any 2026-12-11 odds. Full rule, pass bar and kill bar: HYPOTHESES.md (Run 46).
-- Lead (backtest, not forward): assists OVER, season hit rate over the same line >= 55%, 10+ prior games. 513 bets, 59.1% vs 56.0% BE, +5.3% ROI, p about 0.09 uncorrected, picked from about 100 cells. Capped (-200 or better): 510 bets, +5.4%. Streak sub-cut (5/5 + 8/10): 31 bets, 23-8.
+- Lead (backtest, not forward): assists OVER, season hit rate over the same line >= 55%, 10+ prior games, picked from about 100 cells. Full 2026-27 season history (corrected 2026-12-11, see below): 590 graded, 342-248, 58.0% vs 56.2% BE, +2.7% ROI, z 0.72. Capped (-200 or better): 586 graded, 339-247, +2.6%. Streak sub-cut (5/5 + 8/10): 33 graded, 22-11.
 - Forward: first slate 2026-12-11. Gating track = capped. Companion = all prices. Sub-cut = streak. Forward n 0.
 - Status: ACTIVE. Not a live pick. READY FOR SHARP: no. No Discord, page-pick or Record effect.
+- Correction 2026-12-11 (before any forward bet was graded): the first numbers (513 bets, +5.3% ROI; streak 23-8) used the state box only and missed the 43 seed games of 2026-10-20..10-25. Prior-game history is now the full season (seed + state, deduped by game, as the other Lab tracks). Rule text and the 2026-12-11 start unchanged; the lead is weaker than first reported. Grading is from the same merged box.
 - Blocked on an Engineer change: the scorer (research/lab_shr.json) does not exist yet, so the Lab card will show no numbers until it ships.
 
 ## 2026-12-10, Run 45 (Researcher scheduled daily; RAW PAYOUT VS PINNACLE + C-READ TIME SPLIT, NBA, priorities 2-3)

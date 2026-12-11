@@ -1,7 +1,11 @@
 """SHR1 forward scorer (research/code/lab_forward.py, HYPOTHESES.md Run 46): assists overs at Hard Rock, season hit rate 55%+."""
+import gzip
+import json
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NBA = os.path.dirname(HERE)
@@ -134,6 +138,50 @@ class TestBlock(unittest.TestCase):
         box = with_game(history([9] * 12), 6)
         block = lf.shr_block(lf.shr_bets(days(first), {DAY: {GID: close}}, box)["SHR1_cap"])
         self.assertEqual((block["clv_close"]["n"], block["clv_close"]["src"]), (1, "pinnacle"))
+
+
+class TestHistorySource(unittest.TestCase):
+    """The rule's history is the full 2026-27 season: seed games (before the state file starts) count as prior games."""
+
+    def write_box(self, root, rel, rows):
+        path = os.path.join(root, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with gzip.open(path, "wt") as fh:
+            json.dump(rows, fh)
+
+    def test_a_seed_only_game_counts_as_a_prior_game(self):
+        seed = list(history([9] * 5).values())                       # 5 games only in the seed
+        state = list(history([9] * 5).values())
+        for i, row in enumerate(state):                              # 5 different games only in the state file
+            row.update(game="s%d" % i, date="2026-11-%02d" % (i + 10))
+        state.append(with_game({}, 6)[(GID, PID)])
+        with tempfile.TemporaryDirectory() as root:
+            self.write_box(root, "data/seed/players_2026-27.json.gz", seed)
+            self.write_box(root, "data/state/box/players_2026-27.json.gz", state)
+            with mock.patch.object(lf.np_disc, "R", root + os.sep):
+                box = lf.np_disc._load_box()
+        out = lf.shr_bets(days(fetch("2026-12-11T10:00:00-05:00", -120)), {}, box)["SHR1_cap"]
+        self.assertEqual([b["res"] for b in out], ["W"])             # 10 prior games only with the seed's 5
+
+
+class TestExport(unittest.TestCase):
+    def test_export_writes_the_summary_with_all_four_blocks(self):
+        box = with_game(history([9] * 12), 6)
+        with tempfile.TemporaryDirectory() as root:
+            with mock.patch.object(lf, "R", root + os.sep), mock.patch.object(lf, "retired", return_value=set()):
+                doc = lf.export_shr(days(fetch("2026-12-11T10:00:00-05:00", -120)), box)
+            with open(os.path.join(root, "data", "research", "lab_shr.json"), encoding="utf-8") as fh:
+                written = json.load(fh)
+        self.assertEqual(written, doc)
+        self.assertEqual(sorted(k for k in written if k != "updated_at"), ["SHR1_all", "SHR1_cap", "SHR1s_all", "SHR1s_cap"])
+        self.assertEqual((written["SHR1_cap"]["w"], written["SHR1_cap"]["l"]), (1, 0))
+
+    def test_a_retired_block_is_not_written(self):
+        box = with_game(history([9] * 12), 6)
+        with tempfile.TemporaryDirectory() as root:
+            with mock.patch.object(lf, "R", root + os.sep), mock.patch.object(lf, "retired", return_value={"SHR1_cap"}):
+                doc = lf.export_shr(days(fetch("2026-12-11T10:00:00-05:00", -120)), box)
+        self.assertNotIn("SHR1_cap", doc)
 
 
 if __name__ == "__main__":

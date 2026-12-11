@@ -3,7 +3,7 @@ Reads data/odds/*.json, data/odds_close/*.json, data/shadow/*.json, data/state/i
 data/research/lab_np.json, lab_lva.json, lab_r28.json and lab_shr.json (research only: never picks, never the Record). run.py's nightly
 research step runs this file. Every bet is graded at the Hard Rock price posted on the side actually bet.
 """
-import collections, datetime, glob, gzip, json, os, statistics, sys
+import collections, datetime, glob, json, os, statistics, sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")) + os.sep
 sys.path.insert(0, R + "scripts")
@@ -22,8 +22,7 @@ SHR_STREAK_RECENT = 5   # SHR1s: over in each of the last 5 played games ...
 SHR_STREAK_WINDOW = 10  # ... and in at least SHR_STREAK_MIN of the last 10
 SHR_STREAK_MIN = 8
 SHR_MARKET = "assists"
-SHR_BOX = "data/state/box/players_2026-27.json.gz"   # the registered history: np_disc._load_box() also merges the seed, which adds pre-10-26 games
-SHR_VIEWS = ("cap", "all")   # cap: price >= PRICE_MIN (Matt's -200 rule); all: any price
+SHR_VIEWS = ("cap", "all")   # cap: price >= PRICE_MIN (no leg worse than -200, no upper limit); all: any price
 EPS = 1e-9              # float slack on the threshold test, as engine.py
 NP_RUNNERS = {"NP1": np_disc.run_np1, "NP2": np_disc.run_np2, "NP3": np_disc.run_np3, "NP4": np_disc.run_np4}
 EMPTY_TALLY = {"w": 0, "l": 0, "units": 0.0, "pending": 0, "push": 0, "void": 0}
@@ -362,12 +361,6 @@ def export_r28(days=None, box=None):
 
 
 # ---------------------------------------------------------------- SHR1 (HYPOTHESES.md, Run 46)
-def load_state_box():
-    """{(game, pid): row} from the season box file alone (see SHR_BOX)."""
-    with gzip.open(R + SHR_BOX, "rt") as fh:
-        return {(row["game"], row["pid"]): row for row in json.load(fh)}
-
-
 def played_assists(box):
     """{pid: [(date, assists)]} of every played game (not DNP, minutes present), oldest first."""
     hist = collections.defaultdict(list)
@@ -461,7 +454,7 @@ def shr_block(bets):
 
 def export_shr(days=None, box=None):
     days = np_disc.load_days() if days is None else days
-    box = load_state_box() if box is None else box
+    box = np_disc._load_box() if box is None else box
     gone = retired("research/lab_shr.json")
     bets = shr_bets(days, load_closes(), box)
     doc = {tid: shr_block(b) for tid, b in bets.items() if tid not in gone}
