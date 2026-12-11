@@ -918,3 +918,11 @@ Ids Z45a (early C read), Z45b (late C read), Z45c (HR raw payout beats Pinnacle 
 - Population: shots, read C, HR main line per player (no-vig over closest to 0.5), Pinnacle two-sided on same line (hold 0-15%). Z45a/b: side with EV >= +2% vs Pinnacle no-vig fair at HR price (-200..+200); a = C read before 18:00 ET, b = at/after 18:00. Z45c: either side where dec(HR) - dec(Pin) >= 0.15, price -200..+200. First per player/night, 1u flat, graded from data/shadow.
 - CLV not computable in NHL. Discovery = stored nights through 2026-12-09; forward from 2026-12-10. Pass bar rule 4 (n >= 150, ROI > 0, 90% CI > 0, CLV > 0). Discovery bar for forward + Lab card: n >= 60, ROI > 0, CI lo > 0.
 Code: sports/nhl/research/code/run45/z45.py.
+
+## Run 46 (Researcher, 2026-12-11 daily; registered before any test). TEAM-CLUSTERED PINNACLE GAP + PLAYER-LEVEL GAP PERSISTENCE (book comparison, priority 2)
+Ids Z46a, Z46b. New: closed gap ideas judge each player alone (Z42a used HR vs the median, not Pinnacle, and both teams). Z46a asks whether a Pinnacle gap shared by several same-team players in one game (a team-level HR mispricing, not one-off noise) is real; Z46b asks whether the same player's HR-vs-Pinnacle gap repeats night to night.
+- Population: read C, shots, HR main line per player, Pinnacle two-sided same line, price -200..+200, side with EV >= +2% vs Pinnacle no-vig at HR's price. First per player per night, 1u flat, graded from box. Baseline = all such EV >= +2% bets.
+- Z46a: bet only when >= 3 players of the SAME team in the same game have a qualifying gap on the SAME side (side = over or under). Team from the odds fetch where present, else skipped.
+- Z46b: bet only when the same player had a qualifying gap (EV >= +2%) on the same side on his previous stored night with a C read.
+- CLV: not computable (NHL has no read after C). Discovery = all stored nights through 2026-12-10; forward from 2026-12-11. Pass bar rule 4 (n >= 150 fwd, ROI > 0, 90% CI > 0, CLV > 0). Discovery bar for forward + Lab card: n >= 60 graded, ROI > baseline by >= 5 pts, 90% CI lower bound > 0.
+Code: sports/nhl/research/code/run46/z46.py.

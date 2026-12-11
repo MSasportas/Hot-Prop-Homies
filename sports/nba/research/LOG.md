@@ -1,3 +1,11 @@
+## 2026-12-11, Run 47 (Researcher scheduled daily; NBA PORT OF Z46: TEAM-CLUSTERED PINNACLE GAP + PLAYER GAP PERSISTENCE, priority 2)
+Registered before any test: Z46na/Z46nb in HYPOTHESES.md (Run 46b). Code research/code/run46/nba_z46.py, output nba_z46_results.txt. Stored data only (44 nights), no key. Forward from 2026-12-11 (none yet).
+- Baseline (rebounds + threes, Pinnacle EV >= +2% at C): n 31 graded, 15-16, +0.35u, ROI +1.1% [-28.4, +29.0], CLV_pin -1.4%.
+- Z46na >= 3 same-game same-side gaps: n 6 (4-2). Z46nb persistence: n 1. UNTESTABLE: the NBA Pinnacle gap population is only ~31 bets in 44 nights, too thin to split.
+**Verdict: UNTESTABLE (sample). No candidate. READY FOR SHARP: no. No Lab card.**
+Z45 forward (nba_z45.py re-run): see nba_z45_results.txt; forward nights still too few to read. Auto-scorer's latest entry AH10 (2026-12-11): large-move unders 3-4 vs 4+ pts, forward n 505 graded ROI -4.5%, CLV -3.0%: BELOW BAR. Nothing READY FOR SHARP.
+Next: (1) NBA Pinnacle-gap ideas cannot reach n by splitting; only pooled tests are worth running; (2) SHR1 scorer (Engineer) still pending.
+
 ## 2026-12-10, Run 46 (Researcher; SHR1 registration, NBA, paper Lab test)
 
 ## 2026-12-11, AH10 (auto; Large move unders by size band (3-4 vs 4+))

@@ -1,3 +1,13 @@
+## 2026-12-11, Run 47 (Researcher scheduled daily; TEAM-CLUSTERED PINNACLE GAP + PLAYER-LEVEL GAP PERSISTENCE, shots, priority 2)
+Registered before any test: Z46a/Z46b in HYPOTHESES.md (Run 46). Code research/code/run46/z46.py, output z46_results.txt. Stored data only (58 odds nights), no key. Forward from 2026-12-11 (none yet).
+- Baseline (HR shots, Pinnacle EV >= +2% at C): n 333 graded, 159-174, -7.72u, ROI -2.3% [90% CI -10.9, +6.2].
+- Z46a >= 3 same-team same-side gaps in one game: n 0. UNTESTABLE, clusters never form.
+- Z46b same player had a same-side gap on his previous stored night: n 96 graded, 53-43, +15.47u, ROI +16.1% [-2.0, +34.2], placebo p .62. Above baseline by 18 pts, but CI spans zero, n < 150, one of 2 variants today, and the placebo (random sets of that size) matches it 62% of the time.
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED / untestable. Z46b is a watch lead only (misses the discovery bar: CI lower bound > 0). No Lab card. READY FOR SHARP: no.**
+Forward re-score (run_all.sh ran clean through the scorers; regenerated lab/fwd files not committed): MM3a n131 -5.4%, MM5a n123 -14.7%, MM5b n113 -4.7%, NN2/NN4 negative. Nothing READY FOR SHARP.
+Next: (1) re-run z46.py as nights accrue; Z46b needs forward n >= 60 with CI lo > 0 before a Lab card; (2) Engineer: lab_export.py TypeError still open.
+
 ## 2026-12-10, Run 45 (Researcher daily; PUCK-TIME SPLIT OF THE PINNACLE GAP + RAW PAYOUT VS PINNACLE, shots, priorities 2-3)
 Registered before any test: Z45a/b/c in HYPOTHESES.md (Run 45). Code research/code/run45/z45.py, output z45_results.txt. Stored data only (57 odds nights), no key. Forward from 2026-12-10 (none yet).
 - Z45a early C read (<18:00 ET), EV >= +2% vs Pinnacle: n 44 graded, 16-28, -10.72u, ROI -24.4% [90% CI -48.3, +0.5].

@@ -377,3 +377,10 @@ Falsification: the backtest cell is a lead only. If the capped forward ROI is at
 Expectations, stated before data: at true zero edge, the joint-proposal simulation gives about a 23% chance of promotion by 100 bets. A promotion from this test is weak evidence. Bets within a night are correlated (same team, same game), so effective n is below n.
 Caveats: Hard Rock first-capture prices may not have been bettable later; the backtest CLV is vs Hard Rock's own last capture (not a true close); the assists market was removed from the live product on 2026-11-30 (TEAM.md, section 1, 2026-11-30 kill); this Lab test does not re-open assists for live picks and needs Matt's customer-fact decision before any live use.
 Code: scorer = research/code/lab_forward.py export_shr (Engineer spec, LOG 2026-12-10 entry; writes lab_shr.json). Until it runs, the Lab card shows no numbers.
+
+## Run 46b (Researcher, 2026-12-11 daily; registered before any test). NBA PORT OF NHL Z46: TEAM-CLUSTERED PINNACLE GAP + PLAYER-LEVEL GAP PERSISTENCE
+Ids Z46na, Z46nb. Counted as one pair of variants. Population: read C, rebounds + threes (live markets), HR main line, Pinnacle two-sided same line, price -200..+200, side with EV >= +2% vs Pinnacle no-vig. First per player/market/night, 1u flat, graded from box.
+- Z46na: >= 3 players in the same game and market with a qualifying gap on the same side; bet all of them (team not required, NBA fetch lacks a clean team field).
+- Z46nb: the same player and market had a qualifying gap on the same side on his previous stored night.
+- CLV_pin = last later Pinnacle read. Discovery through 2026-12-10; forward from 2026-12-11. Pass bar rule 4. Discovery bar: n >= 60 graded, ROI > baseline by >= 5 pts, CI lo > 0.
+Code: sports/nba/research/code/run46/nba_z46.py.
