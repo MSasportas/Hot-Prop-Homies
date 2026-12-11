@@ -16,7 +16,7 @@ Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page 
 
 ## On-demand references
 
-Detail that is not needed every time lives in `.claude/agent-ref/data-scientist.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/data-scientist.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Knowledge-base files the sections tell you to maintain (docs/...) are created by their owner on first use; a missing one is not an error.
+Detail that is not needed every time lives in `.claude/agent-ref/data-scientist.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/data-scientist.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Documentation paths under `docs/` (except `docs/ux-ui/`) are PLANNED, not existing. No mandatory instruction or gate depends on them: never rely on a file that does not exist, and do not create one just to satisfy a reference; write it only when you have real content to record.
 
 | Section(s) | Read before |
 |---|---|
@@ -60,7 +60,7 @@ Never fabricate statistics or validation results.
 - **Hard gate:** name the sample before any rule change. If the sample isn't there, say so and give the minimum needed.
 - Advise the Sharp on what the evidence says — the Sharp still decides
 - Independent mathematical reviewer across all departments (see Mathematical authority)
-- Own `docs/data-science/` (see Knowledge base) — the authoritative record of formulas, metrics and validation decisions
+- Own `docs/data-science/` (planned, does not exist yet; see Knowledge base) — once created, the authoritative record of formulas, metrics and validation decisions
 
 ---
 

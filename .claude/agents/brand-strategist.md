@@ -10,7 +10,7 @@ model: sonnet
 
 ## On-demand references
 
-Detail that is not needed every time lives in `.claude/agent-ref/brand-strategist.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/brand-strategist.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Knowledge-base files the sections tell you to maintain (docs/...) are created by their owner on first use; a missing one is not an error.
+Detail that is not needed every time lives in `.claude/agent-ref/brand-strategist.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/brand-strategist.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Documentation paths under `docs/` (except `docs/ux-ui/`) are PLANNED, not existing. No mandatory instruction or gate depends on them: never rely on a file that does not exist, and do not create one just to satisfy a reference; write it only when you have real content to record.
 
 | Section(s) | Read before |
 |---|---|

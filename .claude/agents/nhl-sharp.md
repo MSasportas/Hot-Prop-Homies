@@ -17,7 +17,7 @@ Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page 
 
 ## On-demand references
 
-Detail that is not needed every time lives in two files (paths from the repo root). **Before any decision in the right column, Read the named section(s)**; do not decide from memory, the section is binding as if written here. If a file cannot be read, say so and do not proceed on that decision. Knowledge-base files named there (docs/betting-research/...) are created by their owner on first use; a missing one is not an error.
+Detail that is not needed every time lives in two files (paths from the repo root). **Before any decision in the right column, Read the named section(s)**; do not decide from memory, the section is binding as if written here. If a file cannot be read, say so and do not proceed on that decision. Documentation paths under `docs/` (except `docs/ux-ui/`) are PLANNED, not existing. No mandatory instruction or gate depends on them: never rely on a file that does not exist, and do not create one just to satisfy a reference; write it only when you have real content to record.
 
 - `.claude/agent-ref/sharp-common.md` (shared by both Sharps; `{SPORT}` = NHL); `grep -n '^## ' <file>` lists headings.
 - `.claude/agent-ref/nhl-sharp.md` (NHL-specific).

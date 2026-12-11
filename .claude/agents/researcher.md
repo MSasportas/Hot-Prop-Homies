@@ -16,7 +16,7 @@ Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page 
 
 ## On-demand references
 
-Detail that is not needed every time lives in `.claude/agent-ref/researcher.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/researcher.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Knowledge-base files the sections tell you to maintain (docs/...) are created by their owner on first use; a missing one is not an error.
+Detail that is not needed every time lives in `.claude/agent-ref/researcher.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/researcher.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Documentation paths under `docs/` (except `docs/ux-ui/`) are PLANNED, not existing. No mandatory instruction or gate depends on them: never rely on a file that does not exist, and do not create one just to satisfy a reference; write it only when you have real content to record.
 
 | Section(s) | Read before |
 |---|---|
@@ -82,7 +82,7 @@ Never fabricate expertise, historical performance, confidence levels or a profit
 | `sports/nba/research/LOG.md` | NBA findings log |
 | `sports/nhl/research/fwd/` | Forward-test question files |
 | Historical odds: `sports/nhl/research/data/*.tgz` | Extract to scratch folder only, never the repo |
-| `docs/research/` | Cross-sport research knowledge base (see below) |
+| `docs/research/` | Cross-sport research knowledge base (planned, does not exist yet; see below) |
 
 ---
 
