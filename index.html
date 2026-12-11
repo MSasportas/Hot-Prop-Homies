@@ -861,6 +861,26 @@ body.trk-lock{overflow:hidden}
 .ph-dates{display:flex;gap:3px;margin-top:4px}
 .ph-date{flex:1;min-width:0;text-align:center;font:400 10px/12px var(--num);color:var(--muted)}
 @media (max-width:399px){.ph-date:nth-child(even){visibility:hidden}}  /* ten dates do not fit a phone: every other one, so none touch or push the page sideways */
+.ph-log{width:100%;max-width:560px;margin-top:16px;border-collapse:collapse;table-layout:fixed;font:400 13px/18px var(--num);font-variant-numeric:tabular-nums}
+.ph-log caption{padding:0 0 4px;font:600 12px/16px var(--num);color:var(--muted);text-align:left}
+.ph-log-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
+.ph-log-cap span{white-space:nowrap}
+.ph-log-cap span:last-child{margin-left:auto}
+.ph-log-line{color:var(--accent)}
+.ph-log th,.ph-log td{padding:6px 0;border-bottom:1px solid var(--line);text-align:right;color:var(--fg2);font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph-log thead th{border-top:1px solid var(--line2);padding:5px 0;font:600 var(--fs-10)/14px var(--num);text-transform:uppercase;color:var(--muted)}
+.ph-log th:nth-child(-n+2),.ph-log td:nth-child(2){text-align:left}
+.ph-log tbody th{font-size:12px;color:var(--muted)}
+.ph-log td.opp{color:var(--fg)}
+.ph-log .opp-at{font-size:11px;color:var(--muted)}
+.ph-log .sel{position:relative;background:var(--accent-soft);font-weight:700;color:var(--fg)}
+.ph-log thead .sel{color:var(--accent)}
+.ph-log td.sel.hit{background:var(--heat-good-1)}
+.ph-log td.sel.miss{background:var(--heat-bad-1)}
+.ph-log .glyph{margin-left:2px;font-size:9px}
+.ph-log .none{color:var(--muted);font-weight:400}
+.ph-log .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:339px){.ph-log .c-fg3m:not(.sel){display:none}}  /* 3PM is the one column dropped at 320 so the table fits without scrolling sideways */
 .ph-bet-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line2);border-radius:4px;font:600 12px/18px var(--num);color:var(--fg2);margin-top:8px}
 .ph-empty{margin-top:16px;font-size:13px;line-height:18px;color:var(--muted)}
 .ph-no-history{font-size:11px;line-height:15px;color:var(--muted);margin-top:4px;font-style:italic}
@@ -3547,6 +3567,55 @@ function renderOverUnder(pid, stat, pData) {
   return row;
 }
 
+/* Game-log table columns after DATE and OPP: the selected stat first (combos show the sum), then the stats it is not. */
+var GL_LOG_COLS = {
+  nba: { lead: ['min'], rest: ['pts', 'reb', 'ast', 'fg3m'] },
+  nhl: { lead: [], rest: ['sog', 'g', 'a', 'pts'] }
+};
+var GL_LOG_HEAD = { pts: 'Pts', reb: 'Reb', ast: 'Ast', fg3m: '3PM', min: 'Min', sog: 'SOG', g: 'G', a: 'A',
+  pts_reb: 'P+R', pts_ast: 'P+A', reb_ast: 'R+A', pra: 'PRA' };
+var GL_LOG_COL_WIDTH = { date: '38px', opp: '52px', sel: '40px', min: '28px' };
+var GL_LOG_NO_VALUE = '\u2014';
+function glLogCell(l, key) {
+  var v = l[key];
+  return h('td', { class: key === 'fg3m' ? 'c-fg3m' : null, text: v == null ? '--' : Math.round(v) });
+}
+function glLogSelCell(l, stat, line) {
+  var v = getStatVal(l, stat);
+  if (v == null) return h('td', { class: 'sel none', text: GL_LOG_NO_VALUE });
+  var call = line == null || v === line ? null : (v > line ? 'over' : 'under');
+  var cls = 'sel' + (call === 'over' ? ' hit' : call === 'under' ? ' miss' : '');
+  var td = h('td', { class: cls + (stat === 'fg3m' ? ' c-fg3m' : ''), style: 'color:' + (line == null ? 'var(--fg)' : glLabelColor(v, line)) }, String(Math.round(v)));
+  if (call) td.appendChild(h('span', { class: 'glyph', 'aria-hidden': 'true', text: call === 'over' ? '\u25B2' : '\u25BC' }));
+  if (line != null) td.appendChild(h('span', { class: 'vh', text: call || 'push' }));
+  return td;
+}
+function glLogOppCell(l) {
+  if (!l.opp) return h('td', { class: 'opp', text: '--' });
+  return h('td', { class: 'opp' }, h('span', { class: 'opp-at', text: l.home ? 'vs ' : '@ ' }), str(l.opp));
+}
+/* The open player's last ten games, newest first, with the selected stat beside today's line. Null when there are no games. */
+function renderGameLog(logs, stat, line) {
+  var rows = arr(logs).slice(-L10_GAMES).reverse();
+  if (!rows.length) return null;
+  var cfg = GL_LOG_COLS[glSport()];
+  var rest = cfg.rest.filter(function(k) { return k !== stat; });
+  var cols = cfg.lead.concat(rest);
+  var count = rows.length + (rows.length === 1 ? ' game' : ' games');
+  var caption = h('caption', null, h('div', { class: 'ph-log-cap' }, h('span', { text: 'Game log' }),
+    h('span', null, line == null ? null : h('span', { class: 'ph-log-line', text: 'Line ' + line }), line == null ? null : ' \u00B7 ', 'Last ' + count)));
+  var colgroup = h('colgroup', null, h('col', { style: 'width:' + GL_LOG_COL_WIDTH.date }), h('col', { style: 'width:' + GL_LOG_COL_WIDTH.opp }),
+    h('col', { class: 'sel' + (stat === 'fg3m' ? ' c-fg3m' : ''), style: 'width:' + GL_LOG_COL_WIDTH.sel }),
+    cols.map(function(k) { return h('col', { class: k === 'fg3m' ? 'c-fg3m' : null, style: GL_LOG_COL_WIDTH[k] ? 'width:' + GL_LOG_COL_WIDTH[k] : null }); }));
+  var head = h('tr', null, h('th', { scope: 'col', text: 'Date' }), h('th', { scope: 'col', text: 'Opp' }),
+    h('th', { scope: 'col', class: 'sel' + (stat === 'fg3m' ? ' c-fg3m' : ''), text: GL_LOG_HEAD[stat] || stat }),
+    cols.map(function(k) { return h('th', { scope: 'col', class: k === 'fg3m' ? 'c-fg3m' : null, text: GL_LOG_HEAD[k] }); }));
+  var body = rows.map(function(l) {
+    return h('tr', null, h('th', { scope: 'row', text: fShortDate(l.date) }), glLogOppCell(l), glLogSelCell(l, stat, line),
+      cols.map(function(k) { return glLogCell(l, k); }));
+  });
+  return h('table', { class: 'ph-log' }, caption, colgroup, h('thead', null, head), h('tbody', null, body));
+}
 function renderHistPlayer(hp) {
   top('Player Stats', false);
   app.appendChild(h('button', { class: 'ph-back', type: 'button',
@@ -3587,6 +3656,8 @@ function renderHistPlayer(hp) {
   var chart = phFullChartGl(logs, stat, line);
   if (chart) app.appendChild(chart);
   else app.appendChild(h('p', { class: 'ph-empty', text: 'No ' + stat + ' data yet.' }));
+  var gameLog = renderGameLog(logs, stat, line);
+  if (gameLog) app.appendChild(gameLog);
   app.appendChild(smallFoot());
   renderSlipBar();
 }
