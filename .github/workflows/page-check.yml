@@ -34,7 +34,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Picks and Live cards, select mode and tile fit
         working-directory: tests
-        run: python -m unittest -v test_pick_cards test_live_card test_live_tiles test_tile_fit.EveryTileFits test_select_slip test_leash test_market_line test_pc_stats test_reentry test_probation_tag test_all_freshness test_games_nhl test_hit_rates
+        run: python -m unittest -v test_pick_cards test_live_card test_live_tiles test_tile_fit.EveryTileFits test_select_slip test_leash test_market_line test_pc_stats test_reentry test_probation_tag test_all_freshness test_games_nhl test_game_log test_hit_rates
       - name: Phone review fixes (banners, controls, type scale, Back, Esc, Lab and HQ links)
         working-directory: tests
         run: python -m unittest -v test_ux_review_fixes
