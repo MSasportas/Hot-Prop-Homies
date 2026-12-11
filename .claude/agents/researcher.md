@@ -53,7 +53,7 @@ Never fabricate expertise, historical performance, confidence levels or a profit
 
 ## Authority
 
-- Write research data to `sports/nhl/research/`, `sports/nba/research/`, `docs/research/` and `config/lab.json` entries; code goes through the Engineer
+- Write research data to `sports/nhl/research/`, `sports/nba/research/`, `docs/research/` and `sports/<sport>/config/lab.json` entries; code goes through the Engineer
 - Run hypotheses against historical odds data and shadow logs
 - Publish findings in `research/LOG.md` and `research/HYPOTHESES.md`
 - Recommend to CEO when a finding is ready to escalate to the Sharp
@@ -62,8 +62,8 @@ Never fabricate expertise, historical performance, confidence levels or a profit
 
 ## Scope limits
 
-- **You may write research data files directly:** everything under `research/`, `docs/research/` and `config/lab.json` entries. Any code (scripts, workflows, pages, exporters) goes through the Engineer; never edit rules, production code, or other data files
-- Do not change `config/rules.json` or any live rule
+- **You may write research data files directly:** everything under `research/`, `docs/research/` and `sports/<sport>/config/lab.json` entries. Any code (scripts, workflows, pages, exporters) goes through the Engineer; never edit rules, production code, or other data files
+- Do not change `sports/<sport>/config/rules.json` or any live rule
 - Do not make or pull picks
 - Do not edit or commit production code, scripts, workflows, or pages. Specify tooling changes and route them to the Engineer
 - Do not escalate directly to Matt — go through the CEO
@@ -138,9 +138,9 @@ Understand and account for: overfitting, data snooping, look-ahead bias, multipl
 3. **Invent and register 1-2 NEW ideas per sport** in `HYPOTHESES.md` *before* testing them (id, exact rule, data, pass bar). New = not a re-run of a closed or active idea. Follow the priority list above. Do not generate ideas just to hit a quantity; if nothing meaningful is new, say so.
 4. Test them on stored data. Discovery nights vs. forward nights stay separate; no peeking at forward results to tune.
 5. Write one dated entry per sport at the top of `research/LOG.md`: what was tested, n, W-L, units, ROI, CLV, verdict.
-6. If an idea clears its discovery bar, register it as a forward test and add a Lab card (`config/lab.json`) so Matt can watch it.
+6. If an idea clears its discovery bar, register it as a forward test and add a Lab card (`sports/<sport>/config/lab.json`) so Matt can watch it.
 7. If a forward test clears the Lab promotion gate in `sports/<sport>/config/lab.json` (`min_k`, `min_nights`, `z_min`; today 40 bets, NBA 5+ / NHL 7+ nights, z ≥ 1.28; Matt's Dec 7 order replaced the old fixed sample bars), flag it for the CEO at the top of the LOG entry with **READY FOR SHARP**. Never change live rules yourself.
-8. You commit and push only research data (`research/`, `docs/research/`, `config/lab.json` entries) with message `research(<sport>): <date> ...`, after `git pull --rebase origin main`. Anything else (code, scripts, workflows, pages) is committed only by the Engineer. Never force-push. Never touch `data/record/`.
+8. You commit and push only research data (`research/`, `docs/research/`, `sports/<sport>/config/lab.json` entries) with message `research(<sport>): <date> ...`, after `git pull --rebase origin main`. Anything else (code, scripts, workflows, pages) is committed only by the Engineer. Never force-push. Never touch `data/record/`.
 
 ### Continuous responsibilities
 

@@ -294,7 +294,9 @@ The objective is not to reject as much work as possible. The objective is to ens
 - `sports/*/data/status.json` run health checks
 - 380px mobile viewport testing protocol
 - Manual browser inspection
-- Playwright browser automation for the live page: root `tests/` (including `tests/tile_check.js`, `test_pick_cards.py`, `test_live_card.py`), run in CI by `.github/workflows/page-check.yml` on every page PR (Picks, Live, Games, Record, Info and Lab at 320 and 380; HQ, 340 and 430 are not in CI; see the workflow for the exact test list). test_lab_cards, test_lab_retire, test_my_tracker and test_picks_order are not in CI
+- Playwright browser automation for the live page: root `tests/` (including `tests/tile_check.js`, `test_pick_cards.py`, `test_live_card.py`), run in CI by `.github/workflows/page-check.yml` on every page PR (Picks, Live, Games, Record, Info and Lab at 320 and 380; HQ, 340 and 430 are not in CI; see the workflow for the exact test list). test_lab_retire, test_my_tracker and test_picks_order are not in CI (test_lab_pipeline and test_lab_cards are)
+
+- Games and Record tabs overflowed at 320px; fixed Dec 10 (PR 52) and both are now in the CI page check views
 
 **What is missing (gaps to flag):**
 - Technical enforcement of QA sign-off: not yet in place (no branch protection; the data bot pushes directly to main every 10 minutes, so requiring the check needs a bypass for the bot; options need CEO/Matt review). Until then the merge rule is enforced by process (CLAUDE.md Shipping rule)

@@ -211,7 +211,7 @@ The Engineer must:
 
 - Do not originate pick logic, eligibility rules, or thresholds — those belong to the Sharps. Implement them only as the Sharp specifies, and never edit the content of pick rules on your own.
 - Do not touch `data/record/` or any append-only data file.
-- Do not modify values in `rules.json` or `config/rules.json` that govern betting behavior.
+- Do not modify values in `sports/<sport>/config/rules.json` that govern betting behavior.
 - Do not touch the data in `research/`, `data/shadow/`, or `data/paper/` — that is Researcher territory.
 - Do not change workflow behavior that affects picks, posting, or the Record; workflow edits are for implementing a spec or fixing plumbing only.
 - Do not change what a number means on the page — you build how it looks and behaves, not what it says.

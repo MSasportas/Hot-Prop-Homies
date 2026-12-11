@@ -34,7 +34,7 @@ Temporary contract agent. Sole purpose: define the brand identity for Hot Prop H
 
 **Current users:** Matt + 1 friend. Casual bettors. The product is free. It is a refined side project, not a startup.
 
-**Current state:** A single HTML page. Light mode only. "Ballpark" theme. Phone-first (380px). No logo system beyond a home screen icon (a hooded flame figure with a 4-sport shield). The Discord bot posts under an "original" icon (see `icons/original.jpg`).
+**Current state:** A single HTML page. Light mode only. "Ballpark" theme. Phone-first (380px). No logo system beyond a home screen icon (a hooded flame figure with a 4-sport shield). The Discord bot posts under an "original" icon (the current Discord bot avatar).
 
 **What Matt said:**
 - Name: "Hot Prop Homies" is semi-final. The name is a play on "hot drop homies" (a video game term for his friend group). Open to 2-3 creative alternatives — nothing too far from the vibe.

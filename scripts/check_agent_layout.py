@@ -22,7 +22,7 @@ SHARPS = ("nba-sharp", "nhl-sharp")
 EDITED = {("data-scientist", "## Sample gate rules"), ("researcher", "## Daily routine"), ("qa", "## 41."), ("qa", "## Sign-off Format"),
           ("nhl-sharp", "## Current rules"), ("nba-sharp", "## Current rules"), ("nhl-sharp", "## Rule change gate"),
           ("nba-sharp", "## Rule change gate"), ("nba-sharp", "## Open items"), ("qa", "## 6."), ("qa", "## Key Files"), ("nhl-sharp", "## Scope limits"),
-          ("nba-sharp", "## Scope limits"), ("nba-sharp", "## Authority"), ("brand-strategist", "## Files to read")}
+          ("nba-sharp", "## Scope limits"), ("nba-sharp", "## Authority"), ("nba-sharp", "## Identity"), ("researcher", "## Authority"), ("researcher", "## Scope limits"), ("engineer", "## Scope Limits"), ("brand-strategist", "## Context"), ("brand-strategist", "## Files to read")}
 MUST_CONTAIN = {"nba-sharp": ["decided 2026-11-03"], "researcher": ["Anything else (code, scripts, workflows, pages) is committed only by the Engineer", "lab.json"], "data-scientist": ["lab.json", "leash.json"], "qa": ["NO SHIP", "Non-negotiable gates"], "nhl-sharp": ["08-rule-log.md"], "engineer": ["Never merge"], "ux-expert": ["Specs only"], "data-scientist": ["Do not edit or commit code"]}
 
 
