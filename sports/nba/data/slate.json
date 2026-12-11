@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 4032,
+   "pool_left": 4028,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -27,7 +27,7 @@
   "last_read_at": "2026-12-10T22:10:02-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-10T22:10:02-05:00"
+   "at": "2026-12-10T22:20:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-10T22:10:02-05:00",
+    "at": "2026-12-10T22:20:01-05:00",
     "confirmed": [
      "BKN",
      "CHA",
@@ -334,8 +334,8 @@
    "start": "2026-12-10T19:30:00-05:00",
    "away": "NOP",
    "home": "BKN",
-   "state": "in",
-   "detail": "12.0 - OT",
+   "state": "post",
+   "detail": "Final/OT",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -465,7 +465,7 @@
    "away": "TOR",
    "home": "MIL",
    "state": "in",
-   "detail": "7:05 - 4th",
+   "detail": "3:27 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -526,7 +526,7 @@
    "away": "POR",
    "home": "DAL",
    "state": "in",
-   "detail": "11:38 - 4th",
+   "detail": "8:12 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -587,7 +587,7 @@
    "away": "OKC",
    "home": "PHX",
    "state": "in",
-   "detail": "1:36 - 2nd",
+   "detail": "Halftime",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -651,8 +651,8 @@
    "start": "2026-12-10T22:00:00-05:00",
    "away": "DEN",
    "home": "GSW",
-   "state": "pre",
-   "detail": "12/10 - 10:00 PM EST",
+   "state": "in",
+   "detail": "7:38 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -716,8 +716,8 @@
    "start": "2026-12-10T22:00:00-05:00",
    "away": "UTA",
    "home": "LAL",
-   "state": "pre",
-   "detail": "12/10 - 10:00 PM EST",
+   "state": "in",
+   "detail": "9:18 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -781,8 +781,8 @@
    "start": "2026-12-10T22:00:00-05:00",
    "away": "MIN",
    "home": "SAC",
-   "state": "pre",
-   "detail": "12/10 - 10:00 PM EST",
+   "state": "in",
+   "detail": "6:52 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -962,7 +962,11 @@
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-10T18:30:04-05:00",
-   "result": null,
+   "result": {
+    "result": "L",
+    "actual": "12 rebounds",
+    "units": -1.0
+   },
    "links": null,
    "rank": null
   },
@@ -1020,7 +1024,11 @@
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-10T18:30:04-05:00",
-   "result": null,
+   "result": {
+    "result": "L",
+    "actual": "13 rebounds",
+    "units": -1.0
+   },
    "links": null,
    "rank": null
   },
@@ -1155,6 +1163,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-10T22:10:02-05:00",
- "status_at": "2026-12-10T22:10:02-05:00"
+ "generated_at": "2026-12-10T22:20:01-05:00",
+ "status_at": "2026-12-10T22:20:01-05:00"
 }
