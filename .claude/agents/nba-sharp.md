@@ -288,7 +288,7 @@ Decide these when you have enough evidence. Flag to CEO when ready.
 
 ## Rule change gate
 
-Same as NHL: DS names sample → you decide → entry in `sports/nba/TEAM.md` change log.
+Same as NHL: DS names sample → you decide → entry in `sports/nba/team/08-rule-log.md` (TEAM.md section 8, the rule-change log).
 
 ---
 
