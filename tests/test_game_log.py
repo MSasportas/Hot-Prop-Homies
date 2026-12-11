@@ -22,6 +22,9 @@ LOG = "table.ph-log"
 NBA_FIXTURE, NBA_PLAYER = "open-picks", "Kobe Brown"
 NHL_FIXTURE, NHL_PLAYER = "games-nhl", "Tom Wilson"
 OLD_GAMELOGS_DATE = "2026-12-06"
+NHL_GOAL_LINE = 0.5
+STALE_NOTE = "Lines update after the next run."
+CHART_BAR = ".ph-col .ph-bar"
 NBA_LINES = {"pts": 15.5, "reb": 4.5, "ast": 2.5, "fg3m": 0.5}  # the fixture's NBA player has no Hard Rock prices, so none are listed without these
 NO_SIDEWAYS_SCROLL = "() => document.documentElement.scrollWidth <= window.innerWidth"
 PNG_1X1 = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6300010000000500010d0a2db40000000049454e44ae426082")
@@ -40,6 +43,23 @@ def with_nba_lines(doc):
 
 def with_old_date(doc):
     doc["date"] = OLD_GAMELOGS_DATE
+
+
+def with_nhl_goal_line(doc):
+    for player in doc["players"].values():
+        player["lines"] = {"hardrock": dict(player.get("lines", {}).get("hardrock", {}), g=NHL_GOAL_LINE)}
+
+
+def with_zero_threes(doc):
+    """Every NBA player's 3PM is 0 in every game (a real case: a centre who never shoots them)."""
+    for player in doc["players"].values():
+        for log in player["logs"]:
+            log["fg3m"] = 0
+
+
+def with_null_newest_points(doc):
+    for player in doc["players"].values():
+        player["logs"][-1]["pts"] = None
 
 
 def player_logs(fixture, name):
@@ -178,6 +198,59 @@ class GameLog(unittest.TestCase):
         self.assertEqual(page.locator(".ph-tline").count(), 0)
         self.assertEqual(page.locator(LOG + " .hit, " + LOG + " .miss, " + LOG + " .glyph").count(), 0)
         self.assertNotIn("Line", page.locator(LOG + " caption").inner_text())
+        ctx.close()
+
+    def test_a_stat_that_is_all_zeros_still_draws_the_chart_and_the_table(self):
+        for width in PHONE_WIDTHS:
+            ctx, page = self.open_player(NBA_FIXTURE, "nba", NBA_PLAYER, width, lambda d: (with_nba_lines(d), with_zero_threes(d)))
+            self.pick_tab(page, "3PM")
+            games = len(player_logs(NBA_FIXTURE, NBA_PLAYER)[-10:])
+            self.assertEqual(page.locator(CHART_BAR).count(), games, width)
+            self.assertEqual(page.locator(".ph-col .ph-val").all_inner_texts(), ["0"] * games, width)
+            self.assertEqual(page.locator(".ph-empty", has_text="data yet").count(), 0, width)
+            self.assertEqual([t.split()[0] for t in page.locator(LOG + " tbody td.sel").all_inner_texts()], ["0\u25BC"] * games, width)
+            self.assertTrue(page.evaluate(NO_SIDEWAYS_SCROLL), width)
+            ctx.close()
+
+    def test_a_stat_with_no_values_says_so_in_its_label_and_not_its_key(self):
+        def no_threes(doc):
+            with_nba_lines(doc)
+            for player in doc["players"].values():
+                for log in player["logs"]:
+                    log["fg3m"] = None
+        ctx, page = self.open_player(NBA_FIXTURE, "nba", NBA_PLAYER, 380, no_threes)
+        page.locator(".ph-stat-tab", has_text="3PM").first.click()
+        page.wait_for_selector(".ph-empty")
+        self.assertEqual(page.locator(".ph-empty", has_text="data yet").inner_text(), "No 3PM data yet.")
+        ctx.close()
+
+    def test_a_null_newest_game_shows_a_dash_with_no_color_and_the_chart_skips_it(self):
+        logs = player_logs(NBA_FIXTURE, NBA_PLAYER)[-10:]
+        ctx, page = self.open_player(NBA_FIXTURE, "nba", NBA_PLAYER, 380, lambda d: (with_nba_lines(d), with_null_newest_points(d)))
+        top = page.locator(LOG + " tbody td.sel").first
+        self.assertEqual(top.inner_text(), "\u2014")
+        self.assertNotIn("hit", top.get_attribute("class"))
+        self.assertNotIn("miss", top.get_attribute("class"))
+        self.assertEqual(page.locator(CHART_BAR).count(), len(logs) - 1)
+        ctx.close()
+
+    def test_a_live_line_shows_in_the_caption_and_a_stale_page_says_lines_update_later(self):
+        ctx, page = self.open_player(NBA_FIXTURE, "nba", NBA_PLAYER, 380, with_nba_lines)
+        self.assertEqual(page.locator(".ph-lines-note").count(), 0)
+        self.assertIn("Line", page.locator(LOG + " caption").inner_text())
+        ctx.close()
+        ctx, page = self.open_player(NHL_FIXTURE, "nhl", NHL_PLAYER, 380, with_old_date)
+        self.assertEqual(page.locator(".ph-lines-note").inner_text(), STALE_NOTE)
+        ctx.close()
+
+    def test_nhl_goals_with_a_line_colors_each_row_against_it(self):
+        logs = player_logs(NHL_FIXTURE, NHL_PLAYER)[-10:][::-1]
+        ctx, page = self.open_player(NHL_FIXTURE, "nhl", NHL_PLAYER, 380, with_nhl_goal_line)
+        self.pick_tab(page, "Goals")
+        self.assertIn("Line %s" % NHL_GOAL_LINE, page.locator(LOG + " caption").inner_text())
+        cells = page.locator(LOG + " tbody td.sel")
+        for i, log in enumerate(logs):
+            self.assertIn("hit" if log["g"] > NHL_GOAL_LINE else "miss", cells.nth(i).get_attribute("class"), i)
         ctx.close()
 
     def test_every_phone_width_fits_and_3pm_drops_only_at_320(self):

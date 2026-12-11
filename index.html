@@ -376,11 +376,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 .picks-list{display:flex;flex-direction:column;gap:0;padding:10px 0 100px}
 .stat-pick{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
 .sp-header{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
-.sp-name{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}
+.sp-name{flex:1;min-width:min-content;overflow-wrap:normal;word-break:normal;hyphens:none;display:flex;flex-direction:column;gap:2px}
 .sp-team{font:400 11px/13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .sp-rule{width:fit-content;max-width:calc(100% - 28px);margin:0 14px 8px;font:600 11px/14px var(--body);color:var(--warn);background:var(--warn-soft);border-radius:4px;padding:0 6px;letter-spacing:.02em;overflow-wrap:anywhere}
 .sp-player{font:600 16px/20px var(--body);color:var(--fg)}
 .sp-conf{text-align:right;flex-shrink:0}
+@media (max-width:359px){.sp-header{gap:8px;padding-left:12px;padding-right:12px}}  /* the name column is never narrower than its longest word (min-content), so a tight phone gives its slack to the name, not to a mid-word break */
 @media (max-width:359px){.stat-pick.selmode .avatar{display:none}}  /* the check circle takes the photo's place: with both, a long name gets ~50px beside the number */
 .sp-conf-pct{font:700 var(--fs-20)/24px var(--num);color:var(--fg)}
 .sp-conf-pct.short{color:var(--warn)}
@@ -867,7 +868,7 @@ body.trk-lock{overflow:hidden}
 .ph-log-cap span{white-space:nowrap}
 .ph-log-cap span:last-child{margin-left:auto}
 .ph-log-line{color:var(--accent)}
-.ph-log th,.ph-log td{padding:6px 0;border-bottom:1px solid var(--line);text-align:right;color:var(--fg2);font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph-log th,.ph-log td{padding:6px 0;border-bottom:1px solid var(--line);text-align:right;color:var(--fg2);font-weight:400;overflow:hidden;white-space:nowrap}
 .ph-log thead th{border-top:1px solid var(--line2);padding:5px 0;font:600 var(--fs-10)/14px var(--num);text-transform:uppercase;color:var(--muted)}
 .ph-log th:nth-child(-n+2),.ph-log td:nth-child(2){text-align:left}
 .ph-log tbody th{font-size:12px;color:var(--muted)}
@@ -3187,13 +3188,14 @@ function phMiniChartGl(logs, stat, todayLine) {
   });
   return mini;
 }
+/* The chart's top is never below 1, so a stat that is all zeros draws baseline bars instead of dividing by 0. */
+var GL_MIN_CHART_SCALE = 1;
 function phFullChartGl(logs, stat, todayLine) {
   var items = arr(logs).slice(-10);
   var allVals = items.map(function(l) { return getStatVal(l, stat); }).filter(function(v) { return v != null; });
-  if (todayLine != null) allVals.push(todayLine);
   if (!allVals.length) return null;
-  var cmax = Math.ceil(Math.max.apply(null, allVals) * 1.2);
-  if (!cmax) return null;
+  if (todayLine != null) allVals.push(todayLine);
+  var cmax = Math.max(Math.ceil(Math.max.apply(null, allVals) * 1.2), GL_MIN_CHART_SCALE);
   var wrap = h('div', { class: 'ph-chart-wrap' });
   var chart = h('div', { class: 'ph-chart' });
   if (todayLine != null) {
@@ -3655,7 +3657,7 @@ function renderHistPlayer(hp) {
   }
   var chart = phFullChartGl(logs, stat, line);
   if (chart) app.appendChild(chart);
-  else app.appendChild(h('p', { class: 'ph-empty', text: 'No ' + stat + ' data yet.' }));
+  else app.appendChild(h('p', { class: 'ph-empty', text: 'No ' + (GL_LOG_HEAD[stat] || stat) + ' data yet.' }));
   var gameLog = renderGameLog(logs, stat, line);
   if (gameLog) app.appendChild(gameLog);
   app.appendChild(smallFoot());
