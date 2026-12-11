@@ -133,9 +133,9 @@ Understand and account for: overfitting, data snooping, look-ahead bias, multipl
 
 ## Daily routine (scheduled, both sports)
 
-1. `git pull --rebase origin main`. Read both sports' `research/LOG.md` (top ~40 lines) and `HYPOTHESES.md` so you never re-test a closed idea.
+1. `git pull --rebase origin main`. Read both sports' `research/LOG.md` (top ~40 lines). Do NOT read `HYPOTHESES.md` whole: use `python scripts/research_index.py find <nhl|nba> <regex>` (is this idea already tested?), `list <sport> [status]`, and `show <sport> <id>` (the original entry, verbatim; read it before judging or building on an idea, never rely on the one-line summary). If a command prints an `index STALE/MISSING/CORRUPT` note it has already read the source directly; run `python scripts/research_index.py build` after you edit `HYPOTHESES.md` and commit the regenerated `HYPOTHESES.index.tsv`.
 2. Re-score every forward test that is still collecting (NHL `research/code/fwd/run_all.sh`; NBA's nightly auto-scorer already runs in the timer — read its latest entry).
-3. **Invent and register 1-2 NEW ideas per sport** in `HYPOTHESES.md` *before* testing them (id, exact rule, data, pass bar). New = not a re-run of a closed or active idea. Follow the priority list above. Do not generate ideas just to hit a quantity; if nothing meaningful is new, say so.
+3. **Invent and register 1-2 NEW ideas per sport** in `HYPOTHESES.md` *before* testing them (id, exact rule, data, pass bar). Ids are unique (`check` fails on a repeat): a refinement of an older idea gets a new id and cites the old one. New = not a re-run of a closed or active idea. Follow the priority list above. Do not generate ideas just to hit a quantity; if nothing meaningful is new, say so.
 4. Test them on stored data. Discovery nights vs. forward nights stay separate; no peeking at forward results to tune.
 5. Write one dated entry per sport at the top of `research/LOG.md`: what was tested, n, W-L, units, ROI, CLV, verdict.
 6. If an idea clears its discovery bar, register it as a forward test and add a Lab card (`sports/<sport>/config/lab.json`) so Matt can watch it.
