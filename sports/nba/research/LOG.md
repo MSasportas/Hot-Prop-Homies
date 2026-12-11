@@ -1,4 +1,13 @@
 ## 2026-12-10, Run 46 (Researcher; SHR1 registration, NBA, paper Lab test)
+
+## 2026-12-11, AH10 (auto; Large move unders by size band (3-4 vs 4+))
+Filter: MOVES: unders, split 3-4 pts vs 4+ pts. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 43 nights): n 748 graded 728 382-346 -27.57u ROI -3.8% CLV_pin -3.1% (n 665)
+Discovery FAIR (ev_pin>=0): n 107 graded 104 55-49 +0.44u ROI +0.4% CLV_pin +0.1% (n 92)
+Forward (>=2026-11-10, 29 nights): n 521 graded 505 264-241 -22.48u ROI -4.5% CLV_pin -3.0% (n 463)
+Forward FAIR: n 71 graded 68 32-36 -7.89u ROI -11.6% CLV_pin +0.2% (n 63)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
 Matt approved (Yes look at it): a forward test of the backtest lead. Registered before any 2026-12-11 odds. Full rule, pass bar and kill bar: HYPOTHESES.md (Run 46).
 - Lead (backtest, not forward): assists OVER, season hit rate over the same line >= 55%, 10+ prior games, picked from about 100 cells. Full 2026-27 season history (corrected 2026-12-11, see below): 590 graded, 342-248, 58.0% vs 56.2% BE, +2.7% ROI, z 0.72. Capped (-200 or better): 586 graded, 339-247, +2.6%. Streak sub-cut (5/5 + 8/10): 33 graded, 22-11.
 - Forward: first slate 2026-12-11. Gating track = capped. Companion = all prices. Sub-cut = streak. Forward n 0.
