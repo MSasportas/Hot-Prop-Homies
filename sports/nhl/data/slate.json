@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-10",
- "generated_at": "2026-12-10T19:56:56-05:00",
- "status_at": "2026-12-10T19:56:56-05:00",
+ "generated_at": "2026-12-10T20:01:44-05:00",
+ "status_at": "2026-12-10T20:01:44-05:00",
  "valid_until": "2026-12-11T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-10T19:32:39-05:00",
-  "next_price_read_at": "2026-12-10T20:00:00-05:00",
+  "prices_at": "2026-12-10T20:01:44-05:00",
+  "next_price_read_at": "2026-12-10T20:15:00-05:00",
   "stats_built_at": "2026-12-10T01:19:21-05:00",
   "stats_through": "2026-12-09",
   "lineups_at": "2026-12-10T19:56:56-05:00",
@@ -16,19 +16,19 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-10T19:56:56-05:00",
+   "at": "2026-12-10T20:01:44-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3270,
+   "pulls_left": 3265,
    "keys": 9,
    "game_days_left": 19,
    "days_left": 22,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 163,
-  "flag_reads": 10,
+  "lines_checked": 179,
+  "flag_reads": 11,
   "tier": 4
  },
  "banners": [
@@ -521,11 +521,15 @@
      {
       "pull": "A",
       "at": "2026-12-10T13:01:53-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-10T20:01:44-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-10T20:00:00-05:00"
+     "pull": "C",
+     "at": "2026-12-10T20:45:00-05:00"
     },
     "lineups_at": {
      "away": null,
