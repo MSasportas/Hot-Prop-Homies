@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-10",
- "generated_at": "2026-12-10T21:25:05-05:00",
- "status_at": "2026-12-10T21:25:05-05:00",
+ "generated_at": "2026-12-10T21:30:10-05:00",
+ "status_at": "2026-12-10T21:30:10-05:00",
  "valid_until": "2026-12-11T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-10T21:25:05-05:00",
+   "at": "2026-12-10T21:30:10-05:00",
    "failed_step": null
   },
   "pool": {
@@ -38,9 +38,9 @@
   }
  ],
  "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "179 lines read, none cleared both checks."
+  "code": "all_started",
+  "text": "Every game has started.",
+  "sub": "Tonight's pick came off the board before puck; see the Record."
  },
  "games": [
   {
@@ -543,8 +543,8 @@
      "home": "2026-12-10T18:30:20-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
