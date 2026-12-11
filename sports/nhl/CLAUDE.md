@@ -13,7 +13,7 @@ Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page 
    Exception: "Fixed" items in this file (Matt's betting constraints) override everything, including rules.json.
    If TEAM.md and rules.json disagree, flag the discrepancy and update TEAM.md.
 3. Before every push: `git pull --rebase origin main`, then push. Never force-push. Never rewrite history.
-4. The Sharp updates TEAM.md last (the documentation step only; the Engineer still makes the commit): a one-line entry at the top of `team/09-session-log.md`, plus any known gaps in `team/07-gaps-risks.md`; on any rule change also the 04 LIVE STATE box and sections 1-3 in the same PR), then hand it to the Engineer to commit and push. Nobody edits files on the CEO's behalf outside that route; the root CLAUDE.md rule that the CEO never edits files is unchanged.
+4. Update TEAM.md last (documentation only, whoever the session is: a one-line entry at the top of `team/09-session-log.md`, plus any known gaps in `team/07-gaps-risks.md`; on any rule change also the 04 LIVE STATE box and sections 1-3 in the same PR), then hand it to the Engineer to commit and push. Responsibilities are unchanged: the CEO never edits files and the Engineer makes every commit.
 5. If a push is refused for lack of access, say so in one line and continue read-only.
 
 ## Context

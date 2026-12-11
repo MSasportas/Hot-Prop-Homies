@@ -24,7 +24,7 @@ Live page: https://msasportas.github.io/Hot-Prop-Homies/ · Repo: MSasportas/Hot
 
 ## 1. The product
 Every NHL game day: every leg that qualifies at a real Hard Rock (`hardrockbet`) price, ranked best first, each
-with the price, our chance vs the price's break-even and a one-line reason, (Parlays are off.)
+with the price, our chance vs the price's break-even and a one-line reason. (Parlays are off.)
 The page updates through the day; each pick shows how settled it is (Early / Lineup confirmed / Locked), and
 pulled picks stay visible with the reason. Dark, phone first (~380px). The Record is the scoreboard.
 
