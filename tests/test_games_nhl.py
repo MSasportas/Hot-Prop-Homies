@@ -306,31 +306,31 @@ class GamesNhl(unittest.TestCase):
             card = page.locator(".stat-pick", has_text="Wilson")
             self.assertEqual(card.locator(".ph-mini-col").count(), 10, "%dpx" % width)
             self.assertIn("LAST 10", card.locator(".sp-chart-label").inner_text().upper())
-            self.assertIn("SOG VS 1.5", card.locator(".sp-chart-label").inner_text().upper())
-            self.assertIn("L10 hit rate", card.inner_text())
+            self.assertIn("SHOTS VS 1.5", card.locator(".sp-chart-label").inner_text().upper())
+            self.assertEqual(card.locator(".sp-conf").inner_text().split(), ["Our", "chance", "45%", "needs", "43%"])
             self.assert_fits(page, "%dpx picks" % width)
             ctx.close()
 
     def test_an_under_pick_shows_the_under_rate_and_leaves_pushes_out(self):
-        """Last 10 shots [1,2,3,1,0,2,2,1,3,1] against 2: 5 under, 2 over, 3 pushes, so 5 of 7 (71%) under, not the over rate."""
+        """Last 10 shots [1,2,3,1,0,2,2,1,3,1] against 2: 5 under, 2 over, 3 pushes, so 5/7 under in the chart header, not the over rate. The corner shows our chance (the pick's own p), never the L10 rate."""
         def under_two(slate):
             wilson = [p for p in slate["picks"] if p["player"] == "T. Wilson"][0]
             wilson["line"], wilson["side"] = 2, "under"
         ctx, page = self.open_with_slate(NHL_FIXTURE, "nhl", 380, under_two)
         card = page.locator(".stat-pick", has_text="Wilson")
-        self.assertIn("71%", card.locator(".sp-conf").inner_text())
+        self.assertEqual(card.locator(".sp-conf").inner_text().split(), ["Our", "chance", "45%", "needs", "43%"])
         self.assertIn("5/7 UNDER", card.locator(".sp-chart-label").inner_text().upper())
         self.assert_fits(page, "nhl under pick")
         ctx.close()
 
     def test_an_nba_under_pick_shows_the_under_rate(self):
-        """Last 10 points [20,0,0,9,3,16,0,0,0,4] against 15.5: 8 of 10 (80%) under, where the over rate is 20%."""
+        """Last 10 points [20,0,0,9,3,16,0,0,0,4] against 15.5: 8/10 under in the chart header, where the over rate is 2/10. The corner shows our chance (the pick's own p)."""
         def under(slate):
             brown = [p for p in slate["picks"] if p["player"] == NBA_PLAYER][0]
             brown["side"] = "under"
         ctx, page = self.open_with_slate(NBA_FIXTURE, "nba", 380, under)
         card = page.locator(".stat-pick", has_text=NBA_PLAYER)
-        self.assertIn("80%", card.locator(".sp-conf").inner_text())
+        self.assertEqual(card.locator(".sp-conf").inner_text().split(), ["Our", "chance", "57%", "needs", "52%"])
         self.assertIn("8/10 UNDER", card.locator(".sp-chart-label").inner_text().upper())
         self.assert_fits(page, "nba under pick")
         ctx.close()

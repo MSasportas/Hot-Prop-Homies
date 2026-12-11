@@ -22,12 +22,12 @@
 | `--accent-soft` | `rgba(23,233,255,.12)` | Accent backgrounds |
 | `--accent-rgb` | `23,233,255` | Used in rgba() constructions |
 | `--on-accent` | `#090812` | Text on accent backgrounds |
-| `--primary` | `#E8187A` | CTA, pick counter badge, selected state |
+| `--primary` | `#D6136F` | CTA, pick counter badge, selected state |
 | `--on-primary` | `#FFFFFF` | Text on primary |
-| `--primary-soft` | `rgba(232,24,122,.15)` | Selected/open tile background |
-| `--selected-bg` | `rgba(232,24,122,.15)` | Selected tile background |
+| `--primary-soft` | `rgba(214,19,111,.16)` | Selected/open tile background |
+| `--selected-bg` | `rgba(214,19,111,.16)` | Selected tile background |
 | `--selected-text` | `#F060A8` | Text in selected/open tiles |
-| `--cta` | `#E8187A` | Call to action (HR bet button) |
+| `--cta` | `#D6136F` | Call to action (HR bet button) |
 | `--good` | `#22C55E` | Win, over-hit, positive |
 | `--good-soft` | `rgba(34,197,94,.12)` | Good backgrounds |
 | `--good-rgb` | `34,197,94` | rgba() constructions |
@@ -174,6 +174,29 @@ Fixed bottom bar, slides up from `translateY(100%)`. Contains:
 - Used in Record tab for market/sport filtering
 
 ---
+
+## Shared Controls (Dec 10 2026 review fixes)
+
+One system per job. Every page control is built from these; do not add a one-off.
+
+### Scale
+- Type: 10 (rail labels and chart numerals only), 11, 12, 13, 14, 16, 18, 20, 26, 38 (Record hero only). Tokens `--fs-10` ... `--fs-38`.
+- Radii: 4 `--r-sm` (tags, badges, calendar cells), 8 `--r-md` (buttons, inputs, cards, tiles), 16 `--r-lg` (sheet top corners), 999 pills (chips, switches, count badges), `50%` circles.
+- `--head` (Orbitron) only draws text with no digits.
+- New tokens: `--scrim`, `--surface-deep`, `--heat-good-1..3`, `--heat-bad-1..3`.
+
+### Components
+| Class | Use |
+|---|---|
+| `.btn` `.primary` `.secondary` `.ghost` (`.block`, `.lg`, `.my`) | 44px min, 8px radius. Pink primary is the one action that places a bet. |
+| `.chipx` | Single-select filters and tabs. 44px tap, 36px painted pill; selected = accent fill. |
+| `.seg` | Segmented control (sport switch, Live Our Picks / My Tracker, book tabs). `.seg.off` + `aria-disabled` when it does nothing. |
+| `.sp-badge` via `sportBadge()` | The only way a sport tag is drawn. 11px, 4px radius, 6px gap after. |
+| `.nu` `.nu-s` `.nu-m` `.nu-l` | Units: mono 600, signed, two decimals, `u` suffix (14 / 18 / 26px). |
+| `.dir` via `dirTag(side)` | Direction is a word plus an arrow, neutral colour. Green and red are for outcomes. |
+| `.px` | Hard Rock price, 18px `--fg`; best price `--good`. Never amber. |
+| `.count` | Count badge next to a heading. |
+| `.avatar` via `avatar()` | Round, initials when there is no photo or it fails. |
 
 ## Motion
 

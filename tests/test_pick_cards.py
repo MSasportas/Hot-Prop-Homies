@@ -171,7 +171,8 @@ class PickCards(unittest.TestCase):
             for card in page.locator(".stat-pick").all():
                 self.assertEqual(card.locator(".sp-bet small").count(), 0, label)
                 self.assertNotRegex(card.locator(".sp-bet").inner_text(), r"[+-]\d{3}", label)
-                self.assertEqual(card.locator(".sp-book-name", has_text="HR").count(), 1, label)
+                self.assertEqual(card.locator(".sp-books-lbl", has_text="Hard Rock").count(), 1, label)
+                self.assertEqual(card.locator(".px").count(), 1, label)
 
     def test_no_card_shows_a_bare_dash_for_its_hit_rate(self):
         for label, fixture, sport, page in self.each_case():
@@ -197,7 +198,7 @@ class PickCards(unittest.TestCase):
         labels = {}
         for card in page.locator(".stat-pick").all():
             labels[card.get_attribute("data-id")] = card.locator(".sp-conf-lbl").inner_text()
-        self.assertEqual(sorted(labels.values()), ["L10 hit rate", "Our chance", "Our chance"])
+        self.assertEqual(sorted(labels.values()), ["Our chance"] * 3)
         ctx.close()
 
     def test_a_card_has_a_photo_exactly_when_headshots_lists_its_player(self):
@@ -206,11 +207,10 @@ class PickCards(unittest.TestCase):
             for card in page.locator(".stat-pick").all():
                 pick, heads = want[card.get_attribute("data-id")]
                 pid = str(pick["pid"] if pick.get("pid") is not None else pick.get("player_id"))
-                self.assertEqual(card.locator(".sp-hs img").count(), 1 if pid in heads else 0, "%s %s" % (label, pick["player"]))
-                if pid not in heads:
-                    self.assertEqual(card.locator(".sp-hs").count(), 0, "%s %s: an empty photo circle" % (label, pick["player"]))
+                self.assertEqual(card.locator(".avatar img").count(), 1 if pid in heads else 0, "%s %s" % (label, pick["player"]))
+                self.assertEqual(card.locator(".avatar").count(), 1, "%s %s: the circle is always drawn" % (label, pick["player"]))
 
-    def test_a_photo_that_fails_to_load_leaves_no_empty_circle(self):
+    def test_a_photo_that_fails_to_load_shows_initials(self):
         ctx = self.browser.new_context(viewport={"width": 380, "height": 900})
         ctx.route("**/*", lambda route: route.abort() if route.request.resource_type == "image" else route.continue_())
         page = ctx.new_page()
@@ -218,7 +218,9 @@ class PickCards(unittest.TestCase):
         page.goto("http://127.0.0.1:%d/index.html?fixture=open-picks-nhl#picks" % self.server.server_address[1])
         page.wait_for_selector(".stat-pick")
         page.wait_for_timeout(RENDER_MS)
-        self.assertEqual(page.locator(".sp-hs").count(), 0)
+        self.assertEqual(page.locator(".avatar img").count(), 0)
+        for avatar in page.locator(".stat-pick .avatar").all():
+            self.assertRegex(avatar.inner_text(), r"^[A-Z]{1,2}$")
         ctx.close()
 
     def test_select_mode_makes_each_card_a_checkbox_that_toggles(self):

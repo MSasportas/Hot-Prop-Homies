@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # the full sweep adds 340 and 430 and every tab; this covers Picks and Live at the two ends of the phone range inside the time budget
+      # the full sweep adds 340 and 430 and every tab; this covers Picks, Live, Games, Record and Info at the two ends of the phone range inside the time budget
       PAGE_CHECK_WIDTHS: "320,380"
-      PAGE_CHECK_VIEWS: "picks,live"
+      PAGE_CHECK_VIEWS: "picks,live,games,record,info"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,3 +35,6 @@ jobs:
       - name: Picks and Live cards, select mode and tile fit
         working-directory: tests
         run: python -m unittest -v test_pick_cards test_live_card test_live_tiles test_tile_fit.EveryTileFits test_select_slip test_leash test_market_line test_pc_stats test_reentry test_probation_tag test_all_freshness test_games_nhl test_hit_rates
+      - name: Phone review fixes (banners, controls, type scale, Back, Esc, Lab and HQ links)
+        working-directory: tests
+        run: python -m unittest -v test_ux_review_fixes

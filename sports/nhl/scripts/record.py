@@ -219,7 +219,7 @@ def _entry(it, items):
 
 
 DEFAULT_RULE = "gap_guard"                       # a pick shown without a rule tag is the original rule's
-RULE_LABEL = {"gap_guard": "Gap + Guard", "q24": "q24 1 PM price"}      # the Record's "by rule" rows, in this order
+RULE_LABEL = {"gap_guard": "Gap + Guard", "q24": "1 PM price"}      # the Record's "by rule" rows, in this order
 
 
 def _rule_tag(sh):
@@ -328,7 +328,7 @@ def build_views(events, cfg):
     ruled = [r for r in RULE_LABEL if any(rule_of(e) == r and e["result"] for e in singles)]
     if len(ruled) > 1:
         for r in ruled:
-            rows.append(_row("rule:" + r, "Rule " + RULE_LABEL[r], [e for e in singles if rule_of(e) == r], need, extras))
+            rows.append(_row("rule:" + r, "Rule: " + RULE_LABEL[r], [e for e in singles if rule_of(e) == r], need, extras))
     par = [e for e in every if e["kind"] == "parlay" and not e["pulled"]]
     if any(e["result"] for e in par):
         rows.append(_row("parlays", "Parlays", par, need, extras))

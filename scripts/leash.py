@@ -136,9 +136,9 @@ def scope_label(scope_id):
     return "all picks" if rule in BASE_RULES else rule.upper()
 
 
-def probation_text(label, n, limit):
-    """The page's plain line for a scope on probation (a newly promoted or restored rule or market)."""
-    return "%s: first %d bets on a short leash (%d so far)." % (label[:1].upper() + label[1:], limit, n)
+def probation_text(n, limit):
+    """The page's plain line for a scope on probation (a newly promoted or restored rule or market). No rule code: the page shows it to Matt."""
+    return "New rule, still on trial: first %d bets (%d so far)." % (limit, n)
 
 
 def suspend_text(sport, scope_id, n, units):
@@ -282,7 +282,7 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
     streak = losing_streak(rule_bets)
     roi = round(top.get("units", 0.0) / top["n"] * 100, 1) if top.get("n") else 0.0
     suspended = [sid for sid, r in out_scopes.items() if r["suspended"]]
-    probation = [probation_text(scope_label(sid), r["n"], cfg["units"]["probation_bets"]) for sid, r in out_scopes.items()
+    probation = [probation_text(r["n"], cfg["units"]["probation_bets"]) for sid, r in out_scopes.items()
                  if r["status"] == PROBATION]
     return {"active": bool(suspended), "rule": rule_id, "probation_lines": probation, "n": top.get("n", 0), "roi_pct": roi,
             "consec_l": streak if streak >= STREAK_INFO_MIN else None,

@@ -40,7 +40,7 @@ class HitRatesLeavePushesOut(unittest.TestCase):
         got = run("var side = function(vals) { return edgeDirection(l10Edge(vals.map(function(v) { return { sog: v }; }), 'sog', 2)); };"
                   "console.log(JSON.stringify({ under: side([0,0,0,0,0,0,0,0,3,3]), lean: side([3,3,3,3,3,3,2,2,2,2]) }));")
         self.assertEqual(got["under"]["label"], "UNDER")
-        self.assertEqual(got["lean"]["label"], "LEAN O")
+        self.assertEqual(got["lean"]["label"], "LEAN OVER")
 
     def test_the_last_five_and_the_trend_read_the_shown_side(self):
         got = run("var season = { sog: [1,2,3,1,0,2,2,1,3,1,2,2,2,0,0] };"
