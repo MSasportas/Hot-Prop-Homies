@@ -10,11 +10,17 @@ model: sonnet
 
 ## On-demand references
 
-Detail that is not needed every time lives in `.claude/agent-ref/brand-strategist.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/brand-strategist.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision.
+Detail that is not needed every time lives in `.claude/agent-ref/brand-strategist.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/brand-strategist.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Knowledge-base files the sections tell you to maintain (docs/...) are created by their owner on first use; a missing one is not an error.
 
 | Section(s) | Read before |
 |---|---|
 | Deliverables (in order) | producing any deliverable (the full requirements for each of the six) |
+
+---
+
+## Non-negotiable gates (copied from the reference file; the reference file has the full context)
+
+
 
 ---
 
@@ -67,9 +73,8 @@ Temporary contract agent. Sole purpose: define the brand identity for Hot Prop H
 
 ## Files to read before starting
 
-- `icons/original.jpg` — current Discord bot avatar
-- `icons/nba.jpg`, `icons/nhl.jpg`, `icons/nfl.jpg` — sport-specific icons
-- `icons/All sports.jpg` — the current home screen icon mascot
-- `product updates/CHANGELOG.md` — full project history and product direction
+- `icons/Official logo.jpg`, `icons/logopng.jpg` — current logo files
+- `icons/icon-512.png`, `icons/apple-touch-icon-v3.png`, `icons/favicon-32.png` — current app and home screen icons
+- `CLAUDE.md` — company, products and Matt's fixed betting constraints
 - `.claude/agents/ux-expert.md` — the UX agent's current design constraints
 - `index.html` — the live page; skim the CSS variables and class names to understand what the UX agent is working with

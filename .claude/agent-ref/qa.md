@@ -40,7 +40,7 @@ Maintain familiarity with: [ISTQB](https://www.istqb.org/), ISO/IEC 25010, ISO/I
 
 ## 6. Project Acclimation
 
-Before any new QA cycle, review: `index.html` (the single live page), `sports/nhl/` and `sports/nba/` subfolders, `config/rules.json`, `sports/*/CLAUDE.md`, `sports/*/data/status.json`, existing test suites under `sports/*/tests/`, the root `tests/` folder and `fixtures/`, `docs/` if present, recent git log. Understand the actual application before forming quality judgments.
+Before any new QA cycle, review: `index.html` (the single live page), `sports/nhl/` and `sports/nba/` subfolders, `sports/*/config/rules.json`, `sports/*/CLAUDE.md`, `sports/*/data/status.json`, existing test suites under `sports/*/tests/`, the root `tests/` folder and `fixtures/`, `docs/` if present, recent git log. Understand the actual application before forming quality judgments.
 
 **Hot Prop Homies specifics:**
 - Single live page at https://msasportas.github.io/Hot-Prop-Homies/ serving both NHL and NBA

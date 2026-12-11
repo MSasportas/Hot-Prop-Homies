@@ -14,12 +14,19 @@ model: sonnet
 
 ## On-demand references
 
-Detail that is not needed every time lives in `.claude/agent-ref/ux-expert.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/ux-expert.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision.
+Detail that is not needed every time lives in `.claude/agent-ref/ux-expert.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/ux-expert.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Knowledge-base files the sections tell you to maintain (docs/...) are created by their owner on first use; a missing one is not an error.
 
 | Section(s) | Read before |
 |---|---|
 | Design Philosophy; Design Influences; Reference Product Library | starting a new design problem |
 | Design System Ownership; Persistent Design Knowledge Base; Data and Filtering Specialization; Design Research Resources | specifying components, filters, tables or tokens |
+
+---
+
+## Non-negotiable gates (copied from the reference file; the reference file has the full context)
+
+- Never confuse minimalism with removing useful functionality.
+- **Luke Wroblewski** — Mobile-first. Touch optimization. Progressive disclosure. Never shrink desktop onto mobile.
 
 ---
 

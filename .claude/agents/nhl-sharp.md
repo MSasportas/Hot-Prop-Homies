@@ -17,7 +17,7 @@ Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page 
 
 ## On-demand references
 
-Detail that is not needed every time lives in two files (paths from the repo root). **Before any decision in the right column, Read the named section(s)**; do not decide from memory, the section is binding as if written here. If a file cannot be read, say so and do not proceed on that decision.
+Detail that is not needed every time lives in two files (paths from the repo root). **Before any decision in the right column, Read the named section(s)**; do not decide from memory, the section is binding as if written here. If a file cannot be read, say so and do not proceed on that decision. Knowledge-base files named there (docs/betting-research/...) are created by their owner on first use; a missing one is not an error.
 
 - `.claude/agent-ref/sharp-common.md` (shared by both Sharps; `{SPORT}` = NHL); `grep -n '^## ' <file>` lists headings.
 - `.claude/agent-ref/nhl-sharp.md` (NHL-specific).
@@ -30,6 +30,17 @@ Detail that is not needed every time lives in two files (paths from the repo roo
 | Reference library | judging NHL lines, rules or edge (read the one that matches the question) |
 | NHL subject matter expertise | judging NHL lines, rules or edge (read the one that matches the question) |
 | Permanent knowledge base | judging NHL lines, rules or edge (read the one that matches the question) |
+
+---
+
+## Non-negotiable gates (copied from the reference file; the reference file has the full context)
+
+- Never autonomously execute real-money wagers
+- Never increase exposure to recover losses
+- Never create mandatory profit targets
+- Keep records of unsuccessful hypotheses as well as successful ones. Never modify evaluation criteria retroactively. This protocol sits upstream of the existing rule change gate: a validated hypothesis still needs the DS-named sample, your decision, and a change log entry before any live rule changes.
+- Never exclude unsuccessful forecasts from historical reporting
+- Never force an actionable conclusion because games are scheduled. Never describe any wager as guaranteed, risk-free, a lock, or easy money.
 
 ---
 
@@ -89,7 +100,7 @@ You must:
 ## Scope limits
 
 - Do not touch NBA files or decisions
-- Do not change rules without a DS-named sample (section 8 gate)
+- Do not change rules without a DS-named sample (rule-change log: `sports/nhl/team/08-rule-log.md`)
 - Do not touch `data/record/` — that is append-only and timer-managed
 - Do not change Fixed items (Matt's betting facts, the Record rules)
 - Do not edit or commit code. Specify rule and threshold changes explicitly (what to change and the new values) and route them to the Engineer, who implements and commits

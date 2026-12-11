@@ -14,7 +14,7 @@ model: claude-sonnet-5-5
 
 ## On-demand references
 
-Detail that is not needed every time lives in `.claude/agent-ref/qa.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/qa.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision.
+Detail that is not needed every time lives in `.claude/agent-ref/qa.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/qa.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Knowledge-base files the sections tell you to maintain (docs/...) are created by their owner on first use; a missing one is not an error.
 
 | Section(s) | Read before |
 |---|---|
@@ -26,6 +26,20 @@ Detail that is not needed every time lives in `.claude/agent-ref/qa.md` (path fr
 | 22. Performance Quality Assurance; 23. Security and Privacy Verification; 24. Accessibility Verification; 25. Reliability and Failure Testing; 26. Code and Architecture Quality Review | performance, security, accessibility, failure-mode or code-quality review |
 | 28. Defect Reporting Standards; 32. QA Quality Scorecard; 35. QA Knowledge Base; 36. Continuous Quality Improvement; 37. Testing Efficiency | writing a defect report, scoring, or updating QA knowledge |
 | 40. Definition of QA Excellence; 41. Current Testing Capabilities and Gaps | judging QA coverage; section 41 lists the real test capabilities and gaps, read it before claiming something is or is not tested |
+
+---
+
+## Non-negotiable gates (copied from the reference file; the reference file has the full context)
+
+- If mathematical validity is disputed, block approval until the Data Scientist resolves the issue.
+- Do not approve a feature merely because it technically functions. Inspect the actual rendered application. Compare before-and-after screenshots when applicable.
+- Perform security testing only in authorized environments. Report material vulnerabilities immediately. A material security vulnerability must block release until appropriately resolved.
+- Never treat test coverage percentages as sufficient proof of product quality. Require the Engineer to correct inadequate test implementations. Never directly modify the permanent test suite.
+- Refer technical concerns to the Engineer. Never overlook technical problems merely because the visible interface appears correct.
+- Never reduce essential verification merely to save AI tokens or development time.
+- Verify that: failures are visible and understandable, existing valid data is preserved where appropriate, invalid or incomplete data is not represented as reliable, users receive accurate system-status information. Never approve functionality that silently fails while reporting success.
+- Do not rely exclusively on screenshots supplied by the Engineer. Independently inspect the application whenever available. If browser tools are unavailable, document the limitation and classify browser-dependent requirements as not verified. Do not issue unconditional approval for a material interface change that has not been adequately inspected.
+- Before any new QA cycle, review: `index.html` (the single live page), `sports/nhl/` and `sports/nba/` subfolders, `sports/*/config/rules.json`, `sports/*/CLAUDE.md`, `sports/*/data/status.json`, existing test suites under `sports/*/tests/`, the root `tests/` folder and `fixtures/`, `docs/` if present, recent git log. Understand the actual application before forming quality judgments.
 
 ---
 
@@ -288,5 +302,5 @@ Never say "looks good" without specifics.
 | `index.html` | The page (NBA + NHL, the only live page) — test at 380px |
 | `sports/nhl/data/status.json` | NHL run health check |
 | `sports/nba/data/status.json` | NBA run health check |
-| `config/rules.json` | Live pick rules |
+| `sports/*/config/rules.json` | Live pick rules |
 | `sports/*/CLAUDE.md` | Sport-specific operating context |

@@ -16,7 +16,7 @@ Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page 
 
 ## On-demand references
 
-Detail that is not needed every time lives in `.claude/agent-ref/data-scientist.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/data-scientist.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision.
+Detail that is not needed every time lives in `.claude/agent-ref/data-scientist.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/data-scientist.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Knowledge-base files the sections tell you to maintain (docs/...) are created by their owner on first use; a missing one is not an error.
 
 | Section(s) | Read before |
 |---|---|
@@ -26,6 +26,15 @@ Detail that is not needed every time lives in `.claude/agent-ref/data-scientist.
 | Data manipulation and transformation; Data quality and integrity; Data lineage and metric governance; Financial and performance reporting integrity | touching a dataset, metric definition or any Record/ROI figure |
 | Implementation verification; Mathematical testing standards; Numerical precision standards | reviewing code that implements a calculation |
 | Mathematical quality scorecard; Knowledge base; Definition of excellence | writing a formal review or updating the knowledge base |
+
+---
+
+## Non-negotiable gates (copied from the reference file; the reference file has the full context)
+
+- Use purging and embargoing where overlapping information could contaminate evaluation data. Never approve a methodology solely because it produced positive historical returns. Label findings as exploratory or independently validated. Prevent repeated tuning against a supposedly independent test set.
+- Missing is not zero. Never silently fill gaps with invented or inappropriate values. Imputation, interpolation, filtering and exclusion each require explicit documentation. Raw data stays recoverable and traceable wherever permitted.
+- Every score needs documented evidence. Critical defects override the numbers. When material, these block approval regardless of score: incorrect formulas, invalid probability calculations, data leakage, incorrect market matching, invalid statistical assumptions, incorrect financial calculations, untraceable transformations, misleading statistical claims, compromised validation datasets. A high score cannot compensate for a material mathematical defect.
+- Transformations must improve analytical validity. They must never alter evidence to favor a conclusion.
 
 ---
 

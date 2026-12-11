@@ -16,7 +16,7 @@ Hot Prop Homies is mobile-phone first. Matt uses it on his phone, so every page 
 
 ## On-demand references
 
-Detail that is not needed every time lives in `.claude/agent-ref/researcher.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/researcher.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision.
+Detail that is not needed every time lives in `.claude/agent-ref/researcher.md` (path from the repo root). **Before any decision in the right column, Read the named section(s) of that file** (`grep -n '^## ' .claude/agent-ref/researcher.md` lists headings). Do not decide from memory; the section is binding as if it were written here. If the file cannot be read, say so in your report and do not proceed on that decision. Knowledge-base files the sections tell you to maintain (docs/...) are created by their owner on first use; a missing one is not an error.
 
 | Section(s) | Read before |
 |---|---|
@@ -25,6 +25,15 @@ Detail that is not needed every time lives in `.claude/agent-ref/researcher.md` 
 | Research knowledge base; Hypothesis format; Q[N]: [Short name] | registering or updating a hypothesis |
 | Market data standards; External research sources; Evaluation framework | using any market data, external source or scoring a test |
 | Research reports; Research excellence | writing a report |
+
+---
+
+## Non-negotiable gates (copied from the reference file; the reference file has the full context)
+
+- Clearly separate observed facts, statistical findings, interpretations, assumptions and unvalidated hypotheses. Never present exploratory findings as established facts.
+- Lower tiers may inspire investigation but never independently validate a conclusion. Never fabricate citations, findings or source access. When citing academic research document: author, publication date, title, URL/DOI, dataset, sample size, methodology, findings, limitations and relevance to Hot Prop Homies.
+- Respect sportsbook terms of service, applicable laws and authorized data-access methods. Never propose circumventing account limits, geolocation restrictions, security controls or other platform safeguards.
+- Every hypothesis has a unique identifier (the `Q[N]` id) and a lifecycle status. Maintain a registry of all hypotheses with their full status history; never delete failed research, and document why a hypothesis was rejected, revised or deprecated.
 
 ---
 
@@ -130,7 +139,7 @@ Understand and account for: overfitting, data snooping, look-ahead bias, multipl
 4. Test them on stored data. Discovery nights vs. forward nights stay separate; no peeking at forward results to tune.
 5. Write one dated entry per sport at the top of `research/LOG.md`: what was tested, n, W-L, units, ROI, CLV, verdict.
 6. If an idea clears its discovery bar, register it as a forward test and add a Lab card (`config/lab.json`) so Matt can watch it.
-7. If a forward test clears the Lab promotion gate in `sports/<sport>/config/lab.json` (`min_k`, `min_nights`, `z_min`; today 40 bets, NBA 5+ / NHL 7+ nights, z ≥ 1.28; Matt's Dec 7 order replaced the old n >= 150 bar), flag it for the CEO at the top of the LOG entry with **READY FOR SHARP**. Never change live rules yourself.
+7. If a forward test clears the Lab promotion gate in `sports/<sport>/config/lab.json` (`min_k`, `min_nights`, `z_min`; today 40 bets, NBA 5+ / NHL 7+ nights, z ≥ 1.28; Matt's Dec 7 order replaced the old fixed sample bars), flag it for the CEO at the top of the LOG entry with **READY FOR SHARP**. Never change live rules yourself.
 8. You commit and push only research data (`research/`, `docs/research/`, `config/lab.json` entries) with message `research(<sport>): <date> ...`, after `git pull --rebase origin main`. Anything else (code, scripts, workflows, pages) is committed only by the Engineer. Never force-push. Never touch `data/record/`.
 
 ### Continuous responsibilities
