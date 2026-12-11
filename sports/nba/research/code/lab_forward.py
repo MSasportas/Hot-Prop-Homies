@@ -1,6 +1,6 @@
-"""lab_forward.py: nightly forward tallies for the Lab tracks NP1-NP4, under_avg_skip/LVA2 and R28a/b/d/e (HYPOTHESES.md, Run 28).
+"""lab_forward.py: nightly forward tallies for the Lab tracks NP1-NP4, under_avg_skip/LVA2, R28a/b/d/e (Run 28) and SHR1 (Run 46) (HYPOTHESES.md).
 Reads data/odds/*.json, data/odds_close/*.json, data/shadow/*.json, data/state/injuries.json and the box scores. Writes
-data/research/lab_np.json, lab_lva.json and lab_r28.json (research only: never picks, never the Record). run.py's nightly
+data/research/lab_np.json, lab_lva.json, lab_r28.json and lab_shr.json (research only: never picks, never the Record). run.py's nightly
 research step runs this file. Every bet is graded at the Hard Rock price posted on the side actually bet.
 """
 import collections, datetime, glob, json, os, statistics, sys
@@ -9,11 +9,20 @@ R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")) + os.se
 sys.path.insert(0, R + "scripts")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common, odds
+import pc_stats      # shared scripts/ is on sys.path once common is imported
 import np1_np2_np3_discovery as np_disc
 
 NP_FWD = "2026-11-15"   # NP1-NP4 forward period starts (HYPOTHESES.md, Run NP)
 LVA_FWD = "2026-11-16"  # under_avg_skip/LVA2 forward period starts (HYPOTHESES.md, Run LVA)
 R28_FWD = "2026-11-22"  # R28a/b/d/e forward period starts (HYPOTHESES.md, Run 28)
+SHR_FWD = "2026-12-11"  # SHR1 forward period starts (HYPOTHESES.md, Run 46)
+SHR_MIN_GAMES = 10      # SHR1: played games before the game date needed to have a season hit rate
+SHR_MIN_RATE = 0.55     # SHR1: season hit rate over the bet's line, inclusive
+SHR_STREAK_RECENT = 5   # SHR1s: over in each of the last 5 played games ...
+SHR_STREAK_WINDOW = 10  # ... and in at least SHR_STREAK_MIN of the last 10
+SHR_STREAK_MIN = 8
+SHR_MARKET = "assists"
+SHR_VIEWS = ("cap", "all")   # cap: price >= PRICE_MIN (no leg worse than -200, no upper limit); all: any price
 EPS = 1e-9              # float slack on the threshold test, as engine.py
 NP_RUNNERS = {"NP1": np_disc.run_np1, "NP2": np_disc.run_np2, "NP3": np_disc.run_np3, "NP4": np_disc.run_np4}
 EMPTY_TALLY = {"w": 0, "l": 0, "units": 0.0, "pending": 0, "push": 0, "void": 0}
@@ -351,6 +360,107 @@ def export_r28(days=None, box=None):
     return write_summary(R + "data/research/lab_r28.json", doc)
 
 
+# ---------------------------------------------------------------- SHR1 (HYPOTHESES.md, Run 46)
+def played_assists(box):
+    """{pid: [(date, assists)]} of every played game (not DNP, minutes present), oldest first."""
+    hist = collections.defaultdict(list)
+    for row in box.values():
+        if not row.get("dnp") and (row.get("min") or 0) > 0 and row.get(np_disc.STAT[SHR_MARKET]) is not None:
+            hist[str(row["pid"])].append((row["date"], row[np_disc.STAT[SHR_MARKET]]))
+    for games in hist.values():
+        games.sort()
+    return hist
+
+
+def shr_qualifies(prior, line):
+    """(season hit rate qualifies, streak qualifies) for the assists in `prior` (oldest first) against `line`. A hit is assists > line,
+    so a push is a miss. Neither qualifies under SHR_MIN_GAMES games."""
+    if len(prior) < SHR_MIN_GAMES:
+        return False, False
+    hits = [a > line for a in prior]
+    if sum(hits) / len(hits) < SHR_MIN_RATE - EPS:
+        return False, False
+    streak = all(hits[-SHR_STREAK_RECENT:]) and sum(hits[-SHR_STREAK_WINDOW:]) >= SHR_STREAK_MIN
+    return True, streak
+
+
+def shr_first_captures(days):
+    """(day, game id, fetch, pid, line, price) for the earliest Hard Rock read (by `at`) of each game's player that carries an assists
+    over, from SHR_FWD on: its line and its first captured over price are the bet whether or not later reads move."""
+    for day, byg in sorted(days.items()):
+        if day < SHR_FWD:
+            continue
+        for gid, fs in byg.items():
+            seen = set()
+            for f in sorted(fs, key=lambda x: parse_at(x["at"])):
+                for (pid, line), q in np_disc._hr_pairs(f, SHR_MARKET).items():
+                    if pid not in seen and q.get("over") is not None:
+                        seen.add(pid)
+                        yield day, gid, f, pid, line, q["over"]
+
+
+def shr_later_clv(fetches, close, first, pid, line, price):
+    """{hr_move, ev_pin_last, ev_pin_close} for one bet, each None when unmeasurable. hr_move: Hard Rock's last later read of the
+    same line, imp(last) - imp(bet). ev_pin_last: EV of the bet price against Pinnacle's last fresh later pair at that line.
+    ev_pin_close: the same against the late close read (data/odds_close), the only true close."""
+    t0 = parse_at(first["at"])
+    later = [f for f in sorted(fetches, key=lambda x: parse_at(x["at"])) if parse_at(f["at"]) > t0]
+    hr_last = next((q["over"] for f in reversed(later) for q in [np_disc._hr_pairs(f, SHR_MARKET).get((pid, line))] if q and q.get("over") is not None), None)
+    fair_last = next((fo for f in reversed(later) for fo in [pin_fair(f, SHR_MARKET, (pid, line))] if fo is not None), None)
+    fair_close = pin_fair(close, SHR_MARKET, (pid, line)) if close and parse_at(close["at"]) > t0 else None
+    return {"hr_move": pc_stats.clv_hr_move(price, hr_last),
+            "ev_pin_last": pc_stats.clv_ev_pin(price, fair_last),
+            "ev_pin_close": pc_stats.clv_ev_pin(price, fair_close)}
+
+
+def shr_bets(days, closes, box):
+    """{"SHR1_cap", "SHR1_all", "SHR1s_cap", "SHR1s_all": bets} for the stored odds nights from SHR_FWD on. Each bet carries the
+    CLV read-outs of shr_later_clv under `clv`."""
+    hist = played_assists(box)
+    out = {"SHR1%s_%s" % (sub, view): [] for sub in ("", "s") for view in SHR_VIEWS}
+    for day, gid, first, pid, line, price in shr_first_captures(days):
+        prior = [a for d, a in hist.get(str(pid), ()) if d < day]
+        ok, streak = shr_qualifies(prior, line)
+        if not ok:
+            continue
+        bet = {"day": day, "price": price, "res": np_disc._grade(box, gid, pid, SHR_MARKET, line, "over"),
+               "clv": shr_later_clv(days[day][gid], closes.get(day, {}).get(gid), first, pid, line, price)}
+        for sub in ("", "s") if streak else ("",):
+            out["SHR1%s_all" % sub].append(bet)
+            if price >= PRICE_MIN:
+                out["SHR1%s_cap" % sub].append(bet)
+    return out
+
+
+def clv_mean(values):
+    """{n, mean} of the measured values (None = unmeasurable), or None when there are none."""
+    vals = [v for v in values if v is not None]
+    return {"n": len(vals), "mean": round(statistics.mean(vals), 4)} if vals else None
+
+
+def shr_block(bets):
+    """tally() of the bets with its graded list in the day/price/res/pl form the gate reads, plus the info-only CLV fields.
+    clv_close (what lab_retire reads) is written only when a true close exists."""
+    block = tally(bets)
+    block["bets"] = [{"day": b["day"], "price": b["price"], "res": b["res"], "pl": round(np_disc._units(b["res"], b["price"]), 4)}
+                     for b in bets if b["res"] in ("W", "L")]
+    block["clv_last_hr"] = clv_mean(b["clv"]["hr_move"] for b in bets)
+    block["clv_pin_last"] = clv_mean(b["clv"]["ev_pin_last"] for b in bets)
+    close = [b["clv"]["ev_pin_close"] for b in bets if b["clv"]["ev_pin_close"] is not None]
+    if close:
+        block["clv_close"] = dict(clv_mean(close), sd=round(statistics.pstdev(close), 4), src="pinnacle")
+    return block
+
+
+def export_shr(days=None, box=None):
+    days = np_disc.load_days() if days is None else days
+    box = np_disc._load_box() if box is None else box
+    gone = retired("research/lab_shr.json")
+    bets = shr_bets(days, load_closes(), box)
+    doc = {tid: shr_block(b) for tid, b in bets.items() if tid not in gone}
+    return write_summary(R + "data/research/lab_shr.json", doc)
+
+
 # ---------------------------------------------------------------- re-test of a pulled leash scope (scripts/reentry.py)
 def reentry_bets(shadow_days, box, scope, since, flag_reads):
     """Paper bets of a suspended scope from slate `since`: the pin_solo rows Hard Rock would have been bet on (no `why`, a read the
@@ -396,4 +506,5 @@ if __name__ == "__main__":
     export_np()
     export_lva()
     export_r28()
+    export_shr()
     export_reentry()

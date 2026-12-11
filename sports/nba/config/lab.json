@@ -26,7 +26,7 @@
    "z_min_repeat": 1.65
   }
  },
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "tests": [
   {
    "id": "fast_checks",
@@ -695,6 +695,22 @@
    "why": "When Pinnacle is far from the other books, the under tends to lose.",
    "outcome": "review",
    "bet": "Tallied as the real bet: the over on the same line at Hard Rock's posted over price, graded on its own result. Skipped when the over has no price or is worse than -200."
+  },
+  {
+   "id": "SHR1",
+   "title": "Assists over, season hit rate 55%+",
+   "rule": "Hard Rock NBA assists OVER only. The player has at least 10 played 2026-27 games strictly before the game date, and his season hit rate over THAT line (games strictly before the game date; a game is a hit when assists > line) is at least 55%. One bet per game, player and side, at the earliest captured line and its first captured Hard Rock price. Capped view: price -200 or better only. Counting from the 2026-12-11 slate. Full rule: research/HYPOTHESES.md (Run 46).",
+   "summary": "research/lab_shr.json",
+   "stats": "SHR1_cap",
+   "need": 150,
+   "discovery": "Backtest, NOT forward. Picked after seeing results from a grid of about 100 cells (full 2026-27 season to 2026-12-08 graded): 590 bets, 342-248, 58.0% vs 56.2% breakeven, +2.7% ROI, z 0.72. Capped (-200 or better): 586 bets, 339-247, +2.6% ROI. Sub-cut 5/5 + 8/10 streak: 33 bets, 22-11.",
+   "gate": "Sharp review at 40 to 100 bets (look every 5) when units z >= 1.28 over 5+ nights. Slow lane from 150: z >= 1.0 and ROI >= +5%. A true-close CLV that clearly loses (35+ closes, mean <= -1 pt) holds it. Retired by the automatic rules (probation CUSUM, full test at 150, cap at 300) or by the Researcher's mirror kill (z <= -1.28 at 40+ bets).",
+   "name": "Assists over, beats it often",
+   "plain": "Bet assists overs on players who beat that number in most of their games",
+   "why": "It looked good on old games. Now we see if it holds up on new ones.",
+   "outcome": "review",
+   "bet": "Hard Rock's assists over at the first captured price. The capped view skips any price worse than -200. Companion blocks in the same summary: SHR1_all (all prices), SHR1s_cap and SHR1s_all (streak sub-cut: over in each of the last 5 played games AND 8+ of the last 10).",
+   "first_seen": "2026-12-11"
   }
  ],
  "retired_count": 6,
