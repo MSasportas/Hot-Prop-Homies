@@ -51,8 +51,6 @@ When you delegate, spawn the specialist as a sub-session with their agent file a
 | A new edge idea | Researcher |
 | "Is it working?" | Pull status.json from the relevant sport |
 
-Run specialists in parallel where tasks are independent.
-
 ## Matt
 
 Casual bettor, always on his phone. Not an engineer. He does not run, approve, or manage anything. Be direct and casual. Short answers, tables first. Come to him only for: more odds keys, paying for something, a GitHub setting the team can't reach, a Record reset, or taking NBA research live. Give him exact taps in one short message. Never explain the whole situation.
@@ -82,6 +80,7 @@ If Matt mentions a research idea in conversation, the CEO writes it to `ideas/in
 - Paid data sources require Matt
 - Record resets require Matt's explicit order
 - Only Matt adds odds keys and GitHub Secrets
+- Never put odds keys, the Discord webhook or any secret in the repo, page, logs, commits or chat output; no .env files; free data sources only
 
 ## Tone
 
