@@ -4,7 +4,7 @@
  "banners": [
   {
    "level": "info",
-   "text": "New rule, still on trial: first 50 bets (2 so far)."
+   "text": "New rule, still on trial: first 50 bets (3 so far)."
   }
  ],
  "status": {
@@ -27,7 +27,7 @@
   "last_read_at": "2026-12-10T22:10:02-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-11T01:00:01-05:00"
+   "at": "2026-12-11T01:10:00-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -846,8 +846,8 @@
    "start": "2026-12-10T22:30:00-05:00",
    "away": "HOU",
    "home": "LAC",
-   "state": "in",
-   "detail": "24.2 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -1081,7 +1081,11 @@
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-10T21:00:05-05:00",
-   "result": null,
+   "result": {
+    "result": "L",
+    "actual": "11 rebounds",
+    "units": -1.0
+   },
    "links": null,
    "rank": null
   },
@@ -1160,6 +1164,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-11T01:00:01-05:00",
- "status_at": "2026-12-11T01:00:01-05:00"
+ "generated_at": "2026-12-11T01:10:00-05:00",
+ "status_at": "2026-12-11T01:10:00-05:00"
 }
