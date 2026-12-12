@@ -1,4 +1,13 @@
 ## 2026-12-11, Run 47 (Researcher scheduled daily; NBA PORT OF Z46: TEAM-CLUSTERED PINNACLE GAP + PLAYER GAP PERSISTENCE, priority 2)
+
+## 2026-12-12, AH11 (auto; Morning overs vs unders)
+Filter: MOVES in 11AM->90 window, split by side. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 19 nights): n 729 graded 716 370-346 -34.10u ROI -4.8% CLV_pin -4.6% (n 707)
+Discovery FAIR (ev_pin>=0): n 38 graded 38 25-13 +11.00u ROI +28.9% CLV_pin -0.3% (n 37)
+Forward (>=2026-11-10, 8 nights): n 277 graded 272 137-135 -20.49u ROI -7.5% CLV_pin -4.9% (n 265)
+Forward FAIR: n 7 graded 7 4-3 +0.16u ROI +2.3% CLV_pin -1.2% (n 6)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
 Registered before any test: Z46na/Z46nb in HYPOTHESES.md (Run 46b). Code research/code/run46/nba_z46.py, output nba_z46_results.txt. Stored data only (44 nights), no key. Forward from 2026-12-11 (none yet).
 - Baseline (rebounds + threes, Pinnacle EV >= +2% at C): n 31 graded, 15-16, +0.35u, ROI +1.1% [-28.4, +29.0], CLV_pin -1.4%.
 - Z46na >= 3 same-game same-side gaps: n 6 (4-2). Z46nb persistence: n 1. UNTESTABLE: the NBA Pinnacle gap population is only ~31 bets in 44 nights, too thin to split.
