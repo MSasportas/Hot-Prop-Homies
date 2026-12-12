@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 3996,
+   "pool_left": 3988,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-11T19:15:00-05:00",
-  "last_read_at": "2026-12-11T19:00:02-05:00",
+  "next_read_at": "2026-12-11T19:30:00-05:00",
+  "last_read_at": "2026-12-11T19:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-11T19:00:02-05:00"
+   "at": "2026-12-11T19:20:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-11T19:00:02-05:00",
+    "at": "2026-12-11T19:20:01-05:00",
     "confirmed": []
    },
    "grade": true
@@ -53,8 +53,8 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-11T19:00:02-05:00",
-   "picks": 0,
+   "read_at": "2026-12-11T19:20:01-05:00",
+   "picks": 1,
    "checks": [
     {
      "read": "X360",
@@ -83,12 +83,16 @@
     {
      "read": "X60",
      "at": "2026-12-11T19:00:02-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-11T19:20:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-11T19:00:02-05:00",
+   "last_check_at": "2026-12-11T19:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-11T19:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-11T19:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -96,12 +100,73 @@
    }
   }
  ],
- "picks": [],
- "empty": {
-  "text": "No picks yet today",
-  "why": "48 lines read. Pinnacle moved alone on 12, none of them bettable yet.",
-  "next": "2026-12-11T19:15:00-05:00"
- },
+ "picks": [
+  {
+   "player": "Baylor Scheierman",
+   "pid": "4593841",
+   "team": "BOS",
+   "opp": "SAS",
+   "home": true,
+   "game_id": "401909456",
+   "start": "2026-12-11T20:00:00-05:00",
+   "bet": "Under 2.5 rebounds",
+   "market": "rebounds",
+   "side": "under",
+   "line": 2.5,
+   "price": 110,
+   "price_at": "2026-12-11T19:20:01-05:00",
+   "read": "C",
+   "p": 0.4972,
+   "p_pct": 49,
+   "breakeven": 0.4762,
+   "breakeven_pct": 48,
+   "market_fair": null,
+   "n_books": 7,
+   "gap_ev": 0.0442,
+   "final_ev": 0.0442,
+   "model_p": null,
+   "reason": "Pro books (Pinnacle, Novig, ProphetX) say 50%; casual books say 47%. Hard Rock's +110 needs 47.6%.",
+   "rule": "np1",
+   "pin_before": null,
+   "pin_after": null,
+   "pin_price_before": null,
+   "pin_price_after": null,
+   "others_move": null,
+   "n_others": null,
+   "ev_vs_pin": null,
+   "window": null,
+   "gap_vs_pin": null,
+   "book": "hardrock",
+   "books": {
+    "hardrock": {
+     "price": 110
+    }
+   },
+   "soft_fair": 0.4653,
+   "id": "2026-12-11:401909456:4593841:rebounds:2.5:under",
+   "counted": true,
+   "state": "clear",
+   "state_label": "Injury report clear",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-11T19:20:01-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "3708240684698960278",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3708240684698960278",
+     "price": 110
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA396544643%232399497445_13L42648Q1-9439206Q20",
+     "price": 107,
+     "qualifies": false
+    }
+   },
+   "rank": 1
+  }
+ ],
+ "empty": null,
  "counts": {
   "lines_read": 48,
   "passing": 0,
@@ -114,6 +179,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-11T19:00:02-05:00",
- "status_at": "2026-12-11T19:00:02-05:00"
+ "generated_at": "2026-12-11T19:20:01-05:00",
+ "status_at": "2026-12-11T19:20:01-05:00"
 }
