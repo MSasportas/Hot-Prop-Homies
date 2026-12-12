@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-12",
- "generated_at": "2026-12-12T14:33:42-05:00",
- "status_at": "2026-12-12T14:33:42-05:00",
+ "generated_at": "2026-12-12T14:45:35-05:00",
+ "status_at": "2026-12-12T14:45:35-05:00",
  "valid_until": "2026-12-13T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-12T14:00:57-05:00",
-  "next_price_read_at": "2026-12-12T14:45:00-05:00",
+  "prices_at": "2026-12-12T14:45:35-05:00",
+  "next_price_read_at": "2026-12-12T17:30:00-05:00",
   "stats_built_at": "2026-12-12T01:41:24-05:00",
   "stats_through": "2026-12-11",
   "lineups_at": "2026-12-12T14:33:42-05:00",
@@ -16,27 +16,23 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-12T14:33:42-05:00",
+   "at": "2026-12-12T14:45:35-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3181,
+   "pulls_left": 3174,
    "keys": 9,
    "game_days_left": 17,
    "days_left": 20,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 64,
+  "lines_checked": 65,
   "flag_reads": 4,
   "tier": 4
  },
  "banners": [],
- "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "64 lines read, none cleared both checks. Today's earlier picks are on the Live tab. Next read at 2:45 PM."
- },
+ "empty": null,
  "games": [
   {
    "id": 2026020514,
@@ -158,19 +154,20 @@
      {
       "pull": "B",
       "at": "2026-12-12T14:00:57-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-12T14:45:35-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-12T14:45:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-12T12:30:17-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -203,20 +200,21 @@
      {
       "pull": "B",
       "at": "2026-12-12T14:00:57-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-12T14:45:35-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-12T14:45:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": "2026-12-12T13:32:34-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 0,
+   "reads_done": true,
+   "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -591,6 +589,70 @@
   }
  ],
  "picks": [
+  {
+   "id": "2026-12-12:2026020517:8476399:points:0.5:under",
+   "price": 100,
+   "first_price": 100,
+   "first_price_at": "2026-12-12T14:45:35-05:00",
+   "worst_price": 100,
+   "p": 0.5375,
+   "breakeven": 0.5,
+   "p_pct": 53,
+   "breakeven_pct": 50,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-12T14:45:35-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-12T14:45:35-05:00",
+     "price": 100
+    }
+   ],
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 1,
+   "tier": "main",
+   "game_id": 2026020517,
+   "player": "B. Coleman",
+   "player_id": 8476399,
+   "team": "MIN",
+   "opp": "WPG",
+   "home": true,
+   "start": "2026-12-12T15:30:00-05:00",
+   "market": "points",
+   "line": 0.5,
+   "side": "under",
+   "bet": "Under 0.5 points",
+   "price_at": "2026-12-12T14:45:35-05:00",
+   "gap_pct": 5.5,
+   "market_fair_pct": 52.7,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 53.8,
+    "model_pct": 57.8
+   },
+   "rule": null,
+   "settled": "lineup",
+   "settled_label": "Lineup confirmed",
+   "reason": "6 other books say 52.7%; Hard Rock's +100 only needs 50.0%. Our model agrees (our blend: 53.7%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/7845307694983545224",
+   "links": {
+    "hardrock": {
+     "id": "7845307694983545224",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7845307694983545224"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 103,
+   "games_this_season": 34
+  },
   {
    "id": "2026-12-12:2026020514:8479325:shots:1.5:under",
    "price": 120,

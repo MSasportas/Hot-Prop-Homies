@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-12T14:37:47-05:00",
+ "generated_at": "2026-12-12T14:45:35-05:00",
  "slate": "2026-12-12",
  "active": true,
  "window": {
@@ -10,7 +10,42 @@
   "checkpoint": "2026-11-02"
  },
  "tonight": {
-  "flags": [],
+  "flags": [
+   {
+    "id": "2026-12-12:2026020517:8476399:0.5:under",
+    "kind": "flag",
+    "slate": "2026-12-12",
+    "game_id": 2026020517,
+    "player": "B. Coleman",
+    "team": "MIN",
+    "opp": "WPG",
+    "game": "MIN vs WPG",
+    "start": "2026-12-12T15:30:00-05:00",
+    "side": "under",
+    "line": 0.5,
+    "bet": "UNDER 0.5 points",
+    "price": 100,
+    "gap_pct": 5.5,
+    "final_pct": 7.5,
+    "market_fair_pct": 52.7,
+    "final_p_pct": 53.7,
+    "n_books": 6,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-12T14:45:35-05:00",
+    "read_pull": "C",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": -0.4,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": 52.7,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "vetoes": [],
   "capped": []
  },
@@ -3497,7 +3532,7 @@
  ],
  "nov2": {
   "gaps_measured": 84,
-  "gaps_logged": 96,
+  "gaps_logged": 97,
   "graded_picks": 63,
   "w": 33,
   "l": 30,
@@ -3525,7 +3560,7 @@
   "clv_passed_mean": 0.04508967035958433,
   "clv_vetoed_mean": 0.04119114878529678,
   "nights": 44,
-  "nights_with_flags": 25,
+  "nights_with_flags": 26,
   "population_slope": null,
   "checkpoint": "2026-11-02"
  }
