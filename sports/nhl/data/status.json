@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-11",
- "started_at": "2026-12-11T21:52:38-05:00",
- "status_at": "2026-12-11T21:52:38-05:00",
- "finished_at": "2026-12-11T21:52:40-05:00",
- "last_ok_at": "2026-12-11T21:52:38-05:00",
+ "started_at": "2026-12-11T22:14:18-05:00",
+ "status_at": "2026-12-11T22:14:18-05:00",
+ "finished_at": "2026-12-11T22:14:19-05:00",
+ "last_ok_at": "2026-12-11T22:14:18-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,13 +24,13 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "2 of 2 team pages read"
+   "status": "skipped",
+   "note": "no game close enough"
   },
   {
    "step": "lineup_history",
-   "status": "ok",
-   "note": "2 team(s) changed"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "odds",
@@ -75,7 +75,7 @@
   {
    "step": "gamelogs",
    "status": "ok",
-   "note": "213 players"
+   "note": "214 players"
   },
   {
    "step": "shadow",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "0 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
@@ -175,11 +175,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48921657344",
+  "run_id": "48923806135",
   "iteration": 1,
-  "chain_link": 613,
+  "chain_link": 625,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-11T21:51:21-05:00"
+  "run_started_at": "2026-12-11T22:13:29-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -189,7 +189,7 @@
   "roi_pct": 7.9,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-11T21:52:38-05:00",
+  "at": "2026-12-11T22:14:18-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
