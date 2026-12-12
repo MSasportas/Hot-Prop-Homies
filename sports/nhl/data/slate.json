@@ -1,222 +1,506 @@
 {
- "slate_date": "2026-12-11",
- "generated_at": "2026-12-12T04:47:08-05:00",
- "status_at": "2026-12-12T04:47:08-05:00",
- "valid_until": "2026-12-12T05:00:00-05:00",
+ "slate_date": "2026-12-12",
+ "generated_at": "2026-12-12T05:01:14-05:00",
+ "status_at": "2026-12-12T05:01:14-05:00",
+ "valid_until": "2026-12-13T05:00:00-05:00",
  "status": {
-  "prices_state": "ok",
-  "prices_at": "2026-12-11T21:15:20-05:00",
-  "next_price_read_at": null,
+  "prices_state": "not_yet",
+  "prices_at": null,
+  "next_price_read_at": "2026-12-12T10:00:00-05:00",
   "stats_built_at": "2026-12-12T01:41:24-05:00",
   "stats_through": "2026-12-11",
-  "lineups_at": "2026-12-11T21:52:38-05:00",
+  "lineups_at": null,
   "goalies_at": null,
-  "lineups_note": "Lineups posted for 7 of 8 teams checked so far.",
-  "lineups_state": "ok",
+  "lineups_note": null,
+  "lineups_state": "not_yet",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-12T04:47:08-05:00",
+   "at": "2026-12-12T05:01:14-05:00",
    "failed_step": null
   },
   "pool": {
    "pulls_left": 3218,
    "keys": 9,
-   "game_days_left": 18,
-   "days_left": 21,
+   "game_days_left": 17,
+   "days_left": 20,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 67,
-  "flag_reads": 4,
+  "lines_checked": 0,
+  "flag_reads": 0,
   "tier": 4
  },
  "banners": [],
  "empty": {
-  "code": "all_started",
-  "text": "Every game has started.",
-  "sub": "No picks were posted tonight. 67 lines read across 4 games, none cleared both checks."
+  "code": "not_yet",
+  "text": "No picks yet today",
+  "sub": "First read is due at 10:00 AM."
  },
  "games": [
   {
-   "id": 2026020510,
-   "away": "NYR",
-   "home": "DET",
-   "start": "2026-12-11T19:00:00-05:00",
+   "id": 2026020514,
+   "away": "NJD",
+   "home": "BOS",
+   "start": "2026-12-12T13:00:00-05:00",
    "lineups": {
-    "away": "confirmed",
-    "home": "waiting"
+    "away": "not_checked",
+    "home": "not_checked"
    },
    "goalies": {
     "away": {
-     "name": "Joonas Korpisalo",
-     "status": "confirmed"
+     "name": "Connor Hellebuyck",
+     "status": "expected"
     },
     "home": {
-     "name": "Daniil Tarasov",
-     "status": "confirmed"
+     "name": "Jeremy Swayman",
+     "status": "expected"
     }
    },
    "checks": {
-    "reads": [
-     {
-      "pull": "A",
-      "at": "2026-12-11T13:00:17-05:00"
-     },
-     {
-      "pull": "B",
-      "at": "2026-12-11T17:30:55-05:00"
-     },
-     {
-      "pull": "C",
-      "at": "2026-12-11T18:15:35-05:00"
-     }
-    ],
-    "next_read": null,
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
     "lineups_at": {
-     "away": "2026-12-11T16:00:23-05:00",
+     "away": null,
      "home": null
     }
    },
-   "started": true,
+   "started": false,
    "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
   {
-   "id": 2026020511,
-   "away": "CGY",
-   "home": "PHI",
-   "start": "2026-12-11T19:00:00-05:00",
+   "id": 2026020515,
+   "away": "MTL",
+   "home": "CBJ",
+   "start": "2026-12-12T13:00:00-05:00",
    "lineups": {
-    "away": "confirmed",
-    "home": "confirmed"
+    "away": "not_checked",
+    "home": "not_checked"
    },
    "goalies": {
     "away": {
-     "name": "Devin Cooley",
+     "name": "Jakub Dobes",
      "status": "confirmed"
     },
     "home": {
-     "name": "Joseph Woll",
+     "name": "Jet Greaves",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020516,
+   "away": "PIT",
+   "home": "TBL",
+   "start": "2026-12-12T15:30:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Sergei Murashov",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Andrei Vasilevskiy",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020517,
+   "away": "WPG",
+   "home": "MIN",
+   "start": "2026-12-12T15:30:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Nico Daws",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Jesper Wallstedt",
      "status": "confirmed"
     }
    },
    "checks": {
-    "reads": [
-     {
-      "pull": "A",
-      "at": "2026-12-11T13:00:17-05:00"
-     },
-     {
-      "pull": "B",
-      "at": "2026-12-11T17:30:55-05:00"
-     },
-     {
-      "pull": "C",
-      "at": "2026-12-11T18:15:35-05:00"
-     }
-    ],
-    "next_read": null,
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
     "lineups_at": {
-     "away": "2026-12-11T16:00:23-05:00",
-     "home": "2026-12-11T16:00:23-05:00"
+     "away": null,
+     "home": null
     }
    },
-   "started": true,
+   "started": false,
    "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
   {
-   "id": 2026020512,
-   "away": "NYI",
-   "home": "CAR",
-   "start": "2026-12-11T19:00:00-05:00",
+   "id": 2026020518,
+   "away": "ANA",
+   "home": "BUF",
+   "start": "2026-12-12T19:00:00-05:00",
    "lineups": {
-    "away": "confirmed",
-    "home": "confirmed"
+    "away": "not_checked",
+    "home": "not_checked"
    },
    "goalies": {
     "away": {
-     "name": "Semyon Varlamov",
-     "status": "confirmed"
+     "name": "Ville Husso",
+     "status": "expected"
     },
     "home": {
-     "name": "Brandon Bussi",
-     "status": "confirmed"
+     "name": "Colten Ellis",
+     "status": "expected"
     }
    },
    "checks": {
-    "reads": [
-     {
-      "pull": "A",
-      "at": "2026-12-11T13:00:17-05:00"
-     },
-     {
-      "pull": "B",
-      "at": "2026-12-11T17:30:55-05:00"
-     },
-     {
-      "pull": "C",
-      "at": "2026-12-11T18:15:35-05:00"
-     }
-    ],
-    "next_read": null,
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
     "lineups_at": {
-     "away": "2026-12-11T16:00:23-05:00",
-     "home": "2026-12-11T16:00:23-05:00"
+     "away": null,
+     "home": null
     }
    },
-   "started": true,
+   "started": false,
    "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
   {
-   "id": 2026020513,
-   "away": "LAK",
-   "home": "SJS",
-   "start": "2026-12-11T22:00:00-05:00",
+   "id": 2026020519,
+   "away": "VGK",
+   "home": "TOR",
+   "start": "2026-12-12T19:00:00-05:00",
    "lineups": {
-    "away": "confirmed",
-    "home": "confirmed"
+    "away": "not_checked",
+    "home": "not_checked"
    },
    "goalies": {
     "away": {
+     "name": "Carter Hart",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Anthony Stolarz",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020520,
+   "away": "EDM",
+   "home": "OTT",
+   "start": "2026-12-12T19:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Devon Levi",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Linus Ullmark",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020521,
+   "away": "FLA",
+   "home": "DET",
+   "start": "2026-12-12T19:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Jacob Markstrom",
+     "status": "expected"
+    },
+    "home": {
+     "name": "John Gibson",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020522,
+   "away": "UTA",
+   "home": "CHI",
+   "start": "2026-12-12T19:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Sebastian Cossa",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Spencer Knight",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020523,
+   "away": "STL",
+   "home": "DAL",
+   "start": "2026-12-12T20:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Joel Hofer",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Jake Oettinger",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020524,
+   "away": "WSH",
+   "home": "COL",
+   "start": "2026-12-12T21:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Logan Thompson",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Scott Wedgewood",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020525,
+   "away": "VAN",
+   "home": "LAK",
+   "start": "2026-12-12T22:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Leevi Merilainen",
+     "status": "expected"
+    },
+    "home": {
      "name": "Darcy Kuemper",
-     "status": "confirmed"
-    },
-    "home": {
-     "name": "Alex Nedeljkovic",
-     "status": "confirmed"
+     "status": "expected"
     }
    },
    "checks": {
-    "reads": [
-     {
-      "pull": "A",
-      "at": "2026-12-11T13:00:17-05:00"
-     },
-     {
-      "pull": "B",
-      "at": "2026-12-11T20:31:00-05:00"
-     },
-     {
-      "pull": "C",
-      "at": "2026-12-11T21:15:20-05:00"
-     }
-    ],
-    "next_read": null,
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
     "lineups_at": {
-     "away": "2026-12-11T21:52:38-05:00",
-     "home": "2026-12-11T21:52:38-05:00"
+     "away": null,
+     "home": null
     }
    },
-   "started": true,
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020526,
+   "away": "NSH",
+   "home": "SEA",
+   "start": "2026-12-12T22:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Juuse Saros",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Nikke Kokko",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2026-12-12T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
    "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
