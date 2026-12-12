@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-12",
- "generated_at": "2026-12-12T12:54:10-05:00",
- "status_at": "2026-12-12T12:54:10-05:00",
+ "generated_at": "2026-12-12T13:00:36-05:00",
+ "status_at": "2026-12-12T13:00:36-05:00",
  "valid_until": "2026-12-13T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-12T12:54:10-05:00",
+   "at": "2026-12-12T13:00:36-05:00",
    "failed_step": null
   },
   "pool": {
@@ -32,7 +32,11 @@
   "tier": 4
  },
  "banners": [],
- "empty": null,
+ "empty": {
+  "code": "none_qualified",
+  "text": "No picks yet today",
+  "sub": "32 lines read, none cleared both checks. Today's earlier picks are on the Live tab. Next read at 2:00 PM."
+ },
  "games": [
   {
    "id": 2026020514,
@@ -74,8 +78,8 @@
      "home": "2026-12-12T10:22:43-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 2,
    "excluded_reason": null,
    "excluded_teams": []
@@ -120,8 +124,8 @@
      "home": "2026-12-12T12:54:10-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -580,70 +584,6 @@
  ],
  "picks": [
   {
-   "id": "2026-12-12:2026020514:8479999:shots:1.5:under",
-   "price": 115,
-   "first_price": 115,
-   "first_price_at": "2026-12-12T12:15:56-05:00",
-   "worst_price": 115,
-   "p": 0.5195,
-   "breakeven": 0.4651,
-   "p_pct": 51,
-   "breakeven_pct": 47,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-12T12:15:56-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-12T12:15:56-05:00",
-     "price": 115
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020514,
-   "player": "C. Mittelstadt",
-   "player_id": 8479999,
-   "team": "BOS",
-   "opp": "NJD",
-   "home": true,
-   "start": "2026-12-12T13:00:00-05:00",
-   "market": "shots",
-   "line": 1.5,
-   "side": "under",
-   "bet": "Under 1.5 shots on goal",
-   "price_at": "2026-12-12T12:15:56-05:00",
-   "gap_pct": 6.1,
-   "market_fair_pct": 49.3,
-   "n_books": 6,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 51.9,
-    "model_pct": 64.1
-   },
-   "rule": null,
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "6 other books say 49.3%; Hard Rock's +115 only needs 46.5%. Our model agrees (our blend: 51.9%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/3490058880495518093",
-   "links": {
-    "hardrock": {
-     "id": "3490058880495518093",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3490058880495518093"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 101,
-   "games_this_season": 30
-  },
-  {
    "id": "2026-12-12:2026020514:8479325:shots:1.5:under",
    "price": 120,
    "first_price": 120,
@@ -653,11 +593,15 @@
    "breakeven": 0.4545,
    "p_pct": 48,
    "breakeven_pct": 45,
-   "state": "lineup",
+   "state": "locked",
    "history": [
     {
      "at": "2026-12-12T12:15:56-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-12T13:00:36-05:00",
+     "text": "Locked"
     }
    ],
    "prices": [
@@ -667,9 +611,9 @@
     }
    ],
    "pulled": null,
-   "price_final": true,
+   "price_final": false,
    "graded": null,
-   "rank": 2,
+   "rank": null,
    "tier": "main",
    "game_id": 2026020514,
    "player": "C. McAvoy",
@@ -706,6 +650,74 @@
    "thin": false,
    "games_used": 93,
    "games_this_season": 24
+  },
+  {
+   "id": "2026-12-12:2026020514:8479999:shots:1.5:under",
+   "price": 115,
+   "first_price": 115,
+   "first_price_at": "2026-12-12T12:15:56-05:00",
+   "worst_price": 115,
+   "p": 0.5195,
+   "breakeven": 0.4651,
+   "p_pct": 51,
+   "breakeven_pct": 47,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-12T12:15:56-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-12T13:00:36-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-12T12:15:56-05:00",
+     "price": 115
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020514,
+   "player": "C. Mittelstadt",
+   "player_id": 8479999,
+   "team": "BOS",
+   "opp": "NJD",
+   "home": true,
+   "start": "2026-12-12T13:00:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-12T12:15:56-05:00",
+   "gap_pct": 6.1,
+   "market_fair_pct": 49.3,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 51.9,
+    "model_pct": 64.1
+   },
+   "rule": null,
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "6 other books say 49.3%; Hard Rock's +115 only needs 46.5%. Our model agrees (our blend: 51.9%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/3490058880495518093",
+   "links": {
+    "hardrock": {
+     "id": "3490058880495518093",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3490058880495518093"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 101,
+   "games_this_season": 30
   }
  ],
  "parlays": [],

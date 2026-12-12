@@ -1,34 +1,39 @@
 {
- "slate_date": "2026-12-10",
- "generated_at": "2026-12-11T00:26:05-05:00",
+ "slate_date": "2026-12-12",
+ "generated_at": "2026-12-12T13:00:36-05:00",
  "games": [
   {
-   "game_id": 2026020508,
-   "state": "OFF",
+   "game_id": 2026020514,
+   "state": "PRE",
    "schedule_state": "OK",
-   "period": 3,
-   "period_type": "REG",
-   "clock": "00:00",
+   "period": null,
+   "period_type": null,
+   "clock": null,
    "in_intermission": false,
    "running": false,
    "away": {
-    "abbrev": "NSH",
-    "score": 5,
-    "sog": 26
+    "abbrev": "NJD",
+    "score": null,
+    "sog": null
    },
    "home": {
-    "abbrev": "VAN",
-    "score": 1,
-    "sog": 28
+    "abbrev": "BOS",
+    "score": null,
+    "sog": null
    },
-   "updated_at": "2026-12-11T00:26:05-05:00"
+   "updated_at": "2026-12-12T13:00:36-05:00"
   }
  ],
  "picks": {
-  "2026-12-10:2026020508:8476887:points:1.5:over": {
-   "game_id": 2026020508,
-   "market": "points",
-   "stat": 0
+  "2026-12-12:2026020514:8479325:shots:1.5:under": {
+   "game_id": 2026020514,
+   "market": "shots",
+   "stat": null
+  },
+  "2026-12-12:2026020514:8479999:shots:1.5:under": {
+   "game_id": 2026020514,
+   "market": "shots",
+   "stat": null
   }
  }
 }
