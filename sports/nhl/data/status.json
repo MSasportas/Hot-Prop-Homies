@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-12",
- "started_at": "2026-12-12T15:15:12-05:00",
- "status_at": "2026-12-12T15:15:12-05:00",
- "finished_at": "2026-12-12T15:15:14-05:00",
- "last_ok_at": "2026-12-12T15:15:12-05:00",
+ "started_at": "2026-12-12T15:31:27-05:00",
+ "status_at": "2026-12-12T15:31:27-05:00",
+ "finished_at": "2026-12-12T15:31:29-05:00",
+ "last_ok_at": "2026-12-12T15:31:27-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,13 +24,13 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "4 of 4 team pages read"
+   "status": "skipped",
+   "note": "no game close enough"
   },
   {
    "step": "lineup_history",
-   "status": "ok",
-   "note": "2 team(s) changed"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "odds",
@@ -60,7 +60,7 @@
   {
    "step": "engine",
    "status": "ok",
-   "note": "no change"
+   "note": "1 new event(s), 0 newly shown"
   },
   {
    "step": "grade",
@@ -70,7 +70,7 @@
   {
    "step": "live",
    "status": "ok",
-   "note": "1 game(s), 1 read this run"
+   "note": "2 game(s), 2 read this run"
   },
   {
    "step": "gamelogs",
@@ -100,12 +100,12 @@
   {
    "step": "slate",
    "status": "ok",
-   "note": "1 open pick(s)"
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "record.json"
   }
  ],
  "sources": {
@@ -169,15 +169,15 @@
  "lineups_at": "2026-12-12T15:15:12-05:00",
  "lineups_note": "Lineups posted for 6 of 8 teams checked so far.",
  "games_today": 13,
- "record_events": 514,
+ "record_events": 515,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "49021005043",
+  "run_id": "49022581985",
   "iteration": 1,
-  "chain_link": 1285,
+  "chain_link": 1296,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-12T15:14:37-05:00"
+  "run_started_at": "2026-12-12T15:30:08-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -187,7 +187,7 @@
   "roi_pct": 7.9,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-12T15:15:12-05:00",
+  "at": "2026-12-12T15:31:27-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
