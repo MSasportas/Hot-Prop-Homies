@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-11",
- "started_at": "2026-12-12T00:44:15-05:00",
- "status_at": "2026-12-12T00:44:15-05:00",
- "finished_at": "2026-12-12T00:44:16-05:00",
- "last_ok_at": "2026-12-12T00:44:15-05:00",
+ "started_at": "2026-12-12T00:56:29-05:00",
+ "status_at": "2026-12-12T00:56:29-05:00",
+ "finished_at": "2026-12-12T00:56:35-05:00",
+ "last_ok_at": "2026-12-12T00:56:29-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "1 window(s) read, 2 team-games still missing"
   },
   {
    "step": "lineups",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -167,7 +167,7 @@
   "Ryan McLeod"
  ],
  "excluded_teams": [],
- "stats_through": "2026-12-11",
+ "stats_through": "2026-12-10",
  "lineups_at": "2026-12-11T21:52:38-05:00",
  "lineups_note": "Lineups posted for 7 of 8 teams checked so far.",
  "games_today": 4,
@@ -175,11 +175,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "48937710212",
+  "run_id": "48938778031",
   "iteration": 1,
-  "chain_link": 727,
+  "chain_link": 735,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-12T00:43:25-05:00"
+  "run_started_at": "2026-12-12T00:55:38-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -189,7 +189,7 @@
   "roi_pct": 7.9,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-12T00:44:15-05:00",
+  "at": "2026-12-12T00:56:29-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
