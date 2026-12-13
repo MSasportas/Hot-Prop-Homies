@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-13T17:00:02-05:00",
+ "generated_at": "2026-12-13T17:20:01-05:00",
  "slate": "2026-12-13",
  "active": true,
  "window": {
@@ -10,7 +10,42 @@
   "checkpoint": "2026-11-02"
  },
  "tonight": {
-  "flags": [],
+  "flags": [
+   {
+    "id": "2026-12-13:2026020528:8478460:0.5:over",
+    "kind": "flag",
+    "slate": "2026-12-13",
+    "game_id": 2026020528,
+    "player": "Z. Werenski",
+    "team": "CBJ",
+    "opp": "NYR",
+    "game": "CBJ @ NYR",
+    "start": "2026-12-13T18:00:00-05:00",
+    "side": "over",
+    "line": 0.5,
+    "bet": "OVER 0.5 points",
+    "price": -150,
+    "gap_pct": 3.9,
+    "final_pct": 4.2,
+    "market_fair_pct": 62.3,
+    "final_p_pct": 62.5,
+    "n_books": 6,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-13T17:20:01-05:00",
+    "read_pull": "C",
+    "settled": "Goalie confirmed",
+    "frozen_settled": "Goalie confirmed",
+    "move30_pct": 1.1,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": 62.3,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "vetoes": [
    {
     "id": "2026-12-13:2026020528:8477497:0.5:over",
@@ -41,8 +76,8 @@
     "pulled": null,
     "locked": false,
     "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "close_fair_pct": 38.0,
+    "clv_pct": 6.5,
     "result": null,
     "units": null
    }
@@ -3674,8 +3709,8 @@
   }
  ],
  "nov2": {
-  "gaps_measured": 86,
-  "gaps_logged": 101,
+  "gaps_measured": 87,
+  "gaps_logged": 102,
   "graded_picks": 64,
   "w": 33,
   "l": 31,
@@ -3683,9 +3718,9 @@
   "units": 11.618181818181817,
   "wins_z": 0.7187234733724098,
   "clv_gaps": {
-   "n": 86,
-   "mean": 0.04356600454697507,
-   "lb80": 0.04131835795101191,
+   "n": 87,
+   "mean": 0.043807568236076205,
+   "lb80": 0.041543510530785616,
    "pos_share": 1.0
   },
   "clv_flags": {
@@ -3695,15 +3730,15 @@
    "pos_share": 1.0
   },
   "clv_vetoed": {
-   "n": 31,
-   "mean": 0.04086272649234573,
-   "lb80": 0.037597011904002775,
+   "n": 32,
+   "mean": 0.04160395521129661,
+   "lb80": 0.03809764618872777,
    "pos_share": 1.0
   },
   "clv_passed_mean": 0.04508967035958433,
-  "clv_vetoed_mean": 0.04086272649234573,
+  "clv_vetoed_mean": 0.04160395521129661,
   "nights": 45,
-  "nights_with_flags": 26,
+  "nights_with_flags": 27,
   "population_slope": null,
   "checkpoint": "2026-11-02"
  }
