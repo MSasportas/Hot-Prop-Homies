@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-12",
- "generated_at": "2026-12-12T22:07:18-05:00",
- "status_at": "2026-12-12T22:07:18-05:00",
+ "generated_at": "2026-12-12T22:12:48-05:00",
+ "status_at": "2026-12-12T22:12:48-05:00",
  "valid_until": "2026-12-13T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -15,9 +15,9 @@
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
-   "ok": false,
-   "at": "2026-12-12T22:07:18-05:00",
-   "failed_step": "stats"
+   "ok": true,
+   "at": "2026-12-12T22:12:48-05:00",
+   "failed_step": null
   },
   "pool": {
    "pulls_left": 3114,
@@ -31,12 +31,7 @@
   "flag_reads": 13,
   "tier": 4
  },
- "banners": [
-  {
-   "level": "warn",
-   "text": "Part of the last update failed at 10:07 PM (stats). Some of what is below may be older."
-  }
- ],
+ "banners": [],
  "empty": {
   "code": "all_started",
   "text": "Every game has started.",
