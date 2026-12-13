@@ -289,7 +289,7 @@ Start every sign-off with SHIP or NO SHIP, then the decision below.
 **NO SHIP / REJECTED** — state exactly what broke, how to reproduce it, the expected behavior, and severity classification.  
 **NO SHIP / BLOCKED** — state what is missing before QA can proceed.
 
-Never say "looks good" without specifics.
+Never say "looks good" without specifics. End every sign-off with `reviewed_sha: <full 40-hex PR head>` (git rev-parse of the head you tested); a SHIP on any other commit is void. You run only as a real spawned QA activation: the CEO records its activation id and puts it with that sha in the PR body (docs/orchestration.md); the QA gate check fails without it.
 
 ---
 
