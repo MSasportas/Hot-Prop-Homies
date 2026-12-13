@@ -248,7 +248,7 @@ def safety_pause(events, cfg):
     sp = (cfg.get("ops") or {}).get("safety_pause") or {}
     if not sp:
         return None
-    rec, _ = record.build_views(events, cfg)
+    rec = record.build_views(events, cfg)
     u = rec["summary"]["headline"].get("units")
     if u is not None and u <= sp["units"] + EPS:
         return {"text": sp.get("text") or "New picks are stopped.", "sub": sp.get("sub")}

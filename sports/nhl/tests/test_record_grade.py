@@ -149,7 +149,7 @@ class GradeUnit(unittest.TestCase):
         self.assertEqual((it["graded"]["result"], it["graded"]["units"]), ("W", 1.3))
         self.assertEqual(it["graded"]["corrected"]["actual_text"], "did not play")
         self.assertEqual(grade.grade(ev + new, self.now, CFG, self.sched), ([], []))   # corrected once
-        rec, _ = record.build_views(ev + new, CFG)
+        rec = record.build_views(ev + new, CFG)
         self.assertEqual((rec["summary"]["headline"]["w"], rec["summary"]["headline"]["void"]), (1, 0))
         # outside the window nothing is read
         grade.nhl.boxscore = lambda gid: self.fail("no box read after the window")
@@ -299,7 +299,7 @@ class RecordLog(unittest.TestCase):
               {"t": "graded", "id": "b", "at": "2026-10-11T22:00:00-04:00", "result": "L", "actual": 1, "actual_text": "had 1", "price": -150, "units": -1.0},
               {"t": "graded", "id": "c", "at": "2026-10-11T22:00:00-04:00", "result": "VOID", "actual": None, "actual_text": "did not play", "price": 110, "units": 0.0},
               {"t": "graded", "id": "d", "at": "2026-10-11T22:00:00-04:00", "result": "L", "actual": 0, "actual_text": "had 0", "price": -110, "units": -1.0}]
-        rec, months = record.build_views(ev, CFG)
+        rec = record.build_views(ev, CFG)
         h = rec["summary"]["headline"]
         # every shown single counts, pulled ones too, at the price shown (Matt 2026-11-04); a void stays out of W-L
         self.assertEqual((h["w"], h["l"], h["push"], h["void"], h["n"]), (1, 2, 0, 1, 3))
@@ -318,7 +318,6 @@ class RecordLog(unittest.TestCase):
         self.assertEqual(d["pulled"], {"at": "2026-10-11T18:41:00-04:00", "reason": "Scratched from the lineup"})
         self.assertEqual((d["result"], d["actual"], d["units"], d["price"]), ("L", "had 0", -1.0, -110))
         self.assertEqual(rec["generated_at"], "2026-10-11T22:00:00-04:00")
-        self.assertEqual(months, {})
         # written, deleted, rebuilt from the log alone: byte for byte the same
         record.append(ev)
         record.write_views(CFG)
@@ -330,7 +329,7 @@ class RecordLog(unittest.TestCase):
         self.assertEqual(record.write_views(CFG), [])                  # and a second rebuild writes nothing
 
     def test_empty_record(self):
-        rec, months = record.build_views([], CFG)
+        rec = record.build_views([], CFG)
         self.assertEqual(rec["summary"]["headline"]["n"], 0)
         self.assertEqual((rec["nights"], rec["older"], rec["generated_at"]), ([], [], None))
 
@@ -340,9 +339,9 @@ class RecordLog(unittest.TestCase):
         for d in range(1, 11):                                         # ten nights
             day = "2026-10-%02d" % d
             ev.append(shown("p%d" % d, slate=day, at=day + "T13:00:00-04:00"))
-        rec, months = record.build_views(ev, CFG)
+        rec = record.build_views(ev, CFG)
         self.assertEqual([n["date"] for n in rec["nights"]], ["2026-10-%02d" % d for d in range(10, 0, -1)])
-        self.assertEqual((rec["older"], months), ([], {}))
+        self.assertEqual(rec["older"], [])
         self.assertFalse(rec["nights"][0]["graded"])
         self.assertIsNone(rec["nights"][0]["entries"][0]["result"])
 
@@ -510,7 +509,7 @@ class RecordCuts(unittest.TestCase):
               pick("c", 1.5, "under", -120, 0.58, 0.545, "lineup", 3), pick("d", 3.5, "over", -110, 0.57, 0.524, "early", 4),
               {"t": "pulled", "id": "c", "at": "2026-10-11T18:00:00-04:00", "reason": "Hard Rock moved the price", "code": "gap_gone"},
               g("a", "W", 110, 1.1), g("b", "L", -160, -1.0), g("c", "W", -120, 0.8333), g("d", "VOID", -110, 0.0)]
-        rec, _ = record.build_views(ev, CFG)
+        rec = record.build_views(ev, CFG)
         cuts = {c["key"]: {r["key"]: r for r in c["rows"]} for c in rec["summary"]["cuts"]}
         self.assertEqual(sorted(cuts), ["edge", "line", "price", "settled"])
         self.assertEqual(sorted(cuts["line"]), ["over_2.5", "over_3.5", "under_1.5"])
