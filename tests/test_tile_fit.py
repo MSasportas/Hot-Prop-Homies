@@ -216,8 +216,8 @@ class EveryTileFits(unittest.TestCase):
     def test_records_and_the_helpline_are_held_whole_at_every_width(self):
         for width in WIDTHS:
             ctx = self.browser.new_context(viewport={"width": width, "height": 900})
-            page = self.render(ctx, "livelong-nhl", "live", "all", tap=False)
-            held = page.evaluate("Array.from(document.querySelectorAll('.nb')).map((e) => [e.textContent, e.getClientRects().length === 1])")
+            page = self.render(ctx, "livelong-nhl", "live", "nhl", tap=False)     # All reads the committed slates, so the header record would depend on tonight's real picks
+            held = page.evaluate("Array.from(document.querySelectorAll('.nb, .nu')).map((e) => [e.textContent, e.getClientRects().length === 1])")
             texts = [t for t, _ in held]
             self.assertTrue(any(re.fullmatch(r"\d+-\d+", t) for t in texts), (width, texts))
             self.assertIn("1-800-GAMBLER.", texts)

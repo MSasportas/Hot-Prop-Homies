@@ -9,9 +9,7 @@ import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 
-EXPECTED = (
-    "fixtures not committed",       # tests/test_tile_fit.py: long-name and record fixtures were never committed (tracked gap, docs/ux-ui)
-)
+EXPECTED = ()      # nothing is expected to skip: every fixture is committed (fixtures/)
 
 
 def skips(path):
