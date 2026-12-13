@@ -19,7 +19,7 @@ CEO policy lives in the root `CLAUDE.md`; this page holds the detail. Nothing he
 The CEO names one spec owner per task. The Engineer checks open PRs for the same task before opening one and pushes to the existing PR if found (this stopped duplicates like PRs 39-42). Same-day small changes from one owner share one PR. CEO closes any duplicate.
 
 ## QA proof (what is enforced)
-`.github/workflows/qa-gate.yml` runs `scripts/check_qa_attestation.py` on every PR. A non-docs PR passes only when its body has:
+`.github/workflows/qa-gate.yml` runs `scripts/check_qa_attestation.py` on every PR. A PR passes only when its body has:
 
 `<!-- qa-attestation: {"agent":"qa","activation_id":"a…","reviewed_sha":"<40-hex>","verdict":"SHIP","depth":"full","instruction_version":"<qa.md blob>"} -->`
 
@@ -41,13 +41,16 @@ Verified in a Claude Code Projects cloud thread (Dec 13 2026, controlled test, s
 | Runtime model | **No.** Only the subagent's self-report | stored as `model_source: self_report`, `runtime_model_verified: null` |
 | Hooks / transcript records | Not exposed here | none available in the thread container |
 
-`scripts/spawn_log.py` appends one JSONL line per activation to `.claude/spawn-log.jsonl` (gitignored, so no commit per event; 256 KB cap rotating to one `.1` file; fixed short fields; no prompts, file contents or secrets; no AI calls). Fields: task, agent, activation_id, configured_model, runtime_model, runtime_model_verified (null unless harness-sourced), model_source, instruction_version (git blob of the agent core), ref_files, status, tool_uses, duration_ms, reviewed_sha, verdict. Search: `spawn_log.py search --task T --agent qa --sha S`. The log is per-session storage: it is not durable across containers; the durable record of QA is the attestation line in the PR body.
+`scripts/spawn_log.py` appends one JSONL line per activation to `.claude/spawn-log.jsonl` (gitignored, so no commit per event; 256 KB cap rotating to one `.1` file; fixed short fields; no prompts, file contents or secrets; no AI calls). Fields: task, agent, activation_id, configured_model, runtime_model, runtime_model_verified (null unless harness-sourced), model_source, instruction_version (git blob of the agent core), ref_files, status, tool_uses, duration_ms, reviewed_sha, verdict, depth. Search: `spawn_log.py search --task T --agent qa --sha S`. The log is per-session storage: it is not durable across containers; the durable record of QA is the attestation line in the PR body.
 
 ## Make the QA gate block merges (Matt, once, GitHub settings)
-The exact check name (verified from the check-runs API on PR 63, app GitHub Actions) is **`QA gate (attestation)`**. It appears under that name in the PR checks list and is what branch protection matches. Steps (phone or desktop, repo owner):
-1. github.com/MSasportas/Hot-Prop-Homies > Settings > Branches.
-2. Under "Branch protection rules" tap Add rule (or Add classic branch protection rule). Branch name pattern: `main`.
-3. Tick "Require status checks to pass before merging".
-4. In the search box type `QA gate` and pick **QA gate (attestation)**. If it is not listed, open any recent PR once so GitHub has seen it, then search again. Also add `Page check (phone widths)` if you want page PRs blocked on it too.
-5. Leave "Require a pull request before merging" OFF and "Do not allow bypassing the above settings" OFF. The data bot pushes straight to main every 10 minutes; those two settings would block it. (With them off, the required check gates merge-button merges of PRs; direct pushes are not gated.)
-6. Tap Create / Save changes.
+The exact check name (verified from the check-runs API on PR 63, GitHub Actions) is **`QA gate (attestation)`**; that is the string branch protection matches and what the PR checks list shows. `main` has no protection today, so the check is advisory until this is done.
+
+The data bot pushes straight to `main` every 10 minutes. A required status check also rejects direct pushes whose commit has not passed it, so protect with a **ruleset that lets GitHub Actions bypass** (steps not tested against the live UI; wording may differ slightly):
+1. github.com/MSasportas/Hot-Prop-Homies > Settings > Rules > Rulesets > New ruleset > New branch ruleset.
+2. Name it `QA gate`. Enforcement status: Active.
+3. Bypass list > Add bypass > choose **GitHub Actions** (the bot). If it is not offered, stop and tell the CEO: do not enable the rule.
+4. Target branches > Add target > Include default branch.
+5. Tick "Require status checks to pass". Add checks > search `QA gate` > pick **QA gate (attestation)**. If it is not listed, open any PR once so GitHub has seen it, then search again. Optionally add `Page check (phone widths)`.
+6. Create.
+7. Within 20 minutes confirm the data bot still pushes (a new `run:` commit on main). If not, set the ruleset to Disabled and tell the CEO.
