@@ -13,7 +13,7 @@ HEAD, OLD, BLOB = "a" * 40, "b" * 40, "c" * 40
 
 
 def body(**kw):
-    a = {"agent": "qa", "activation_id": "a52cac29ea007627e", "reviewed_sha": HEAD, "verdict": "SHIP", "instruction_version": BLOB}
+    a = {"agent": "qa", "activation_id": "a52cac29ea007627e", "reviewed_sha": HEAD, "verdict": "SHIP", "depth": "full", "instruction_version": BLOB}
     a.update(kw)
     return "text\n<!-- qa-attestation: " + json.dumps(a) + " -->"
 
@@ -40,9 +40,15 @@ class QAGate(unittest.TestCase):
         self.assertFalse(self.run_(body(agent="engineer")))
         self.assertFalse(self.run_(body(instruction_version="d" * 40)))
 
-    def test_docs_only_skips_but_mixed_does_not(self):
-        self.assertTrue(self.run_("", ["docs/orchestration.md", "ideas/inbox.md"]))
-        self.assertFalse(self.run_("", ["docs/orchestration.md", "scripts/x.py"]))
+    def test_no_pr_bypasses_qa_even_docs_only(self):
+        self.assertFalse(self.run_("", ["docs/orchestration.md"]))
+
+    def test_light_depth_only_for_docs_only(self):
+        self.assertTrue(self.run_(body(depth="light"), ["docs/a.md", "ideas/inbox.md"]))
+        self.assertFalse(self.run_(body(depth="light"), ["docs/a.md", "scripts/x.py"]))
+        self.assertTrue(self.run_(body(depth="full"), ["docs/a.md"]))
+        self.assertFalse(self.run_(body(depth="medium")))
+        self.assertFalse(self.run_(body(depth=None)))
 
 
 if __name__ == "__main__":

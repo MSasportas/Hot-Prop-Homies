@@ -2,9 +2,9 @@
 """Bounded, searchable activation log for specialist agents (the "spawn log"). Stdlib only, no AI calls, never committed.
 
   spawn_log.py add --task T --agent qa --activation-id a52c... --status done [--ref-files qa.md] [--runtime-model M --model-source harness|self_report]
-                   [--tool-uses N] [--duration-ms N] [--sha SHA --verdict SHIP|NO SHIP]
+                   [--tool-uses N] [--duration-ms N] [--sha SHA --verdict SHIP|NO SHIP --depth light|full]
   spawn_log.py search [--task T] [--agent A] [--activation-id I] [--sha S]
-  spawn_log.py attest --activation-id I --sha SHA --verdict SHIP   print the QA attestation line for the PR body (needs the log entry)
+  spawn_log.py attest --activation-id I --sha SHA --verdict SHIP --depth light|full   print the QA attestation line for the PR body (needs the log entry)
 
 Log: $HPH_SPAWN_LOG or <repo>/.claude/spawn-log.jsonl (gitignored; one line per activation; no git commits per event).
 Cap 256 KB; past that the file rotates to .1 (one backup), so the total is bounded at ~512 KB.
@@ -69,7 +69,7 @@ def add(a):
         "runtime_model": a.runtime_model, "runtime_model_verified": (a.runtime_model if a.model_source == "harness" else None),
         "model_source": a.model_source if a.runtime_model else None,
         "instruction_version": blob(a.agent), "ref_files": refs, "status": a.status,
-        "tool_uses": a.tool_uses, "duration_ms": a.duration_ms, "reviewed_sha": a.sha, "verdict": a.verdict,
+        "tool_uses": a.tool_uses, "duration_ms": a.duration_ms, "reviewed_sha": a.sha, "verdict": a.verdict, "depth": a.depth,
     }
     for k, v in rec.items():
         if isinstance(v, str) and (len(v) > 120 or SECRET_RX.search(v)):
@@ -89,11 +89,11 @@ def search(a):
 
 
 def attest(a):
-    hit = [r for r in rows() if r["activation_id"] == a.activation_id and r["agent"] == "qa" and r.get("reviewed_sha") == a.sha and r.get("verdict") == a.verdict]
+    hit = [r for r in rows() if r["activation_id"] == a.activation_id and r["agent"] == "qa" and r.get("reviewed_sha") == a.sha and r.get("verdict") == a.verdict and r.get("depth") == a.depth]
     if not hit:
         sys.exit("no matching qa entry in the spawn log; record it first with add")
     r = hit[-1]
-    att = {"agent": "qa", "activation_id": r["activation_id"], "reviewed_sha": r["reviewed_sha"], "verdict": r["verdict"],
+    att = {"agent": "qa", "activation_id": r["activation_id"], "reviewed_sha": r["reviewed_sha"], "verdict": r["verdict"], "depth": r["depth"],
            "instruction_version": r["instruction_version"], "model_source": r["model_source"]}
     print("<!-- qa-attestation: " + json.dumps(att, separators=(",", ":")) + " -->")
 
@@ -105,12 +105,12 @@ def main():
     for n in ("task", "agent", "activation-id", "status"):
         x.add_argument("--" + n, required=True)
     x.add_argument("--ref-files"); x.add_argument("--runtime-model"); x.add_argument("--model-source", choices=("harness", "self_report"))
-    x.add_argument("--tool-uses", type=int); x.add_argument("--duration-ms", type=int); x.add_argument("--sha"); x.add_argument("--verdict")
+    x.add_argument("--tool-uses", type=int); x.add_argument("--duration-ms", type=int); x.add_argument("--sha"); x.add_argument("--verdict"); x.add_argument("--depth", choices=("light", "full"))
     y = s.add_parser("search")
     for n in ("task", "agent", "activation-id", "sha"):
         y.add_argument("--" + n)
     z = s.add_parser("attest")
-    for n in ("activation-id", "sha", "verdict"):
+    for n in ("activation-id", "sha", "verdict", "depth"):
         z.add_argument("--" + n, required=True)
     a = p.parse_args()
     if a.cmd == "add" and a.runtime_model and not a.model_source:
