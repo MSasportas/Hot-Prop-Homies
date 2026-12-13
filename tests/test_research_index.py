@@ -37,6 +37,13 @@ class EditedIndex(unittest.TestCase):
         self.assertIn("EDITED", note)
         self.assertEqual([r["start"] for r in rows], [2, 3])
 
+    def test_unparseable_row_is_corrupt_not_edited(self):
+        self.index.write_text(self.index.read_text(encoding="utf-8") + "bad\trow\n", encoding="utf-8")
+        rows, note = ri.state("nhl")
+        self.assertIn("CORRUPT", note)
+        self.assertNotIn("EDITED", note)
+        self.assertEqual([r["id"] for r in rows], ["A1", "A2"])
+
     def test_check_and_build_repair_an_edited_index(self):
         self.index.write_text(self.index.read_text(encoding="utf-8").replace("first idea", "wrong"), encoding="utf-8")
         self.assertEqual(ri.cmd_check(["nhl"]), 1)

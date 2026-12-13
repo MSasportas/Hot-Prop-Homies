@@ -88,20 +88,25 @@ def intact(text):
     return bool(sep) and bool(m) and body_stamp(body) == "body_sha256=" + m.group(1)
 
 
+def index_rows(text):
+    rows = []
+    for ln in text.split("\n"):
+        if ln and not ln.startswith("#") and not ln.startswith("id\t"):
+            f = ln.split("\t")
+            rows.append(dict(id=f[0], section=f[1], date=f[2], status=f[3], start=int(f[4]), end=int(f[5]), sec_line=int(f[6]), summary=f[7]))
+    return rows
+
+
 def state(sport):
     """(rows, note): rows from the index when fresh, else parsed live from the source (note says why)."""
     raw = src(sport).read_bytes()
     try:
         t = idx(sport).read_text(encoding="utf-8")
-        if stamp(raw) in t and not intact(t):
+        if stamp(raw) in t:
+            rows = index_rows(t)   # unparseable rows raise -> CORRUPT, checked before the hash so EDITED means valid-but-altered
+            if intact(t):
+                return rows, ""
             note = "index EDITED: its rows do not match their recorded hash; parsed HYPOTHESES.md directly; run build"
-        elif stamp(raw) in t:
-            rows = []
-            for ln in t.split("\n"):
-                if ln and not ln.startswith("#") and not ln.startswith("id\t"):
-                    f = ln.split("\t")
-                    rows.append(dict(id=f[0], section=f[1], date=f[2], status=f[3], start=int(f[4]), end=int(f[5]), sec_line=int(f[6]), summary=f[7]))
-            return rows, ""
         else:
             note = "index STALE: parsed HYPOTHESES.md directly; run build"
     except (ValueError, IndexError):
