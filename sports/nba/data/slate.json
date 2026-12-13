@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 3724,
+   "pool_left": 3708,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-12T19:15:00-05:00",
-  "last_read_at": "2026-12-12T19:10:02-05:00",
+  "next_read_at": "2026-12-12T19:30:00-05:00",
+  "last_read_at": "2026-12-12T19:20:04-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-12T19:10:02-05:00"
+   "at": "2026-12-12T19:20:04-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-12T19:10:02-05:00",
+    "at": "2026-12-12T19:20:04-05:00",
     "confirmed": [
      "CHA",
      "MEM",
@@ -54,8 +54,8 @@
    "start": "2026-12-12T17:00:00-05:00",
    "away": "MIL",
    "home": "MEM",
-   "state": "in",
-   "detail": "3:42 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -115,8 +115,8 @@
    "start": "2026-12-12T19:00:00-05:00",
    "away": "CHA",
    "home": "WAS",
-   "state": "pre",
-   "detail": "12/12 - 7:00 PM EST",
+   "state": "in",
+   "detail": "8:07 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -251,7 +251,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-12T19:00:02-05:00",
+   "read_at": "2026-12-12T19:20:04-05:00",
    "picks": 0,
    "checks": [
     {
@@ -281,12 +281,16 @@
     {
      "read": "X60",
      "at": "2026-12-12T19:00:02-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-12T19:20:04-05:00"
     }
    ],
-   "last_check_at": "2026-12-12T19:00:02-05:00",
+   "last_check_at": "2026-12-12T19:20:04-05:00",
    "final": false,
-   "next_check_at": "2026-12-12T19:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-12T19:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -304,7 +308,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-12T19:00:02-05:00",
+   "read_at": "2026-12-12T19:20:04-05:00",
    "picks": 0,
    "checks": [
     {
@@ -326,12 +330,16 @@
     {
      "read": "B",
      "at": "2026-12-12T19:00:02-05:00"
+    },
+    {
+     "read": "X75",
+     "at": "2026-12-12T19:20:04-05:00"
     }
    ],
-   "last_check_at": "2026-12-12T19:00:02-05:00",
+   "last_check_at": "2026-12-12T19:20:04-05:00",
    "final": false,
-   "next_check_at": "2026-12-12T19:15:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-12T19:30:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -390,7 +398,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-12T18:30:04-05:00",
+   "read_at": "2026-12-12T19:20:04-05:00",
    "picks": 0,
    "checks": [
     {
@@ -404,12 +412,16 @@
     {
      "read": "X180",
      "at": "2026-12-12T18:30:04-05:00"
+    },
+    {
+     "read": "X135",
+     "at": "2026-12-12T19:20:04-05:00"
     }
    ],
-   "last_check_at": "2026-12-12T18:30:04-05:00",
+   "last_check_at": "2026-12-12T19:20:04-05:00",
    "final": false,
-   "next_check_at": "2026-12-12T19:15:00-05:00",
-   "next_check_read": "X135",
+   "next_check_at": "2026-12-12T20:00:00-05:00",
+   "next_check_read": "B",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -516,11 +528,11 @@
  ],
  "empty": {
   "text": "No picks yet today",
-  "why": "388 lines read. Pinnacle moved alone on 22, none of them bettable yet.",
-  "next": "2026-12-12T19:15:00-05:00"
+  "why": "392 lines read. Pinnacle moved alone on 24, none of them bettable yet.",
+  "next": "2026-12-12T19:30:00-05:00"
  },
  "counts": {
-  "lines_read": 388,
+  "lines_read": 392,
   "passing": 5,
   "games": 8
  },
@@ -531,6 +543,6 @@
   "record_nights": 7,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-12T19:10:02-05:00",
- "status_at": "2026-12-12T19:10:02-05:00"
+ "generated_at": "2026-12-12T19:20:04-05:00",
+ "status_at": "2026-12-12T19:20:04-05:00"
 }
