@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-12",
- "started_at": "2026-12-12T23:23:38-05:00",
- "status_at": "2026-12-12T23:23:38-05:00",
- "finished_at": "2026-12-12T23:23:40-05:00",
- "last_ok_at": "2026-12-12T23:23:38-05:00",
+ "started_at": "2026-12-12T23:40:01-05:00",
+ "status_at": "2026-12-12T23:40:01-05:00",
+ "finished_at": "2026-12-12T23:40:09-05:00",
+ "last_ok_at": "2026-12-12T23:40:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "1 window(s) read, 2 team-games still missing"
   },
   {
    "step": "lineups",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -172,7 +172,7 @@
   "Oscar Fisker M\u00f8lgaard"
  ],
  "excluded_teams": [],
- "stats_through": "2026-12-12",
+ "stats_through": "2026-12-11",
  "lineups_at": "2026-12-12T21:47:32-05:00",
  "lineups_note": "Lineups posted for 22 of 26 teams checked so far.",
  "games_today": 13,
@@ -180,11 +180,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "49066310186",
-  "iteration": 1,
-  "chain_link": 1552,
+  "run_id": "49066875994",
+  "iteration": 2,
+  "chain_link": 1558,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-12T23:23:06-05:00"
+  "run_started_at": "2026-12-12T23:30:05-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -194,7 +194,7 @@
   "roi_pct": 6.1,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-12T23:23:38-05:00",
+  "at": "2026-12-12T23:40:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
