@@ -17,7 +17,6 @@ import notify
 import odds
 import paper
 import record
-import run
 import world
 from helpers import Sim, BOOKS
 

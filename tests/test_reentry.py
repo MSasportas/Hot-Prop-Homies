@@ -1,6 +1,5 @@
 """reentry: the way back for a pulled leash scope (scripts/reentry.py), end to end through the Lab's nightly pass."""
 import datetime
-import json
 import os
 import sys
 import tempfile

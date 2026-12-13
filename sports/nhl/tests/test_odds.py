@@ -3,7 +3,6 @@ the pull schedule, and a pull that fails part-way."""
 import json
 import os
 import unittest
-from datetime import timedelta
 
 import helpers
 from helpers import Sim, FIX

@@ -142,8 +142,10 @@ class TestPinSolo(unittest.TestCase):
         self.w.run("2026-10-25T16:20:00-04:00")
         pulled = [e for e in self.w.events() if e["t"] == "pulled"]
         self.assertEqual([e["code"] for e in pulled], ["rule_change"])
-        self.assertEqual(self.w.read("slate.json")["picks"], [])
-        self.assertFalse(any(n["entries"] for n in self.w.read("record.json")["nights"]))   # pulled: log only, not on the page Record
+        # 2026-11-04 (Matt): a pulled pick stays listed, marked pulled, on the slate and in the Record (never deleted)
+        self.assertEqual([p["pulled"]["code"] for p in self.w.read("slate.json")["picks"]], ["rule_change"])
+        entries = [e for n in self.w.read("record.json")["nights"] for e in n["entries"]]
+        self.assertEqual([bool(e.get("pulled")) for e in entries], [True])
 
     def test_game_checks_and_final(self):
         # Matt 2026-11-02: each game says when it was checked and when no more checks can make a pick

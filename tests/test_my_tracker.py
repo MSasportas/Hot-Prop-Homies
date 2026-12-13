@@ -416,6 +416,8 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 class Screens(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not os.path.isdir(os.path.join(ROOT, "fixtures", "livelong")):      # every screen test loads ?fixture=livelong; skip visibly, as test_tile_fit does
+            raise unittest.SkipTest("fixtures not committed: livelong")
         handler = functools.partial(QuietHandler, directory=ROOT)
         cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()

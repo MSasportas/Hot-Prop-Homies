@@ -165,9 +165,7 @@ def read_json(path, default=None):
     try:
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
-    except FileNotFoundError:
-        return default
-    except (ValueError, OSError):
+    except (ValueError, OSError):      # missing file (FileNotFoundError is an OSError) or bad JSON: the caller's default
         return default
 
 

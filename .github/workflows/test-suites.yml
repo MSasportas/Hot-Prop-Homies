@@ -1,0 +1,63 @@
+name: Test suites
+
+# All three suites (root, NHL, NBA) on pull requests that change code. Never on push: the data bot pushes to main every 10 minutes
+# and only touches data, config state and research output. Docs-only and ideas-only PRs skip it (they get a light QA read instead).
+on:
+  pull_request:
+    paths-ignore:
+      - docs/**
+      - ideas/**
+  workflow_dispatch:
+
+concurrency:
+  group: test-suites-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  suites:
+    name: Test suites (root, NHL, NBA)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # same phone-width budget as the Page check; a missing browser fails the test in CI (tests/browser_guard.py)
+      PAGE_CHECK_WIDTHS: "320,380"
+      PAGE_CHECK_VIEWS: "picks,live,games,record,info,lab"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0              # the Record history guard tests refuse a shallow clone
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+      - run: pip install -r tests/requirements.txt pytest
+      - name: Browser cache (keyed on the playwright pin)
+        id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/requirements.txt') }}
+      - name: Install Chromium (download only on a cache miss)
+        run: |
+          if [ "${{ steps.browsers.outputs.cache-hit }}" = "true" ]; then
+            python -m playwright install-deps chromium
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Root suite
+        run: python -m pytest tests -q -rs --junitxml=junit-root.xml
+      - name: NHL suite
+        if: ${{ !cancelled() }}
+        working-directory: sports/nhl
+        run: python -m pytest -q -rs --junitxml=../../junit-nhl.xml
+      - name: NBA suite
+        if: ${{ !cancelled() }}
+        working-directory: sports/nba
+        run: python -m pytest -q -rs --junitxml=../../junit-nba.xml
+      - name: Skipped tests (fails on an unexpected skip)
+        if: ${{ !cancelled() }}
+        run: python scripts/check_skips.py junit-root.xml junit-nhl.xml junit-nba.xml

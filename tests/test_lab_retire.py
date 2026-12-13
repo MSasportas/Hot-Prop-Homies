@@ -541,13 +541,15 @@ class RunGate(SportCase):
 
     def test_the_card_gets_the_records_roi_range_written_to_lab_json(self):
         results = ["W", "L", "W"] * 20
-        self.setup_sport("nba", [track(), track(id="T2", stats="T2", direction="fade")], {"T1": listed(results), "T2": listed(results)})
+        self.setup_sport("nba", [track(), track(id="T2", stats="T2", direction="fade"), track(id="T3", stats="T3", filter=True)],
+                         {"T1": listed(results), "T2": listed(results), "T3": listed(results)})
         self.night("nba", 0)
-        t1, t2 = self.lab("nba")
+        t1, t2, t3 = self.lab("nba")
         bets = [(b["pl"], b["date"], b["pl"] > 0) for b in listed(results)["bets"]]
         self.assertEqual(t1["ci"], lr.pc_stats.roi_interval(bets, lr.LAB_BEATING_MIN_N))
+        self.assertEqual(t2["ci"], t1["ci"])                 # a fade's summary already tallies the real opposite-side bet: never flipped
         flipped = [(-u, night, -u > 0) for u, night, _ in bets]
-        self.assertEqual(t2["ci"], lr.pc_stats.roi_interval(flipped, lr.LAB_BEATING_MIN_N))
+        self.assertEqual(t3["ci"], lr.pc_stats.roi_interval(flipped, lr.LAB_BEATING_MIN_N))     # a filter's bets are the ones it skips: flipped
         self.assertTrue(t1["ci"]["shown"])
 
     def test_the_range_reads_the_per_night_bets_the_nba_scorers_write(self):

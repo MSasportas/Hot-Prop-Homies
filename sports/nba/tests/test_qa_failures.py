@@ -187,7 +187,6 @@ class TestQAOldRead(unittest.TestCase):
         """Hard Rock posts at 3:20 PM; other books are up all day (the real feed bills those reads).
         With a November-size allowance the B (90 min) read must still happen for the 5 PM game."""
         import teams
-        import world as wd
         from datetime import datetime, timedelta
         w = World()
         try:

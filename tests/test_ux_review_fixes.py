@@ -1,7 +1,6 @@
 """Dec 10 phone review: the fixes that can be checked from the rendered page, at phone widths, on the frozen real snapshots."""
 import functools
 import http.server
-import json
 import os
 import re
 import threading

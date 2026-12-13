@@ -1,6 +1,4 @@
 """QA round 1 (2026-10-11): B1, B2, M1-M3, m1, m2, m5, m6, m8, m12."""
-import contextlib
-import io
 import json
 import os
 import subprocess
@@ -11,10 +9,8 @@ import helpers
 from helpers import Sim
 import common
 import engine
-import grade
 import odds
 import record
-import run
 import world
 
 UPD = "2026-10-11T17:00:00Z"

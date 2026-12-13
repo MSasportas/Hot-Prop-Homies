@@ -8,7 +8,6 @@ import helpers  # noqa: F401  (puts scripts/ on sys.path)
 import common
 import live
 import nhl
-import record
 import run
 
 SLATE = "2026-10-11"

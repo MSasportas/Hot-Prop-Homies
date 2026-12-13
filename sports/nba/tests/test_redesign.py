@@ -204,7 +204,11 @@ class RecordCuts(unittest.TestCase):
         self.assertTrue(any(d["date"] < "2026-11-01" for d in days) and any(d["date"] >= "2026-11-01" for d in days))
         for c in rec["summary"]["cuts"]:
             n = sum(r["w"] + r["l"] for r in c["rows"])
-            if c["key"] in ("market", "edge", "price"):
+            if c["key"] == "edge":     # edge = Hard Rock vs Pinnacle's fair price: a pick another rule made (NP1, no Pinnacle price) has none
+                other = sum(1 for night in rec["nights"] for e in night["entries"]
+                            if e.get("rule", "pin_solo") != "pin_solo" and e["result"] in ("W", "L") and not e.get("pulled"))
+                self.assertEqual(n + other, hd["n"], c["key"])
+            elif c["key"] in ("market", "price"):
                 self.assertEqual(n, hd["n"], c["key"])
             else:
                 self.assertLessEqual(n, hd["n"])                       # replay bets have no settled level
