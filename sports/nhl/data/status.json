@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-12",
- "started_at": "2026-12-12T23:03:04-05:00",
- "status_at": "2026-12-12T23:03:04-05:00",
- "finished_at": "2026-12-12T23:03:06-05:00",
- "last_ok_at": "2026-12-12T23:03:04-05:00",
+ "started_at": "2026-12-12T23:06:56-05:00",
+ "status_at": "2026-12-12T23:06:56-05:00",
+ "finished_at": "2026-12-12T23:06:57-05:00",
+ "last_ok_at": "2026-12-12T23:06:56-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -64,8 +64,8 @@
   },
   {
    "step": "grade",
-   "status": "skipped",
-   "note": "nothing to grade"
+   "status": "ok",
+   "note": "2 graded"
   },
   {
    "step": "live",
@@ -79,13 +79,13 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "35 graded"
   },
   {
    "step": "gg_grade",
    "status": "ok",
-   "note": "gap+guard: nothing new"
+   "note": "gap+guard: 2 grade"
   },
   {
    "step": "kill_gate",
@@ -99,13 +99,13 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "record.json"
   }
  ],
  "sources": {
@@ -176,31 +176,31 @@
  "lineups_at": "2026-12-12T21:47:32-05:00",
  "lineups_note": "Lineups posted for 22 of 26 teams checked so far.",
  "games_today": 13,
- "record_events": 522,
+ "record_events": 524,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "49064547625",
+  "run_id": "49064883207",
   "iteration": 1,
-  "chain_link": 1539,
+  "chain_link": 1542,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-12T23:02:21-05:00"
+  "run_started_at": "2026-12-12T23:06:16-05:00"
  },
  "kill_gate": {
   "active": false,
   "rule": "gap_guard",
   "probation_lines": [],
-  "n": 170,
-  "roi_pct": 7.3,
+  "n": 172,
+  "roi_pct": 6.1,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-12T23:03:04-05:00",
+  "at": "2026-12-12T23:06:56-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
-    "n": 170,
-    "units": 12.42,
-    "S": 1.3957,
+    "n": 172,
+    "units": 10.42,
+    "S": 1.6542,
     "S_max": 1.8844,
     "h": 2.4,
     "C": 0.0,
@@ -212,9 +212,9 @@
     "held": false
    },
    "gap_guard:shots": {
-    "n": 129,
-    "units": 7.3,
-    "S": 1.4882,
+    "n": 131,
+    "units": 5.3,
+    "S": 1.7466,
     "S_max": 1.7804,
     "h": 2.8,
     "C": 0.0,

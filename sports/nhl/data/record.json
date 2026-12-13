@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-12T20:01:18-05:00",
+ "generated_at": "2026-12-12T23:06:56-05:00",
  "summary": {
   "headline": {
    "w": 86,
-   "l": 84,
+   "l": 86,
    "push": 0,
    "void": 0,
-   "units": 12.42,
-   "hit_rate": 0.5059,
-   "needed": 0.4725,
-   "n": 170,
+   "units": 10.42,
+   "hit_rate": 0.5,
+   "needed": 0.4717,
+   "n": 172,
    "ci": {
-    "n": 170,
+    "n": 172,
     "min_n": 30,
     "shown": true,
-    "roi": 0.073076,
-    "roi_text": "+7%",
-    "range_text": "about -12% to +26%",
-    "units_range_text": "-20u to +45u",
+    "roi": 0.060598,
+    "roi_text": "+6%",
+    "range_text": "about -13% to +25%",
+    "units_range_text": "-23u to +44u",
     "label_key": "too_early",
     "label_text": "Too early to tell",
     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-    "se": 0.097245,
-    "se_iid": 0.082801,
-    "se_cluster": 0.097245,
+    "se": 0.098664,
+    "se_iid": 0.082307,
+    "se_cluster": 0.098664,
     "clusters": 43,
     "crit": 1.96,
-    "lo95": -0.11752,
-    "hi95": 0.263672,
-    "lo80": -0.051548,
-    "hi80": 0.1977,
-    "hit_wilson_lo95": 0.4314,
-    "hit_wilson_hi95": 0.5801
+    "lo95": -0.132779,
+    "hi95": 0.253976,
+    "lo80": -0.065844,
+    "hi80": 0.187041,
+    "hit_wilson_lo95": 0.4261,
+    "hit_wilson_hi95": 0.5739
    },
    "clv": {
     "n": 0,
-    "bets": 170,
+    "bets": 172,
     "coverage": 0.0,
     "hr_move_mean": null,
     "hr_beat_share": null,
@@ -46,7 +46,7 @@
     "text": null,
     "shown": false,
     "status_counts": {
-     "no_close_missing": 170
+     "no_close_missing": 172
     }
    }
   },
@@ -55,39 +55,39 @@
     "key": "shots",
     "label": "Shots on goal",
     "w": 66,
-    "l": 63,
+    "l": 65,
     "push": 0,
     "void": 0,
-    "units": 7.3,
-    "hit_rate": 0.5116,
-    "needed": 0.4822,
-    "n": 129,
+    "units": 5.3,
+    "hit_rate": 0.5038,
+    "needed": 0.4811,
+    "n": 131,
     "ci": {
-     "n": 129,
+     "n": 131,
      "min_n": 30,
      "shown": true,
-     "roi": 0.056626,
-     "roi_text": "+6%",
-     "range_text": "about -13% to +25%",
-     "units_range_text": "-17u to +32u",
+     "roi": 0.040494,
+     "roi_text": "+4%",
+     "range_text": "about -15% to +23%",
+     "units_range_text": "-20u to +30u",
      "label_key": "too_early",
      "label_text": "Too early to tell",
      "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-     "se": 0.097332,
-     "se_iid": 0.092152,
-     "se_cluster": 0.097332,
+     "se": 0.098096,
+     "se_iid": 0.091448,
+     "se_cluster": 0.098096,
      "clusters": 38,
      "crit": 1.96,
-     "lo95": -0.134141,
-     "hi95": 0.247392,
-     "lo80": -0.06811,
-     "hi80": 0.181361,
-     "hit_wilson_lo95": 0.4263,
-     "hit_wilson_hi95": 0.5963
+     "lo95": -0.15177,
+     "hi95": 0.232758,
+     "lo80": -0.085221,
+     "hi80": 0.166208,
+     "hit_wilson_lo95": 0.4193,
+     "hit_wilson_hi95": 0.5881
     },
     "clv": {
      "n": 0,
-     "bets": 129,
+     "bets": 131,
      "coverage": 0.0,
      "hr_move_mean": null,
      "hr_beat_share": null,
@@ -98,7 +98,7 @@
      "text": null,
      "shown": false,
      "status_counts": {
-      "no_close_missing": 129
+      "no_close_missing": 131
      }
     }
    },
@@ -203,13 +203,13 @@
       "key": "under_1.5",
       "label": "Under 1.5",
       "w": 31,
-      "l": 34,
+      "l": 36,
       "push": 0,
       "void": 0,
-      "units": 1.09,
-      "hit_rate": 0.4769,
-      "needed": 0.4672,
-      "n": 65,
+      "units": -0.91,
+      "hit_rate": 0.4627,
+      "needed": 0.4654,
+      "n": 67,
       "exploratory": true
      },
      {
@@ -262,26 +262,26 @@
       "key": "edge_2_3",
       "label": "2 to 3 pts",
       "w": 30,
-      "l": 37,
+      "l": 38,
       "push": 0,
       "void": 0,
-      "units": -5.33,
-      "hit_rate": 0.4478,
-      "needed": 0.4839,
-      "n": 67,
+      "units": -6.33,
+      "hit_rate": 0.4412,
+      "needed": 0.4828,
+      "n": 68,
       "exploratory": true
      },
      {
       "key": "edge_3_4",
       "label": "3 to 4 pts",
       "w": 19,
-      "l": 19,
+      "l": 20,
       "push": 0,
       "void": 0,
-      "units": 2.58,
-      "hit_rate": 0.5,
-      "needed": 0.4751,
-      "n": 38,
+      "units": 1.58,
+      "hit_rate": 0.4872,
+      "needed": 0.4734,
+      "n": 39,
       "exploratory": true
      },
      {
@@ -321,13 +321,13 @@
       "key": "lineup",
       "label": "Lineup confirmed",
       "w": 67,
-      "l": 65,
+      "l": 67,
       "push": 0,
       "void": 0,
-      "units": 11.55,
-      "hit_rate": 0.5076,
-      "needed": 0.4694,
-      "n": 132,
+      "units": 9.55,
+      "hit_rate": 0.5,
+      "needed": 0.4685,
+      "n": 134,
       "exploratory": true
      }
     ]
@@ -367,13 +367,13 @@
       "key": "plus",
       "label": "Even or plus money",
       "w": 63,
-      "l": 65,
+      "l": 67,
       "push": 0,
       "void": 0,
-      "units": 12.4,
-      "hit_rate": 0.4922,
-      "needed": 0.4482,
-      "n": 128,
+      "units": 10.4,
+      "hit_rate": 0.4846,
+      "needed": 0.4476,
+      "n": 130,
       "exploratory": true
      }
     ]
@@ -383,12 +383,12 @@
    {
     "date": "2026-12-12",
     "w": 1,
-    "l": 2,
+    "l": 4,
     "push": 0,
     "void": 0,
-    "units": -0.85,
+    "units": -2.85,
     "n": 5,
-    "graded": false
+    "graded": true
    },
    {
     "date": "2026-12-10",
@@ -815,10 +815,10 @@
  "nights": [
   {
    "date": "2026-12-12",
-   "graded": false,
+   "graded": true,
    "w": 1,
-   "l": 2,
-   "units": -0.85,
+   "l": 4,
+   "units": -2.85,
    "entries": [
     {
      "id": "2026-12-12:2026020514:8479999:shots:1.5:under",
@@ -883,9 +883,9 @@
        "at": "2026-12-12T18:32:48-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "L",
+     "actual": "had 4",
+     "units": -1.0,
      "pulled": {
       "at": "2026-12-12T19:15:21-05:00",
       "reason": "Hard Rock took the line down"
@@ -932,9 +932,9 @@
        "at": "2026-12-12T18:32:48-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "L",
+     "actual": "had 2",
+     "units": -1.0,
      "pulled": null,
      "legs": []
     }
