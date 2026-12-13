@@ -77,8 +77,15 @@ class Evaluate(unittest.TestCase):
             agg = lr.evaluate(track(), {k: v for k, v in b.items() if k != "bets"}, GATE, units_cfg=UNITS)["S"]
             self.assertLessEqual(agg, per_bet + 1e-3)
 
-    def test_a_fade_track_is_never_retired_by_the_leash_test(self):
-        v = lr.evaluate(track(direction="fade"), listed(["W"] * 20), GATE, units_cfg=UNITS)
+    def test_a_fade_track_is_retired_by_the_leash_test_like_any_other_because_its_summary_is_the_real_bet(self):
+        v = lr.evaluate(track(direction="fade"), listed(["L"] * 20), GATE, units_cfg=UNITS)
+        self.assertEqual((v["verdict"], v["reason"]), ("retire", lr.FAIL_EARLY))
+        self.assertGreaterEqual(v["S"], UNITS["h_rule_probation"])
+        healthy = lr.evaluate(track(direction="fade"), listed(["W"] * 20), GATE, units_cfg=UNITS)
+        self.assertEqual((healthy["verdict"], healthy["S"] < UNITS["h_rule_probation"]), ("keep", True))
+
+    def test_a_filter_track_is_never_retired_by_the_leash_test(self):
+        v = lr.evaluate(track(filter=True), listed(["L"] * 20), GATE, units_cfg=UNITS)
         self.assertEqual((v["verdict"], v["S"]), ("keep", None))
 
     def test_a_clearly_positive_closing_line_holds_a_removal_too(self):
