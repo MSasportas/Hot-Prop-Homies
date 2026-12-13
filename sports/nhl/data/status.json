@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-12",
- "started_at": "2026-12-12T20:31:08-05:00",
- "status_at": "2026-12-12T20:31:08-05:00",
- "finished_at": "2026-12-12T20:31:10-05:00",
- "last_ok_at": "2026-12-12T20:31:08-05:00",
+ "started_at": "2026-12-12T20:44:19-05:00",
+ "status_at": "2026-12-12T20:44:19-05:00",
+ "finished_at": "2026-12-12T20:44:20-05:00",
+ "last_ok_at": "2026-12-12T20:44:19-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "2 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 3 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "book_probe",
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "71 line read(s) logged"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "0 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
@@ -113,7 +113,7 @@
   "nhl_stats": "ok",
   "odds": "ok",
   "dailyfaceoff": "ok",
-  "dailyfaceoff_goalies": "ok"
+  "dailyfaceoff_goalies": "failed"
  },
  "keys": [
   {
@@ -180,11 +180,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "49051396325",
+  "run_id": "49052601647",
   "iteration": 1,
-  "chain_link": 1455,
+  "chain_link": 1462,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-12T20:30:15-05:00"
+  "run_started_at": "2026-12-12T20:43:49-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -194,7 +194,7 @@
   "roi_pct": 7.3,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-12T20:31:08-05:00",
+  "at": "2026-12-12T20:44:19-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
