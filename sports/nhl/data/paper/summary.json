@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Gap + Guard research log. Every flag here is a pick on the page and in the Record; vetoed and capped rows are research only.",
  "market": "shots",
- "generated_at": "2026-12-12T19:00:19-05:00",
+ "generated_at": "2026-12-12T19:15:21-05:00",
  "slate": "2026-12-12",
  "active": true,
  "window": {
@@ -71,11 +71,15 @@
     "settled": "Goalie confirmed",
     "frozen_settled": "Goalie confirmed",
     "move30_pct": 0.4,
-    "pulled": null,
+    "pulled": {
+     "reason": "line removed",
+     "detail": "Hard Rock no longer posts this line",
+     "at": "2026-12-12T19:15:21-05:00"
+    },
     "locked": false,
-    "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "state": "pulled",
+    "close_fair_pct": 44.2,
+    "clv_pct": 8.4,
     "result": null,
     "units": null
    },
@@ -142,8 +146,8 @@
     "pulled": null,
     "locked": false,
     "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "close_fair_pct": 42.7,
+    "clv_pct": 4.7,
     "result": null,
     "units": null
    }
@@ -816,7 +820,7 @@
   }
  ],
  "nov2": {
-  "gaps_measured": 103,
+  "gaps_measured": 105,
   "gaps_logged": 141,
   "graded_picks": 114,
   "w": 62,
@@ -825,15 +829,15 @@
   "units": 13.302034161029662,
   "wins_z": 0.6918545405757955,
   "clv_gaps": {
-   "n": 103,
-   "mean": 0.048353415293069024,
-   "lb80": 0.04561635496938155,
+   "n": 105,
+   "mean": 0.04867810993913241,
+   "lb80": 0.04597504957147043,
    "pos_share": 1.0
   },
   "clv_flags": {
-   "n": 85,
-   "mean": 0.049260413491682205,
-   "lb80": 0.04621505755125932,
+   "n": 87,
+   "mean": 0.04963143580707795,
+   "lb80": 0.046581813665092786,
    "pos_share": 1.0
   },
   "clv_vetoed": {
@@ -842,7 +846,7 @@
    "lb80": 0.04007568676223802,
    "pos_share": 1.0
   },
-  "clv_passed_mean": 0.049260413491682205,
+  "clv_passed_mean": 0.04963143580707795,
   "clv_vetoed_mean": 0.04407036824406233,
   "nights": 49,
   "nights_with_flags": 33,
