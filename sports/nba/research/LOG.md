@@ -1,5 +1,14 @@
 ## 2026-12-11, Run 47 (Researcher scheduled daily; NBA PORT OF Z46: TEAM-CLUSTERED PINNACLE GAP + PLAYER GAP PERSISTENCE, priority 2)
 
+## 2026-12-13, AH12 (auto; Solo large (3+ pt, solo Pinnacle))
+Filter: MOVES where move >= 3 pts AND others < 1 pt. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 44 nights): n 435 graded 429 227-202 -5.28u ROI -1.2% CLV_pin -3.4% (n 366)
+Discovery FAIR (ev_pin>=0): n 68 graded 66 37-29 +5.58u ROI +8.5% CLV_pin -0.4% (n 57)
+Forward (>=2026-11-10, 31 nights): n 325 graded 319 164-155 -13.86u ROI -4.3% CLV_pin -3.5% (n 280)
+Forward FAIR: n 45 graded 43 21-22 -3.56u ROI -8.3% CLV_pin -0.0% (n 38)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
+
 ## 2026-12-12, AH11 (auto; Morning overs vs unders)
 Filter: MOVES in 11AM->90 window, split by side. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
 Discovery (<2026-11-10, 19 nights): n 729 graded 716 370-346 -34.10u ROI -4.8% CLV_pin -4.6% (n 707)

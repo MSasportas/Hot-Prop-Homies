@@ -1,31 +1,31 @@
 {
- "finished_at": "2026-12-13T04:30:01-05:00",
- "slate": "2026-12-12",
+ "finished_at": "2026-12-13T05:00:01-05:00",
+ "slate": "2026-12-13",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.2
+   "sec": 4.1
   },
   "rosters": {
    "ok": true,
-   "sec": 0.0
+   "sec": 2.0
   },
   "injuries": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.3
   },
   "lineups": {
    "ok": true,
-   "sec": 0.0
+   "sec": 0.2
   },
   "odds": {
    "ok": true,
-   "sec": 0.7
+   "sec": 2.3
   },
   "engine": {
    "ok": true,
-   "sec": 2.8
+   "sec": 0.0
   },
   "grade": {
    "ok": true,
@@ -109,7 +109,7 @@
  ],
  "pool_left": 3584,
  "plan": {
-  "allowance": 26.507,
+  "allowance": 25.239,
   "reads": [
    "A",
    "B",
@@ -126,29 +126,29 @@
    "X60",
    "X75"
   ],
-  "pool_at_plan": 3976,
-  "games_left": 150,
-  "games_today": 8,
+  "pool_at_plan": 3584,
+  "games_left": 142,
+  "games_today": 6,
   "key_count": 13,
-  "made_at": "2026-12-12T05:00:00-05:00",
+  "made_at": "2026-12-13T05:00:01-05:00",
   "cost_per_read": 4
  },
- "spent_today": 392,
+ "spent_today": 0,
  "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
  "graded_now": 0,
  "sources": {
   "espn": {
-   "ok": 2,
+   "ok": 32,
    "failed": 0
   },
   "rotowire": {
-   "ok": 0,
+   "ok": 1,
    "failed": 0
   },
   "odds": {
-   "ok": 0,
+   "ok": 13,
    "failed": 0
   }
  },
@@ -156,15 +156,15 @@
  "unmatched": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "49090316992",
+  "run_id": "49093171821",
   "iteration": 2,
-  "chain_link": 189,
+  "chain_link": 190,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
-  "run_started_at": "2026-12-13T04:02:59-05:00"
+  "run_started_at": "2026-12-13T04:33:15-05:00"
  },
- "thin_streak": 1,
+ "thin_streak": 2,
  "thin_alert": false,
- "thin_last_slate": "2026-12-12",
+ "thin_last_slate": "2026-12-13",
  "kill_gate": {
   "active": false,
   "rule": "pin_solo",
@@ -175,7 +175,7 @@
   "roi_pct": 3.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-13T04:30:01-05:00",
+  "at": "2026-12-13T05:00:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
