@@ -1,6 +1,6 @@
 name: QA gate (attestation)
 
-# Fails until the PR body carries a QA attestation for the PR's exact head commit (docs-only PRs pass).
+# Fails until the PR body carries a QA attestation for the PR's exact head commit (every PR; docs-only PRs may use light QA, all others need full).
 # Re-runs when the body is edited (that is where the attestation goes) or new commits are pushed.
 on:
   pull_request:

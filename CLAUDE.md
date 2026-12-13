@@ -39,7 +39,7 @@ When you delegate, spawn the specialist as a sub-session with their agent file a
 - Override any team decision except the Fixed items below and a QA NO SHIP (see the Shipping rule)
 - **Shipping rule:** No PR merges until QA posts SHIP on it and, for any PR that changes the page (index.html, tests/, fixtures/ or .github/workflows/page-check.yml), the Page check (phone widths) is green on its current head. Only the CEO merges. The CEO cannot override a QA NO SHIP. A PR that says "Do NOT merge" stays open.
 - **One owner per task:** each task has one spec owner and one PR; before opening, check open PRs for the same task and extend that one. Batch same-day small changes from the same owner into one PR.
-- **QA proof:** QA must be a real spawned activation. The CEO puts its activation id, the exact reviewed head SHA and verdict in the PR body (`qa-attestation`, see docs/orchestration.md); the QA gate check fails otherwise or after any later push. Docs-only PRs (only docs/ or ideas/) skip the QA spawn; code, rule, workflow and page PRs never do.
+- **QA proof:** QA must be a real spawned activation. The CEO puts its activation id, the exact reviewed head SHA and verdict in the PR body (`qa-attestation`, see docs/orchestration.md); the QA gate check fails otherwise or after any later push. Every PR gets independent QA, depth by risk: `light` (read and consistency check) only when every file is under docs/ or ideas/, `full` for everything else; the attestation records the depth.
 - Approve rule changes after the Data Scientist names the sample and the Sharp decides
 - Decide whether a Research finding becomes a rule change
 
