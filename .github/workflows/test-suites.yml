@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 30
     env:
       # same phone-width budget as the Page check; a missing browser fails the test in CI (tests/browser_guard.py)
-      PAGE_CHECK_WIDTHS: "320,380"
+      PAGE_CHECK_WIDTHS: "320,380,430"
       PAGE_CHECK_VIEWS: "picks,live,games,record,info,lab"
     steps:
       - uses: actions/checkout@v4

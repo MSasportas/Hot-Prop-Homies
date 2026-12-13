@@ -20,10 +20,10 @@ jobs:
   page-check:
     name: Page check (phone widths)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
-      # the full sweep adds 340 and 430 and HQ; this covers Picks, Live, Games, Record, Info and Lab at the two ends of the phone range inside the time budget
-      PAGE_CHECK_WIDTHS: "320,380"
+      # the full sweep adds 340 and HQ; this covers Picks, Live, Games, Record, Info and Lab at 320, 380 and 430 inside the time budget
+      PAGE_CHECK_WIDTHS: "320,380,430"
       PAGE_CHECK_VIEWS: "picks,live,games,record,info,lab"
     steps:
       - uses: actions/checkout@v4
