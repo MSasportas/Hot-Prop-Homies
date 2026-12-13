@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-13",
- "started_at": "2026-12-13T16:20:01-05:00",
- "status_at": "2026-12-13T16:20:01-05:00",
- "finished_at": "2026-12-13T16:20:11-05:00",
- "last_ok_at": "2026-12-13T16:20:01-05:00",
+ "started_at": "2026-12-13T16:30:01-05:00",
+ "status_at": "2026-12-13T16:30:01-05:00",
+ "finished_at": "2026-12-13T16:30:03-05:00",
+ "last_ok_at": "2026-12-13T16:30:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,13 +19,13 @@
   },
   {
    "step": "stats",
-   "status": "ok",
-   "note": "1 window(s) read"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "4 of 4 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "1 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 3 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "33 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -126,7 +126,7 @@
   },
   {
    "n": 3,
-   "left": 107
+   "left": 102
   },
   {
    "n": 4,
@@ -153,14 +153,14 @@
    "left": 500
   }
  ],
- "pool_total": 3097,
+ "pool_total": 3092,
  "allowance": 25.3171,
  "tier": 4,
  "budget_today": 101,
- "budget_used_today": 17,
+ "budget_used_today": 22,
  "prices_state": "ok",
- "prices_at": "2026-12-13T12:20:00-05:00",
- "next_price_read_at": "2026-12-13T16:30:00-05:00",
+ "prices_at": "2026-12-13T16:30:01-05:00",
+ "next_price_read_at": "2026-12-13T17:15:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [],
@@ -174,7 +174,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49164303018",
-  "iteration": 2,
+  "iteration": 3,
   "chain_link": 1592,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
   "run_started_at": "2026-12-13T16:10:47-05:00"
@@ -187,7 +187,7 @@
   "roi_pct": 6.1,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-13T16:20:01-05:00",
+  "at": "2026-12-13T16:30:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
