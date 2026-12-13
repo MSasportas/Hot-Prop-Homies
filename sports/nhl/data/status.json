@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-12",
- "started_at": "2026-12-12T18:49:02-05:00",
- "status_at": "2026-12-12T18:49:02-05:00",
- "finished_at": "2026-12-12T18:49:04-05:00",
- "last_ok_at": "2026-12-12T18:49:02-05:00",
+ "started_at": "2026-12-12T19:00:19-05:00",
+ "status_at": "2026-12-12T19:00:19-05:00",
+ "finished_at": "2026-12-12T19:00:21-05:00",
+ "last_ok_at": "2026-12-12T19:00:19-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,12 +25,12 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "10 of 10 team pages read"
+   "note": "4 of 4 team pages read"
   },
   {
    "step": "lineup_history",
    "status": "ok",
-   "note": "7 team(s) changed"
+   "note": "4 team(s) changed"
   },
   {
    "step": "odds",
@@ -64,13 +64,13 @@
   },
   {
    "step": "grade",
-   "status": "ok",
-   "note": "1 graded"
+   "status": "skipped",
+   "note": "nothing to grade"
   },
   {
    "step": "live",
-   "status": "ok",
-   "note": "2 game(s), 1 read this run"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "gamelogs",
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "36 graded"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -104,8 +104,8 @@
   },
   {
    "step": "record",
-   "status": "ok",
-   "note": "record.json"
+   "status": "skipped",
+   "note": "unchanged"
   }
  ],
  "sources": {
@@ -164,22 +164,25 @@
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [
-  "Michal Postava"
+  "Elias Nils Pettersson",
+  "Elias Pettersson",
+  "Michal Postava",
+  "Oscar Fisker M\u00f8lgaard"
  ],
  "excluded_teams": [],
  "stats_through": "2026-12-11",
- "lineups_at": "2026-12-12T18:49:02-05:00",
- "lineups_note": "Lineups posted for 17 of 22 teams checked so far.",
+ "lineups_at": "2026-12-12T19:00:19-05:00",
+ "lineups_note": "Lineups posted for 19 of 26 teams checked so far.",
  "games_today": 13,
  "record_events": 520,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "49042156392",
+  "run_id": "49043152468",
   "iteration": 1,
-  "chain_link": 1403,
+  "chain_link": 1408,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-12T18:48:31-05:00"
+  "run_started_at": "2026-12-12T18:59:46-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -189,7 +192,7 @@
   "roi_pct": 7.3,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-12T18:49:02-05:00",
+  "at": "2026-12-12T19:00:19-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
