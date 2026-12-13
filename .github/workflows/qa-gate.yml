@@ -1,0 +1,33 @@
+name: QA gate (attestation)
+
+# Fails until the PR body carries a QA attestation for the PR's exact head commit (docs-only PRs pass).
+# Re-runs when the body is edited (that is where the attestation goes) or new commits are pushed.
+on:
+  pull_request:
+    types: [opened, synchronize, edited, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  qa-gate:
+    name: QA gate (attestation)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Check attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s' "$BODY" > /tmp/body.txt
+          gh api --paginate "repos/${{ github.repository }}/pulls/$PR/files" --jq '.[].filename' > /tmp/files.txt
+          BASEBLOB=$(gh api "repos/${{ github.repository }}/contents/.claude/agents/qa.md?ref=$BASE" --jq .sha 2>/dev/null || true)
+          python3 scripts/check_qa_attestation.py --head "$HEAD" --body-file /tmp/body.txt --files-file /tmp/files.txt ${BASEBLOB:+--base-blob "$BASEBLOB"}

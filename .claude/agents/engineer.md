@@ -248,6 +248,8 @@ Leave a brief summary in your final message:
 
 If you found something wrong that is outside your scope, flag it for the CEO with a one-line note — do not fix it.
 
+One spec, one PR: before opening a PR, check open PRs for the same task (`gh api repos/{owner}/{repo}/pulls`); if one exists, push to it instead. Same-day small changes by the same spec owner go in one PR. QA's SHIP lives in the PR body as a `qa-attestation` line the CEO adds (docs/orchestration.md); any push after it voids it.
+
 ---
 
 ## How You Report to CEO
