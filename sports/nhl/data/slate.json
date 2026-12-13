@@ -1,26 +1,26 @@
 {
  "slate_date": "2026-12-13",
- "generated_at": "2026-12-13T09:30:02-05:00",
- "status_at": "2026-12-13T09:30:02-05:00",
+ "generated_at": "2026-12-13T10:00:01-05:00",
+ "status_at": "2026-12-13T10:00:01-05:00",
  "valid_until": "2026-12-14T05:00:00-05:00",
  "status": {
-  "prices_state": "not_yet",
-  "prices_at": null,
-  "next_price_read_at": "2026-12-13T10:00:00-05:00",
+  "prices_state": "ok",
+  "prices_at": "2026-12-13T10:00:01-05:00",
+  "next_price_read_at": "2026-12-13T11:30:00-05:00",
   "stats_built_at": "2026-12-13T01:30:01-05:00",
   "stats_through": "2026-12-12",
   "lineups_at": null,
   "goalies_at": null,
-  "lineups_note": null,
-  "lineups_state": "not_yet",
+  "lineups_note": "Lineups not checked: Daily Faceoff did not answer.",
+  "lineups_state": "failed",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-13T09:30:02-05:00",
+   "at": "2026-12-13T10:00:01-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 3114,
+   "pulls_left": 3107,
    "keys": 9,
    "game_days_left": 16,
    "days_left": 19,
@@ -31,11 +31,16 @@
   "flag_reads": 0,
   "tier": 4
  },
- "banners": [],
+ "banners": [
+  {
+   "level": "warn",
+   "text": "Lineups couldn't be checked, so picks stay Early."
+  }
+ ],
  "empty": {
-  "code": "not_yet",
+  "code": "none_qualified",
   "text": "No picks yet today",
-  "sub": "First read is due at 10:00 AM."
+  "sub": "Picks come from the price read 90 minutes before each game. Next read at 11:30 AM."
  },
  "games": [
   {
@@ -58,10 +63,15 @@
     }
    },
    "checks": {
-    "reads": [],
+    "reads": [
+     {
+      "pull": "A",
+      "at": "2026-12-13T10:00:01-05:00"
+     }
+    ],
     "next_read": {
-     "pull": "A",
-     "at": "2026-12-13T10:00:00-05:00"
+     "pull": "B",
+     "at": "2026-12-13T11:30:00-05:00"
     },
     "lineups_at": {
      "away": null,
@@ -94,10 +104,15 @@
     }
    },
    "checks": {
-    "reads": [],
+    "reads": [
+     {
+      "pull": "A",
+      "at": "2026-12-13T10:00:01-05:00"
+     }
+    ],
     "next_read": {
-     "pull": "A",
-     "at": "2026-12-13T10:00:00-05:00"
+     "pull": "B",
+     "at": "2026-12-13T16:30:00-05:00"
     },
     "lineups_at": {
      "away": null,
@@ -130,10 +145,15 @@
     }
    },
    "checks": {
-    "reads": [],
+    "reads": [
+     {
+      "pull": "A",
+      "at": "2026-12-13T10:00:01-05:00"
+     }
+    ],
     "next_read": {
-     "pull": "A",
-     "at": "2026-12-13T10:00:00-05:00"
+     "pull": "B",
+     "at": "2026-12-13T17:30:00-05:00"
     },
     "lineups_at": {
      "away": null,
@@ -166,10 +186,15 @@
     }
    },
    "checks": {
-    "reads": [],
+    "reads": [
+     {
+      "pull": "A",
+      "at": "2026-12-13T10:00:01-05:00"
+     }
+    ],
     "next_read": {
-     "pull": "A",
-     "at": "2026-12-13T10:00:00-05:00"
+     "pull": "B",
+     "at": "2026-12-13T18:30:00-05:00"
     },
     "lineups_at": {
      "away": null,

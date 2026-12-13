@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-13",
- "started_at": "2026-12-13T09:32:20-05:00",
- "status_at": "2026-12-13T09:32:20-05:00",
- "finished_at": "2026-12-13T09:32:21-05:00",
- "last_ok_at": "2026-12-13T09:32:20-05:00",
+ "started_at": "2026-12-13T10:00:01-05:00",
+ "status_at": "2026-12-13T10:00:01-05:00",
+ "finished_at": "2026-12-13T10:00:03-05:00",
+ "last_ok_at": "2026-12-13T10:00:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "no game close enough"
+   "status": "ok",
+   "note": "Daily Faceoff did not answer: lineups not checked"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "4 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 4 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "65 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -112,7 +112,7 @@
   "nhl_web": "ok",
   "nhl_stats": "ok",
   "odds": "ok",
-  "dailyfaceoff": "ok",
+  "dailyfaceoff": "failed",
   "dailyfaceoff_goalies": "failed"
  },
  "keys": [
@@ -126,7 +126,7 @@
   },
   {
    "n": 3,
-   "left": 124
+   "left": 117
   },
   {
    "n": 4,
@@ -153,28 +153,30 @@
    "left": 500
   }
  ],
- "pool_total": 3114,
+ "pool_total": 3107,
  "allowance": 25.3171,
  "tier": 4,
  "budget_today": 101,
- "budget_used_today": 0,
- "prices_state": "not_yet",
- "prices_at": null,
- "next_price_read_at": "2026-12-13T10:00:00-05:00",
+ "budget_used_today": 7,
+ "prices_state": "ok",
+ "prices_at": "2026-12-13T10:00:01-05:00",
+ "next_price_read_at": "2026-12-13T11:30:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [],
  "excluded_teams": [],
  "stats_through": "2026-12-12",
  "lineups_at": null,
- "lineups_note": null,
+ "lineups_note": "Lineups not checked: Daily Faceoff did not answer.",
  "games_today": 4,
  "record_events": 524,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49122000838",
-  "iteration": 1,
+  "iteration": 4,
   "chain_link": 1579,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
   "run_started_at": "2026-12-13T09:32:17-05:00"
@@ -187,7 +189,7 @@
   "roi_pct": 6.1,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-13T09:32:20-05:00",
+  "at": "2026-12-13T10:00:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
