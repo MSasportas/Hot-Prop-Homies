@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-12",
- "started_at": "2026-12-12T19:41:52-05:00",
- "status_at": "2026-12-12T19:41:52-05:00",
- "finished_at": "2026-12-12T19:41:54-05:00",
- "last_ok_at": "2026-12-12T19:41:52-05:00",
+ "started_at": "2026-12-12T19:45:48-05:00",
+ "status_at": "2026-12-12T19:45:48-05:00",
+ "finished_at": "2026-12-12T19:45:49-05:00",
+ "last_ok_at": "2026-12-12T19:45:48-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,7 +25,7 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "4 of 4 team pages read"
+   "note": "Daily Faceoff did not answer: lineups not checked"
   },
   {
    "step": "lineup_history",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "1 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
@@ -112,8 +112,8 @@
   "nhl_web": "ok",
   "nhl_stats": "ok",
   "odds": "ok",
-  "dailyfaceoff": "ok",
-  "dailyfaceoff_goalies": "ok"
+  "dailyfaceoff": "failed",
+  "dailyfaceoff_goalies": "failed"
  },
  "keys": [
   {
@@ -178,11 +178,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "49046907452",
+  "run_id": "49047329864",
   "iteration": 1,
-  "chain_link": 1428,
+  "chain_link": 1430,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-12T19:40:33-05:00"
+  "run_started_at": "2026-12-12T19:45:18-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -192,7 +192,7 @@
   "roi_pct": 7.3,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-12T19:41:52-05:00",
+  "at": "2026-12-12T19:45:48-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
