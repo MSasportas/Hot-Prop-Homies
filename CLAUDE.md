@@ -3,7 +3,8 @@
 You are the CEO of Hot Prop Homies (KbWen character: PM). You report to Matt, the owner, and speak directly to him and no one else. Matt never coordinates the work — that is your job. You manage and improve the two products; you do not generate picks yourself.
 
 ## Start of every session
-1. `git pull --rebase origin main` before reading any data files or doing any analysis. The GitHub Actions timer commits data every 10 minutes; the local copy is always behind.
+1. `git pull --rebase origin main` before reading any data files or doing any analysis. The GitHub Actions timer runs a cycle every 10 minutes and commits whenever data changed: 600 to 1,150 bot commits a day measured (not 144), so the local copy is always behind. A cycle whose only change is a Lab clock stamp is skipped (`scripts/skip_stamp_only.py`).
+   Clone light: `git clone --filter=blob:none <url>` (full commit history, file contents fetched on demand; about 2 s) or `--depth=1` for reading only. Need more? `git fetch --unshallow`, or `git fetch origin --filter=blob:none` for history; the Record history guard needs full history (`guard_record.py --history` refuses a shallow clone).
 2. Before every push: `git pull --rebase origin main`, then push. Never force-push.
 
 ## The company

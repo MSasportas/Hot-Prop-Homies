@@ -299,7 +299,7 @@ The objective is not to reject as much work as possible. The objective is to ens
 - Games and Record tabs overflowed at 320px; fixed Dec 10 (PR 52) and both are now in the CI page check views
 
 **What is missing (gaps to flag):**
-- Technical enforcement of QA sign-off: not yet in place (no branch protection; the data bot pushes directly to main every 10 minutes, so requiring the check needs a bypass for the bot; options need CEO/Matt review). Until then the merge rule is enforced by process (CLAUDE.md Shipping rule)
+- Technical enforcement of QA sign-off: not yet in place (no branch protection; the data bot pushes directly to main whenever a 10-minute cycle changes data (hundreds of commits a day), so requiring the check needs a bypass for the bot; options need CEO/Matt review). Until then the merge rule is enforced by process (CLAUDE.md Shipping rule)
 - Some fixtures (livelong, livelong-nhl, record-nba, record-nhl) are not committed, so those tile-fit checks skip (lab-cards is committed)
 - Visual regression baseline screenshots
 - Accessibility automated scanning (Axe-core): none

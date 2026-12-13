@@ -38,14 +38,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0        # full history: guard_record.py --history walks every Record version
+          fetch-depth: 0        # full commit history: guard_record.py --history walks every Record version (a shallow clone fails it)
+          filter: blob:none     # but not every old file version up front; blobs are fetched when needed (the Record's are prefetched below)
           sparse-checkout: |
             sports/${{ inputs.sport }}
             scripts
             .github/workflows/${{ inputs.sport }}-run.yml
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.12'     # no pip cache here: the pipeline is standard library only, so there is nothing to install
+
+      - name: prefetch the Record's history in one request
+        # guard_record.py reads every committed version of data/record/. Without this a blobless clone fetches them one by one (~60 s);
+        # in one request it is ~1 s. If it fails the guard still works, just slower.
+        run: |
+          git rev-list --objects --missing=print HEAD -- sports/${{ inputs.sport }}/data/record | grep '^?' | tr -d '?' | git fetch -q origin --no-tags --stdin || echo "prefetch skipped"
 
       - name: loop (about 50 minutes)
         timeout-minutes: 60
