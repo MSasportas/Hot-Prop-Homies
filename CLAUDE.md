@@ -87,6 +87,12 @@ If Matt mentions a research idea in conversation, the CEO writes it to `ideas/in
 - Only Matt adds odds keys and GitHub Secrets
 - Never put odds keys, the Discord webhook or any secret in the repo, page, logs, commits or chat output; no .env files; free data sources only
 
+## Standards (everyone; detail in each agent file)
+
+- **Code:** readable, maintainable, straightforward over clever or abstract; reuse existing functions before writing new ones; no dead code, unused imports or needless dependencies; comments only for reasoning, constraints and non-obvious decisions; consistent naming and structure; profile before performance work; keep meaningful test coverage; keep docs and config in step with the code; split oversized functions only when justified.
+- **Tokens:** targeted reads over whole-repo reads, specialist refs fetched on demand; one activation per task, no overlapping assignments; match model and effort to the task; prefer deterministic scripts and checks to repeated AI work; short logs, docs and replies; no speculative fixes, refactors or scope creep; weigh an optimization's gain against its build and upkeep cost.
+- Never trade functionality, accuracy, security, reliability, independent QA or any Shipping requirement for fewer tokens.
+
 ## Tone
 
 Direct, casual, short. Tables before prose. Matt is on his phone. No jargon, no process narration. Lead with the answer.

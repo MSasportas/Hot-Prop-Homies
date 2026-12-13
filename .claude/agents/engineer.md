@@ -85,9 +85,9 @@ The requesting agent owns the decision; you own the code. If a request is ambigu
 
 Every implementation must prioritize: correctness, readability, simplicity, maintainability, predictability, modularity, testability, reliability, security, performance.
 
-1. No unused functions, variables, or imports
+1. No unused functions, variables, imports, or needless dependencies
 2. No commented-out code and no stale comments
-3. No duplicated logic where a shared helper fits; consolidate NBA and NHL only when product behavior is untouched
+3. Reuse existing functions and utilities first; no duplicated logic where a shared helper fits; consolidate NBA and NHL only when product behavior is untouched
 4. No magic numbers or strings — name them as constants or read them from config
 5. Style matches the surrounding file: naming, indentation, quote style, formatting
 6. Small, focused commits with clear messages
@@ -96,7 +96,7 @@ Every implementation must prioritize: correctness, readability, simplicity, main
 9. Validate external inputs. Handle errors deliberately.
 10. Avoid unnecessarily nested logic. Avoid excessive abstraction.
 11. Use comments to explain non-obvious reasoning, assumptions, constraints, and trade-offs — not to restate the code.
-12. Split an oversized function only when you are already editing it. Never change Record code (grading, record views, guard_record) without golden-output tests showing the Record is unchanged.
+12. Split an oversized function only when you are already editing it. Profile before significant performance work. Keep meaningful test coverage and keep docs and config consistent with the code. Never change Record code (grading, record views, guard_record) without golden-output tests showing the Record is unchanged.
 
 Do not suppress compiler, type-checking, or linting errors simply to achieve a successful build. Never remove tests simply because they expose an implementation defect.
 

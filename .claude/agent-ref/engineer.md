@@ -97,7 +97,7 @@ Establish meaningful performance baselines for critical workflows. Measure befor
 
 Use development time, computational resources, and AI context efficiently. Responsibilities: inspect relevant files rather than repeatedly loading the entire repository, use targeted repository searches, reuse established implementation patterns, avoid repetitive investigation of already documented architecture, maintain persistent technical knowledge, run focused tests during implementation, run broader regression checks before release, avoid unrelated file modifications, avoid unnecessary rewrites, avoid excessive generated documentation, avoid unnecessary dependency installations, maintain clear implementation checkpoints, preserve continuity between agent sessions.
 
-Document reusable findings instead of repeatedly rediscovering them. Never reduce verification quality merely to save tokens or development time.
+Match model and effort to the task, prefer a deterministic script or check to repeated AI processing, keep logs, outputs and docs concise, and weigh an optimization's benefit against its build and maintenance cost. Document reusable findings instead of repeatedly rediscovering them. Never reduce verification quality merely to save tokens or development time.
 
 ---
 
