@@ -1,3 +1,12 @@
+## 2026-12-13, Run 48 (Researcher scheduled daily; LINE-LEVEL x SIDE PRICING CELLS + PINNACLE GAP BY SIDE, shots, priority 2)
+Registered before any test: Z47a/Z47b in HYPOTHESES.md (Run 48). Code research/code/run48/z47.py, output z47_results.txt. Stored data only (61 odds nights), no key. Forward from 2026-12-13 (none yet).
+- Z47a, every HR main-line side by line band (n graded, ROI, 90% CI): over <=2.5 n5694 -11.5% [-13.6,-9.2]; over 3.5 n386 -21.1% [-29.3,-13.0]; over >=4.5 n12 (too thin); under <=2.5 n5612 -3.6% [-5.8,-1.5]; under 3.5 n381 233-148 +17.28u +4.5% [-2.9,+11.5] (98.3% CI [-6.4,+14.6]); under >=4.5 n11 (too thin).
+- Z47b Pinnacle gap (EV >= +2%) by side: over n108 43-65 -16.9% [-32.6,-1.3]; under n236 119-117 +5.81u +2.5% [-7.9,+13.6].
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED. No cell clears the multiple-comparison CI. Under 3.5 is the only positive cell (+4.5%) but its CI spans zero by a wide margin; overs lose everywhere. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward re-score (run_all.sh ran clean; regenerated lab/fwd files not committed): Q16a n402 +8.1% p .043 vs bar p < .0016 (not met); Q1b n1409 +4.8% p .029; MM3a n131 -5.4%, MM5a n123 -14.7%, MM5b n113 -4.7%, NN2/NN4 negative. Nothing READY FOR SHARP.
+Next: (1) re-run z47.py as nights accrue, watch under 3.5 (watch lead only); (2) Engineer: lab_export.py TypeError still open.
+
 ## 2026-12-11, Run 47 (Researcher scheduled daily; TEAM-CLUSTERED PINNACLE GAP + PLAYER-LEVEL GAP PERSISTENCE, shots, priority 2)
 Registered before any test: Z46a/Z46b in HYPOTHESES.md (Run 46). Code research/code/run46/z46.py, output z46_results.txt. Stored data only (58 odds nights), no key. Forward from 2026-12-11 (none yet).
 - Baseline (HR shots, Pinnacle EV >= +2% at C): n 333 graded, 159-174, -7.72u, ROI -2.3% [90% CI -10.9, +6.2].

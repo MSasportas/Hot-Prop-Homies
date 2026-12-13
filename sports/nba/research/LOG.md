@@ -1,3 +1,11 @@
+## 2026-12-13, Run 48b (Researcher scheduled daily; NBA MARKET x SIDE PRICING CELLS + POOLED PINNACLE GAP BY SIDE, priority 2)
+Registered before any test: Z47na/Z47nb in HYPOTHESES.md (Run 48b). Code research/code/run48/nba_z47.py, output nba_z47_results.txt. Stored data only (44+ nights), no key. Forward from 2026-12-13 (none yet).
+- Z47na, every HR main-line side by market (n ~3.3k-4.3k per cell): ROI over / under: points -10.6% / -2.3% [-4.3,-0.3]; rebounds -8.1% / -4.7%; assists -6.8% / -6.1%; threes -7.1% / -4.5%. All 8 cells lose; CLV_pin -5% to -7% in every cell.
+- Z47nb Pinnacle gap (EV >= +2%), 4 markets pooled: over n15 7-8 -7.8% [-49.3,+33.2]; under n47 27-20 +7.27u +15.5% CI90 [-7.4,+38.3], CLV_pin -0.5%.
+**Verdict: FAILED. No raw market x side bucket beats the hold (points under is the least bad at -2.3%); pooled gap under is positive but n47 with CI spanning zero, below the n >= 60 discovery bar. No candidate. READY FOR SHARP: no. No Lab card.**
+Auto-scorer latest entry AH12 (2026-12-13, solo large 3+ pt moves): forward n319 -4.3% ROI, CLV -3.5%: BELOW BAR. Nothing READY FOR SHARP.
+Next: (1) Z47nb under is a watch lead, re-run as nights accrue (needs n >= 60 with CI lo > 0); (2) SHR1 scorer (Engineer) still pending.
+
 ## 2026-12-11, Run 47 (Researcher scheduled daily; NBA PORT OF Z46: TEAM-CLUSTERED PINNACLE GAP + PLAYER GAP PERSISTENCE, priority 2)
 
 ## 2026-12-13, AH12 (auto; Solo large (3+ pt, solo Pinnacle))

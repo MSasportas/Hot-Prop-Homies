@@ -926,3 +926,11 @@ Ids Z46a, Z46b. New: closed gap ideas judge each player alone (Z42a used HR vs t
 - Z46b: bet only when the same player had a qualifying gap (EV >= +2%) on the same side on his previous stored night with a C read.
 - CLV: not computable (NHL has no read after C). Discovery = all stored nights through 2026-12-10; forward from 2026-12-11. Pass bar rule 4 (n >= 150 fwd, ROI > 0, 90% CI > 0, CLV > 0). Discovery bar for forward + Lab card: n >= 60 graded, ROI > baseline by >= 5 pts, 90% CI lower bound > 0.
 Code: sports/nhl/research/code/run46/z46.py.
+
+## Run 48 (Researcher, 2026-12-13 daily; registered before any test). LINE-LEVEL x SIDE PRICING CELLS + PINNACLE GAP BY SIDE (book comparison / calibration, priority 2)
+Ids Z47a, Z47b. New: Z43 bucketed by Pinnacle probability, not by the line number itself; no closed idea splits HR shots pricing by the line level (the book may shade a specific number, e.g. unders at 3.5).
+- Population: read C, shots, HR main line per player (two-sided no-vig over closest to 0.5), price -200..+200, 1u flat, graded from box. One bet per player per night per side.
+- Z47a: 6 cells = side (over/under) x line band (<= 2.5, 3.5, >= 4.5), bet EVERY HR main-line side in the cell at HR's price. Multiple-comparison control: 6 cells, a cell counts only if its 98.3% bootstrap CI (1 - 0.10/6) lower bound > 0 (reported as the 90% CI plus the 98.3% CI).
+- Z47b: Pinnacle gap bets (EV >= +2% vs Pinnacle no-vig, same line) split by side: over, under (2 cells). Same CI rule with 2 cells (95%).
+- CLV: not computable. Discovery = all stored nights through 2026-12-12; forward from 2026-12-13. Discovery bar for forward + Lab card: n >= 60, ROI > 0, controlled CI lo > 0.
+Code: sports/nhl/research/code/run48/z47.py.

@@ -384,3 +384,11 @@ Ids Z46na, Z46nb. Counted as one pair of variants. Population: read C, rebounds 
 - Z46nb: the same player and market had a qualifying gap on the same side on his previous stored night.
 - CLV_pin = last later Pinnacle read. Discovery through 2026-12-10; forward from 2026-12-11. Pass bar rule 4. Discovery bar: n >= 60 graded, ROI > baseline by >= 5 pts, CI lo > 0.
 Code: sports/nba/research/code/run46/nba_z46.py.
+
+## Run 48b (Researcher, 2026-12-13 daily; registered before any test). NBA MARKET x SIDE PRICING CELLS + POOLED PINNACLE GAP BY SIDE (book comparison, priority 2)
+Ids Z47na, Z47nb. New: Z43na bucketed by Pinnacle probability; Z46n pooled only rebounds+threes. Here all four live markets are pooled for the Pinnacle gap and split by side, and HR's raw main-line pricing is cut by market x side.
+- Population: read C, markets points/rebounds/assists/threes, HR main line per player (no-vig over closest to 0.5), price -200..+200, 1u flat, graded from box, first per player/market/night.
+- Z47na: 8 cells = market x side, bet EVERY HR main-line side in the cell. Cell counts only if its 99.4% bootstrap CI (1 - 0.10/8 ~ 98.75%) lower bound > 0.
+- Z47nb: Pinnacle gap bets (EV >= +2% vs Pinnacle no-vig, same line, two-sided), all four markets pooled, split by side (2 cells, 95% CI rule).
+- CLV_pin = last later Pinnacle read. Discovery through 2026-12-12; forward from 2026-12-13. Discovery bar: n >= 60, ROI > 0, controlled CI lo > 0.
+Code: sports/nba/research/code/run48/nba_z47.py.
