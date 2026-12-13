@@ -977,7 +977,7 @@ body.trk-lock{overflow:hidden}
 .ph-slip-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .ph-slip-row:last-child{border-bottom:none}
 .ph-slip-info{flex:1;min-width:0}
-.ph-slip-name{font:600 13px/18px var(--body);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-slip-name{font:600 13px/18px var(--body);color:var(--fg);overflow-wrap:anywhere}
 .ph-slip-detail{font:400 11px/15px var(--body);color:var(--muted);margin-top:1px}
 .ph-slip-side{font:700 11px/14px var(--cond);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
 .ph-slip-side.over{background:rgba(34,197,94,.18);color:var(--good)}
@@ -3290,7 +3290,7 @@ function openFilterSheet() {
   actions.appendChild(h('button', { type: 'button', class: 'btn ghost lg phf-btn-clear', text: 'Clear', on: { click: function() { S.phfL10 = null; S.phfSzn = null; closeFilterSheet(); rerender(); } } }));
   actions.appendChild(h('button', { type: 'button', class: 'btn secondary lg phf-btn-apply', text: 'Apply', on: { click: function() { closeFilterSheet(); rerender(); } } }));
   function refreshSheet() {
-    body.innerHTML = '';
+    clear(body);
     body.appendChild(makeSection('L10 Hit Rate', [
       chip('50%+', '50', S.phfL10, function(v) { S.phfL10 = v; }),
       chip('60%+', '60', S.phfL10, function(v) { S.phfL10 = v; }),

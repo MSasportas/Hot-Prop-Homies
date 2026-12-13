@@ -96,6 +96,7 @@ Every implementation must prioritize: correctness, readability, simplicity, main
 9. Validate external inputs. Handle errors deliberately.
 10. Avoid unnecessarily nested logic. Avoid excessive abstraction.
 11. Use comments to explain non-obvious reasoning, assumptions, constraints, and trade-offs — not to restate the code.
+12. Split an oversized function only when you are already editing it. Never change Record code (grading, record views, guard_record) without golden-output tests showing the Record is unchanged.
 
 Do not suppress compiler, type-checking, or linting errors simply to achieve a successful build. Never remove tests simply because they expose an implementation defect.
 

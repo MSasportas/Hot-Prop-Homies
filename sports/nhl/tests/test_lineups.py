@@ -9,7 +9,6 @@ import common
 import lineups
 import nhl
 import teams
-import world
 
 
 def phi_people():
@@ -150,9 +149,7 @@ if __name__ == "__main__":
 
 class TimeCap(unittest.TestCase):
     def test_cap_marks_unreached_teams_and_skips_fetching(self):
-        import time as _t
         import lineups
-        import common
         import helpers
         ops = dict(helpers.cfg()["ops"], lineup_cycle_cap_s=-1)
         games = [{"id": 1, "away": "CAR", "home": "PHI", "start": "2026-10-11T19:00:00-04:00", "date": "2026-10-11"}]

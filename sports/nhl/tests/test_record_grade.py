@@ -334,15 +334,15 @@ class RecordLog(unittest.TestCase):
         self.assertEqual(rec["summary"]["headline"]["n"], 0)
         self.assertEqual((rec["nights"], rec["older"], rec["generated_at"]), ([], [], None))
 
-    def test_older_nights_go_to_month_files(self):
+    def test_every_night_stays_in_the_one_record_file(self):
+        # 2026-11-30 (93e06cd2f): the month files and the 7-night cut were retired; the page reads every night from record.json
         ev = []
         for d in range(1, 11):                                         # ten nights
             day = "2026-10-%02d" % d
             ev.append(shown("p%d" % d, slate=day, at=day + "T13:00:00-04:00"))
         rec, months = record.build_views(ev, CFG)
-        self.assertEqual([n["date"] for n in rec["nights"]], ["2026-10-%02d" % d for d in range(10, 3, -1)])
-        self.assertEqual(rec["older"], ["record/2026-10.json"])
-        self.assertEqual([n["date"] for n in months["2026-10"]["nights"]], ["2026-10-03", "2026-10-02", "2026-10-01"])
+        self.assertEqual([n["date"] for n in rec["nights"]], ["2026-10-%02d" % d for d in range(10, 0, -1)])
+        self.assertEqual((rec["older"], months), ([], {}))
         self.assertFalse(rec["nights"][0]["graded"])
         self.assertIsNone(rec["nights"][0]["entries"][0]["result"])
 

@@ -1,39 +1,12 @@
 #!/usr/bin/env python3
 """Q24 (HYPOTHESES.md, registered 2026-11-09 on Matt's go-ahead), nights >= 2026-11-09 only: every Q1b bet at read A (1 PM),
-graded at the A price. Clean forward test of the 1 PM gap; research only, never a pick. Reads research/fwd/scores.json (run score_fwd.py first) and data/shadow.
-Also prints the same split on seen nights (descriptive, not a test). Writes research/fwd/q24.md.  python3 -I score_q24.py [repo_root]"""
+graded at the A price. Clean forward test of the 1 PM gap; research only, never a pick. Reads research/fwd/scores.json (run score_fwd.py first).
+Also prints the same read on seen nights (descriptive, not a test). Writes research/fwd/q24.md.  python3 -I score_q24.py [repo_root]"""
 import json, os, random, sys
 from datetime import datetime
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 START, BAR_N, ALPHA = "2026-11-09", 300, 0.05 / 45
 q1b = json.load(open(os.path.join(ROOT, "research/fwd/scores.json")))["bets"]["Q1b"]
-
-
-def iso(s):
-    return datetime.fromisoformat(s.replace("Z", "+00:00"))
-
-
-ST = {}
-for d in sorted({b["date"] for b in q1b}):
-    fn = os.path.join(ROOT, "data/shadow/%s.json" % d)
-    if os.path.exists(fn):
-        for r in json.load(open(fn))["rows"]:
-            st = (r.get("ctx") or {}).get("start")
-            if st:
-                ST[r["game_id"]] = iso(st)
-
-
-def split(bs):
-    lo, hi, nost = [], [], 0
-    for b in bs:
-        if b["pull"] != "A":
-            continue
-        st = ST.get(b["game"])
-        if st is None:
-            nost += 1; continue
-        h = (st - iso(b["at"])).total_seconds() / 3600
-        (hi if h >= CUT else lo).append(b)
-    return hi, lo, nost
 
 
 def stats(bs):

@@ -3,13 +3,11 @@ finished, not pending. odds.shots_reads_done is the rule; run.py facts -> slate.
 import json
 import os
 import unittest
-from datetime import timedelta
 
 import helpers
 from helpers import Sim
 import common
 import odds
-import world
 
 V = helpers.cfg()["values"]
 G1, G2 = 2026020901, 2026020902

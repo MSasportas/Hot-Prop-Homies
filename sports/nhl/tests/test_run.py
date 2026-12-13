@@ -12,7 +12,6 @@ import helpers
 from helpers import Sim
 import common
 import lineups
-import odds
 import run
 import world
 

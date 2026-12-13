@@ -360,7 +360,6 @@ class T(unittest.TestCase):
 
 class InRun(unittest.TestCase):
     def test_run_unaffected_when_notify_blows_up(self):
-        import run
         s = helpers.Sim(pool=12)
         try:
             os.environ["DISCORD_WEBHOOK_URL"] = SECRET

@@ -7,7 +7,6 @@ plus today's prop lines and bet links (HR + DK, over + under) per player.
 import re
 
 import common
-import stats as stats_mod
 
 
 _MARKET_STAT = {

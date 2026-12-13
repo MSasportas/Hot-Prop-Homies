@@ -145,9 +145,9 @@ def listed_bets(doc, track, block):
 
 
 def lab_interval(track, bets):
-    """The track's ROI range for its Lab card: the Record's own pc_stats.roi_interval over its listed bets, mirrored for a fade or filter
-    track like `final_stats`. None when the summary lists no bets."""
-    sign = -1 if track.get("direction") == "fade" or track.get("filter") else 1
+    """The track's ROI range for its Lab card: the Record's own pc_stats.roi_interval over its listed bets, mirrored for a filter
+    track like `final_stats` (never for a fade: its summary already tallies the real bet). None when the summary lists no bets."""
+    sign = -1 if track.get("filter") else 1
     return pc_stats.roi_interval([(sign * u, night, sign * u > 0) for u, night in bets], LAB_BEATING_MIN_N) if bets else None
 
 
@@ -161,13 +161,13 @@ def block_nights(block):
 
 
 def final_stats(track, block, nights_seen=0):
-    """Graded-bet numbers for a track. A fade track (a pass means the bet side loses) and a filter track (its bets are the ones it skips:
-    it helps when they lose) are mirrored: units flip. `clv` is the true-close
+    """Graded-bet numbers for a track. A filter track (its bets are the ones it skips: it helps when they lose) is mirrored: units flip.
+    A fade track's summary already tallies the real opposite-side bet at its own price, so nothing is mirrored (research/lab-retirement-spec.md). `clv` is the true-close
     CLV mean only: the read-time consensus CLV a summary may carry (`clv`, `clv_flags`) is circular (our signal IS the consensus) and
     counts for nothing."""
     w, l = int(block.get("w") or 0), int(block.get("l") or 0)
     k = w + l
-    sign = -1 if track.get("direction") == "fade" or track.get("filter") else 1
+    sign = -1 if track.get("filter") else 1
     units = sign * float(block.get("units") or 0)
     var0, var0_src = block_var0(block, k)
     close = block_clv_close(block)

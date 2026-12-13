@@ -1,5 +1,4 @@
 """pc_stats: the ROI range and its plain labels (F-ROI-CI), the closing-line value definitions (F-CLV-1..3), the CUSUM (F-LEASH-1)."""
-import math
 import os
 import sys
 import unittest

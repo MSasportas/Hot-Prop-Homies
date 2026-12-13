@@ -10,7 +10,6 @@ import world
 from helpers import Sim
 
 import common
-import engine
 import lineup_backfill
 import lineup_history
 import lineups

@@ -15,7 +15,6 @@ import guard_paper
 import guard_record
 import odds
 import paper
-import run
 import world
 from helpers import Sim
 

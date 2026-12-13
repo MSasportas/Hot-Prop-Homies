@@ -5,7 +5,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -18,7 +17,6 @@ import lineups  # noqa: E402
 import model  # noqa: E402
 import names  # noqa: E402
 import odds  # noqa: E402
-import record  # noqa: E402
 import teams  # noqa: E402
 from world import World, fixture_bytes  # noqa: E402
 
