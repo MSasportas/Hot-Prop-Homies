@@ -49,6 +49,5 @@ The exact check name (verified from the check-runs API on PR 63, app GitHub Acti
 2. Under "Branch protection rules" tap Add rule (or Add classic branch protection rule). Branch name pattern: `main`.
 3. Tick "Require status checks to pass before merging".
 4. In the search box type `QA gate` and pick **QA gate (attestation)**. If it is not listed, open any recent PR once so GitHub has seen it, then search again. Also add `Page check (phone widths)` if you want page PRs blocked on it too.
-5. Do NOT tick "Do not allow bypassing the above settings" if the data bot must keep pushing to main; the bot's pushes are direct pushes and would be blocked by a rule with "Require a pull request before merging". Leave that box unticked.
+5. Leave "Require a pull request before merging" OFF and "Do not allow bypassing the above settings" OFF. The data bot pushes straight to main every 10 minutes; those two settings would block it. (With them off, the required check gates merge-button merges of PRs; direct pushes are not gated.)
 6. Tap Create / Save changes.
-Caveat: "Require status checks" alone also blocks direct pushes only if "Require a pull request before merging" is ticked; leave that off so the 10-minute data bot keeps working. Admins can still bypass unless "Do not allow bypassing" is ticked.
