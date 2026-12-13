@@ -193,8 +193,9 @@ class EveryTileFits(unittest.TestCase):
         page.locator("#trk-sheet .trkpr").first.click()
         page.wait_for_selector("#trk-sheet .trkchip[aria-pressed]")
         page.wait_for_timeout(RENDER_MS // 2)
+        # .avatar and .sp-badge are the 11px chip scale (docs/ux-ui/design-system.md lines 67 and 194), so they are exempt from the 13px floor
         small = page.evaluate("""() => Array.from(document.querySelectorAll('#app .tile.trk *, #app .pcard *, .trkban, .trkseg *, .trkfold *, #trkupd, .trkhdr .sport-sw button, #trk-sheet *')).filter((e) => e.children.length === 0 && e.textContent.trim()
-          && parseFloat(getComputedStyle(e).fontSize) < 13 && getComputedStyle(e).display !== 'none').map((e) => e.className + ':' + e.textContent.trim().slice(0, 20) + ':' + getComputedStyle(e).fontSize)""")
+          && !e.classList.contains('avatar') && !e.classList.contains('sp-badge') && parseFloat(getComputedStyle(e).fontSize) < 13 && getComputedStyle(e).display !== 'none').map((e) => e.className + ':' + e.textContent.trim().slice(0, 20) + ':' + getComputedStyle(e).fontSize)""")
         self.assertEqual(small, [])
         short = page.evaluate("""() => Array.from(document.querySelectorAll('#app button, #app input[type=checkbox]')).filter((e) => e.getBoundingClientRect().height < 44 && !e.closest('.tile.trk .trkx')
           && !e.classList.contains('rowbtn') && !e.closest('.sport-sw')).map((e) => e.className + ':' + e.textContent.trim().slice(0, 20) + ':' + e.getBoundingClientRect().height)""")
