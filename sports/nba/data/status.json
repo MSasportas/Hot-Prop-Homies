@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-13T20:13:20-05:00",
+ "finished_at": "2026-12-13T20:20:00-05:00",
  "slate": "2026-12-13",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.3
   },
   "rosters": {
    "ok": true,
@@ -21,7 +21,7 @@
   },
   "odds": {
    "ok": true,
-   "sec": 0.3
+   "sec": 0.9
   },
   "engine": {
    "ok": true,
@@ -29,11 +29,11 @@
   },
   "grade": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.3
   },
   "clv": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.1
   },
   "kill_gate": {
    "ok": true,
@@ -73,7 +73,7 @@
   },
   {
    "n": 7,
-   "left": 388,
+   "left": 380,
    "status": "ok"
   },
   {
@@ -107,7 +107,7 @@
    "status": "ok"
   }
  ],
- "pool_left": 3316,
+ "pool_left": 3308,
  "plan": {
   "allowance": 25.239,
   "reads": [
@@ -133,11 +133,11 @@
   "made_at": "2026-12-13T05:00:01-05:00",
   "cost_per_read": 4
  },
- "spent_today": 268,
- "odds_note": "no read due",
+ "spent_today": 276,
+ "odds_note": "1 game(s) priced",
  "odds_errors": [],
  "unknown_teams": [],
- "graded_now": 0,
+ "graded_now": 1,
  "sources": {
   "espn": {
    "ok": 4,
@@ -148,7 +148,7 @@
    "failed": 0
   },
   "odds": {
-   "ok": 0,
+   "ok": 1,
    "failed": 0
   }
  },
@@ -157,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49190100752",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 213,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
   "run_started_at": "2026-12-13T20:13:19-05:00"
@@ -171,21 +171,21 @@
   "probation_lines": [
    "New rule, still on trial: first 50 bets (5 so far)."
   ],
-  "n": 165,
-  "roi_pct": 3.6,
+  "n": 166,
+  "roi_pct": 2.9,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-13T20:13:20-05:00",
+  "at": "2026-12-13T20:20:00-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
-    "n": 165,
-    "units": 5.88,
-    "S": 1.158,
+    "n": 166,
+    "units": 4.88,
+    "S": 1.2872,
     "S_max": 1.433,
     "h": 2.4,
     "C": 0.0,
-    "clv_closes": 70,
+    "clv_closes": 71,
     "clv_baseline": -0.0198,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
@@ -235,13 +235,13 @@
     "held": false
    },
    "pin_solo:threes": {
-    "n": 28,
-    "units": 9.49,
-    "S": 0.695,
-    "S_max": 0.695,
+    "n": 29,
+    "units": 8.49,
+    "S": 0.8242,
+    "S_max": 0.8242,
     "h": 2.8,
     "C": 0.0,
-    "clv_closes": 12,
+    "clv_closes": 13,
     "clv_baseline": null,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
