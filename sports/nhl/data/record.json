@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-13T18:00:01-05:00",
+ "generated_at": "2026-12-13T21:20:00-05:00",
  "summary": {
   "headline": {
    "w": 86,
-   "l": 86,
+   "l": 87,
    "push": 0,
    "void": 0,
-   "units": 10.42,
-   "hit_rate": 0.5,
-   "needed": 0.4717,
-   "n": 172,
+   "units": 9.42,
+   "hit_rate": 0.4971,
+   "needed": 0.4725,
+   "n": 173,
    "ci": {
-    "n": 172,
+    "n": 173,
     "min_n": 30,
     "shown": true,
-    "roi": 0.060598,
-    "roi_text": "+6%",
-    "range_text": "about -13% to +25%",
-    "units_range_text": "-23u to +44u",
+    "roi": 0.054468,
+    "roi_text": "+5%",
+    "range_text": "about -14% to +25%",
+    "units_range_text": "-24u to +43u",
     "label_key": "too_early",
     "label_text": "Too early to tell",
     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-    "se": 0.098664,
-    "se_iid": 0.082307,
-    "se_cluster": 0.098664,
-    "clusters": 43,
+    "se": 0.098725,
+    "se_iid": 0.082059,
+    "se_cluster": 0.098725,
+    "clusters": 44,
     "crit": 1.96,
-    "lo95": -0.132779,
-    "hi95": 0.253976,
-    "lo80": -0.065844,
-    "hi80": 0.187041,
-    "hit_wilson_lo95": 0.4261,
-    "hit_wilson_hi95": 0.5739
+    "lo95": -0.139029,
+    "hi95": 0.247964,
+    "lo80": -0.072053,
+    "hi80": 0.180988,
+    "hit_wilson_lo95": 0.4235,
+    "hit_wilson_hi95": 0.5709
    },
    "clv": {
     "n": 0,
-    "bets": 172,
+    "bets": 173,
     "coverage": 0.0,
     "hr_move_mean": null,
     "hr_beat_share": null,
@@ -46,7 +46,7 @@
     "text": null,
     "shown": false,
     "status_counts": {
-     "no_close_missing": 172
+     "no_close_missing": 173
     }
    }
   },
@@ -106,39 +106,39 @@
     "key": "points",
     "label": "Points",
     "w": 20,
-    "l": 21,
+    "l": 22,
     "push": 0,
     "void": 0,
-    "units": 5.12,
-    "hit_rate": 0.4878,
-    "needed": 0.442,
-    "n": 41,
+    "units": 4.12,
+    "hit_rate": 0.4762,
+    "needed": 0.4457,
+    "n": 42,
     "ci": {
-     "n": 41,
+     "n": 42,
      "min_n": 30,
      "shown": true,
-     "roi": 0.124834,
-     "roi_text": "+12%",
-     "range_text": "about -28% to +53%",
-     "units_range_text": "-11u to +22u",
+     "roi": 0.098052,
+     "roi_text": "+10%",
+     "range_text": "about -31% to +50%",
+     "units_range_text": "-13u to +21u",
      "label_key": "too_early",
      "label_text": "Too early to tell",
      "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-     "se": 0.200215,
-     "se_iid": 0.185789,
-     "se_cluster": 0.200215,
-     "clusters": 17,
-     "crit": 2.0211,
-     "lo95": -0.279816,
-     "hi95": 0.529484,
-     "lo80": -0.136062,
-     "hi80": 0.38573,
-     "hit_wilson_lo95": 0.3425,
-     "hit_wilson_hi95": 0.6352
+     "se": 0.200048,
+     "se_iid": 0.183279,
+     "se_cluster": 0.200048,
+     "clusters": 18,
+     "crit": 2.0195,
+     "lo95": -0.305953,
+     "hi95": 0.502058,
+     "lo80": -0.162519,
+     "hi80": 0.358624,
+     "hit_wilson_lo95": 0.3336,
+     "hit_wilson_hi95": 0.6228
     },
     "clv": {
      "n": 0,
-     "bets": 41,
+     "bets": 42,
      "coverage": 0.0,
      "hr_move_mean": null,
      "hr_beat_share": null,
@@ -149,7 +149,7 @@
      "text": null,
      "shown": false,
      "status_counts": {
-      "no_close_missing": 41
+      "no_close_missing": 42
      }
     }
    }
@@ -262,13 +262,13 @@
       "key": "edge_2_3",
       "label": "2 to 3 pts",
       "w": 30,
-      "l": 38,
+      "l": 39,
       "push": 0,
       "void": 0,
-      "units": -6.33,
-      "hit_rate": 0.4412,
-      "needed": 0.4828,
-      "n": 68,
+      "units": -7.33,
+      "hit_rate": 0.4348,
+      "needed": 0.4845,
+      "n": 69,
       "exploratory": true
      },
      {
@@ -321,13 +321,13 @@
       "key": "lineup",
       "label": "Lineup confirmed",
       "w": 67,
-      "l": 67,
+      "l": 68,
       "push": 0,
       "void": 0,
-      "units": 9.55,
-      "hit_rate": 0.5,
-      "needed": 0.4685,
-      "n": 134,
+      "units": 8.55,
+      "hit_rate": 0.4963,
+      "needed": 0.4694,
+      "n": 135,
       "exploratory": true
      }
     ]
@@ -341,13 +341,13 @@
       "key": "fav_big",
       "label": "-200 to -150",
       "w": 2,
-      "l": 1,
+      "l": 2,
       "push": 0,
       "void": 0,
-      "units": 0.1,
-      "hit_rate": 0.6667,
-      "needed": 0.6382,
-      "n": 3,
+      "units": -0.9,
+      "hit_rate": 0.5,
+      "needed": 0.6287,
+      "n": 4,
       "exploratory": true
      },
      {
@@ -383,12 +383,12 @@
    {
     "date": "2026-12-13",
     "w": 0,
-    "l": 0,
+    "l": 1,
     "push": 0,
     "void": 0,
-    "units": 0,
+    "units": -1.0,
     "n": 1,
-    "graded": false
+    "graded": true
    },
    {
     "date": "2026-12-12",
@@ -825,10 +825,10 @@
  "nights": [
   {
    "date": "2026-12-13",
-   "graded": false,
+   "graded": true,
    "w": 0,
-   "l": 0,
-   "units": 0,
+   "l": 1,
+   "units": -1.0,
    "entries": [
     {
      "id": "2026-12-13:2026020528:8478460:points:0.5:over",
@@ -847,9 +847,9 @@
        "at": "2026-12-13T17:20:01-05:00"
       }
      ],
-     "result": null,
-     "actual": null,
-     "units": null,
+     "result": "L",
+     "actual": "had 0",
+     "units": -1.0,
      "pulled": null,
      "legs": []
     }
