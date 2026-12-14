@@ -268,9 +268,9 @@ EVERY_RULE = object()
 def picked_tonight(singles, own_rule=EVERY_RULE):
     """(player, market) of every pick already posted tonight, whichever rule made it and on whichever read. Every rule that makes
     new picks skips these: one pick per player and market a night, and the first rule to post a bet owns its Record entry.
-    own_rule: leave out that rule's own picks (a rule's own per-player cap is its own business); Gap + Guard picks carry no rule (None)."""
+    own_rule: leave out that rule's own picks (a rule's own per-player cap is its own business); picks shown before rule tags began carry none and count as Gap + Guard's (record.rule_of)."""
     return {(it["shown"]["player_id"], it["shown"]["market"]) for it in singles.values()
-            if own_rule is EVERY_RULE or it["shown"].get("rule") != own_rule}
+            if own_rule is EVERY_RULE or record.rule_of(it["shown"]) != own_rule}
 
 
 def evaluate(inp, gg_events=(), block_new=False):
@@ -314,7 +314,7 @@ def evaluate(inp, gg_events=(), block_new=False):
     fresh, fresh_q24 = [], []
     if not block_new and common.gap_guard_active(inp.cfg, inp.slate):
         stopped = common.suspended_markets(inp.cfg)
-        posted = picked_tonight(singles, own_rule=None)
+        posted = picked_tonight(singles, own_rule=record.DEFAULT_RULE)
         flags = [it["flag"] for it in gg.values()
                  if it.get("flag") and it["flag"].get("slate") == inp.slate and it["flag"]["market"] not in stopped]
         for fl in sorted(flags, key=lambda f: (f["read_at"], -f["final_ev"], f["id"])):

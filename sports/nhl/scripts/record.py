@@ -223,13 +223,13 @@ RULE_LABEL = {"gap_guard": "Gap + Guard", "q24": "1 PM price"}      # the Record
 
 
 def _rule_tag(sh):
-    """{"rule": id} for a pick another live rule made; the original rule's entries keep the shape they always had."""
+    """{"rule": id} for a pick shown with a rule tag; picks shown before tagging began stay untagged (rule_of reads them as the default)."""
     rule = sh.get("rule")
-    return {"rule": rule} if rule and rule != DEFAULT_RULE else {}
+    return {"rule": rule} if rule else {}
 
 
 def rule_of(entry):
-    return entry.get("rule", DEFAULT_RULE)
+    return entry.get("rule") or DEFAULT_RULE
 
 
 def _pulled(it):
