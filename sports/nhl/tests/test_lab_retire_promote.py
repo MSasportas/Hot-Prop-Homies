@@ -53,7 +53,7 @@ class RecordIntervals(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         events = record.parse(open(os.path.join(NHL, "data", "record", "events.jsonl"), "rb").read())
-        cls.rec, _ = record.build_views(events, json.load(open(os.path.join(NHL, "config", "rules.json"))))
+        cls.rec = record.build_views(events, json.load(open(os.path.join(NHL, "config", "rules.json"))))
 
     def test_headline_and_every_market_row_carry_a_range_and_a_close_block(self):
         for row in [self.rec["summary"]["headline"]] + self.rec["summary"]["rows"]:

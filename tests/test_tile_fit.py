@@ -193,8 +193,9 @@ class EveryTileFits(unittest.TestCase):
         page.locator("#trk-sheet .trkpr").first.click()
         page.wait_for_selector("#trk-sheet .trkchip[aria-pressed]")
         page.wait_for_timeout(RENDER_MS // 2)
+        # .avatar and .sp-badge are the 11px chip scale (docs/ux-ui/design-system.md lines 67 and 194), so they are exempt from the 13px floor
         small = page.evaluate("""() => Array.from(document.querySelectorAll('#app .tile.trk *, #app .pcard *, .trkban, .trkseg *, .trkfold *, #trkupd, .trkhdr .sport-sw button, #trk-sheet *')).filter((e) => e.children.length === 0 && e.textContent.trim()
-          && parseFloat(getComputedStyle(e).fontSize) < 13 && getComputedStyle(e).display !== 'none').map((e) => e.className + ':' + e.textContent.trim().slice(0, 20) + ':' + getComputedStyle(e).fontSize)""")
+          && !e.classList.contains('avatar') && !e.classList.contains('sp-badge') && parseFloat(getComputedStyle(e).fontSize) < 13 && getComputedStyle(e).display !== 'none').map((e) => e.className + ':' + e.textContent.trim().slice(0, 20) + ':' + getComputedStyle(e).fontSize)""")
         self.assertEqual(small, [])
         short = page.evaluate("""() => Array.from(document.querySelectorAll('#app button, #app input[type=checkbox]')).filter((e) => e.getBoundingClientRect().height < 44 && !e.closest('.tile.trk .trkx')
           && !e.classList.contains('rowbtn') && !e.closest('.sport-sw')).map((e) => e.className + ':' + e.textContent.trim().slice(0, 20) + ':' + e.getBoundingClientRect().height)""")
@@ -216,8 +217,8 @@ class EveryTileFits(unittest.TestCase):
     def test_records_and_the_helpline_are_held_whole_at_every_width(self):
         for width in WIDTHS:
             ctx = self.browser.new_context(viewport={"width": width, "height": 900})
-            page = self.render(ctx, "livelong-nhl", "live", "all", tap=False)
-            held = page.evaluate("Array.from(document.querySelectorAll('.nb')).map((e) => [e.textContent, e.getClientRects().length === 1])")
+            page = self.render(ctx, "livelong-nhl", "live", "nhl", tap=False)     # All reads the committed slates, so the header record would depend on tonight's real picks
+            held = page.evaluate("Array.from(document.querySelectorAll('.nb, .nu')).map((e) => [e.textContent, e.getClientRects().length === 1])")
             texts = [t for t, _ in held]
             self.assertTrue(any(re.fullmatch(r"\d+-\d+", t) for t in texts), (width, texts))
             self.assertIn("1-800-GAMBLER.", texts)

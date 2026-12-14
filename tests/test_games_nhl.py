@@ -16,7 +16,7 @@ except ImportError:
     sync_playwright = None
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-PHONE_WIDTHS = (320, 380)
+PHONE_WIDTHS = (320, 380, 430)
 RENDER_MS = 700
 NHL_FIXTURE = "games-nhl"
 NBA_FIXTURE = "open-picks"

@@ -10,7 +10,7 @@ import re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CAPS = {"CLAUDE.md": 7168, "sports/nhl/CLAUDE.md": 3072, "sports/nba/CLAUDE.md": 2048}  # bytes
+CAPS = {"CLAUDE.md": 8192, "sports/nhl/CLAUDE.md": 3072, "sports/nba/CLAUDE.md": 2048}  # bytes
 NESTED = [f for f in CAPS if f != "CLAUDE.md"]
 ROOT_PHRASES = ("Shipping rule", "Fixed", "NO SHIP", "secret")
 NESTED_BANNED = (

@@ -260,7 +260,7 @@ def evaluate(track, block, gate, check_ready=True, nights_seen=0, age_days=None,
     clv_ok_to_retire = not (f["m"] >= gate["clv_veto_min_m"] and f["clv"] > 0)      # a closing line that clearly wins holds a removal too
     if k >= need and f["roi"] + Z_FULL * f["se"] < 0 and clv_ok_to_retire:
         return dict(out, verdict="retire", reason=FAIL_FULL)
-    if units_cfg and not (track.get("direction") == "fade" or track.get("filter")):    # their results are the other side's: only the full test applies
+    if units_cfg and not track.get("filter"):    # a filter's listed bets are the ones it skips (results are the other side's): only the full test applies; a fade's summary tallies the real bet
         out["S"] = round(cusum_state(track, block, f, units_cfg), 4)
         if out["S"] >= units_cfg["h_rule_probation"] and clv_ok_to_retire:
             return dict(out, verdict="retire", reason=FAIL_EARLY)

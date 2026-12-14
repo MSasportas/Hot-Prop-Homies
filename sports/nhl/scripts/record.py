@@ -12,8 +12,8 @@ data/record/events.jsonl is the source of truth: one JSON object per line, only 
            with ice time (the box was incomplete when first read). The VOID line stays in the log; the item takes
            the new result and keeps the old one under graded.corrected. At most one per pick.
 
-data/record.json and data/record/YYYY-MM.json are views rebuilt from the log (`run.py --rebuild-record`
-does exactly that and nothing else). They contain no fact that is not in the log.
+data/record.json is a view rebuilt from the log (`run.py --rebuild-record`
+does exactly that and nothing else). It contains no fact that is not in the log.
 
 Units: 1 unit staked per pick and per parlay. Win = decimal(worst price shown) - 1, loss = -1,
 push / void = 0. A parlay drops void and push legs and is graded on the rest.
@@ -297,7 +297,7 @@ def cuts(rows, need):
 
 
 def build_views(events, cfg):
-    """-> (record.json dict, {"2026-10": month dict, ...})."""
+    """-> the record.json dict."""
     items = fold(events)
     labels = {k: m["label"] for k, m in cfg["ops"]["markets"].items()}
     by_night = {}
@@ -340,24 +340,19 @@ def build_views(events, cfg):
         days.append({"date": n["date"], "w": n["w"], "l": n["l"],
                      "push": sum(1 for e in s if e["result"] == "PUSH"), "void": sum(1 for e in s if e["result"] == "VOID"),
                      "units": n["units"], "n": len(s), "graded": n["graded"]})
-    months = {}
-    rec = {"generated_at": events[-1]["at"] if events else None,
-           "summary": {"headline": head, "rows": rows,
-                       "cuts": cuts([(e, _facts(e, items[e["id"]])) for e in singles], need), "days": days},
-           "nights": nights,
-           "older": []}
-    return rec, months
+    return {"generated_at": events[-1]["at"] if events else None,
+            "summary": {"headline": head, "rows": rows,
+                        "cuts": cuts([(e, _facts(e, items[e["id"]])) for e in singles], need), "days": days},
+            "nights": nights,
+            "older": []}
 
 
 def write_views(cfg, events=None):
-    """Rebuild record.json and the month files from the log. Writes only files whose content changed."""
+    """Rebuild record.json from the log. Writes it only when its content changed."""
     events = read_events() if events is None else events
-    rec, months = build_views(events, cfg)
-    changed = []
-    targets = [(common.dpath("record.json"), rec)] + \
-              [(common.dpath("record", "%s.json" % m), doc) for m, doc in months.items()]
-    for path, doc in targets:
-        if common.read_json(path) != doc:
-            common.write_json(path, doc)
-            changed.append(os.path.basename(path))
-    return changed
+    rec = build_views(events, cfg)
+    path = common.dpath("record.json")
+    if common.read_json(path) == rec:
+        return []
+    common.write_json(path, rec)
+    return [os.path.basename(path)]

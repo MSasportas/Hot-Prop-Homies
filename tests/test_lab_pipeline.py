@@ -20,7 +20,7 @@ except ImportError:
 
 FIXTURE = os.path.join(ROOT, "fixtures", "lab-cards")
 CHECK_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tile_check.js")
-WIDTHS = tuple(int(w) for w in os.environ.get("PAGE_CHECK_WIDTHS", "").split(",") if w) or (320, 380)
+WIDTHS = tuple(int(w) for w in os.environ.get("PAGE_CHECK_WIDTHS", "").split(",") if w) or (320, 380, 430)
 SPORTS = ("all", "nba", "nhl")
 NOW = "2026-12-11T21:30:00-05:00"
 RENDER_MS = 700
