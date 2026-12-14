@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 3304,
+   "pool_left": 3300,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-13T20:40:00-05:00",
-  "last_read_at": "2026-12-13T20:30:03-05:00",
+  "next_read_at": null,
+  "last_read_at": "2026-12-13T20:40:02-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-13T20:30:03-05:00"
+   "at": "2026-12-13T20:40:02-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-13T20:30:03-05:00",
+    "at": "2026-12-13T20:40:02-05:00",
     "confirmed": [
      "BKN",
      "BOS",
@@ -44,8 +44,10 @@
      "HOU",
      "IND",
      "LAC",
+     "NO",
      "OKC",
      "SA",
+     "SAC",
      "TOR"
     ]
    },
@@ -303,7 +305,7 @@
    "away": "LAC",
    "home": "SAS",
    "state": "in",
-   "detail": "9:32 - 3rd",
+   "detail": "5:23 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -370,10 +372,10 @@
    "state": "pre",
    "detail": "12/13 - 9:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
-   "read_at": "2026-12-13T20:30:03-05:00",
+   "read_at": "2026-12-13T20:40:02-05:00",
    "picks": 0,
    "checks": [
     {
@@ -411,12 +413,16 @@
     {
      "read": "X30",
      "at": "2026-12-13T20:30:03-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-13T20:40:02-05:00"
     }
    ],
-   "last_check_at": "2026-12-13T20:30:03-05:00",
-   "final": false,
-   "next_check_at": "2026-12-13T20:40:00-05:00",
-   "next_check_read": "D",
+   "last_check_at": "2026-12-13T20:40:02-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -601,11 +607,11 @@
  ],
  "empty": {
   "text": "No picks yet today",
-  "why": "278 lines read. Pinnacle moved alone on 41, none of them bettable yet.",
-  "next": "2026-12-13T20:40:00-05:00"
+  "why": "276 lines read. Pinnacle moved alone on 41, none of them bettable yet.",
+  "next": null
  },
  "counts": {
-  "lines_read": 278,
+  "lines_read": 276,
   "passing": 4,
   "games": 6
  },
@@ -615,6 +621,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-13T20:30:03-05:00",
- "status_at": "2026-12-13T20:30:03-05:00"
+ "generated_at": "2026-12-13T20:40:02-05:00",
+ "status_at": "2026-12-13T20:40:02-05:00"
 }
