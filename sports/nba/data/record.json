@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T17:00:01-05:00",
+ "generated_at": "2026-12-14T17:30:03-05:00",
  "summary": {
   "headline": {
    "w": 92,
@@ -1144,6 +1144,7 @@
       "n": 54,
       "exploratory": true,
       "ids": [
+       "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-13:401910099:4395625:rebounds:4.5:over",
        "2026-12-12:401910091:5142718:rebounds:6.5:under",
        "2026-12-12:401910094:3062679:rebounds:6.5:under",
@@ -1456,6 +1457,7 @@
       "exploratory": true,
       "ids": [
        "2026-12-14:401910112:4397183:threes:2.5:under",
+       "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-13:401910101:4711294:threes:1.5:under",
        "2026-12-13:401910102:4065778:threes:1.5:under",
        "2026-12-12:401910091:5142718:rebounds:6.5:under",
@@ -1875,6 +1877,7 @@
       "exploratory": true,
       "ids": [
        "2026-12-14:401910112:4397183:threes:2.5:under",
+       "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-13:401910099:4395625:rebounds:4.5:over",
        "2026-12-13:401910101:4711294:threes:1.5:under",
        "2026-12-13:401910102:4065778:threes:1.5:under",
@@ -2140,6 +2143,7 @@
       "n": 112,
       "exploratory": true,
       "ids": [
+       "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-13:401910099:4395625:rebounds:4.5:over",
        "2026-12-13:401910102:4065778:threes:1.5:under",
        "2026-12-10:401937110:4278104:rebounds:7.5:under",
@@ -2285,7 +2289,7 @@
     "push": 0,
     "void": 0,
     "units": 0,
-    "n": 1,
+    "n": 2,
     "graded": false
    },
    {
@@ -2673,6 +2677,33 @@
      "window": "360 \u2192 240 min",
      "book": "hardrock",
      "under_fair": false
+    },
+    {
+     "id": "2026-12-14:401910105:5175643:rebounds:2.5:under",
+     "kind": "single",
+     "player": "Egor Demin",
+     "bet": "Under 2.5 rebounds",
+     "market": "rebounds",
+     "team": "BKN",
+     "game": "BKN at DET",
+     "price": -105,
+     "first_price": -105,
+     "last_price": -105,
+     "prices": [
+      {
+       "price": -105,
+       "at": "2026-12-14T17:30:03-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
     }
    ]
   },
