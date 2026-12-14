@@ -1,3 +1,11 @@
+## 2026-12-14, Run 49b (Researcher scheduled daily; NBA PORT OF Z48: HARD ROCK'S OWN HOLD AS A FILTER, priority 2)
+Registered before any test: z48na/z48nb in HYPOTHESES.md (Run 49b). Code research/code/run49/nba_z48.py, output nba_z48_results.txt. Stored data only (47 nights), no key. Forward from 2026-12-14 (none yet).
+- z48na Pinnacle gap (EV >= +2%) split at median HR hold (6.8%): LOW n45 23-22 +2.04u ROI +4.5% [90% CI -19.6,+30.2] CLV_pin -0.5%; HIGH n17 11-6 +4.06u ROI +23.9% [-11.7,+58.2] CLV_pin -1.7%.
+- z48nb all HR main-line sides in the bottom third of HR hold: over n5577 -6.3% [-8.3,-4.3] CLV -6.1%; under n5537 -5.9% [-7.9,-4.0] CLV -5.2%.
+**Verdict: FAILED. Tight HR hold does not make sides profitable (both sides lose ~6%, CLV -5 to -6%); the gap split is too thin (n45/n17) and both CIs span zero. No candidate. READY FOR SHARP: no. No Lab card.**
+Auto-scorer latest entry AH13 (2026-12-14, stale-HR unders): forward n237 graded 131-106 +3.6% ROI but CLV_pin -2.9%: CLV fails the bar, status CANDIDATE only on the auto-scorer's loose label; CI not reported. Not READY FOR SHARP (CLV < 0).
+Next: (1) AH13 positive ROI with negative CLV is worth a Sharp-side look at the CI, re-check as nights accrue; (2) SHR1 scorer (Engineer) still pending.
+
 ## 2026-12-13, Run 48b (Researcher scheduled daily; NBA MARKET x SIDE PRICING CELLS + POOLED PINNACLE GAP BY SIDE, priority 2)
 
 ## 2026-12-14, AH13 (auto; Stale HR + unders)

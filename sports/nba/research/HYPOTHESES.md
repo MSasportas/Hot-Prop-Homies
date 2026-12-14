@@ -392,3 +392,11 @@ Ids Z47na, Z47nb. New: Z43na bucketed by Pinnacle probability; Z46n pooled only 
 - Z47nb: Pinnacle gap bets (EV >= +2% vs Pinnacle no-vig, same line, two-sided), all four markets pooled, split by side (2 cells, 95% CI rule).
 - CLV_pin = last later Pinnacle read. Discovery through 2026-12-12; forward from 2026-12-13. Discovery bar: n >= 60, ROI > 0, controlled CI lo > 0.
 Code: sports/nba/research/code/run48/nba_z47.py.
+
+## Run 49b (Researcher, 2026-12-14 daily; registered before any test). HARD ROCK'S OWN HOLD AS A FILTER (NBA; book comparison / price cost, priority 2)
+Ids z48na, z48nb (NBA port of NHL Z48a/Z48b; no closed NBA idea conditions on HR's own hold, BB1 was book dispersion, not HR hold).
+- Population: read C, points/rebounds/assists/threes, HR main line per player, price -200..+200, 1u flat, graded from box. HR hold = BE(over)+BE(under)-1.
+- z48na: Pinnacle gap bets (EV >= +2%) split at the median HR hold of the discovery population: LOW vs HIGH (95% CI).
+- z48nb: every HR main-line side in the bottom third of HR hold, by side (95% CI).
+- CLV_pin = Pinnacle no-vig at the last read after C. Discovery = all stored nights through 2026-12-13; forward from 2026-12-14. Bar: n >= 60, ROI > 0, controlled CI lo > 0 for forward + Lab card.
+Code: sports/nba/research/code/run49/nba_z48.py.
