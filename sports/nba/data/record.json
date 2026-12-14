@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T18:20:01-05:00",
+ "generated_at": "2026-12-14T18:30:01-05:00",
  "summary": {
   "headline": {
    "w": 92,
@@ -1146,6 +1146,7 @@
       "ids": [
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-14:401910106:4348700:rebounds:8.5:under",
+       "2026-12-14:401910109:4997526:rebounds:4.5:under",
        "2026-12-13:401910099:4395625:rebounds:4.5:over",
        "2026-12-12:401910091:5142718:rebounds:6.5:under",
        "2026-12-12:401910094:3062679:rebounds:6.5:under",
@@ -1337,6 +1338,7 @@
       "exploratory": true,
       "ids": [
        "2026-12-14:401910112:4397183:threes:2.5:under",
+       "2026-12-14:401910108:5107157:threes:1.5:under",
        "2026-12-13:401910101:4711294:threes:1.5:under",
        "2026-12-13:401910102:4065778:threes:1.5:under",
        "2026-12-12:401910095:4592492:threes:2.5:under",
@@ -1460,6 +1462,8 @@
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-14:401910106:4348700:rebounds:8.5:under",
+       "2026-12-14:401910108:5107157:threes:1.5:under",
+       "2026-12-14:401910109:4997526:rebounds:4.5:under",
        "2026-12-13:401910101:4711294:threes:1.5:under",
        "2026-12-13:401910102:4065778:threes:1.5:under",
        "2026-12-12:401910091:5142718:rebounds:6.5:under",
@@ -1881,6 +1885,8 @@
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-14:401910106:4348700:rebounds:8.5:under",
+       "2026-12-14:401910108:5107157:threes:1.5:under",
+       "2026-12-14:401910109:4997526:rebounds:4.5:under",
        "2026-12-13:401910099:4395625:rebounds:4.5:over",
        "2026-12-13:401910101:4711294:threes:1.5:under",
        "2026-12-13:401910102:4065778:threes:1.5:under",
@@ -2073,6 +2079,7 @@
       "exploratory": true,
       "ids": [
        "2026-12-14:401910112:4397183:threes:2.5:under",
+       "2026-12-14:401910108:5107157:threes:1.5:under",
        "2026-12-13:401910101:4711294:threes:1.5:under",
        "2026-12-12:401910091:5142718:rebounds:6.5:under",
        "2026-12-12:401910095:4592492:threes:2.5:under",
@@ -2148,6 +2155,7 @@
       "ids": [
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-14:401910106:4348700:rebounds:8.5:under",
+       "2026-12-14:401910109:4997526:rebounds:4.5:under",
        "2026-12-13:401910099:4395625:rebounds:4.5:over",
        "2026-12-13:401910102:4065778:threes:1.5:under",
        "2026-12-10:401937110:4278104:rebounds:7.5:under",
@@ -2293,7 +2301,7 @@
     "push": 0,
     "void": 0,
     "units": 0,
-    "n": 3,
+    "n": 5,
     "graded": false
    },
    {
@@ -2724,6 +2732,60 @@
       {
        "price": -120,
        "at": "2026-12-14T18:20:01-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-14:401910108:5107157:threes:1.5:under",
+     "kind": "single",
+     "player": "Ryan Conwell",
+     "bet": "Under 1.5 threes",
+     "market": "threes",
+     "team": "MIA",
+     "game": "MIA at CHI",
+     "price": 115,
+     "first_price": 115,
+     "last_price": 115,
+     "prices": [
+      {
+       "price": 115,
+       "at": "2026-12-14T18:30:01-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-14:401910109:4997526:rebounds:4.5:under",
+     "kind": "single",
+     "player": "Ousmane Dieng",
+     "bet": "Under 4.5 rebounds",
+     "market": "rebounds",
+     "team": "MIL",
+     "game": "MIL at DAL",
+     "price": -150,
+     "first_price": -150,
+     "last_price": -150,
+     "prices": [
+      {
+       "price": -150,
+       "at": "2026-12-14T18:30:01-05:00"
       }
      ],
      "result": null,
