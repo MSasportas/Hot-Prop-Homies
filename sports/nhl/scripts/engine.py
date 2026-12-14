@@ -355,7 +355,7 @@ def evaluate(inp, gg_events=(), block_new=False):
         raw_side = fl["model_raw_over"] if fl["side"] == "over" else 1.0 - fl["model_raw_over"]
         be = odds.break_even(fl["price"])
         body = {
-            "id": rid, "gg_id": fl["id"], "rank": ranks.get(rid), "tier": "main", "game_id": fl["game_id"],
+            "id": rid, "rule": record.DEFAULT_RULE, "gg_id": fl["id"], "rank": ranks.get(rid), "tier": "main", "game_id": fl["game_id"],
             "player": fl["player"], "player_id": fl["pid"], "team": fl["team"], "opp": fl["opp"], "home": fl["home"],
             "start": g["start"], "market": fl["market"], "line": fl["line"], "side": fl["side"],
             "bet": bet_text(fl["side"], fl["line"], fl["market"], inp.cfg),

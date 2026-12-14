@@ -71,6 +71,7 @@ class Shown(unittest.TestCase):
         self.assertGreaterEqual(pk["final_ev"], 0.02 - 1e-9)
         self.assertGreaterEqual(pk["n_books"], 4)
         self.assertEqual(pk["guard"], "agrees")
+        self.assertEqual(pk["rule"], record.DEFAULT_RULE)            # new Record entries name the rule that made them
         self.assertTrue(pk["gg_id"])
         self.assertEqual(pk["state"], "early")
         # the page
