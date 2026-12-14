@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-14",
- "started_at": "2026-12-14T13:00:01-05:00",
- "status_at": "2026-12-14T13:00:01-05:00",
- "finished_at": "2026-12-14T13:00:03-05:00",
- "last_ok_at": "2026-12-14T13:00:01-05:00",
+ "started_at": "2026-12-14T13:20:01-05:00",
+ "status_at": "2026-12-14T13:20:01-05:00",
+ "finished_at": "2026-12-14T13:20:03-05:00",
+ "last_ok_at": "2026-12-14T13:20:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "1 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 5 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "37 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -126,7 +126,7 @@
   },
   {
    "n": 3,
-   "left": 63
+   "left": 58
   },
   {
    "n": 4,
@@ -153,14 +153,14 @@
    "left": 500
   }
  ],
- "pool_total": 3053,
+ "pool_total": 3048,
  "allowance": 25.7731,
  "tier": 4,
  "budget_today": 128,
- "budget_used_today": 14,
+ "budget_used_today": 19,
  "prices_state": "ok",
- "prices_at": "2026-12-14T12:30:01-05:00",
- "next_price_read_at": "2026-12-14T13:15:00-05:00",
+ "prices_at": "2026-12-14T13:20:01-05:00",
+ "next_price_read_at": "2026-12-14T17:30:00-05:00",
  "unmatched_names": [
   "Elias Pettersson"
  ],
@@ -168,15 +168,17 @@
  "lineup_unmatched_names": [],
  "excluded_teams": [],
  "stats_through": "2026-12-13",
- "lineups_at": "2026-12-14T13:00:01-05:00",
+ "lineups_at": "2026-12-14T13:20:01-05:00",
  "lineups_note": "Lineups posted for 0 of 2 teams checked so far.",
  "games_today": 5,
  "record_events": 527,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49348890578",
-  "iteration": 4,
+  "iteration": 6,
   "chain_link": 1631,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
   "run_started_at": "2026-12-14T12:32:22-05:00"
@@ -189,7 +191,7 @@
   "roi_pct": 5.4,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-14T13:00:01-05:00",
+  "at": "2026-12-14T13:20:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
