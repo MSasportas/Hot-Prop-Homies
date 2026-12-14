@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-13T21:40:01-05:00",
+ "finished_at": "2026-12-13T21:50:01-05:00",
  "slate": "2026-12-13",
  "ok": true,
  "steps": {
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.2
   },
   "lineups": {
    "ok": true,
@@ -29,7 +29,7 @@
   },
   "grade": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.3
   },
   "clv": {
    "ok": true,
@@ -137,7 +137,7 @@
  "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
- "graded_now": 0,
+ "graded_now": 1,
  "sources": {
   "espn": {
    "ok": 3,
@@ -157,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49195650817",
-  "iteration": 5,
+  "iteration": 6,
   "chain_link": 214,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
   "run_started_at": "2026-12-13T21:03:14-05:00"
@@ -171,21 +171,21 @@
   "probation_lines": [
    "New rule, still on trial: first 50 bets (5 so far)."
   ],
-  "n": 166,
-  "roi_pct": 2.9,
+  "n": 167,
+  "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-13T21:40:01-05:00",
+  "at": "2026-12-13T21:50:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
-    "n": 166,
-    "units": 4.88,
-    "S": 1.2872,
+    "n": 167,
+    "units": 5.83,
+    "S": 1.0641,
     "S_max": 1.433,
     "h": 2.4,
     "C": 0.0,
-    "clv_closes": 71,
+    "clv_closes": 72,
     "clv_baseline": -0.0198,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
@@ -235,13 +235,13 @@
     "held": false
    },
    "pin_solo:threes": {
-    "n": 29,
-    "units": 8.49,
-    "S": 0.8242,
+    "n": 30,
+    "units": 9.44,
+    "S": 0.601,
     "S_max": 0.8242,
     "h": 2.8,
     "C": 0.0,
-    "clv_closes": 13,
+    "clv_closes": 14,
     "clv_baseline": null,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
