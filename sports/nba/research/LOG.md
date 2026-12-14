@@ -1,4 +1,13 @@
 ## 2026-12-13, Run 48b (Researcher scheduled daily; NBA MARKET x SIDE PRICING CELLS + POOLED PINNACLE GAP BY SIDE, priority 2)
+
+## 2026-12-14, AH13 (auto; Stale HR + unders)
+Filter: MOVES where HR price unchanged AND side = under. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 44 nights): n 306 graded 300 169-131 +15.85u ROI +5.3% CLV_pin -2.9% (n 265)
+Discovery FAIR (ev_pin>=0): n 46 graded 46 21-25 -6.12u ROI -13.3% CLV_pin +0.2% (n 39)
+Forward (>=2026-11-10, 31 nights): n 241 graded 237 131-106 +8.50u ROI +3.6% CLV_pin -2.9% (n 214)
+Forward FAIR: n 35 graded 35 13-22 -9.49u ROI -27.1% CLV_pin +0.4% (n 31)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: CANDIDATE
+
 Registered before any test: Z47na/Z47nb in HYPOTHESES.md (Run 48b). Code research/code/run48/nba_z47.py, output nba_z47_results.txt. Stored data only (44+ nights), no key. Forward from 2026-12-13 (none yet).
 - Z47na, every HR main-line side by market (n ~3.3k-4.3k per cell): ROI over / under: points -10.6% / -2.3% [-4.3,-0.3]; rebounds -8.1% / -4.7%; assists -6.8% / -6.1%; threes -7.1% / -4.5%. All 8 cells lose; CLV_pin -5% to -7% in every cell.
 - Z47nb Pinnacle gap (EV >= +2%), 4 markets pooled: over n15 7-8 -7.8% [-49.3,+33.2]; under n47 27-20 +7.27u +15.5% CI90 [-7.4,+38.3], CLV_pin -0.5%.
