@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-15T18:20:01-05:00",
+ "generated_at": "2026-12-15T18:30:01-05:00",
  "slate": "2026-12-15",
  "active": true,
  "window": {
@@ -10,7 +10,42 @@
   "checkpoint": "2026-11-02"
  },
  "tonight": {
-  "flags": [],
+  "flags": [
+   {
+    "id": "2026-12-15:2026020543:8474600:0.5:under",
+    "kind": "flag",
+    "slate": "2026-12-15",
+    "game_id": 2026020543,
+    "player": "R. Josi",
+    "team": "NSH",
+    "opp": "SEA",
+    "game": "NSH vs SEA",
+    "start": "2026-12-15T20:00:00-05:00",
+    "side": "under",
+    "line": 0.5,
+    "bet": "UNDER 0.5 points",
+    "price": 185,
+    "gap_pct": 4.1,
+    "final_pct": 5.3,
+    "market_fair_pct": 36.5,
+    "final_p_pct": 37.0,
+    "n_books": 6,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-15T18:30:01-05:00",
+    "read_pull": "B",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": null,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": null,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "vetoes": [],
   "capped": []
  },
@@ -3007,7 +3042,7 @@
      "cap": null,
      "flagged_at": "2026-11-07T18:30:00-05:00",
      "read_pull": "B",
-     "settled": "Early",
+     "settled": "Lineup confirmed",
      "frozen_settled": "Goalie confirmed",
      "move30_pct": null,
      "pulled": null,
@@ -3823,7 +3858,7 @@
  ],
  "nov2": {
   "gaps_measured": 90,
-  "gaps_logged": 105,
+  "gaps_logged": 106,
   "graded_picks": 66,
   "w": 33,
   "l": 33,
@@ -3851,7 +3886,7 @@
   "clv_passed_mean": 0.04511935027170459,
   "clv_vetoed_mean": 0.03988830958681342,
   "nights": 47,
-  "nights_with_flags": 28,
+  "nights_with_flags": 29,
   "population_slope": null,
   "checkpoint": "2026-11-02"
  }
