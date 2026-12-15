@@ -71,6 +71,7 @@ class Shown(unittest.TestCase):
         self.assertGreaterEqual(pk["final_ev"], 0.02 - 1e-9)
         self.assertGreaterEqual(pk["n_books"], 4)
         self.assertEqual(pk["guard"], "agrees")
+        self.assertEqual(pk["rule"], record.DEFAULT_RULE)            # new Record entries name the rule that made them
         self.assertTrue(pk["gg_id"])
         self.assertEqual(pk["state"], "early")
         # the page
@@ -84,6 +85,25 @@ class Shown(unittest.TestCase):
         self.assertEqual(p["start"], "2026-10-11T19:00:00-04:00")
         self.assertEqual(sl["parlays"], [])
         self.assertIsNone(sl["empty"])
+
+    def test_a_new_record_entry_carries_the_rule_that_made_it_and_older_ones_stay_untagged(self):
+        s = self.s
+        day(s)
+        s.read("17:31", cp=[s.gg_lines("CAR", 1)])
+        items = record.fold(s.events())
+        self.assertEqual([record._entry(it, items)["rule"] for it in items.values()], [record.DEFAULT_RULE])
+        self.assertEqual(record._rule_tag({}), {})
+        self.assertEqual(record.rule_of({}), record.DEFAULT_RULE)
+
+    def test_gap_guard_picks_tagged_or_not_never_block_a_second_gap_guard_flag(self):
+        s = self.s
+        day(s)
+        s.read("17:31", cp=[s.gg_lines("CAR", 1)])
+        tagged = record.fold(s.events())
+        untagged = {i: {**it, "shown": {k: v for k, v in it["shown"].items() if k != "rule"}} for i, it in tagged.items()}
+        for singles in (tagged, untagged):
+            self.assertEqual(engine.picked_tonight(singles, own_rule=record.DEFAULT_RULE), set())
+            self.assertEqual(len(engine.picked_tonight(singles)), 1)           # other rules still see it as taken
 
     def test_later_reads_never_change_the_shown_price_better_or_worse(self):
         s = self.s
