@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T01:20:01-05:00",
+ "generated_at": "2026-12-15T18:20:01-05:00",
  "summary": {
   "headline": {
    "w": 86,
@@ -380,6 +380,16 @@
    }
   ],
   "days": [
+   {
+    "date": "2026-12-15",
+    "w": 0,
+    "l": 0,
+    "push": 0,
+    "void": 0,
+    "units": 0,
+    "n": 2,
+    "graded": false
+   },
    {
     "date": "2026-12-14",
     "w": 0,
@@ -833,6 +843,63 @@
   ]
  },
  "nights": [
+  {
+   "date": "2026-12-15",
+   "graded": false,
+   "w": 0,
+   "l": 0,
+   "units": 0,
+   "entries": [
+    {
+     "id": "2026-12-15:2026020537:8479420:shots:3.5:over",
+     "kind": "single",
+     "player": "T. Thompson",
+     "bet": "Over 3.5 shots on goal",
+     "market": "shots",
+     "team": "BUF",
+     "game": "CGY at BUF",
+     "price": 130,
+     "first_price": 130,
+     "last_price": 130,
+     "prices": [
+      {
+       "price": 130,
+       "at": "2026-12-15T18:20:01-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "rule": "gap_guard"
+    },
+    {
+     "id": "2026-12-15:2026020541:8478427:shots:2.5:under",
+     "kind": "single",
+     "player": "S. Aho",
+     "bet": "Under 2.5 shots on goal",
+     "market": "shots",
+     "team": "CAR",
+     "game": "CAR at CBJ",
+     "price": -110,
+     "first_price": -110,
+     "last_price": -110,
+     "prices": [
+      {
+       "price": -110,
+       "at": "2026-12-15T18:20:01-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "rule": "gap_guard"
+    }
+   ]
+  },
   {
    "date": "2026-12-14",
    "graded": true,

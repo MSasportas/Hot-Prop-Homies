@@ -1,26 +1,26 @@
 {
  "slate_date": "2026-12-15",
- "generated_at": "2026-12-15T18:10:01-05:00",
- "status_at": "2026-12-15T18:10:01-05:00",
+ "generated_at": "2026-12-15T18:20:01-05:00",
+ "status_at": "2026-12-15T18:20:01-05:00",
  "valid_until": "2026-12-16T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-15T18:00:01-05:00",
-  "next_price_read_at": "2026-12-15T18:15:00-05:00",
+  "prices_at": "2026-12-15T18:20:01-05:00",
+  "next_price_read_at": "2026-12-15T18:30:00-05:00",
   "stats_built_at": "2026-12-15T01:40:01-05:00",
   "stats_through": "2026-12-14",
-  "lineups_at": "2026-12-15T18:10:01-05:00",
+  "lineups_at": "2026-12-15T18:20:01-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 12 of 20 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-15T18:10:01-05:00",
+   "at": "2026-12-15T18:20:01-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 2976,
+   "pulls_left": 2963,
    "keys": 9,
    "game_days_left": 14,
    "days_left": 17,
@@ -32,11 +32,7 @@
   "tier": 4
  },
  "banners": [],
- "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "100 lines read, none cleared both checks. Next read at 6:15 PM."
- },
+ "empty": null,
  "games": [
   {
    "id": 2026020536,
@@ -66,19 +62,20 @@
      {
       "pull": "B",
       "at": "2026-12-15T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-15T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-15T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-15T16:00:01-05:00",
      "home": "2026-12-15T16:00:01-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -111,20 +108,21 @@
      {
       "pull": "B",
       "at": "2026-12-15T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-15T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-15T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": "2026-12-15T16:00:01-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 0,
+   "reads_done": true,
+   "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -156,19 +154,20 @@
      {
       "pull": "B",
       "at": "2026-12-15T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-15T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-15T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-15T16:00:01-05:00",
      "home": "2026-12-15T16:00:01-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -201,19 +200,20 @@
      {
       "pull": "B",
       "at": "2026-12-15T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-15T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-15T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -246,20 +246,21 @@
      {
       "pull": "B",
       "at": "2026-12-15T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-15T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-15T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-15T16:00:01-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 0,
+   "reads_done": true,
+   "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -514,7 +515,136 @@
    "excluded_teams": []
   }
  ],
- "picks": [],
+ "picks": [
+  {
+   "id": "2026-12-15:2026020537:8479420:shots:3.5:over",
+   "price": 130,
+   "first_price": 130,
+   "first_price_at": "2026-12-15T18:20:01-05:00",
+   "worst_price": 130,
+   "p": 0.4549,
+   "breakeven": 0.4348,
+   "p_pct": 45,
+   "breakeven_pct": 43,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-15T18:20:01-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-15T18:20:01-05:00",
+     "price": 130
+    }
+   ],
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 1,
+   "tier": "main",
+   "game_id": 2026020537,
+   "player": "T. Thompson",
+   "player_id": 8479420,
+   "team": "BUF",
+   "opp": "CGY",
+   "home": true,
+   "start": "2026-12-15T19:00:00-05:00",
+   "market": "shots",
+   "line": 3.5,
+   "side": "over",
+   "bet": "Over 3.5 shots on goal",
+   "price_at": "2026-12-15T18:20:01-05:00",
+   "gap_pct": 3.9,
+   "market_fair_pct": 45.2,
+   "n_books": 7,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 45.5,
+    "model_pct": 45.0
+   },
+   "rule": "gap_guard",
+   "settled": "lineup",
+   "settled_label": "Lineup confirmed",
+   "reason": "7 other books say 45.2%; Hard Rock's +130 only needs 43.5%. Our model agrees (our blend: 45.5%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/6404422712888000940",
+   "links": {
+    "hardrock": {
+     "id": "6404422712888000940",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6404422712888000940"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 114,
+   "games_this_season": 33
+  },
+  {
+   "id": "2026-12-15:2026020541:8478427:shots:2.5:under",
+   "price": -110,
+   "first_price": -110,
+   "first_price_at": "2026-12-15T18:20:01-05:00",
+   "worst_price": -110,
+   "p": 0.5429,
+   "breakeven": 0.5238,
+   "p_pct": 54,
+   "breakeven_pct": 52,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-15T18:20:01-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-15T18:20:01-05:00",
+     "price": -110
+    }
+   ],
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 2,
+   "tier": "main",
+   "game_id": 2026020541,
+   "player": "S. Aho",
+   "player_id": 8478427,
+   "team": "CAR",
+   "opp": "CBJ",
+   "home": false,
+   "start": "2026-12-15T19:00:00-05:00",
+   "market": "shots",
+   "line": 2.5,
+   "side": "under",
+   "bet": "Under 2.5 shots on goal",
+   "price_at": "2026-12-15T18:20:01-05:00",
+   "gap_pct": 4.2,
+   "market_fair_pct": 54.6,
+   "n_books": 7,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 54.3,
+    "model_pct": 54.7
+   },
+   "rule": "gap_guard",
+   "settled": "lineup",
+   "settled_label": "Lineup confirmed",
+   "reason": "7 other books say 54.6%; Hard Rock's -110 only needs 52.4%. Our model agrees (our blend: 54.3%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/4623397494332719522",
+   "links": {
+    "hardrock": {
+     "id": "4623397494332719522",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4623397494332719522"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 111,
+   "games_this_season": 32
+  }
+ ],
  "parlays": [],
  "parlays_note": "Parlays are not offered: there is no evidence for them yet."
 }
