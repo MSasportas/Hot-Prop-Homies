@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 2924,
+   "pool_left": 2896,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -27,11 +27,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-14T19:15:00-05:00",
-  "last_read_at": "2026-12-14T19:10:08-05:00",
+  "next_read_at": "2026-12-14T19:30:00-05:00",
+  "last_read_at": "2026-12-14T19:20:05-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-14T19:10:08-05:00"
+   "at": "2026-12-14T19:20:05-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -39,7 +39,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-14T19:10:08-05:00",
+    "at": "2026-12-14T19:20:05-05:00",
     "confirmed": [
      "BKN",
      "BOS",
@@ -60,8 +60,8 @@
    "start": "2026-12-14T19:00:00-05:00",
    "away": "TOR",
    "home": "CHA",
-   "state": "pre",
-   "detail": "12/14 - 7:00 PM EST",
+   "state": "in",
+   "detail": "6:54 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -125,8 +125,8 @@
    "start": "2026-12-14T19:00:00-05:00",
    "away": "BKN",
    "home": "DET",
-   "state": "pre",
-   "detail": "12/14 - 7:00 PM EST",
+   "state": "in",
+   "detail": "7:53 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -190,8 +190,8 @@
    "start": "2026-12-14T19:00:00-05:00",
    "away": "PHI",
    "home": "ORL",
-   "state": "pre",
-   "detail": "12/14 - 7:00 PM EST",
+   "state": "in",
+   "detail": "6:30 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -326,8 +326,8 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-14T19:00:00-05:00",
-   "picks": 1,
+   "read_at": "2026-12-14T19:20:05-05:00",
+   "picks": 2,
    "checks": [
     {
      "read": "X360",
@@ -356,12 +356,16 @@
     {
      "read": "X60",
      "at": "2026-12-14T19:00:00-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-14T19:20:05-05:00"
     }
    ],
-   "last_check_at": "2026-12-14T19:00:00-05:00",
+   "last_check_at": "2026-12-14T19:20:05-05:00",
    "final": false,
-   "next_check_at": "2026-12-14T19:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-14T19:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -379,7 +383,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-14T19:00:00-05:00",
+   "read_at": "2026-12-14T19:20:05-05:00",
    "picks": 1,
    "checks": [
     {
@@ -409,12 +413,16 @@
     {
      "read": "X60",
      "at": "2026-12-14T19:00:00-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-14T19:20:05-05:00"
     }
    ],
-   "last_check_at": "2026-12-14T19:00:00-05:00",
+   "last_check_at": "2026-12-14T19:20:05-05:00",
    "final": false,
-   "next_check_at": "2026-12-14T19:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-14T19:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -432,7 +440,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-14T19:00:00-05:00",
+   "read_at": "2026-12-14T19:20:05-05:00",
    "picks": 0,
    "checks": [
     {
@@ -462,15 +470,19 @@
     {
      "read": "X60",
      "at": "2026-12-14T19:00:00-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-14T19:20:05-05:00"
     }
    ],
-   "last_check_at": "2026-12-14T19:00:00-05:00",
+   "last_check_at": "2026-12-14T19:20:05-05:00",
    "final": false,
-   "next_check_at": "2026-12-14T19:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-14T19:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
-    "away": false,
+    "away": true,
     "home": true
    }
   },
@@ -485,7 +497,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-14T19:00:00-05:00",
+   "read_at": "2026-12-14T19:20:05-05:00",
    "picks": 0,
    "checks": [
     {
@@ -507,12 +519,16 @@
     {
      "read": "B",
      "at": "2026-12-14T19:00:00-05:00"
+    },
+    {
+     "read": "X75",
+     "at": "2026-12-14T19:20:05-05:00"
     }
    ],
-   "last_check_at": "2026-12-14T19:00:00-05:00",
+   "last_check_at": "2026-12-14T19:20:05-05:00",
    "final": false,
-   "next_check_at": "2026-12-14T19:15:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-14T19:30:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -836,7 +852,7 @@
     },
     "draftkings": {
      "url": "https://sportsbook.draftkings.com/?outcomes=0QA397638851%232404590149_13L42648Q1-1691304831Q20",
-     "price": 116,
+     "price": 117,
      "qualifies": false
     }
    },
@@ -953,7 +969,7 @@
     },
     "draftkings": {
      "url": "https://sportsbook.draftkings.com/?outcomes=0QA397639655%232405476115_13L42648Q1-1659398539Q20",
-     "price": -150,
+     "price": -152,
      "qualifies": false
     }
    },
@@ -1011,6 +1027,70 @@
    "result": null,
    "links": null,
    "rank": null
+  },
+  {
+   "player": "Giannis Antetokounmpo",
+   "pid": "3032977",
+   "team": "MIA",
+   "opp": "CHI",
+   "home": false,
+   "game_id": "401910108",
+   "start": "2026-12-14T20:00:00-05:00",
+   "bet": "Under 0.5 threes",
+   "market": "threes",
+   "side": "under",
+   "line": 0.5,
+   "price": -165,
+   "price_at": "2026-12-14T19:20:05-05:00",
+   "read": "C",
+   "p": 0.6249,
+   "p_pct": 62,
+   "breakeven": 0.6226,
+   "breakeven_pct": 62,
+   "market_fair": null,
+   "n_books": 5,
+   "gap_ev": 0.0036,
+   "final_ev": 0.0036,
+   "model_p": null,
+   "reason": "Pro books (Pinnacle, Novig, ProphetX) say 62%; casual books say 59%. Hard Rock's -165 needs 62.3%.",
+   "rule": "np1",
+   "pin_before": null,
+   "pin_after": null,
+   "pin_price_before": null,
+   "pin_price_after": null,
+   "others_move": null,
+   "n_others": null,
+   "ev_vs_pin": null,
+   "window": null,
+   "gap_vs_pin": null,
+   "book": "hardrock",
+   "books": {
+    "hardrock": {
+     "price": -165
+    }
+   },
+   "soft_fair": 0.5947,
+   "id": "2026-12-14:401910108:3032977:threes:0.5:under",
+   "counted": true,
+   "state": "clear",
+   "state_label": "Injury report clear",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-14T19:20:05-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "3855413167532409260",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3855413167532409260",
+     "price": -165
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA397639108%232404590928_13L42648Q1-503844112Q20",
+     "price": -179,
+     "qualifies": false
+    }
+   },
+   "rank": 5
   }
  ],
  "empty": null,
@@ -1025,6 +1105,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-14T19:10:08-05:00",
- "status_at": "2026-12-14T19:10:08-05:00"
+ "generated_at": "2026-12-14T19:20:05-05:00",
+ "status_at": "2026-12-14T19:20:05-05:00"
 }
