@@ -1,14 +1,14 @@
 {
  "slate_date": "2026-12-14",
- "generated_at": "2026-12-14T21:40:01-05:00",
- "status_at": "2026-12-14T21:40:01-05:00",
+ "generated_at": "2026-12-14T22:00:01-05:00",
+ "status_at": "2026-12-14T22:00:01-05:00",
  "valid_until": "2026-12-15T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
   "prices_at": "2026-12-14T21:20:01-05:00",
   "next_price_read_at": null,
   "stats_built_at": "2026-12-14T17:50:01-05:00",
-  "stats_through": "2026-12-14",
+  "stats_through": "2026-12-13",
   "lineups_at": "2026-12-14T21:40:01-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 8 of 10 teams checked so far.",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-14T21:40:01-05:00",
+   "at": "2026-12-14T22:00:01-05:00",
    "failed_step": null
   },
   "pool": {
@@ -32,7 +32,11 @@
   "tier": 4
  },
  "banners": [],
- "empty": null,
+ "empty": {
+  "code": "all_started",
+  "text": "Every game has started.",
+  "sub": "Tonight's picks are on the Live tab."
+ },
  "games": [
   {
    "id": 2026020531,
@@ -258,8 +262,8 @@
      "home": "2026-12-14T19:00:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -276,11 +280,15 @@
    "breakeven": 0.3704,
    "p_pct": 39,
    "breakeven_pct": 37,
-   "state": "lineup",
+   "state": "locked",
    "history": [
     {
      "at": "2026-12-14T20:30:01-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-14T22:00:01-05:00",
+     "text": "Locked"
     }
    ],
    "prices": [
@@ -290,9 +298,9 @@
     }
    ],
    "pulled": null,
-   "price_final": true,
+   "price_final": false,
    "graded": null,
-   "rank": 1,
+   "rank": null,
    "tier": "main",
    "game_id": 2026020535,
    "player": "W. Smith",
