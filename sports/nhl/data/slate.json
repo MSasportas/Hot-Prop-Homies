@@ -1,41 +1,41 @@
 {
  "slate_date": "2026-12-15",
- "generated_at": "2026-12-15T17:40:35-05:00",
- "status_at": "2026-12-15T17:40:35-05:00",
+ "generated_at": "2026-12-15T18:00:01-05:00",
+ "status_at": "2026-12-15T18:00:01-05:00",
  "valid_until": "2026-12-16T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-15T17:30:01-05:00",
-  "next_price_read_at": "2026-12-15T18:00:00-05:00",
+  "prices_at": "2026-12-15T18:00:01-05:00",
+  "next_price_read_at": "2026-12-15T18:15:00-05:00",
   "stats_built_at": "2026-12-15T01:40:01-05:00",
   "stats_through": "2026-12-14",
-  "lineups_at": "2026-12-15T17:40:35-05:00",
+  "lineups_at": "2026-12-15T18:00:01-05:00",
   "goalies_at": null,
-  "lineups_note": "Lineups posted for 11 of 18 teams checked so far.",
+  "lineups_note": "Lineups posted for 12 of 20 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-15T17:40:35-05:00",
+   "at": "2026-12-15T18:00:01-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 2981,
+   "pulls_left": 2976,
    "keys": 9,
    "game_days_left": 14,
    "days_left": 17,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 83,
-  "flag_reads": 5,
+  "lines_checked": 100,
+  "flag_reads": 6,
   "tier": 4
  },
  "banners": [],
  "empty": {
   "code": "none_qualified",
   "text": "No picks yet today",
-  "sub": "83 lines read, none cleared both checks. Next read at 6:00 PM."
+  "sub": "100 lines read, none cleared both checks. Next read at 6:15 PM."
  },
  "games": [
   {
@@ -287,11 +287,15 @@
      {
       "pull": "A",
       "at": "2026-12-15T13:00:01-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-15T18:00:01-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-15T18:00:00-05:00"
+     "pull": "C",
+     "at": "2026-12-15T18:45:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-15T16:30:01-05:00",
@@ -433,8 +437,8 @@
    "home": "UTA",
    "start": "2026-12-15T21:00:00-05:00",
    "lineups": {
-    "away": "not_checked",
-    "home": "not_checked"
+    "away": "waiting",
+    "home": "confirmed"
    },
    "goalies": {
     "away": {
@@ -459,7 +463,7 @@
     },
     "lineups_at": {
      "away": null,
-     "home": null
+     "home": "2026-12-15T18:00:01-05:00"
     }
    },
    "started": false,
