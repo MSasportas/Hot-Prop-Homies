@@ -1,4 +1,13 @@
 ## 2026-12-14, Run 49b (Researcher scheduled daily; NBA PORT OF Z48: HARD ROCK'S OWN HOLD AS A FILTER, priority 2)
+
+## 2026-12-15, AH14 (auto; Small FAIR moves (2-3 pt, ev_pin >= 0))
+Filter: MOVES where move 2-3 pts AND ev_pin >= 0 (the small-move FAIR question). MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 17 nights): n 27 graded 27 11-16 -5.03u ROI -18.6% CLV_pin -0.2% (n 24)
+Discovery FAIR (ev_pin>=0): n 27 graded 27 11-16 -5.03u ROI -18.6% CLV_pin -0.2% (n 24)
+Forward (>=2026-11-10, 12 nights): n 22 graded 22 8-14 -5.45u ROI -24.8% CLV_pin -0.6% (n 19)
+Forward FAIR: n 22 graded 22 8-14 -5.45u ROI -24.8% CLV_pin -0.6% (n 19)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered before any test: z48na/z48nb in HYPOTHESES.md (Run 49b). Code research/code/run49/nba_z48.py, output nba_z48_results.txt. Stored data only (47 nights), no key. Forward from 2026-12-14 (none yet).
 - z48na Pinnacle gap (EV >= +2%) split at median HR hold (6.8%): LOW n45 23-22 +2.04u ROI +4.5% [90% CI -19.6,+30.2] CLV_pin -0.5%; HIGH n17 11-6 +4.06u ROI +23.9% [-11.7,+58.2] CLV_pin -1.7%.
 - z48nb all HR main-line sides in the bottom third of HR hold: over n5577 -6.3% [-8.3,-4.3] CLV -6.1%; under n5537 -5.9% [-7.9,-4.0] CLV -5.2%.
