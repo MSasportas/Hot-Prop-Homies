@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-14T21:20:01-05:00",
+ "finished_at": "2026-12-14T21:30:06-05:00",
  "slate": "2026-12-14",
  "ok": true,
  "steps": {
@@ -21,7 +21,7 @@
   },
   "odds": {
    "ok": true,
-   "sec": 1.8
+   "sec": 1.5
   },
   "engine": {
    "ok": true,
@@ -29,7 +29,7 @@
   },
   "grade": {
    "ok": true,
-   "sec": 0.6
+   "sec": 0.8
   },
   "clv": {
    "ok": true,
@@ -78,7 +78,7 @@
   },
   {
    "n": 8,
-   "left": 328,
+   "left": 324,
    "status": "ok"
   },
   {
@@ -107,7 +107,7 @@
    "status": "ok"
   }
  ],
- "pool_left": 2756,
+ "pool_left": 2752,
  "plan": {
   "allowance": 24.265,
   "reads": [
@@ -133,11 +133,11 @@
   "made_at": "2026-12-14T05:00:01-05:00",
   "cost_per_read": 4
  },
- "spent_today": 544,
+ "spent_today": 548,
  "odds_note": "1 game(s) priced",
  "odds_errors": [],
  "unknown_teams": [],
- "graded_now": 0,
+ "graded_now": 1,
  "sources": {
   "espn": {
    "ok": 8,
@@ -157,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49443942550",
-  "iteration": 3,
+  "iteration": 4,
   "chain_link": 248,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
   "run_started_at": "2026-12-14T21:07:44-05:00"
@@ -169,13 +169,13 @@
   "active": false,
   "rule": "pin_solo",
   "probation_lines": [
-   "New rule, still on trial: first 50 bets (5 so far)."
+   "New rule, still on trial: first 50 bets (6 so far)."
   ],
   "n": 167,
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-14T21:20:01-05:00",
+  "at": "2026-12-14T21:30:06-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
@@ -249,13 +249,13 @@
     "held": false
    },
    "np1:*": {
-    "n": 5,
-    "units": -0.98,
-    "S": 0.5411,
+    "n": 6,
+    "units": -0.15,
+    "S": 0.318,
     "S_max": 0.5411,
     "h": 1.4,
     "C": 0.0,
-    "clv_closes": 5,
+    "clv_closes": 6,
     "clv_baseline": null,
     "status": "PROBATION",
     "live_from": "2026-12-08",
