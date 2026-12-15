@@ -11,7 +11,11 @@
   const scrolls = (v) => v === 'auto' || v === 'scroll';
   const add = (kind, el, detail) => out.push({ kind: kind, where: where(el), text: (el.textContent || '').trim().slice(0, 40), detail: detail || '' });
 
-  if (root.scrollWidth > root.clientWidth) out.push({ kind: 'page-scrolls-sideways', where: 'html', text: '', detail: root.scrollWidth + '>' + root.clientWidth });
+  if (root.scrollWidth > root.clientWidth) {
+    const wide = Array.from(document.querySelectorAll('body *')).map((el) => ({ el: el, r: el.getBoundingClientRect() })).filter((x) => x.r.right > root.clientWidth).sort((a, b) => b.r.right - a.r.right).slice(0, 6)
+      .map((x) => where(x.el) + ' R=' + x.r.right.toFixed(1) + ' W=' + x.r.width.toFixed(1) + ' pos=' + getComputedStyle(x.el).position + ' "' + (x.el.textContent || '').trim().slice(0, 30) + '"').join(' | ');
+    out.push({ kind: 'page-scrolls-sideways', where: 'html', text: '', detail: root.scrollWidth + '>' + root.clientWidth + ' WIDEST: ' + wide });
+  }
 
   for (const el of document.querySelectorAll('#app *, #tabs *, #trk-sheet *, #trk-toast *, #trk-bar *')) {
     if (el.closest('.sr, .vh, [hidden]')) continue;
