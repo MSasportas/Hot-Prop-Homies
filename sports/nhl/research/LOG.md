@@ -1,3 +1,12 @@
+## 2026-12-14, Run 49 (Researcher scheduled daily; HARD ROCK'S OWN HOLD AS A FILTER, shots, priority 2)
+Registered before any test: Z48a/Z48b in HYPOTHESES.md (Run 49). Code research/code/run49/z48.py, output z48_results.txt. Stored data only (61 odds nights), no key. Forward from 2026-12-14 (none yet).
+- Z48a Pinnacle gap (EV >= +2%) split at median HR hold (7.1%): LOW n218 105-113 -1.17u ROI -0.5% [90% CI -11.8,+10.2]; HIGH n128 59-69 -9.17u ROI -7.2% [-20.8,+5.8].
+- Z48b all HR main-line sides in the bottom third of HR hold: over n2148 -9.6% [-12.9,-6.1]; under n2143 1124-1019 -54.45u ROI -2.5% [-5.9,+0.7].
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED. Low HR hold is slightly less bad than high (-0.5% vs -7.2%) but neither is positive and the CIs overlap widely; the low-hold unders still lose. No candidate. READY FOR SHARP: no. No Lab card.**
+Forward re-score (run_all.sh ran clean; regenerated lab/fwd files not committed): Q1b n1416 +5.2% p .020 CLV +3.3%; Q1g n1175 +4.9% p .044; Q1c n1020 +5.5% p .042; Q1h +4.8% p .095; Q1a +1.7%. Registered Q1 bar (n >= 300 AND p < 0.0033): none clears. MM3a -5.4%, MM5a -14.7%, MM5b -4.7%, NN2/NN4 negative. Nothing READY FOR SHARP.
+Next: (1) re-run z48.py as nights accrue (low-hold gap is a watch note only); (2) Engineer: lab_export.py TypeError still open; (3) no new NHL market stored beyond shots/points/saves, so new-market ideas need a CEO proposal.
+
 ## 2026-12-13, Run 48 (Researcher scheduled daily; LINE-LEVEL x SIDE PRICING CELLS + PINNACLE GAP BY SIDE, shots, priority 2)
 Registered before any test: Z47a/Z47b in HYPOTHESES.md (Run 48). Code research/code/run48/z47.py, output z47_results.txt. Stored data only (61 odds nights), no key. Forward from 2026-12-13 (none yet).
 - Z47a, every HR main-line side by line band (n graded, ROI, 90% CI): over <=2.5 n5694 -11.5% [-13.6,-9.2]; over 3.5 n386 -21.1% [-29.3,-13.0]; over >=4.5 n12 (too thin); under <=2.5 n5612 -3.6% [-5.8,-1.5]; under 3.5 n381 233-148 +17.28u +4.5% [-2.9,+11.5] (98.3% CI [-6.4,+14.6]); under >=4.5 n11 (too thin).

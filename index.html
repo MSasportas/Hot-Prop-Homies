@@ -110,12 +110,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
 /* header — Direction C compact 48px */
 .hdr{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;min-height:48px;margin:0 -14px;padding:0 14px;padding-top:var(--sat);
   background:var(--bg);border-bottom:1px solid var(--line);flex-shrink:0}
-.hdr h1{font:400 20px/26px var(--head);letter-spacing:.01em;margin:0;flex:1 0 auto;max-width:100%}
+.hdr h1{font:400 20px/26px var(--head);letter-spacing:.01em;margin:0;flex:1 1 0;min-width:0}
 .hdr .date{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .hdr h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hdr .sport-sw{margin-left:auto}
-@media (max-width:340px){.hdr .date{display:none}  /* the sport switcher keeps its 44px buttons; the date has no room at 320px */
-  .hdr h1{flex:1 1 0;min-width:0}}  /* a long title (Player Stats) wraps onto two lines beside the switcher instead of pushing the page sideways */
+@media (max-width:430px){.hdr .date{display:none}}  /* the sport switcher keeps its 44px buttons; the title (which wraps onto two lines, never shrinking the switcher) takes the room the date would */
 .tag-test{margin:0 -14px;padding:calc(var(--sat) + 3px) 14px 3px;font-size:11px;line-height:16px;color:var(--warn);background:var(--warn-soft);border-bottom:1px solid var(--line)}
 .tag-test+.hdr{padding-top:12px;top:0}
 .sport-sw{align-self:center}

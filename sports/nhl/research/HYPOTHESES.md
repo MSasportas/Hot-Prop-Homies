@@ -934,3 +934,11 @@ Ids Z47a, Z47b. New: Z43 bucketed by Pinnacle probability, not by the line numbe
 - Z47b: Pinnacle gap bets (EV >= +2% vs Pinnacle no-vig, same line) split by side: over, under (2 cells). Same CI rule with 2 cells (95%).
 - CLV: not computable. Discovery = all stored nights through 2026-12-12; forward from 2026-12-13. Discovery bar for forward + Lab card: n >= 60, ROI > 0, controlled CI lo > 0.
 Code: sports/nhl/research/code/run48/z47.py.
+
+## Run 49 (Researcher, 2026-12-14 daily; registered before any test). HARD ROCK'S OWN HOLD AS A FILTER (book comparison / price cost, priority 2)
+Ids Z48a, Z48b. New: Z44 split the Pinnacle gap by PINNACLE hold; nothing conditions on HR's own two-way hold. Hypothesis: a tight HR two-way means a small hold paid per bet and a more confident HR number, so HR-vs-Pinnacle gaps there are real; a wide HR hold may be where HR shades.
+- Population: read C, shots, HR main line per player, price -200..+200, one bet per player per night, 1u flat, graded from box. HR hold = BE(over)+BE(under)-1.
+- Z48a: Pinnacle gap bets (EV >= +2% vs Pinnacle no-vig, same line), split at the median HR hold of the discovery population: LOW vs HIGH (2 cells, 95% CI).
+- Z48b: every HR main-line side (no gap needed) in the bottom third of HR hold, by side over/under (2 cells, 95% CI).
+- CLV not computable (NHL has no read after C). Discovery = all stored nights through 2026-12-13; forward from 2026-12-14. Discovery bar for forward + Lab card: n >= 60, ROI > 0, controlled CI lo > 0.
+Code: sports/nhl/research/code/run49/z48.py.

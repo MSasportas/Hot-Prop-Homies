@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-14T08:00:00-05:00",
+ "finished_at": "2026-12-14T22:00:01-05:00",
  "slate": "2026-12-14",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.3
+   "sec": 0.1
   },
   "rosters": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.1
   },
   "lineups": {
    "ok": true,
@@ -21,19 +21,19 @@
   },
   "odds": {
    "ok": true,
-   "sec": 0.0
+   "sec": 0.9
   },
   "engine": {
    "ok": true,
-   "sec": 0.0
+   "sec": 4.0
   },
   "grade": {
    "ok": true,
-   "sec": 0.0
+   "sec": 0.4
   },
   "clv": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.2
   },
   "kill_gate": {
    "ok": true,
@@ -73,12 +73,12 @@
   },
   {
    "n": 7,
-   "left": 372,
-   "status": "ok"
+   "left": 0,
+   "status": "empty"
   },
   {
    "n": 8,
-   "left": 500,
+   "left": 320,
    "status": "ok"
   },
   {
@@ -107,7 +107,7 @@
    "status": "ok"
   }
  ],
- "pool_left": 3300,
+ "pool_left": 2748,
  "plan": {
   "allowance": 24.265,
   "reads": [
@@ -133,14 +133,14 @@
   "made_at": "2026-12-14T05:00:01-05:00",
   "cost_per_read": 4
  },
- "spent_today": 0,
+ "spent_today": 552,
  "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
  "graded_now": 0,
  "sources": {
   "espn": {
-   "ok": 2,
+   "ok": 7,
    "failed": 0
   },
   "rotowire": {
@@ -156,11 +156,11 @@
  "unmatched": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "49286881896",
+  "run_id": "49450279081",
   "iteration": 2,
-  "chain_link": 231,
+  "chain_link": 249,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
-  "run_started_at": "2026-12-14T07:32:59-05:00"
+  "run_started_at": "2026-12-14T21:53:01-05:00"
  },
  "thin_streak": 3,
  "thin_alert": true,
@@ -169,13 +169,13 @@
   "active": false,
   "rule": "pin_solo",
   "probation_lines": [
-   "New rule, still on trial: first 50 bets (5 so far)."
+   "New rule, still on trial: first 50 bets (7 so far)."
   ],
   "n": 167,
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-14T08:00:00-05:00",
+  "at": "2026-12-14T22:00:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
@@ -249,13 +249,13 @@
     "held": false
    },
    "np1:*": {
-    "n": 5,
-    "units": -0.98,
-    "S": 0.5411,
+    "n": 7,
+    "units": -1.15,
+    "S": 0.5086,
     "S_max": 0.5411,
     "h": 1.4,
     "C": 0.0,
-    "clv_closes": 5,
+    "clv_closes": 7,
     "clv_baseline": null,
     "status": "PROBATION",
     "live_from": "2026-12-08",
