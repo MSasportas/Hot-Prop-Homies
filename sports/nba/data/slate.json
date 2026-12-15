@@ -8,7 +8,7 @@
   },
   {
    "level": "info",
-   "text": "New rule, still on trial: first 50 bets (8 so far)."
+   "text": "New rule, still on trial: first 50 bets (10 so far)."
   }
  ],
  "status": {
@@ -31,7 +31,7 @@
   "last_read_at": "2026-12-14T21:40:08-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-14T22:30:01-05:00"
+   "at": "2026-12-14T22:40:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -334,8 +334,8 @@
    "start": "2026-12-14T20:00:00-05:00",
    "away": "MIA",
    "home": "CHI",
-   "state": "in",
-   "detail": "3.8 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -465,7 +465,7 @@
    "away": "GSW",
    "home": "MEM",
    "state": "in",
-   "detail": "3:05 - 4th",
+   "detail": "7.0 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -530,7 +530,7 @@
    "away": "NYK",
    "home": "HOU",
    "state": "in",
-   "detail": "42.0 - 3rd",
+   "detail": "9:37 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -595,7 +595,7 @@
    "away": "ATL",
    "home": "PHX",
    "state": "in",
-   "detail": "9:27 - 3rd",
+   "detail": "5:41 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -660,7 +660,7 @@
    "away": "MIN",
    "home": "UTA",
    "state": "in",
-   "detail": "9:00 - 3rd",
+   "detail": "3:26 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -725,7 +725,7 @@
    "away": "NOP",
    "home": "LAL",
    "state": "in",
-   "detail": "3:42 - 1st",
+   "detail": "9:52 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -951,7 +951,11 @@
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-14T18:30:01-05:00",
-   "result": null,
+   "result": {
+    "result": "L",
+    "actual": "2 threes",
+    "units": -1.0
+   },
    "links": null,
    "rank": null
   },
@@ -1181,7 +1185,11 @@
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-14T19:20:05-05:00",
-   "result": null,
+   "result": {
+    "result": "W",
+    "actual": "0 threes",
+    "units": 0.6061
+   },
    "links": null,
    "rank": null
   }
@@ -1202,6 +1210,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-14T22:30:01-05:00",
- "status_at": "2026-12-14T22:30:01-05:00"
+ "generated_at": "2026-12-14T22:40:01-05:00",
+ "status_at": "2026-12-14T22:40:01-05:00"
 }
