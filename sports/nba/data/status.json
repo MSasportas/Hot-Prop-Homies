@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-14T23:20:01-05:00",
+ "finished_at": "2026-12-14T23:30:01-05:00",
  "slate": "2026-12-14",
  "ok": true,
  "steps": {
@@ -29,7 +29,7 @@
   },
   "grade": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.6
   },
   "clv": {
    "ok": true,
@@ -137,7 +137,7 @@
  "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
- "graded_now": 0,
+ "graded_now": 2,
  "sources": {
   "espn": {
    "ok": 4,
@@ -157,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49457118674",
-  "iteration": 5,
+  "iteration": 6,
   "chain_link": 250,
   "chain_started_at": "2026-12-07T15:20:12-05:00",
   "run_started_at": "2026-12-14T22:43:37-05:00"
@@ -171,21 +171,21 @@
   "probation_lines": [
    "New rule, still on trial: first 50 bets (10 so far)."
   ],
-  "n": 167,
+  "n": 169,
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-14T23:20:01-05:00",
+  "at": "2026-12-14T23:30:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
-    "n": 167,
-    "units": 5.83,
-    "S": 1.0641,
+    "n": 169,
+    "units": 5.93,
+    "S": 1.0013,
     "S_max": 1.433,
     "h": 2.4,
     "C": 0.0,
-    "clv_closes": 72,
+    "clv_closes": 74,
     "clv_baseline": -0.0198,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
@@ -193,13 +193,13 @@
     "held": false
    },
    "pin_solo:rebounds": {
-    "n": 49,
-    "units": 2.46,
-    "S": 0.3965,
+    "n": 50,
+    "units": 3.56,
+    "S": 0.1733,
     "S_max": 0.6196,
     "h": 2.8,
     "C": 0.0,
-    "clv_closes": 22,
+    "clv_closes": 23,
     "clv_baseline": null,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
@@ -235,13 +235,13 @@
     "held": false
    },
    "pin_solo:threes": {
-    "n": 30,
-    "units": 9.44,
-    "S": 0.601,
+    "n": 31,
+    "units": 8.44,
+    "S": 0.7614,
     "S_max": 0.8242,
     "h": 2.8,
     "C": 0.0,
-    "clv_closes": 14,
+    "clv_closes": 15,
     "clv_baseline": null,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
