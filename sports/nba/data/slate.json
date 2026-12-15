@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 2768,
+   "pool_left": 2764,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -27,11 +27,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-14T21:00:00-05:00",
-  "last_read_at": "2026-12-14T20:50:04-05:00",
+  "next_read_at": "2026-12-14T21:15:00-05:00",
+  "last_read_at": "2026-12-14T21:00:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-14T20:50:04-05:00"
+   "at": "2026-12-14T21:00:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -39,7 +39,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-14T20:50:04-05:00",
+    "at": "2026-12-14T21:00:01-05:00",
     "confirmed": [
      "ATL",
      "BKN",
@@ -73,7 +73,7 @@
    "away": "TOR",
    "home": "CHA",
    "state": "in",
-   "detail": "1:36 - 3rd",
+   "detail": "10:53 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -138,7 +138,7 @@
    "away": "BKN",
    "home": "DET",
    "state": "in",
-   "detail": "5:25 - 3rd",
+   "detail": "1:18 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -203,7 +203,7 @@
    "away": "PHI",
    "home": "ORL",
    "state": "in",
-   "detail": "3:13 - 3rd",
+   "detail": "End of 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -333,7 +333,7 @@
    "away": "MIA",
    "home": "CHI",
    "state": "in",
-   "detail": "8:04 - 2nd",
+   "detail": "4:22 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -398,7 +398,7 @@
    "away": "MIL",
    "home": "DAL",
    "state": "in",
-   "detail": "5:33 - 2nd",
+   "detail": "10.0 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -463,7 +463,7 @@
    "away": "GSW",
    "home": "MEM",
    "state": "in",
-   "detail": "6:40 - 2nd",
+   "detail": "3:18 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -528,7 +528,7 @@
    "away": "NYK",
    "home": "HOU",
    "state": "in",
-   "detail": "6:24 - 1st",
+   "detail": "3:52 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -728,7 +728,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-14T20:50:04-05:00",
+   "read_at": "2026-12-14T21:00:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -754,12 +754,16 @@
     {
      "read": "X75",
      "at": "2026-12-14T20:50:04-05:00"
+    },
+    {
+     "read": "X60",
+     "at": "2026-12-14T21:00:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-14T20:50:04-05:00",
+   "last_check_at": "2026-12-14T21:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-14T21:00:00-05:00",
-   "next_check_read": "X60",
+   "next_check_at": "2026-12-14T21:15:00-05:00",
+   "next_check_read": "C",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -817,25 +821,14 @@
    "soft_fair": null,
    "id": "2026-12-14:401910113:4066336:rebounds:5.5:under",
    "counted": true,
-   "state": "starters",
-   "state_label": "Starters confirmed",
-   "price_final": true,
+   "state": "locked",
+   "state_label": "Locked",
+   "price_final": false,
    "pulled": null,
    "added_at": "2026-12-14T18:50:00-05:00",
    "result": null,
-   "links": {
-    "hardrock": {
-     "id": "9063782059484512681",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/9063782059484512681",
-     "price": 110
-    },
-    "draftkings": {
-     "url": "https://sportsbook.draftkings.com/?outcomes=0QA397665816%232404757314_13L42648Q1-459759634Q20",
-     "price": 110,
-     "qualifies": true
-    }
-   },
-   "rank": 1
+   "links": null,
+   "rank": null
   },
   {
    "player": "Aaron Wiggins",
@@ -886,25 +879,14 @@
    "soft_fair": null,
    "id": "2026-12-14:401910112:4397183:threes:2.5:under",
    "counted": true,
-   "state": "starters",
-   "state_label": "Starters confirmed",
-   "price_final": true,
+   "state": "locked",
+   "state_label": "Locked",
+   "price_final": false,
    "pulled": null,
    "added_at": "2026-12-14T17:00:01-05:00",
    "result": null,
-   "links": {
-    "hardrock": {
-     "id": "2483980494457405851",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2483980494457405851",
-     "price": 115
-    },
-    "draftkings": {
-     "url": "https://sportsbook.draftkings.com/?outcomes=0QA397664728%232404760970_13L42648Q1-278668562Q20",
-     "price": 121,
-     "qualifies": true
-    }
-   },
-   "rank": 2
+   "links": null,
+   "rank": null
   },
   {
    "player": "Ryan Conwell",
@@ -1178,7 +1160,11 @@
    "rank": null
   }
  ],
- "empty": null,
+ "empty": {
+  "text": "No picks yet today",
+  "why": "532 lines read. Pinnacle moved alone on 57, none of them bettable yet.",
+  "next": "2026-12-14T21:15:00-05:00"
+ },
  "counts": {
   "lines_read": 532,
   "passing": 8,
@@ -1190,6 +1176,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-14T20:50:04-05:00",
- "status_at": "2026-12-14T20:50:04-05:00"
+ "generated_at": "2026-12-14T21:00:01-05:00",
+ "status_at": "2026-12-14T21:00:01-05:00"
 }
