@@ -2,8 +2,8 @@
 
 | variant | bets | graded | W | units | ROI | 90% CI | p | mean CLV | candidate |
 |---|---|---|---|---|---|---|---|---|---|
-| NN2fa follow market | 80 | 80 | 38 | -6.66 | -8.3% | -28..+12% | 0.7295 | -0.0861 | False |
-| NN2fb follow HR | 80 | 80 | 42 | -2.59 | -3.2% | -21..+14% | 0.5885 | -0.0615 | False |
+| NN2fa follow market | 98 | 80 | 38 | -6.66 | -8.3% | -28..+12% | 0.7295 | -0.0886 | False |
+| NN2fb follow HR | 98 | 80 | 42 | -2.59 | -3.2% | -21..+14% | 0.5885 | -0.0612 | False |
 | NN4 exch steam | 18 | 18 | 7 | -6.26 | -34.8% | -66..+1% | 0.9410 | -0.0112 | False |
 | NN5 market moves | 7 | 7 | 2 | -3.06 | -43.7% | -100..+13% | 0.9010 | 0.0256 | False |
 | NN6 fade soft | 0 | 0 | - | - | - | - | - | - | False |
