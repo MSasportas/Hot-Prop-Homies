@@ -32,6 +32,8 @@ SPORTS = ("all", "nba", "nhl")
 # the page renders differently for All, NBA and NHL: the committed data is swept for each, the fixtures where it matters
 WIDE_SPORT_RUNS = tuple((REAL_DATA, v) for v in REAL_DATA_VIEWS) + (("open-picks", "picks"), ("open-picks-nhl", "picks"))
 RENDER_MS = 700
+HEADER_WIDTHS = (320, 375, 380, 390, 430)
+HEADER_EDGE_PX = 14  # the page's side padding: the switcher's right edge stops this far inside the viewport
 SWITCH_MIN_TAP_PX = 40
 LOAD_ERROR_TEXTS = ("couldn't be read", "Can't load the picks")  # the page's load-error screen: a run that lands there has tested nothing
 TAP_ALL = """() => {
@@ -113,6 +115,25 @@ class EveryTileFits(unittest.TestCase):
                         page.close()
             ctx.close()
         self.assertEqual(sorted(set(problems)), [])
+
+    def test_header_title_shrinks_so_the_switcher_never_overflows_the_page(self):
+        """The h1 must give way before the switcher does: a forced-long title and date may wrap, but never push the page sideways."""
+        long_title = "A Very Long Header Title That Must Wrap Beside The Switcher"
+        for width in HEADER_WIDTHS:
+            ctx = self.browser.new_context(viewport={"width": width, "height": 900})
+            page = self.render(ctx, "open-picks", "games", "all", tap=False)
+            page.evaluate("(t) => { const h = document.querySelector('.hdr h1:not(.sr)') || document.querySelector('.hdr h1'); h.textContent = t; const d = document.querySelector('.hdr .date'); if (d) d.textContent = 'Wednesday, September 30, 2026'; }", long_title)
+            m = page.evaluate("""() => {
+              const h1 = document.querySelector('.hdr h1:not(.sr)') || document.querySelector('.hdr h1');
+              const cs = getComputedStyle(h1);
+              return {shrink: cs.flexShrink, minWidth: cs.minWidth, scroll: document.documentElement.scrollWidth, view: window.innerWidth,
+                sw: document.querySelector('.hdr .sport-sw').getBoundingClientRect().right};
+            }""")
+            self.assertEqual(m["shrink"], "1", "%dpx h1 must be shrinkable" % width)
+            self.assertEqual(m["minWidth"], "0px", "%dpx h1 must have min-width 0" % width)
+            self.assertEqual(m["scroll"], m["view"], "%dpx Games scrolls sideways" % width)
+            self.assertLessEqual(m["sw"], m["view"] - HEADER_EDGE_PX, "%dpx switcher too close to the edge" % width)
+            ctx.close()
 
     def tracker_screens(self, ctx, sport):
         """My Tracker as Matt meets it, one check per screen: the list, an opened tile, Yesterday, parlay select, the create sheet (search, no match, stat form, preview, errors) and a toast."""
