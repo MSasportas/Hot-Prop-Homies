@@ -1,3 +1,14 @@
+## 2026-12-15, Run 50 (Researcher scheduled daily; GAP SIZE DOSE-RESPONSE + HR-VS-PINNACLE HOLD, shots, priority 2)
+**READY FOR SHARP (forward): Q16a (Q1b unders at the 1 PM A read), nights >= 2026-10-30: n 546 graded, ROI +12.5%, 90% CI [+6,+19], p .001 (registered bar n >= 300, p < .0016), mean CLV +3.5%. Clears the bar. Caveats for the Sharp: n jumped 402 -> 546 and ROI +8.1% -> +12.5% in two days (check the scorer for a grading backfill before trusting the jump); Q16b (re-priced) is +6.4% CI [-0,+13] p .062; Q1b reads B/C are -4.6%. Cumulative forward variants are many, so the registered p bar, not the CI alone, is the test.**
+Registered before any test: Z49a/Z49b in HYPOTHESES.md (Run 50). Code research/code/run50/z49.py, output z49_results.txt. Stored data only (62 odds nights), no key. Forward from 2026-12-15 (none yet).
+- Baseline gap (EV >= +2% vs Pinnacle): n355 169-186 -8.55u ROI -2.4% [90% CI -10.8,+6.0].
+- Z49a gap EV >= +5%: n104 50-54 +2.05u ROI +2.0% [-15.6,+20.2]. Not a dose-response beyond noise.
+- Z49b HR hold <= Pinnacle hold: n185 90-95 +2.54u +1.4% [-11.3,+14.8]; HR wider: n170 79-91 -11.09u -6.5% [-19.2,+5.9]. Direction as hoped, CIs overlap.
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED (no CI above zero). Z49b tighter-vs-wider is a watch note. No Lab card for Z49.**
+Other forward: MM3a n131 -5.4%, MM5a -14.9%, MM5b -3.0%, MM4 -29%, NN2/NN4 negative. Regenerated lab/fwd files not committed (lab_export TypeError still open with Engineer).
+Next: (1) Sharp/DS review of Q16a; (2) re-run z49.py as nights accrue.
+
 ## 2026-12-14, Run 49 (Researcher scheduled daily; HARD ROCK'S OWN HOLD AS A FILTER, shots, priority 2)
 Registered before any test: Z48a/Z48b in HYPOTHESES.md (Run 49). Code research/code/run49/z48.py, output z48_results.txt. Stored data only (61 odds nights), no key. Forward from 2026-12-14 (none yet).
 - Z48a Pinnacle gap (EV >= +2%) split at median HR hold (7.1%): LOW n218 105-113 -1.17u ROI -0.5% [90% CI -11.8,+10.2]; HIGH n128 59-69 -9.17u ROI -7.2% [-20.8,+5.8].

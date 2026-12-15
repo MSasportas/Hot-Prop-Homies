@@ -942,3 +942,11 @@ Ids Z48a, Z48b. New: Z44 split the Pinnacle gap by PINNACLE hold; nothing condit
 - Z48b: every HR main-line side (no gap needed) in the bottom third of HR hold, by side over/under (2 cells, 95% CI).
 - CLV not computable (NHL has no read after C). Discovery = all stored nights through 2026-12-13; forward from 2026-12-14. Discovery bar for forward + Lab card: n >= 60, ROI > 0, controlled CI lo > 0.
 Code: sports/nhl/research/code/run49/z48.py.
+
+## Run 50 (Researcher, 2026-12-15 daily; registered before any test). GAP SIZE DOSE-RESPONSE + HR-VS-PINNACLE HOLD (book comparison, priority 2)
+Ids Z49a, Z49b. New: closed gap ideas use one EV >= +2% threshold; none ask whether a bigger gap pays more (dose-response, a real mispricing should scale), and none compare HR's hold to Pinnacle's (if HR is tighter than the sharp book it is not charging for uncertainty, so a gap there is a stale number rather than a shaded one).
+- Population: read C, shots, HR main line per player, Pinnacle two-sided same line, price -200..+200, one bet per player per night, 1u flat, graded from box.
+- Z49a: Pinnacle gap bets with EV >= +5% (vs the baseline EV >= +2%).
+- Z49b: EV >= +2% gap bets split by sign of (HR hold - Pinnacle hold): HR tighter (<= 0) vs HR wider (> 0). 2 cells, 95% CI.
+- CLV not computable. Discovery = stored nights through 2026-12-14; forward from 2026-12-15. Bar for forward + Lab card: n >= 60, ROI > 0, controlled CI lo > 0.
+Code: sports/nhl/research/code/run50/z49.py.

@@ -400,3 +400,7 @@ Ids z48na, z48nb (NBA port of NHL Z48a/Z48b; no closed NBA idea conditions on HR
 - z48nb: every HR main-line side in the bottom third of HR hold, by side (95% CI).
 - CLV_pin = Pinnacle no-vig at the last read after C. Discovery = all stored nights through 2026-12-13; forward from 2026-12-14. Bar: n >= 60, ROI > 0, controlled CI lo > 0 for forward + Lab card.
 Code: sports/nba/research/code/run49/nba_z48.py.
+
+## Run 50b (Researcher, 2026-12-15 daily; registered before any test). NBA PORT OF Z49: GAP SIZE DOSE-RESPONSE + HR-VS-PINNACLE HOLD
+Ids z49na, z49nb. Same rules as NHL Z49a/Z49b on points, rebounds, assists, threes pooled, read C, Pinnacle two-sided same line, price -200..+200, 1 bet per player/market/night per side. z49na: EV >= +5% vs Pinnacle no-vig. z49nb: EV >= +2% split by HR hold <= Pinnacle hold vs wider. CLV_pin vs the last read after C. Discovery through 2026-12-14; forward from 2026-12-15. Bar: n >= 60, ROI > 0, controlled CI lo > 0.
+Code: sports/nba/research/code/run50/nba_z49.py.

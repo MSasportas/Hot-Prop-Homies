@@ -1,3 +1,12 @@
+## 2026-12-15, Run 50b (Researcher scheduled daily; NBA PORT OF Z49: GAP SIZE + HR-VS-PINNACLE HOLD, priority 2)
+Registered before any test: z49na/z49nb in HYPOTHESES.md (Run 50b). Code research/code/run50/nba_z49.py, output nba_z49_results.txt. Stored data only (48 nights), no key. Forward from 2026-12-15 (none yet).
+- Baseline gap (EV >= +2% vs Pinnacle, 4 markets): n63 35-28 +7.30u ROI +11.6% [90% CI -7.5,+30.5] CLV_pin -0.8%.
+- z49na gap EV >= +5%: n10 7-3 +45.0% [-1.1,+94.1] CLV -0.6%. Too thin.
+- z49nb HR hold <= Pinnacle: n56 31-25 +12.0% [-8.4,+33.0] CLV -0.5%; wider: n7 (too thin).
+**Verdict: FAILED / underpowered (n < 60 for the new cells, CIs span zero, CLV negative). Watch the baseline gap: positive ROI but CLV < 0. No Lab card. READY FOR SHARP: no.**
+Auto-scorer latest entry AH14 (2026-12-15, small FAIR moves): forward n22 -24.8%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) re-run nba_z49.py as nights accrue; (2) SHR1 scorer (Engineer) still pending.
+
 ## 2026-12-14, Run 49b (Researcher scheduled daily; NBA PORT OF Z48: HARD ROCK'S OWN HOLD AS A FILTER, priority 2)
 
 ## 2026-12-15, AH14 (auto; Small FAIR moves (2-3 pt, ev_pin >= 0))
