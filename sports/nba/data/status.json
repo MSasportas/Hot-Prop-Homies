@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-16T03:30:00-05:00",
+ "finished_at": "2026-12-16T04:00:00-05:00",
  "slate": "2026-12-15",
  "ok": true,
  "steps": {
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.3
   },
   "lineups": {
    "ok": true,
@@ -21,11 +21,11 @@
   },
   "odds": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.1
   },
   "engine": {
    "ok": true,
-   "sec": 0.8
+   "sec": 0.5
   },
   "grade": {
    "ok": true,
@@ -33,7 +33,7 @@
   },
   "clv": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.1
   },
   "kill_gate": {
    "ok": true,
@@ -155,12 +155,12 @@
  "unmatched_rotowire": [],
  "unmatched": [],
  "runner": {
-  "event": "schedule",
-  "run_id": "49749196192",
+  "event": "workflow_dispatch",
+  "run_id": "49754314020",
   "iteration": 2,
-  "chain_link": 0,
+  "chain_link": 1,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
-  "run_started_at": "2026-12-16T03:03:40-05:00"
+  "run_started_at": "2026-12-16T03:33:49-05:00"
  },
  "thin_streak": 0,
  "thin_alert": false,
@@ -175,7 +175,7 @@
   "roi_pct": 3.9,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-16T03:30:00-05:00",
+  "at": "2026-12-16T04:00:00-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
