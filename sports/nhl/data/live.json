@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-15",
- "generated_at": "2026-12-15T19:10:01-05:00",
+ "generated_at": "2026-12-15T19:20:01-05:00",
  "games": [
   {
    "game_id": 2026020537,
@@ -8,20 +8,20 @@
    "schedule_state": "OK",
    "period": 1,
    "period_type": "REG",
-   "clock": "18:14",
+   "clock": "11:42",
    "in_intermission": false,
    "running": true,
    "away": {
     "abbrev": "CGY",
     "score": 0,
-    "sog": null
+    "sog": 1
    },
    "home": {
     "abbrev": "BUF",
-    "score": 0,
-    "sog": 1
+    "score": 1,
+    "sog": 6
    },
-   "updated_at": "2026-12-15T19:10:01-05:00"
+   "updated_at": "2026-12-15T19:20:01-05:00"
   },
   {
    "game_id": 2026020541,
@@ -29,32 +29,32 @@
    "schedule_state": "OK",
    "period": 1,
    "period_type": "REG",
-   "clock": "19:38",
+   "clock": "12:58",
    "in_intermission": false,
-   "running": true,
+   "running": false,
    "away": {
     "abbrev": "CAR",
-    "score": 0,
-    "sog": null
+    "score": 2,
+    "sog": 5
    },
    "home": {
     "abbrev": "CBJ",
     "score": 0,
-    "sog": null
+    "sog": 2
    },
-   "updated_at": "2026-12-15T19:10:01-05:00"
+   "updated_at": "2026-12-15T19:20:01-05:00"
   }
  ],
  "picks": {
   "2026-12-15:2026020537:8479420:shots:3.5:over": {
    "game_id": 2026020537,
    "market": "shots",
-   "stat": 0
+   "stat": 1
   },
   "2026-12-15:2026020541:8478427:shots:2.5:under": {
    "game_id": 2026020541,
    "market": "shots",
-   "stat": 0
+   "stat": 1
   }
  }
 }
