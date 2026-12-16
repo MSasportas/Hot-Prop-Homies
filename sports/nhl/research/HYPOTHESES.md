@@ -950,3 +950,11 @@ Ids Z49a, Z49b. New: closed gap ideas use one EV >= +2% threshold; none ask whet
 - Z49b: EV >= +2% gap bets split by sign of (HR hold - Pinnacle hold): HR tighter (<= 0) vs HR wider (> 0). 2 cells, 95% CI.
 - CLV not computable. Discovery = stored nights through 2026-12-14; forward from 2026-12-15. Bar for forward + Lab card: n >= 60, ROI > 0, controlled CI lo > 0.
 Code: sports/nhl/research/code/run50/z49.py.
+
+## Run 51 (Researcher, 2026-12-16 daily; registered before any test). HARD ROCK AS THE BEST OR WORST PRICE IN THE MARKET (book comparison, priority 2)
+Ids Z50a, Z50b. New: closed gap ideas compare HR to Pinnacle or to a median fair. None rank HR's raw price against every other listed book on the same line (price-shopping position). Rationale: if HR is the single best price on a side, it is the outlier a stale or loose number would produce; if it is the single worst, the opposite side at HR is the relatively cheap one.
+- Population: read C, shots, HR main line per player, price -200..+200, >= 4 other books (betmgm, betonlineag, draftkings, espnbet, fanduel, novig, pinnacle, prophetx) two-sided-or-one-sided on the SAME line, one bet per player per night, 1u flat, graded from box.
+- Z50a BEST: HR price on side S strictly better (higher decimal) than the best of the other books on S. Bet S at HR.
+- Z50b WORST: HR price on side S strictly worse than the worst of the other books on S. Bet the OPPOSITE side at HR.
+- 95% CI (2 variants). CLV not computable (NHL has no read after C). Discovery = stored nights through 2026-12-15; forward from 2026-12-16. Bar for forward + Lab card: n >= 60, ROI > 0, controlled CI lo > 0.
+Code: sports/nhl/research/code/run51/z50.py.

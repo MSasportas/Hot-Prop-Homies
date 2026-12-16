@@ -1,3 +1,12 @@
+## 2026-12-16, Run 51 (Researcher scheduled daily; HARD ROCK AS BEST/WORST PRICE IN THE MARKET, shots, priority 2)
+Registered before any test: Z50a/Z50b in HYPOTHESES.md (Run 51). Code research/code/run51/z50.py, output z50_results.txt. Stored data only (63 odds nights), no key. Forward from 2026-12-16 (none yet).
+- Z50a HR strictly best price on a side among >= 4 other books, bet that side: n1353 712-641 +10.47u ROI +0.8% [90% CI -3.4,+5.0], 95% [-4.2,+5.7].
+- Z50b HR strictly worst price on a side, bet the opposite at HR: n2794 1455-1339 -53.15u ROI -1.9% [-4.7,+0.9].
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED. Being the best price in the market is break-even, not an edge; being the worst does not make the other side good. No Lab card. READY FOR SHARP: no.**
+Forward re-score (run_all.sh ran clean; regenerated lab/fwd files not committed): Q16a (Q1b unders, 1 PM A read) n571 +11.1% [+4,+18] p .003, CLV +3.5%: ROI and CLV stay positive but p .003 does NOT meet the registered bar p < .0016 today (yesterday's READY flag was on n546 p .001; the p moved the wrong way as n grew). Sharp/DS should still review it. Q1b all reads n1500 +4.8% p .026. MM3a -5.4%, MM5a -14.7%, MM5b -4.7%, NN2/NN4/NN5 negative.
+Next: (1) Sharp/DS review of Q16a, check the 402->546 n jump for a backfill; (2) re-run z50.py as nights accrue; (3) Engineer: lab_export.py TypeError still open.
+
 ## 2026-12-15, Run 50 (Researcher scheduled daily; GAP SIZE DOSE-RESPONSE + HR-VS-PINNACLE HOLD, shots, priority 2)
 **READY FOR SHARP (forward): Q16a (Q1b unders at the 1 PM A read), nights >= 2026-10-30: n 546 graded, ROI +12.5%, 90% CI [+6,+19], p .001 (registered bar n >= 300, p < .0016), mean CLV +3.5%. Clears the bar. Caveats for the Sharp: n jumped 402 -> 546 and ROI +8.1% -> +12.5% in two days (check the scorer for a grading backfill before trusting the jump); Q16b (re-priced) is +6.4% CI [-0,+13] p .062; Q1b reads B/C are -4.6%. Cumulative forward variants are many, so the registered p bar, not the CI alone, is the test.**
 Registered before any test: Z49a/Z49b in HYPOTHESES.md (Run 50). Code research/code/run50/z49.py, output z49_results.txt. Stored data only (62 odds nights), no key. Forward from 2026-12-15 (none yet).

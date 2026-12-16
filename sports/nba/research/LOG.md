@@ -1,3 +1,11 @@
+## 2026-12-16, Run 51b (Researcher scheduled daily; NBA PORT OF Z50: HR AS BEST/WORST PRICE IN THE MARKET, priority 2)
+Registered before any test: z50na/z50nb in HYPOTHESES.md (Run 51b). Code research/code/run51/nba_z50.py, output nba_z50_results.txt. Stored data only (49 nights), no key. Forward from 2026-12-16 (none yet).
+- z50na HR strictly best price, bet that side (4 markets, >= 4 other books): n630 329-301 +20.41u ROI +3.2% [90% CI -3.6,+9.7] CLV_pin -3.0%.
+- z50nb HR strictly worst, bet the opposite side: n1035 526-509 -17.49u ROI -1.7% [-6.7,+3.4] CLV_pin -3.7%.
+**Verdict: FAILED. CIs span zero and CLV is clearly negative in both: the positive z50na ROI is not backed by the closing market. No Lab card. READY FOR SHARP: no.**
+Auto-scorer latest entry AH15 (2026-12-16, late FAIR moves): forward n6 1-5, far below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) re-run nba_z50.py as nights accrue; (2) SHR1 scorer (Engineer) still pending.
+
 ## 2026-12-15, Run 50b (Researcher scheduled daily; NBA PORT OF Z49: GAP SIZE + HR-VS-PINNACLE HOLD, priority 2)
 
 ## 2026-12-16, AH15 (auto; Late + FAIR (last 90 min, ev_pin >= 0))
