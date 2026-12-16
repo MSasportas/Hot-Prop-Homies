@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-15",
- "started_at": "2026-12-16T00:40:01-05:00",
- "status_at": "2026-12-16T00:40:01-05:00",
- "finished_at": "2026-12-16T00:40:05-05:00",
- "last_ok_at": "2026-12-16T00:40:01-05:00",
+ "started_at": "2026-12-16T00:50:01-05:00",
+ "status_at": "2026-12-16T00:50:01-05:00",
+ "finished_at": "2026-12-16T00:50:05-05:00",
+ "last_ok_at": "2026-12-16T00:50:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -20,7 +20,7 @@
   {
    "step": "stats",
    "status": "ok",
-   "note": "1 window(s) read, 2 team-games still missing"
+   "note": "1 window(s) read"
   },
   {
    "step": "lineups",
@@ -64,8 +64,8 @@
   },
   {
    "step": "grade",
-   "status": "skipped",
-   "note": "nothing to grade"
+   "status": "ok",
+   "note": "1 graded"
   },
   {
    "step": "live",
@@ -79,13 +79,13 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "33 graded"
   },
   {
    "step": "gg_grade",
    "status": "ok",
-   "note": "gap+guard: nothing new"
+   "note": "gap+guard: 1 grade"
   },
   {
    "step": "kill_gate",
@@ -99,13 +99,13 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "record.json"
   }
  ],
  "sources": {
@@ -167,18 +167,16 @@
   "Oscar Fisker M\u00f8lgaard"
  ],
  "excluded_teams": [],
- "stats_through": "2026-12-14",
+ "stats_through": "2026-12-15",
  "lineups_at": "2026-12-15T20:40:01-05:00",
  "lineups_note": "Lineups posted for 16 of 22 teams checked so far.",
  "games_today": 11,
- "record_events": 541,
- "odds_notes": [
-  "key 1 refused (401)"
- ],
+ "record_events": 542,
+ "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49724173834",
-  "iteration": 4,
+  "iteration": 5,
   "chain_link": 1702,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
   "run_started_at": "2026-12-16T00:10:37-05:00"
@@ -187,17 +185,17 @@
   "active": false,
   "rule": "gap_guard",
   "probation_lines": [],
-  "n": 177,
-  "roi_pct": 6.0,
+  "n": 178,
+  "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-16T00:40:01-05:00",
+  "at": "2026-12-16T00:50:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
-    "n": 177,
-    "units": 10.57,
-    "S": 1.7803,
+    "n": 178,
+    "units": 11.67,
+    "S": 1.5572,
     "S_max": 2.2266,
     "h": 2.4,
     "C": 0.0,
@@ -209,9 +207,9 @@
     "held": false
    },
    "gap_guard:shots": {
-    "n": 133,
-    "units": 5.6,
-    "S": 1.7223,
+    "n": 134,
+    "units": 6.7,
+    "S": 1.4992,
     "S_max": 1.9455,
     "h": 2.8,
     "C": 0.0,
