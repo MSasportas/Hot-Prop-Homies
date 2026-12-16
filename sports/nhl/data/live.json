@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-15",
- "generated_at": "2026-12-15T21:20:01-05:00",
+ "generated_at": "2026-12-15T21:30:01-05:00",
  "games": [
   {
    "game_id": 2026020537,
@@ -8,41 +8,41 @@
    "schedule_state": "OK",
    "period": 3,
    "period_type": "REG",
-   "clock": "10:37",
+   "clock": "05:24",
    "in_intermission": false,
-   "running": false,
+   "running": true,
    "away": {
     "abbrev": "CGY",
     "score": 1,
-    "sog": 22
+    "sog": 25
    },
    "home": {
     "abbrev": "BUF",
-    "score": 2,
-    "sog": 26
+    "score": 3,
+    "sog": 28
    },
-   "updated_at": "2026-12-15T21:20:01-05:00"
+   "updated_at": "2026-12-15T21:30:01-05:00"
   },
   {
    "game_id": 2026020541,
-   "state": "LIVE",
+   "state": "CRIT",
    "schedule_state": "OK",
    "period": 3,
    "period_type": "REG",
-   "clock": "08:54",
+   "clock": "03:58",
    "in_intermission": false,
    "running": true,
    "away": {
     "abbrev": "CAR",
     "score": 7,
-    "sog": 24
+    "sog": 25
    },
    "home": {
     "abbrev": "CBJ",
     "score": 2,
     "sog": 15
    },
-   "updated_at": "2026-12-15T21:20:01-05:00"
+   "updated_at": "2026-12-15T21:30:01-05:00"
   },
   {
    "game_id": 2026020543,
@@ -50,20 +50,41 @@
    "schedule_state": "OK",
    "period": 2,
    "period_type": "REG",
-   "clock": "09:06",
+   "clock": "05:35",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "SEA",
-    "score": 3,
-    "sog": 14
+    "score": 4,
+    "sog": 16
    },
    "home": {
     "abbrev": "NSH",
     "score": 1,
-    "sog": 19
+    "sog": 18
    },
-   "updated_at": "2026-12-15T21:20:01-05:00"
+   "updated_at": "2026-12-15T21:30:01-05:00"
+  },
+  {
+   "game_id": 2026020546,
+   "state": "PRE",
+   "schedule_state": "OK",
+   "period": null,
+   "period_type": null,
+   "clock": null,
+   "in_intermission": false,
+   "running": false,
+   "away": {
+    "abbrev": "WSH",
+    "score": null,
+    "sog": null
+   },
+   "home": {
+    "abbrev": "DAL",
+    "score": null,
+    "sog": null
+   },
+   "updated_at": "2026-12-15T21:30:01-05:00"
   }
  ],
  "picks": {
@@ -81,6 +102,11 @@
    "game_id": 2026020543,
    "market": "points",
    "stat": 0
+  },
+  "2026-12-15:2026020546:8482740:shots:2.5:under": {
+   "game_id": 2026020546,
+   "market": "shots",
+   "stat": null
   }
  }
 }
