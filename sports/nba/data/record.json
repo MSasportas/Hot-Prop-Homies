@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T15:00:01-05:00",
+ "generated_at": "2026-12-16T17:30:03-05:00",
  "summary": {
   "headline": {
    "w": 98,
@@ -1147,6 +1147,7 @@
       "exploratory": true,
       "ids": [
        "2026-12-16:401910119:3908845:rebounds:5.5:over",
+       "2026-12-16:401910118:3448:rebounds:4.5:under",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-14:401910106:4348700:rebounds:8.5:under",
@@ -1342,6 +1343,8 @@
       "n": 34,
       "exploratory": true,
       "ids": [
+       "2026-12-16:401910118:5254165:threes:0.5:under",
+       "2026-12-16:401910120:4709138:threes:2.5:over",
        "2026-12-15:401910115:4066757:threes:1.5:over",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910108:5107157:threes:1.5:under",
@@ -1399,6 +1402,7 @@
       "exploratory": true,
       "ids": [
        "2026-12-16:401910119:3908845:rebounds:5.5:over",
+       "2026-12-16:401910120:4709138:threes:2.5:over",
        "2026-12-15:401910115:4066757:threes:1.5:over",
        "2026-12-13:401910099:4395625:rebounds:4.5:over",
        "2026-12-10:401937116:3136196:rebounds:5.5:over",
@@ -1468,6 +1472,8 @@
       "n": 128,
       "exploratory": true,
       "ids": [
+       "2026-12-16:401910118:3448:rebounds:4.5:under",
+       "2026-12-16:401910118:5254165:threes:0.5:under",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
@@ -1784,6 +1790,8 @@
       "n": 32,
       "exploratory": true,
       "ids": [
+       "2026-12-16:401910118:3448:rebounds:4.5:under",
+       "2026-12-16:401910120:4709138:threes:2.5:over",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-12:401910091:5142718:rebounds:6.5:under",
        "2026-12-12:401910095:4592492:threes:2.5:under",
@@ -1862,6 +1870,7 @@
       "exploratory": true,
       "ids": [
        "2026-12-16:401910119:3908845:rebounds:5.5:over",
+       "2026-12-16:401910120:4709138:threes:2.5:over",
        "2026-12-15:401910115:4066757:threes:1.5:over",
        "2026-12-14:401910113:4066336:rebounds:5.5:under",
        "2026-12-02:401910077:3112335:points:24.5:under",
@@ -1900,6 +1909,8 @@
       "n": 147,
       "exploratory": true,
       "ids": [
+       "2026-12-16:401910118:3448:rebounds:4.5:under",
+       "2026-12-16:401910118:5254165:threes:0.5:under",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
@@ -2099,6 +2110,7 @@
       "exploratory": true,
       "ids": [
        "2026-12-16:401910119:3908845:rebounds:5.5:over",
+       "2026-12-16:401910118:5254165:threes:0.5:under",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910108:5107157:threes:1.5:under",
        "2026-12-14:401910113:4066336:rebounds:5.5:under",
@@ -2175,6 +2187,8 @@
       "n": 117,
       "exploratory": true,
       "ids": [
+       "2026-12-16:401910118:3448:rebounds:4.5:under",
+       "2026-12-16:401910120:4709138:threes:2.5:over",
        "2026-12-15:401910115:4066757:threes:1.5:over",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
@@ -2326,7 +2340,7 @@
     "push": 0,
     "void": 0,
     "units": 0,
-    "n": 1,
+    "n": 4,
     "graded": false
    },
    {
@@ -2732,6 +2746,85 @@
      "pulled": null,
      "legs": [],
      "window": "360 \u2192 240 min",
+     "book": "hardrock",
+     "under_fair": false
+    },
+    {
+     "id": "2026-12-16:401910118:3448:rebounds:4.5:under",
+     "kind": "single",
+     "player": "Brook Lopez",
+     "bet": "Under 4.5 rebounds",
+     "market": "rebounds",
+     "team": "LAC",
+     "game": "LAC at CHA",
+     "price": -120,
+     "first_price": -120,
+     "last_price": -120,
+     "prices": [
+      {
+       "price": -120,
+       "at": "2026-12-16T17:30:03-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": "135 \u2192 90 min",
+     "book": "hardrock",
+     "under_fair": false
+    },
+    {
+     "id": "2026-12-16:401910118:5254165:threes:0.5:under",
+     "kind": "single",
+     "player": "Keaton Wagler",
+     "bet": "Under 0.5 threes",
+     "market": "threes",
+     "team": "LAC",
+     "game": "LAC at CHA",
+     "price": 145,
+     "first_price": 145,
+     "last_price": 145,
+     "prices": [
+      {
+       "price": 145,
+       "at": "2026-12-16T17:30:03-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-16:401910120:4709138:threes:2.5:over",
+     "kind": "single",
+     "player": "Brandin Podziemski",
+     "bet": "Over 2.5 threes",
+     "market": "threes",
+     "team": "GSW",
+     "game": "GSW at IND",
+     "price": -110,
+     "first_price": -110,
+     "last_price": -110,
+     "prices": [
+      {
+       "price": -110,
+       "at": "2026-12-16T17:30:03-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": "135 \u2192 90 min",
      "book": "hardrock",
      "under_fair": false
     }
