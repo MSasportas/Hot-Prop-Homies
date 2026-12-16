@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 2696,
+   "pool_left": 2692,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-15T19:30:00-05:00",
-  "last_read_at": "2026-12-15T19:20:01-05:00",
+  "next_read_at": "2026-12-15T19:40:00-05:00",
+  "last_read_at": "2026-12-15T19:30:00-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-15T19:20:01-05:00"
+   "at": "2026-12-15T19:30:00-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-15T19:20:01-05:00",
+    "at": "2026-12-15T19:30:00-05:00",
     "confirmed": []
    },
    "grade": true
@@ -53,7 +53,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-15T19:20:01-05:00",
+   "read_at": "2026-12-15T19:30:00-05:00",
    "picks": 1,
    "checks": [
     {
@@ -87,12 +87,16 @@
     {
      "read": "C",
      "at": "2026-12-15T19:20:01-05:00"
+    },
+    {
+     "read": "X30",
+     "at": "2026-12-15T19:30:00-05:00"
     }
    ],
-   "last_check_at": "2026-12-15T19:20:01-05:00",
+   "last_check_at": "2026-12-15T19:30:00-05:00",
    "final": false,
-   "next_check_at": "2026-12-15T19:30:00-05:00",
-   "next_check_read": "X30",
+   "next_check_at": "2026-12-15T19:40:00-05:00",
+   "next_check_read": "D",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -193,7 +197,7 @@
     },
     "draftkings": {
      "url": "https://sportsbook.draftkings.com/?outcomes=0QA397871383%232405881977_13L42648Q11799469575Q20",
-     "price": -140,
+     "price": -131,
      "qualifies": false
     }
    },
@@ -212,6 +216,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-15T19:20:01-05:00",
- "status_at": "2026-12-15T19:20:01-05:00"
+ "generated_at": "2026-12-15T19:30:00-05:00",
+ "status_at": "2026-12-15T19:30:00-05:00"
 }
