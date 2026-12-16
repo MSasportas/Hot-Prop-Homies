@@ -1,29 +1,106 @@
 {
- "slate": "2026-12-15",
+ "slate": "2026-12-16",
  "teams": {
-  "SA": {
-   "state": "confirmed",
+  "WSH": {
+   "state": "expected",
    "starters": [
-    "Stephon Castle",
-    "Carter Bryant",
-    "Devin Vassell",
-    "Julian Champagnie",
-    "Victor Wembanyama"
+    "Trae Young",
+    "Kyshawn George",
+    "AJ Dybantsa",
+    "Anthony Davis",
+    "Alex Sarr"
    ],
    "status": {
-    "De'Aaron Fox": "out",
-    "Dylan Harper": "out",
-    "Keldon Johnson": "out",
-    "Luke Kornet": "out",
-    "Jayden Quaintance": "out"
+    "Alex Sarr": "questionable",
+    "Justin Champagnie": "out",
+    "Tristan Vukcevic": "out",
+    "Jamir Watkins": "out"
+   }
+  },
+  "BOS": {
+   "state": "expected",
+   "starters": [
+    "Payton Pritchard",
+    "Jordan Walsh",
+    "Jayson Tatum",
+    "Paul George",
+    "Neemias Queta"
+   ],
+   "status": {
+    "Payton Pritchard": "probable",
+    "Derrick White": "doubtful"
+   }
+  },
+  "PHX": {
+   "state": "expected",
+   "starters": [
+    "Dejounte Murray",
+    "Devin Booker",
+    "Dillon Brooks",
+    "Miles Bridges",
+    "Khaman Maluach"
+   ],
+   "status": {
+    "Luke Kennard": "doubtful",
+    "Collin Gillespie": "out",
+    "Koa Peat": "out",
+    "Mark Williams": "out"
+   }
+  },
+  "DET": {
+   "state": "expected",
+   "starters": [
+    "Daniss Jenkins",
+    "Isaiah Joe",
+    "Duncan Robinson",
+    "Ausar Thompson",
+    "John Collins"
+   ],
+   "status": {
+    "Jalen Duren": "questionable",
+    "Cade Cunningham": "out",
+    "Javonte Green": "out",
+    "Taurean Prince": "out",
+    "Paul Reed": "out"
+   }
+  },
+  "GS": {
+   "state": "expected",
+   "starters": [
+    "Stephen Curry",
+    "Brandin Podziemski",
+    "Gui Santos",
+    "Yaxel Lendeborg",
+    "Draymond Green"
+   ],
+   "status": {
+    "Draymond Green": "questionable",
+    "Jimmy Butler": "out",
+    "Moses Moody": "out",
+    "Kristaps Porzingis": "out"
+   }
+  },
+  "IND": {
+   "state": "expected",
+   "starters": [
+    "Tyrese Haliburton",
+    "Andrew Nembhard",
+    "Aaron Nesmith",
+    "Pascal Siakam",
+    "Ivica Zubac"
+   ],
+   "status": {
+    "Tyrese Haliburton": "questionable",
+    "Quenton Jackson": "out",
+    "Ben Sheppard": "out"
    }
   },
   "CLE": {
-   "state": "confirmed",
+   "state": "expected",
    "starters": [
     "James Harden",
     "Donovan Mitchell",
-    "Sam Merrill",
+    "Meleek Thomas",
     "Evan Mobley",
     "Jarrett Allen"
    ],
@@ -31,36 +108,291 @@
     "Nae'Qwan Tomlin": "out"
    }
   },
-  "DEN": {
-   "state": "confirmed",
+  "ORL": {
+   "state": "expected",
    "starters": [
-    "Jamal Murray",
-    "Christian Braun",
-    "Cameron Johnson",
-    "Aaron Gordon",
-    "Nikola Jokic"
+    "Jalen Suggs",
+    "Desmond Bane",
+    "Tristan da Silva",
+    "Wendell Carter",
+    "Goga Bitadze"
    ],
    "status": {
-    "Spencer Jones": "out"
+    "Paolo Banchero": "out",
+    "Jonathan Isaac": "out",
+    "Izaiyah Nelson": "out",
+    "Noah Penda": "out",
+    "Franz Wagner": "out"
    }
   },
-  "POR": {
-   "state": "confirmed",
+  "LAC": {
+   "state": "expected",
    "starters": [
-    "Ja Morant",
-    "Jayson Kent",
-    "Toumani Camara",
-    "Deni Avdija",
-    "Donovan Clingan"
+    "Darius Garland",
+    "Brandon Ingram",
+    "Derrick Jones",
+    "Rui Hachimura",
+    "Brook Lopez"
    ],
    "status": {
-    "Yang Hansen": "out",
-    "Jrue Holiday": "out",
-    "Vit Krejci": "out",
-    "Damian Lillard": "out",
-    "Shaedon Sharpe": "out"
+    "Bradley Beal": "out",
+    "Jordan Miller": "out"
+   }
+  },
+  "CHA": {
+   "state": "expected",
+   "starters": [
+    "Coby White",
+    "Grayson Allen",
+    "Brandon Miller",
+    "Naz Reid",
+    "Moussa Diabate"
+   ],
+   "status": {
+    "Kon Knueppel": "out"
+   }
+  },
+  "DAL": {
+   "state": "expected",
+   "starters": [
+    "Kyrie Irving",
+    "Caleb Martin",
+    "Cooper Flagg",
+    "Santi Aldama",
+    "Daniel Gafford"
+   ],
+   "status": {
+    "Kyrie Irving": "questionable",
+    "Sergio de Larrea": "doubtful",
+    "P.J. Washington": "doubtful",
+    "Tarik Biberovic": "out",
+    "Dereck Lively": "out"
+   }
+  },
+  "BKN": {
+   "state": "expected",
+   "starters": [
+    "Mikel Brown",
+    "Trey Murphy",
+    "Danny Wolf",
+    "Julius Randle",
+    "Day'Ron Sharpe"
+   ],
+   "status": {
+    "Day'Ron Sharpe": "probable",
+    "Nolan Traore": "out",
+    "Moritz Wagner": "out"
+   }
+  },
+  "SA": {
+   "state": "expected",
+   "starters": [
+    "Dylan Harper",
+    "Stephon Castle",
+    "Julian Champagnie",
+    "Devin Vassell",
+    "Victor Wembanyama"
+   ],
+   "status": {
+    "Dylan Harper": "out",
+    "De'Aaron Fox": "out",
+    "Keldon Johnson": "out",
+    "Luke Kornet": "out",
+    "Jayden Quaintance": "out"
+   }
+  },
+  "TOR": {
+   "state": "expected",
+   "starters": [
+    "Immanuel Quickley",
+    "Ja'Kobe Walter",
+    "RJ Barrett",
+    "Scottie Barnes",
+    "Jakob Poeltl"
+   ],
+   "status": {
+    "Collin Murray-Boyles": "questionable",
+    "Trayce Jackson-Davis": "out",
+    "Kawhi Leonard": "out"
+   }
+  },
+  "NY": {
+   "state": "expected",
+   "starters": [
+    "Jalen Brunson",
+    "Josh Hart",
+    "Mikal Bridges",
+    "OG Anunoby",
+    "Karl-Anthony Towns"
+   ],
+   "status": {
+    "Jordan Clarkson": "out",
+    "Mohamed Diawara": "out",
+    "Miles McBride": "out"
+   }
+  },
+  "NO": {
+   "state": "expected",
+   "starters": [
+    "Jeremiah Fears",
+    "Jalen Green",
+    "Michael Porter",
+    "Zion Williamson",
+    "Yves Missi"
+   ],
+   "status": {
+    "Bennedict Mathurin": "out",
+    "Karlo Matkovic": "out"
+   }
+  },
+  "UTAH": {
+   "state": "expected",
+   "starters": [
+    "Keyonte George",
+    "Ace Bailey",
+    "Lauri Markkanen",
+    "Jaren Jackson",
+    "Jusuf Nurkic"
+   ],
+   "status": {
+    "Josh Green": "out",
+    "Darryn Peterson": "out"
+   }
+  },
+  "CHI": {
+   "state": "expected",
+   "starters": [
+    "Josh Giddey",
+    "Norman Powell",
+    "Isaac Okoro",
+    "Matas Buzelis",
+    "Jalen Smith"
+   ],
+   "status": {
+    "Leonard Miller": "questionable",
+    "Caleb Wilson": "out"
+   }
+  },
+  "SAC": {
+   "state": "expected",
+   "starters": [
+    "Darius Acuff",
+    "Zach LaVine",
+    "Keegan Murray",
+    "De'Andre Hunter",
+    "Domantas Sabonis"
+   ],
+   "status": {
+    "Keegan Murray": "questionable",
+    "Ben Simmons": "out"
+   }
+  },
+  "OKC": {
+   "state": "expected",
+   "starters": [
+    "Shai Gilgeous-Alexander",
+    "Jared McCain",
+    "Ajay Mitchell",
+    "Alex Caruso",
+    "Isaiah Hartenstein"
+   ],
+   "status": {
+    "Isaiah Hartenstein": "questionable",
+    "Chet Holmgren": "out",
+    "Thomas Sorber": "out",
+    "Cason Wallace": "out",
+    "Jalen Williams": "out"
+   }
+  },
+  "MIA": {
+   "state": "expected",
+   "starters": [
+    "Davion Mitchell",
+    "Klay Thompson",
+    "Pelle Larsson",
+    "Giannis Antetokounmpo",
+    "Bam Adebayo"
+   ],
+   "status": {
+    "Nikola Jovic": "questionable"
+   }
+  },
+  "MEM": {
+   "state": "expected",
+   "starters": [
+    "Cam Spencer",
+    "Cedric Coward",
+    "Jaylen Wells",
+    "Kris Murray",
+    "Zach Edey"
+   ],
+   "status": {
+    "Cameron Boozer": "out",
+    "GG Jackson": "out",
+    "Ty Jerome": "out",
+    "Karim Lopez": "out"
+   }
+  },
+  "MIL": {
+   "state": "expected",
+   "starters": [
+    "Ryan Rollins",
+    "Tyler Herro",
+    "Caris LeVert",
+    "Kyle Kuzma",
+    "Kel'el Ware"
+   ],
+   "status": {
+    "Kyle Kuzma": "probable",
+    "Nate Ament": "questionable",
+    "Jaime Jaquez": "out",
+    "Myles Turner": "out"
+   }
+  },
+  "HOU": {
+   "state": "expected",
+   "starters": [
+    "Fred VanVleet",
+    "Amen Thompson",
+    "Kevin Durant",
+    "Jabari Smith",
+    "Alperen Sengun"
+   ],
+   "status": {
+    "Alperen Sengun": "questionable"
+   }
+  },
+  "LAL": {
+   "state": "expected",
+   "starters": [
+    "Luka Doncic",
+    "Austin Reaves",
+    "Matisse Thybulle",
+    "Jake LaRavia",
+    "Walker Kessler"
+   ],
+   "status": {
+    "Luka Doncic": "questionable",
+    "Bronny James": "out"
+   }
+  },
+  "MIN": {
+   "state": "expected",
+   "starters": [
+    "LaMelo Ball",
+    "Ayo Dosunmu",
+    "Jonathan Kuminga",
+    "Jaden McDaniels",
+    "Rudy Gobert"
+   ],
+   "status": {
+    "Joan Beringer": "questionable",
+    "Jaylen Clark": "questionable",
+    "Terrence Shannon": "questionable",
+    "Donte DiVincenzo": "out",
+    "Anthony Edwards": "out"
    }
   }
  },
- "at": "2026-12-15T22:50:00-05:00"
+ "at": "2026-12-16T05:00:01-05:00"
 }

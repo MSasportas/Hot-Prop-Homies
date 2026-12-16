@@ -1,4 +1,13 @@
 ## 2026-12-15, Run 50b (Researcher scheduled daily; NBA PORT OF Z49: GAP SIZE + HR-VS-PINNACLE HOLD, priority 2)
+
+## 2026-12-16, AH15 (auto; Late + FAIR (last 90 min, ev_pin >= 0))
+Filter: MOVES where window is last 90 min AND ev_pin >= 0. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 13 nights): n 28 graded 28 16-12 +2.61u ROI +9.3% CLV_pin -0.3% (n 18)
+Discovery FAIR (ev_pin>=0): n 28 graded 28 16-12 +2.61u ROI +9.3% CLV_pin -0.3% (n 18)
+Forward (>=2026-11-10, 4 nights): n 6 graded 6 1-5 -4.23u ROI -70.5% CLV_pin -0.5% (n 5)
+Forward FAIR: n 6 graded 6 1-5 -4.23u ROI -70.5% CLV_pin -0.5% (n 5)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered before any test: z49na/z49nb in HYPOTHESES.md (Run 50b). Code research/code/run50/nba_z49.py, output nba_z49_results.txt. Stored data only (48 nights), no key. Forward from 2026-12-15 (none yet).
 - Baseline gap (EV >= +2% vs Pinnacle, 4 markets): n63 35-28 +7.30u ROI +11.6% [90% CI -7.5,+30.5] CLV_pin -0.8%.
 - z49na gap EV >= +5%: n10 7-3 +45.0% [-1.1,+94.1] CLV -0.6%. Too thin.
