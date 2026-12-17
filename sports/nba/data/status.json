@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-16T22:30:01-05:00",
+ "finished_at": "2026-12-16T22:40:01-05:00",
  "slate": "2026-12-16",
  "ok": true,
  "steps": {
@@ -25,11 +25,11 @@
   },
   "engine": {
    "ok": true,
-   "sec": 3.4
+   "sec": 3.7
   },
   "grade": {
    "ok": true,
-   "sec": 1.0
+   "sec": 0.7
   },
   "clv": {
    "ok": true,
@@ -140,7 +140,7 @@
  "graded_now": 2,
  "sources": {
   "espn": {
-   "ok": 7,
+   "ok": 5,
    "failed": 0
   },
   "rotowire": {
@@ -157,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49962860251",
-  "iteration": 5,
+  "iteration": 6,
   "chain_link": 27,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
   "run_started_at": "2026-12-16T21:53:50-05:00"
@@ -169,13 +169,13 @@
   "active": false,
   "rule": "pin_solo",
   "probation_lines": [
-   "New rule, still on trial: first 50 bets (15 so far)."
+   "New rule, still on trial: first 50 bets (17 so far)."
   ],
   "n": 173,
   "roi_pct": 3.2,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-16T22:30:01-05:00",
+  "at": "2026-12-16T22:40:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
@@ -249,13 +249,13 @@
     "held": false
    },
    "np1:*": {
-    "n": 15,
-    "units": -2.22,
-    "S": 0.2547,
+    "n": 17,
+    "units": -4.22,
+    "S": 0.5367,
     "S_max": 0.5411,
     "h": 1.4,
     "C": 0.0,
-    "clv_closes": 14,
+    "clv_closes": 16,
     "clv_baseline": null,
     "status": "PROBATION",
     "live_from": "2026-12-08",
