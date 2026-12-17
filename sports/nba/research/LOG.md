@@ -1,4 +1,13 @@
 ## 2026-12-16, Run 51b (Researcher scheduled daily; NBA PORT OF Z50: HR AS BEST/WORST PRICE IN THE MARKET, priority 2)
+
+## 2026-12-17, AH1 (auto; Large unders (4+ pt move, under side))
+Filter: MOVES where Pinnacle move >= 4 pts AND side = under. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 49 nights): n 525 graded 511 273-238 -13.58u ROI -2.7% CLV_pin -2.7% (n 458)
+Discovery FAIR (ev_pin>=0): n 96 graded 93 47-46 -5.28u ROI -5.7% CLV_pin +0.1% (n 83)
+Forward (>=2026-11-10, 35 nights): n 391 graded 381 205-176 -8.48u ROI -2.2% CLV_pin -2.6% (n 340)
+Forward FAIR: n 71 graded 68 32-36 -8.46u ROI -12.4% CLV_pin +0.0% (n 62)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
 Registered before any test: z50na/z50nb in HYPOTHESES.md (Run 51b). Code research/code/run51/nba_z50.py, output nba_z50_results.txt. Stored data only (49 nights), no key. Forward from 2026-12-16 (none yet).
 - z50na HR strictly best price, bet that side (4 markets, >= 4 other books): n630 329-301 +20.41u ROI +3.2% [90% CI -3.6,+9.7] CLV_pin -3.0%.
 - z50nb HR strictly worst, bet the opposite side: n1035 526-509 -17.49u ROI -1.7% [-6.7,+3.4] CLV_pin -3.7%.
