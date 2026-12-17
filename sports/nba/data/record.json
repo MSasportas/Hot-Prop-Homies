@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T20:30:12-05:00",
+ "generated_at": "2026-12-16T20:50:12-05:00",
  "summary": {
   "headline": {
    "w": 98,
@@ -1151,6 +1151,8 @@
        "2026-12-16:401910123:4395625:rebounds:4.5:over",
        "2026-12-16:401910127:3133626:rebounds:4.5:under",
        "2026-12-16:401910125:4601025:rebounds:2.5:under",
+       "2026-12-16:401910129:3945274:rebounds:6.5:under",
+       "2026-12-16:401910129:4592691:rebounds:3.5:under",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-14:401910106:4348700:rebounds:8.5:under",
@@ -1351,6 +1353,7 @@
        "2026-12-16:401910125:4601025:threes:0.5:under",
        "2026-12-16:401910124:4277961:threes:0.5:under",
        "2026-12-16:401910128:4997526:threes:1.5:under",
+       "2026-12-16:401910129:3945274:threes:3.5:under",
        "2026-12-15:401910115:4066757:threes:1.5:over",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910108:5107157:threes:1.5:under",
@@ -1486,6 +1489,9 @@
        "2026-12-16:401910124:4277961:threes:0.5:under",
        "2026-12-16:401910125:4601025:rebounds:2.5:under",
        "2026-12-16:401910128:4997526:threes:1.5:under",
+       "2026-12-16:401910129:3945274:rebounds:6.5:under",
+       "2026-12-16:401910129:3945274:threes:3.5:under",
+       "2026-12-16:401910129:4592691:rebounds:3.5:under",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
@@ -1929,6 +1935,9 @@
        "2026-12-16:401910124:4277961:threes:0.5:under",
        "2026-12-16:401910125:4601025:rebounds:2.5:under",
        "2026-12-16:401910128:4997526:threes:1.5:under",
+       "2026-12-16:401910129:3945274:rebounds:6.5:under",
+       "2026-12-16:401910129:3945274:threes:3.5:under",
+       "2026-12-16:401910129:4592691:rebounds:3.5:under",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
@@ -2132,6 +2141,9 @@
        "2026-12-16:401910125:4601025:threes:0.5:under",
        "2026-12-16:401910124:4277961:threes:0.5:under",
        "2026-12-16:401910125:4601025:rebounds:2.5:under",
+       "2026-12-16:401910129:3945274:rebounds:6.5:under",
+       "2026-12-16:401910129:3945274:threes:3.5:under",
+       "2026-12-16:401910129:4592691:rebounds:3.5:under",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910108:5107157:threes:1.5:under",
        "2026-12-14:401910113:4066336:rebounds:5.5:under",
@@ -2364,7 +2376,7 @@
     "push": 0,
     "void": 0,
     "units": 0,
-    "n": 10,
+    "n": 13,
     "graded": false
    },
    {
@@ -3006,6 +3018,87 @@
       {
        "price": -175,
        "at": "2026-12-16T19:50:00-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-16:401910129:3945274:rebounds:6.5:under",
+     "kind": "single",
+     "player": "Luka Doncic",
+     "bet": "Under 6.5 rebounds",
+     "market": "rebounds",
+     "team": "LAL",
+     "game": "LAL at MIN",
+     "price": 110,
+     "first_price": 110,
+     "last_price": 110,
+     "prices": [
+      {
+       "price": 110,
+       "at": "2026-12-16T20:50:12-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-16:401910129:3945274:threes:3.5:under",
+     "kind": "single",
+     "player": "Luka Doncic",
+     "bet": "Under 3.5 threes",
+     "market": "threes",
+     "team": "LAL",
+     "game": "LAL at MIN",
+     "price": 115,
+     "first_price": 115,
+     "last_price": 115,
+     "prices": [
+      {
+       "price": 115,
+       "at": "2026-12-16T20:50:12-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-16:401910129:4592691:rebounds:3.5:under",
+     "kind": "single",
+     "player": "Jake LaRavia",
+     "bet": "Under 3.5 rebounds",
+     "market": "rebounds",
+     "team": "LAL",
+     "game": "LAL at MIN",
+     "price": 110,
+     "first_price": 110,
+     "last_price": 110,
+     "prices": [
+      {
+       "price": 110,
+       "at": "2026-12-16T20:50:12-05:00"
       }
      ],
      "result": null,
