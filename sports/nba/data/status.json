@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-16T21:20:09-05:00",
+ "finished_at": "2026-12-16T21:30:01-05:00",
  "slate": "2026-12-16",
  "ok": true,
  "steps": {
@@ -13,15 +13,15 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.1
   },
   "lineups": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.0
   },
   "odds": {
    "ok": true,
-   "sec": 1.0
+   "sec": 0.8
   },
   "engine": {
    "ok": true,
@@ -29,7 +29,7 @@
   },
   "grade": {
    "ok": true,
-   "sec": 0.9
+   "sec": 3.0
   },
   "clv": {
    "ok": true,
@@ -140,15 +140,15 @@
  "graded_now": 2,
  "sources": {
   "espn": {
-   "ok": 10,
+   "ok": 11,
    "failed": 0
   },
   "rotowire": {
-   "ok": 1,
+   "ok": 0,
    "failed": 0
   },
   "odds": {
-   "ok": 1,
+   "ok": 0,
    "failed": 0
   }
  },
@@ -157,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "49955837410",
-  "iteration": 3,
+  "iteration": 4,
   "chain_link": 26,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
   "run_started_at": "2026-12-16T21:04:09-05:00"
@@ -171,21 +171,21 @@
   "probation_lines": [
    "New rule, still on trial: first 50 bets (12 so far)."
   ],
-  "n": 171,
-  "roi_pct": 4.4,
+  "n": 173,
+  "roi_pct": 3.2,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-16T21:20:09-05:00",
+  "at": "2026-12-16T21:30:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "pin_solo:*": {
-    "n": 171,
-    "units": 7.54,
-    "S": 0.555,
+    "n": 173,
+    "units": 5.54,
+    "S": 0.9362,
     "S_max": 1.433,
     "h": 2.4,
-    "C": 0.0,
-    "clv_closes": 76,
+    "C": 1.1069,
+    "clv_closes": 78,
     "clv_baseline": -0.0198,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
@@ -193,13 +193,13 @@
     "held": false
    },
    "pin_solo:rebounds": {
-    "n": 51,
-    "units": 4.39,
-    "S": 0.0,
+    "n": 52,
+    "units": 3.39,
+    "S": 0.1823,
     "S_max": 0.6196,
     "h": 2.8,
     "C": 0.0,
-    "clv_closes": 24,
+    "clv_closes": 25,
     "clv_baseline": null,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
@@ -235,13 +235,13 @@
     "held": false
    },
    "pin_solo:threes": {
-    "n": 32,
-    "units": 9.21,
-    "S": 0.5382,
+    "n": 33,
+    "units": 8.21,
+    "S": 0.7371,
     "S_max": 0.8242,
     "h": 2.8,
     "C": 0.0,
-    "clv_closes": 16,
+    "clv_closes": 17,
     "clv_baseline": null,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
