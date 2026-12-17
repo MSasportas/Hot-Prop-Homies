@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T19:10:01-05:00",
+ "generated_at": "2026-12-16T19:20:01-05:00",
  "summary": {
   "headline": {
    "w": 98,
@@ -1150,6 +1150,7 @@
        "2026-12-16:401910118:3448:rebounds:4.5:under",
        "2026-12-16:401910123:4395625:rebounds:4.5:over",
        "2026-12-16:401910127:3133626:rebounds:4.5:under",
+       "2026-12-16:401910125:4601025:rebounds:2.5:under",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
        "2026-12-14:401910106:4348700:rebounds:8.5:under",
@@ -1348,6 +1349,7 @@
        "2026-12-16:401910118:5254165:threes:0.5:under",
        "2026-12-16:401910120:4709138:threes:2.5:over",
        "2026-12-16:401910125:4601025:threes:0.5:under",
+       "2026-12-16:401910124:4277961:threes:0.5:under",
        "2026-12-15:401910115:4066757:threes:1.5:over",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910108:5107157:threes:1.5:under",
@@ -1480,6 +1482,8 @@
        "2026-12-16:401910118:5254165:threes:0.5:under",
        "2026-12-16:401910125:4601025:threes:0.5:under",
        "2026-12-16:401910127:3133626:rebounds:4.5:under",
+       "2026-12-16:401910124:4277961:threes:0.5:under",
+       "2026-12-16:401910125:4601025:rebounds:2.5:under",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
@@ -1920,6 +1924,8 @@
        "2026-12-16:401910118:5254165:threes:0.5:under",
        "2026-12-16:401910123:4395625:rebounds:4.5:over",
        "2026-12-16:401910125:4601025:threes:0.5:under",
+       "2026-12-16:401910124:4277961:threes:0.5:under",
+       "2026-12-16:401910125:4601025:rebounds:2.5:under",
        "2026-12-15:401910116:4432181:rebounds:2.5:under",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910105:5175643:rebounds:2.5:under",
@@ -2121,6 +2127,8 @@
        "2026-12-16:401910119:3908845:rebounds:5.5:over",
        "2026-12-16:401910118:5254165:threes:0.5:under",
        "2026-12-16:401910125:4601025:threes:0.5:under",
+       "2026-12-16:401910124:4277961:threes:0.5:under",
+       "2026-12-16:401910125:4601025:rebounds:2.5:under",
        "2026-12-14:401910112:4397183:threes:2.5:under",
        "2026-12-14:401910108:5107157:threes:1.5:under",
        "2026-12-14:401910113:4066336:rebounds:5.5:under",
@@ -2352,7 +2360,7 @@
     "push": 0,
     "void": 0,
     "units": 0,
-    "n": 7,
+    "n": 9,
     "graded": false
    },
    {
@@ -2909,6 +2917,64 @@
       {
        "price": -135,
        "at": "2026-12-16T18:30:06-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": {
+      "at": "2026-12-16T19:20:01-05:00",
+      "reason": "Hard Rock took the line down",
+      "code": "line_gone"
+     },
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-16:401910124:4277961:threes:0.5:under",
+     "kind": "single",
+     "player": "Jaren Jackson Jr",
+     "bet": "Under 0.5 threes",
+     "market": "threes",
+     "team": "UTA",
+     "game": "UTA at CHI",
+     "price": 140,
+     "first_price": 140,
+     "last_price": 140,
+     "prices": [
+      {
+       "price": 140,
+       "at": "2026-12-16T19:20:01-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-16:401910125:4601025:rebounds:2.5:under",
+     "kind": "single",
+     "player": "Pelle Larsson",
+     "bet": "Under 2.5 rebounds",
+     "market": "rebounds",
+     "team": "MIA",
+     "game": "MIA at MEM",
+     "price": 125,
+     "first_price": 125,
+     "last_price": 125,
+     "prices": [
+      {
+       "price": 125,
+       "at": "2026-12-16T19:20:01-05:00"
       }
      ],
      "result": null,
