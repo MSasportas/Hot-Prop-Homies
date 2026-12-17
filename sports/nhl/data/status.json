@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-17",
- "started_at": "2026-12-17T15:00:01-05:00",
- "status_at": "2026-12-17T15:00:01-05:00",
- "finished_at": "2026-12-17T15:00:02-05:00",
- "last_ok_at": "2026-12-17T15:00:01-05:00",
+ "started_at": "2026-12-17T15:20:01-05:00",
+ "status_at": "2026-12-17T15:20:01-05:00",
+ "finished_at": "2026-12-17T15:20:03-05:00",
+ "last_ok_at": "2026-12-17T15:20:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -170,14 +170,16 @@
  "lineups_note": null,
  "games_today": 8,
  "record_events": 542,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "50134836020",
-  "iteration": 6,
-  "chain_link": 1778,
+  "run_id": "50145276543",
+  "iteration": 3,
+  "chain_link": 1779,
   "chain_started_at": "2026-12-11T02:40:43-05:00",
-  "run_started_at": "2026-12-17T14:10:40-05:00"
+  "run_started_at": "2026-12-17T15:03:09-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -187,7 +189,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-17T15:00:01-05:00",
+  "at": "2026-12-17T15:20:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
