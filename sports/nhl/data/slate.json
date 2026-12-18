@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-18",
- "generated_at": "2026-12-18T18:00:01-05:00",
- "status_at": "2026-12-18T18:00:01-05:00",
+ "generated_at": "2026-12-18T18:10:01-05:00",
+ "status_at": "2026-12-18T18:10:01-05:00",
  "valid_until": "2026-12-19T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -15,12 +15,12 @@
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
-   "ok": true,
-   "at": "2026-12-18T18:00:01-05:00",
-   "failed_step": null
+   "ok": false,
+   "at": "2026-12-18T18:10:01-05:00",
+   "failed_step": "stats"
   },
   "pool": {
-   "pulls_left": 2780,
+   "pulls_left": 2777,
    "keys": 9,
    "game_days_left": 11,
    "days_left": 14,
@@ -49,6 +49,10 @@
   "tier": 4
  },
  "banners": [
+  {
+   "level": "warn",
+   "text": "Part of the last update failed at 6:10 PM (stats). Some of what is below may be older."
+  },
   {
    "level": "warn",
    "text": "Not covered tonight: CAR, DET, PIT, SEA (stats behind)."
