@@ -1,5 +1,14 @@
 ## 2026-12-16, Run 51b (Researcher scheduled daily; NBA PORT OF Z50: HR AS BEST/WORST PRICE IN THE MARKET, priority 2)
 
+## 2026-12-18, AH2 (auto; Late + large (last 90 min, move 3+ pts))
+Filter: MOVES where window is 90->45 or 45->20 AND move >= 3 pts. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 20 nights): n 172 graded 172 93-79 -0.47u ROI -0.3% CLV_pin -3.5% (n 108)
+Discovery FAIR (ev_pin>=0): n 28 graded 28 16-12 +2.61u ROI +9.3% CLV_pin -0.3% (n 18)
+Forward (>=2026-11-10, 7 nights): n 60 graded 60 27-33 -10.88u ROI -18.1% CLV_pin -3.2% (n 37)
+Forward FAIR: n 6 graded 6 1-5 -4.23u ROI -70.5% CLV_pin -0.5% (n 5)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
+
 ## 2026-12-17, AH1 (auto; Large unders (4+ pt move, under side))
 Filter: MOVES where Pinnacle move >= 4 pts AND side = under. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
 Discovery (<2026-11-10, 49 nights): n 525 graded 511 273-238 -13.58u ROI -2.7% CLV_pin -2.7% (n 458)
