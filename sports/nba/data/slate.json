@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 1864,
+   "pool_left": 1860,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-17T19:45:00-05:00",
-  "last_read_at": "2026-12-17T19:30:01-05:00",
+  "next_read_at": "2026-12-17T20:00:00-05:00",
+  "last_read_at": "2026-12-17T19:50:00-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-17T19:40:01-05:00"
+   "at": "2026-12-17T19:50:00-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-17T19:40:01-05:00",
+    "at": "2026-12-17T19:50:00-05:00",
     "confirmed": [
      "DAL",
      "IND",
@@ -53,7 +53,7 @@
    "away": "POR",
    "home": "IND",
    "state": "in",
-   "detail": "10:49 - 2nd",
+   "detail": "7:10 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -118,7 +118,7 @@
    "away": "DAL",
    "home": "PHI",
    "state": "in",
-   "detail": "10:55 - 2nd",
+   "detail": "5:27 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -188,7 +188,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-17T19:30:01-05:00",
+   "read_at": "2026-12-17T19:50:00-05:00",
    "picks": 1,
    "checks": [
     {
@@ -210,12 +210,16 @@
     {
      "read": "B",
      "at": "2026-12-17T19:30:01-05:00"
+    },
+    {
+     "read": "X75",
+     "at": "2026-12-17T19:50:00-05:00"
     }
    ],
-   "last_check_at": "2026-12-17T19:30:01-05:00",
+   "last_check_at": "2026-12-17T19:50:00-05:00",
    "final": false,
-   "next_check_at": "2026-12-17T19:45:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-17T20:00:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -301,6 +305,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-17T19:40:01-05:00",
- "status_at": "2026-12-17T19:40:01-05:00"
+ "generated_at": "2026-12-17T19:50:00-05:00",
+ "status_at": "2026-12-17T19:50:00-05:00"
 }
