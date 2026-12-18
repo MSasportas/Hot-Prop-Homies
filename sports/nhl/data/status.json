@@ -1,11 +1,11 @@
 {
- "ok": false,
+ "ok": true,
  "slate_date": "2026-12-18",
- "started_at": "2026-12-18T18:42:49-05:00",
- "status_at": "2026-12-18T18:42:49-05:00",
- "finished_at": "2026-12-18T18:42:51-05:00",
- "last_ok_at": "2026-12-18T18:40:01-05:00",
- "failed_step": "stats",
+ "started_at": "2026-12-18T18:50:01-05:00",
+ "status_at": "2026-12-18T18:50:01-05:00",
+ "finished_at": "2026-12-18T18:50:04-05:00",
+ "last_ok_at": "2026-12-18T18:50:01-05:00",
+ "failed_step": null,
  "steps": [
   {
    "step": "rules",
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "failed",
-   "note": "NHL stats did not answer for 1 window(s)"
+   "status": "skipped",
+   "note": "waiting to retry"
   },
   {
    "step": "lineups",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "1 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 7 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "24 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -130,7 +130,7 @@
   },
   {
    "n": 4,
-   "left": 273
+   "left": 268
   },
   {
    "n": 5,
@@ -153,14 +153,14 @@
    "left": 500
   }
  ],
- "pool_total": 2763,
+ "pool_total": 2758,
  "allowance": 30.9011,
  "tier": 4,
  "budget_today": 247,
- "budget_used_today": 49,
+ "budget_used_today": 54,
  "prices_state": "ok",
- "prices_at": "2026-12-18T18:30:02-05:00",
- "next_price_read_at": "2026-12-18T18:45:00-05:00",
+ "prices_at": "2026-12-18T18:50:01-05:00",
+ "next_price_read_at": "2026-12-18T19:15:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [
@@ -193,7 +193,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50412392630",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 2,
   "chain_started_at": "2026-12-18T17:53:32-05:00",
   "run_started_at": "2026-12-18T18:42:47-05:00"
@@ -206,7 +206,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-18T18:42:49-05:00",
+  "at": "2026-12-18T18:50:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
