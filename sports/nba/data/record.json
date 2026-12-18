@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T18:00:01-05:00",
+ "generated_at": "2026-12-18T18:20:01-05:00",
  "summary": {
   "headline": {
    "w": 101,
@@ -1147,6 +1147,7 @@
       "exploratory": true,
       "ids": [
        "2026-12-18:401910138:4066372:rebounds:2.5:under",
+       "2026-12-18:401910133:3133626:rebounds:4.5:under",
        "2026-12-17:401910132:5106262:rebounds:4.5:under",
        "2026-12-16:401910119:3908845:rebounds:5.5:over",
        "2026-12-16:401910118:3448:rebounds:4.5:under",
@@ -1350,6 +1351,7 @@
       "n": 40,
       "exploratory": true,
       "ids": [
+       "2026-12-18:401910133:3032979:threes:1.5:under",
        "2026-12-16:401910118:5254165:threes:0.5:under",
        "2026-12-16:401910120:4709138:threes:2.5:over",
        "2026-12-16:401910125:4601025:threes:0.5:under",
@@ -1485,6 +1487,8 @@
       "exploratory": true,
       "ids": [
        "2026-12-18:401910138:4066372:rebounds:2.5:under",
+       "2026-12-18:401910133:3032979:threes:1.5:under",
+       "2026-12-18:401910133:3133626:rebounds:4.5:under",
        "2026-12-17:401910132:5106262:rebounds:4.5:under",
        "2026-12-16:401910118:3448:rebounds:4.5:under",
        "2026-12-16:401910118:5254165:threes:0.5:under",
@@ -1933,6 +1937,8 @@
       "n": 158,
       "exploratory": true,
       "ids": [
+       "2026-12-18:401910133:3032979:threes:1.5:under",
+       "2026-12-18:401910133:3133626:rebounds:4.5:under",
        "2026-12-17:401910132:5106262:rebounds:4.5:under",
        "2026-12-16:401910118:3448:rebounds:4.5:under",
        "2026-12-16:401910118:5254165:threes:0.5:under",
@@ -2227,6 +2233,7 @@
       "n": 121,
       "exploratory": true,
       "ids": [
+       "2026-12-18:401910133:3133626:rebounds:4.5:under",
        "2026-12-16:401910118:3448:rebounds:4.5:under",
        "2026-12-16:401910120:4709138:threes:2.5:over",
        "2026-12-16:401910123:4395625:rebounds:4.5:over",
@@ -2366,6 +2373,7 @@
       "n": 5,
       "exploratory": true,
       "ids": [
+       "2026-12-18:401910133:3032979:threes:1.5:under",
        "2026-12-17:401910132:5106262:rebounds:4.5:under",
        "2026-12-16:401910128:4997526:threes:1.5:under",
        "2026-12-14:401910108:3032977:threes:0.5:under",
@@ -2384,7 +2392,7 @@
     "push": 0,
     "void": 0,
     "units": 0,
-    "n": 1,
+    "n": 3,
     "graded": false
    },
    {
@@ -2802,6 +2810,60 @@
       {
        "price": 110,
        "at": "2026-12-18T18:00:01-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-18:401910133:3032979:threes:1.5:under",
+     "kind": "single",
+     "player": "Dennis Schroder",
+     "bet": "Under 1.5 threes",
+     "market": "threes",
+     "team": "CHA",
+     "game": "OKC at CHA",
+     "price": -170,
+     "first_price": -170,
+     "last_price": -170,
+     "prices": [
+      {
+       "price": -170,
+       "at": "2026-12-18T18:20:01-05:00"
+      }
+     ],
+     "result": null,
+     "actual": null,
+     "units": null,
+     "pulled": null,
+     "legs": [],
+     "window": null,
+     "book": "hardrock",
+     "under_fair": false,
+     "rule": "np1"
+    },
+    {
+     "id": "2026-12-18:401910133:3133626:rebounds:4.5:under",
+     "kind": "single",
+     "player": "Kenrich Williams",
+     "bet": "Under 4.5 rebounds",
+     "market": "rebounds",
+     "team": "OKC",
+     "game": "OKC at CHA",
+     "price": -130,
+     "first_price": -130,
+     "last_price": -130,
+     "prices": [
+      {
+       "price": -130,
+       "at": "2026-12-18T18:20:01-05:00"
       }
      ],
      "result": null,

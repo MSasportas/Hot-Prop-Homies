@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 1688,
+   "pool_left": 1664,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -27,11 +27,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-18T18:15:00-05:00",
-  "last_read_at": "2026-12-18T18:00:01-05:00",
+  "next_read_at": "2026-12-18T18:30:00-05:00",
+  "last_read_at": "2026-12-18T18:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-18T18:10:01-05:00"
+   "at": "2026-12-18T18:20:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -39,7 +39,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-18T18:10:01-05:00",
+    "at": "2026-12-18T18:20:01-05:00",
     "confirmed": []
    },
    "grade": true
@@ -57,8 +57,8 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-18T17:30:01-05:00",
-   "picks": 0,
+   "read_at": "2026-12-18T18:20:01-05:00",
+   "picks": 2,
    "checks": [
     {
      "read": "X360",
@@ -75,12 +75,16 @@
     {
      "read": "B",
      "at": "2026-12-18T17:30:01-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-18T18:20:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T17:30:01-05:00",
+   "last_check_at": "2026-12-18T18:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T18:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-18T18:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -98,7 +102,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-18T17:30:01-05:00",
+   "read_at": "2026-12-18T18:20:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -112,12 +116,16 @@
     {
      "read": "B",
      "at": "2026-12-18T17:30:01-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-18T18:20:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T17:30:01-05:00",
+   "last_check_at": "2026-12-18T18:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T18:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-18T18:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -135,7 +143,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-18T17:30:01-05:00",
+   "read_at": "2026-12-18T18:20:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -149,12 +157,16 @@
     {
      "read": "B",
      "at": "2026-12-18T17:30:01-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2026-12-18T18:20:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T17:30:01-05:00",
+   "last_check_at": "2026-12-18T18:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T18:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-18T18:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": false,
@@ -190,8 +202,8 @@
    ],
    "last_check_at": "2026-12-18T18:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T18:15:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-18T18:30:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -227,8 +239,8 @@
    ],
    "last_check_at": "2026-12-18T18:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T18:15:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-18T18:30:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -264,8 +276,8 @@
    ],
    "last_check_at": "2026-12-18T18:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T18:15:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-18T18:30:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -298,7 +310,7 @@
    "paused": false,
    "injury_clear": {
     "away": true,
-    "home": false
+    "home": true
    }
   },
   {
@@ -511,12 +523,140 @@
     }
    },
    "rank": 1
+  },
+  {
+   "player": "Kenrich Williams",
+   "pid": "3133626",
+   "team": "OKC",
+   "opp": "CHA",
+   "home": false,
+   "game_id": "401910133",
+   "start": "2026-12-18T19:00:00-05:00",
+   "bet": "Under 4.5 rebounds",
+   "market": "rebounds",
+   "side": "under",
+   "line": 4.5,
+   "price": -130,
+   "price_at": "2026-12-18T18:20:01-05:00",
+   "read": "C",
+   "p": 0.5665,
+   "p_pct": 56,
+   "breakeven": 0.5652,
+   "breakeven_pct": 57,
+   "market_fair": null,
+   "n_books": 8,
+   "gap_ev": 0.0022,
+   "final_ev": 0.0022,
+   "model_p": null,
+   "reason": "Pro books (Pinnacle, Novig, ProphetX) say 57%; casual books say 53%. Hard Rock's -130 needs 56.5%.",
+   "rule": "np1",
+   "pin_before": null,
+   "pin_after": null,
+   "pin_price_before": null,
+   "pin_price_after": null,
+   "others_move": null,
+   "n_others": null,
+   "ev_vs_pin": null,
+   "window": null,
+   "gap_vs_pin": null,
+   "book": "hardrock",
+   "books": {
+    "hardrock": {
+     "price": -130
+    }
+   },
+   "soft_fair": 0.5326,
+   "id": "2026-12-18:401910133:3133626:rebounds:4.5:under",
+   "counted": true,
+   "state": "clear",
+   "state_label": "Injury report clear",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-18T18:20:01-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "1408209273646875018",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1408209273646875018",
+     "price": -130
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA398527883%232408916729_13L42648Q1-1659398539Q20",
+     "price": -126,
+     "qualifies": false
+    }
+   },
+   "rank": 2
+  },
+  {
+   "player": "Dennis Schroder",
+   "pid": "3032979",
+   "team": "CHA",
+   "opp": "OKC",
+   "home": true,
+   "game_id": "401910133",
+   "start": "2026-12-18T19:00:00-05:00",
+   "bet": "Under 1.5 threes",
+   "market": "threes",
+   "side": "under",
+   "line": 1.5,
+   "price": -170,
+   "price_at": "2026-12-18T18:20:01-05:00",
+   "read": "C",
+   "p": 0.6298,
+   "p_pct": 62,
+   "breakeven": 0.6296,
+   "breakeven_pct": 63,
+   "market_fair": null,
+   "n_books": 7,
+   "gap_ev": 0.0002,
+   "final_ev": 0.0002,
+   "model_p": null,
+   "reason": "Pro books (Pinnacle, Novig, ProphetX) say 63%; casual books say 60%. Hard Rock's -170 needs 63.0%.",
+   "rule": "np1",
+   "pin_before": null,
+   "pin_after": null,
+   "pin_price_before": null,
+   "pin_price_after": null,
+   "others_move": null,
+   "n_others": null,
+   "ev_vs_pin": null,
+   "window": null,
+   "gap_vs_pin": null,
+   "book": "hardrock",
+   "books": {
+    "hardrock": {
+     "price": -170
+    }
+   },
+   "soft_fair": 0.5982,
+   "id": "2026-12-18:401910133:3032979:threes:1.5:under",
+   "counted": true,
+   "state": "clear",
+   "state_label": "Injury report clear",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-18T18:20:01-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "8542053439019024771",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8542053439019024771",
+     "price": -170
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA398527511%232409190081_13L42648Q1-1691304831Q20",
+     "price": -165,
+     "qualifies": false
+    }
+   },
+   "rank": 3
   }
  ],
  "empty": null,
  "counts": {
-  "lines_read": 554,
-  "passing": 2,
+  "lines_read": 548,
+  "passing": 4,
   "games": 12
  },
  "safety_paused": false,
@@ -525,6 +665,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-18T18:10:01-05:00",
- "status_at": "2026-12-18T18:10:01-05:00"
+ "generated_at": "2026-12-18T18:20:01-05:00",
+ "status_at": "2026-12-18T18:20:01-05:00"
 }
