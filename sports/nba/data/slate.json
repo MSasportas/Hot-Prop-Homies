@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 1716,
+   "pool_left": 1712,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -27,11 +27,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-18T16:00:00-05:00",
-  "last_read_at": "2026-12-18T15:30:01-05:00",
+  "next_read_at": "2026-12-18T16:30:00-05:00",
+  "last_read_at": "2026-12-18T16:00:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-18T15:50:01-05:00"
+   "at": "2026-12-18T16:00:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -39,7 +39,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-18T05:00:01-05:00",
+    "at": "2026-12-18T16:00:01-05:00",
     "confirmed": []
    },
    "grade": true
@@ -57,7 +57,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-18T15:00:01-05:00",
+   "read_at": "2026-12-18T16:00:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -67,12 +67,16 @@
     {
      "read": "X240",
      "at": "2026-12-18T15:00:01-05:00"
+    },
+    {
+     "read": "X180",
+     "at": "2026-12-18T16:00:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T15:00:01-05:00",
+   "last_check_at": "2026-12-18T16:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T16:00:00-05:00",
-   "next_check_read": "X180",
+   "next_check_at": "2026-12-18T16:45:00-05:00",
+   "next_check_read": "X135",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -104,11 +108,11 @@
    ],
    "last_check_at": "2026-12-18T15:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T16:00:00-05:00",
-   "next_check_read": "X180",
+   "next_check_at": "2026-12-18T16:45:00-05:00",
+   "next_check_read": "X135",
    "paused": false,
    "injury_clear": {
-    "away": false,
+    "away": true,
     "home": false
    }
   },
@@ -137,8 +141,8 @@
    ],
    "last_check_at": "2026-12-18T15:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T16:00:00-05:00",
-   "next_check_read": "X180",
+   "next_check_at": "2026-12-18T16:45:00-05:00",
+   "next_check_read": "X135",
    "paused": false,
    "injury_clear": {
     "away": false,
@@ -265,8 +269,8 @@
    ],
    "last_check_at": "2026-12-18T14:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T16:00:00-05:00",
-   "next_check_read": "X240",
+   "next_check_at": "2026-12-18T17:00:00-05:00",
+   "next_check_read": "X180",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -294,8 +298,8 @@
    ],
    "last_check_at": "2026-12-18T14:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T16:00:00-05:00",
-   "next_check_read": "X240",
+   "next_check_at": "2026-12-18T17:00:00-05:00",
+   "next_check_read": "X180",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -323,8 +327,8 @@
    ],
    "last_check_at": "2026-12-18T14:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T16:00:00-05:00",
-   "next_check_read": "X240",
+   "next_check_at": "2026-12-18T17:00:00-05:00",
+   "next_check_read": "X180",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -352,12 +356,12 @@
    ],
    "last_check_at": "2026-12-18T14:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T16:00:00-05:00",
-   "next_check_read": "X240",
+   "next_check_at": "2026-12-18T17:00:00-05:00",
+   "next_check_read": "X180",
    "paused": false,
    "injury_clear": {
     "away": false,
-    "home": false
+    "home": true
    }
   },
   {
@@ -381,8 +385,8 @@
    ],
    "last_check_at": "2026-12-18T14:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T16:00:00-05:00",
-   "next_check_read": "X240",
+   "next_check_at": "2026-12-18T17:00:00-05:00",
+   "next_check_read": "X180",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -410,8 +414,8 @@
    ],
    "last_check_at": "2026-12-18T14:00:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-18T16:00:00-05:00",
-   "next_check_read": "X240",
+   "next_check_at": "2026-12-18T17:00:00-05:00",
+   "next_check_read": "X180",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -423,7 +427,7 @@
  "empty": {
   "text": "No picks yet today",
   "why": "562 lines read. Pinnacle moved alone on 14, none of them bettable yet.",
-  "next": "2026-12-18T16:00:00-05:00"
+  "next": "2026-12-18T16:30:00-05:00"
  },
  "counts": {
   "lines_read": 562,
@@ -436,6 +440,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-18T15:30:01-05:00",
- "status_at": "2026-12-18T15:50:01-05:00"
+ "generated_at": "2026-12-18T16:00:01-05:00",
+ "status_at": "2026-12-18T16:00:01-05:00"
 }
