@@ -10,7 +10,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 1868,
+   "pool_left": 1864,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -23,11 +23,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-17T19:30:00-05:00",
-  "last_read_at": "2026-12-17T18:50:03-05:00",
+  "next_read_at": "2026-12-17T19:45:00-05:00",
+  "last_read_at": "2026-12-17T19:30:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-17T19:23:46-05:00"
+   "at": "2026-12-17T19:30:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -35,7 +35,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-17T19:23:46-05:00",
+    "at": "2026-12-17T19:30:01-05:00",
     "confirmed": [
      "DAL",
      "IND",
@@ -53,7 +53,7 @@
    "away": "POR",
    "home": "IND",
    "state": "in",
-   "detail": "4:59 - 1st",
+   "detail": "3:25 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -118,7 +118,7 @@
    "away": "DAL",
    "home": "PHI",
    "state": "in",
-   "detail": "5:50 - 1st",
+   "detail": "2:59 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -188,8 +188,8 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-17T18:50:03-05:00",
-   "picks": 0,
+   "read_at": "2026-12-17T19:30:01-05:00",
+   "picks": 1,
    "checks": [
     {
      "read": "X360",
@@ -206,12 +206,16 @@
     {
      "read": "X135",
      "at": "2026-12-17T18:50:03-05:00"
+    },
+    {
+     "read": "B",
+     "at": "2026-12-17T19:30:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-17T18:50:03-05:00",
+   "last_check_at": "2026-12-17T19:30:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-17T19:30:00-05:00",
-   "next_check_read": "B",
+   "next_check_at": "2026-12-17T19:45:00-05:00",
+   "next_check_read": "X75",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -219,12 +223,73 @@
    }
   }
  ],
- "picks": [],
- "empty": {
-  "text": "No picks yet today",
-  "why": "152 lines read. Pinnacle moved alone on 13, none of them bettable yet.",
-  "next": "2026-12-17T19:30:00-05:00"
- },
+ "picks": [
+  {
+   "player": "Zuby Ejiofor",
+   "pid": "5106262",
+   "team": "ATL",
+   "opp": "DEN",
+   "home": false,
+   "game_id": "401910132",
+   "start": "2026-12-17T21:00:00-05:00",
+   "bet": "Under 4.5 rebounds",
+   "market": "rebounds",
+   "side": "under",
+   "line": 4.5,
+   "price": -155,
+   "price_at": "2026-12-17T19:30:01-05:00",
+   "read": "B",
+   "p": 0.6179,
+   "p_pct": 61,
+   "breakeven": 0.6078,
+   "breakeven_pct": 61,
+   "market_fair": null,
+   "n_books": 7,
+   "gap_ev": 0.0165,
+   "final_ev": 0.0165,
+   "model_p": null,
+   "reason": "Pro books (Pinnacle, Novig, ProphetX) say 62%; casual books say 57%. Hard Rock's -155 needs 60.8%.",
+   "rule": "np1",
+   "pin_before": null,
+   "pin_after": null,
+   "pin_price_before": null,
+   "pin_price_after": null,
+   "others_move": null,
+   "n_others": null,
+   "ev_vs_pin": null,
+   "window": null,
+   "gap_vs_pin": null,
+   "book": "hardrock",
+   "books": {
+    "hardrock": {
+     "price": -155
+    }
+   },
+   "soft_fair": 0.5693,
+   "id": "2026-12-17:401910132:5106262:rebounds:4.5:under",
+   "counted": true,
+   "state": "clear",
+   "state_label": "Injury report clear",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-17T19:30:01-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "7546040070199968141",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7546040070199968141",
+     "price": -155
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA398318139%232407957719_13L42648Q1-1659398539Q20",
+     "price": -146,
+     "qualifies": false
+    }
+   },
+   "rank": 1
+  }
+ ],
+ "empty": null,
  "counts": {
   "lines_read": 152,
   "passing": 1,
@@ -236,6 +301,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-17T19:23:46-05:00",
- "status_at": "2026-12-17T19:23:46-05:00"
+ "generated_at": "2026-12-17T19:30:01-05:00",
+ "status_at": "2026-12-17T19:30:01-05:00"
 }
