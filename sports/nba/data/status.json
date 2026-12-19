@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-19T15:20:01-05:00",
+ "finished_at": "2026-12-19T15:40:01-05:00",
  "slate": "2026-12-19",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.2
   },
   "rosters": {
    "ok": true,
@@ -157,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50534072832",
-  "iteration": 2,
+  "iteration": 4,
   "chain_link": 121,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
   "run_started_at": "2026-12-19T15:11:42-05:00"
@@ -173,7 +173,7 @@
   "roi_pct": 2.6,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2026-12-19T15:20:01-05:00",
+  "at": "2026-12-19T15:40:01-05:00",
   "suspended_scopes": [
    "np1:*"
   ],
