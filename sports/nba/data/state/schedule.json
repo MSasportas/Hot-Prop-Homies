@@ -1,37 +1,5 @@
 {
  "days": {
-  "2026-12-15": [
-   {
-    "id": "401910115",
-    "date": "2026-12-15",
-    "start": "2026-12-15T20:00:00-05:00",
-    "away": "SA",
-    "home": "CLE",
-    "state": "post",
-    "completed": true,
-    "status_name": "STATUS_FINAL",
-    "detail": "Final",
-    "score": {
-     "SA": "117",
-     "CLE": "113"
-    }
-   },
-   {
-    "id": "401910116",
-    "date": "2026-12-15",
-    "start": "2026-12-15T23:00:00-05:00",
-    "away": "DEN",
-    "home": "POR",
-    "state": "post",
-    "completed": true,
-    "status_name": "STATUS_FINAL",
-    "detail": "Final",
-    "score": {
-     "DEN": "120",
-     "POR": "111"
-    }
-   }
-  ],
   "2026-12-16": [
    {
     "id": "401910117",
@@ -457,12 +425,73 @@
      "SA": "107"
     }
    }
+  ],
+  "2026-12-19": [
+   {
+    "id": "401910145",
+    "date": "2026-12-19",
+    "start": "2026-12-19T18:00:00-05:00",
+    "away": "POR",
+    "home": "CHA",
+    "state": "pre",
+    "completed": false,
+    "status_name": "STATUS_SCHEDULED",
+    "detail": "12/19 - 6:00 PM EST",
+    "score": {
+     "POR": "0",
+     "CHA": "0"
+    }
+   },
+   {
+    "id": "401910146",
+    "date": "2026-12-19",
+    "start": "2026-12-19T19:00:00-05:00",
+    "away": "ORL",
+    "home": "ATL",
+    "state": "pre",
+    "completed": false,
+    "status_name": "STATUS_SCHEDULED",
+    "detail": "12/19 - 7:00 PM EST",
+    "score": {
+     "ORL": "0",
+     "ATL": "0"
+    }
+   },
+   {
+    "id": "401910147",
+    "date": "2026-12-19",
+    "start": "2026-12-19T20:00:00-05:00",
+    "away": "CHI",
+    "home": "DAL",
+    "state": "pre",
+    "completed": false,
+    "status_name": "STATUS_SCHEDULED",
+    "detail": "12/19 - 8:00 PM EST",
+    "score": {
+     "CHI": "0",
+     "DAL": "0"
+    }
+   },
+   {
+    "id": "401910148",
+    "date": "2026-12-19",
+    "start": "2026-12-19T21:00:00-05:00",
+    "away": "LAL",
+    "home": "DEN",
+    "state": "pre",
+    "completed": false,
+    "status_name": "STATUS_SCHEDULED",
+    "detail": "12/19 - 9:00 PM EST",
+    "score": {
+     "LAL": "0",
+     "DEN": "0"
+    }
+   }
   ]
  },
  "month": {
-  "made_for": "2026-12-18",
+  "made_for": "2026-12-19",
   "counts": {
-   "2026-12-18": 12,
    "2026-12-19": 4,
    "2026-12-20": 10,
    "2026-12-21": 10,
