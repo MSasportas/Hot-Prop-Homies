@@ -242,7 +242,9 @@
   "link_books": [
    "draftkings"
   ],
-  "skip_as_prev": ["A"],
+  "skip_as_prev": [
+   "A"
+  ],
   "under_avg_skip": {
    "_about": "under-avg-skip filter (2026-11-16): skip a pin_solo UNDER pick when Pinnacle's line is >= threshold below the player's rolling season average (prior non-DNP games, current season only). Applies to unders only. Overs unaffected. If fewer than min_prior_games non-DNP games exist, do NOT skip. OFF 2026-12-08: the 45 unders it skipped since 2026-11-16 went 30-15, +12.99u at the posted price.",
    "active": false,
@@ -253,7 +255,7 @@
  "np1": {
   "_about": "NP1, pro books vs casual books (Lab track NP1), LIVE on the probation leash from 2026-12-08 (Matt approved 2026-12-07; sample 84 bets +11.4u z 1.30). The exact Lab rule on one B or C read: sf = mean fair over of the sharp books (>= sharp_min fresh two-sided, hold 0 to hold_max), tf = median of the soft books (>= soft_min); |sf - tf| >= min_split; side = over if sf > tf else under; bet Hard Rock's price on that side if both Hard Rock prices are price_min..price_max and EV vs sf >= min_ev; first per player and market a night. Markets are customer.markets (the Lab also tested points and assists, killed 2026-11-30). A pick is never made from a read older than max_age_min. KILL SWITCH: set active to false. The live leash (leash.json scope np1:*) sets suspended on a trip; only the Sharp restores it.",
   "active": true,
-  "suspended": false,
+  "suspended": true,
   "live_from": "2026-12-08",
   "reads": [
    "B",

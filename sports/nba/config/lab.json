@@ -606,6 +606,25 @@
     "hit_wilson_lo95": 0.2667,
     "hit_wilson_hi95": 0.8112
    }
+  },
+  {
+   "id": "re_np1_all",
+   "title": "Re-test: NBA all picks",
+   "rule": "The pulled np1:* rule (NBA), run on paper from 2026-12-18: the same picks it would have made, fresh bets only.",
+   "summary": "research/reentry_np1_all.json",
+   "stats": "reentry",
+   "need": 100,
+   "first_seen": "2026-12-18",
+   "reentry": {
+    "scope": "np1:*",
+    "from": "2026-12-18",
+    "pulls": 1
+   },
+   "name": "Back from the leash: all picks",
+   "plain": "Paper picks of the pulled rule since it was stopped",
+   "why": "Stopped by the leash. It can come back only by passing the test again on fresh bets.",
+   "outcome": "review",
+   "gate": "Ready after 7 days and 40+ fresh bets in profit (z 1.28; 1.65 after a second pull)."
   }
  ],
  "retired_count": 10,

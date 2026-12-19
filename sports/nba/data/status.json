@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-18T21:50:01-05:00",
+ "finished_at": "2026-12-18T22:00:01-05:00",
  "slate": "2026-12-18",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.3
   },
   "rosters": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.3
   },
   "lineups": {
    "ok": true,
@@ -29,7 +29,7 @@
   },
   "grade": {
    "ok": true,
-   "sec": 1.4
+   "sec": 2.1
   },
   "clv": {
    "ok": true,
@@ -37,7 +37,7 @@
   },
   "kill_gate": {
    "ok": true,
-   "sec": 0.0
+   "sec": 0.4
   }
  },
  "keys": [
@@ -137,10 +137,10 @@
  "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
- "graded_now": 0,
+ "graded_now": 3,
  "sources": {
   "espn": {
-   "ok": 8,
+   "ok": 9,
    "failed": 0
   },
   "rotowire": {
@@ -157,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50428531340",
-  "iteration": 5,
+  "iteration": 6,
   "chain_link": 94,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
   "run_started_at": "2026-12-18T21:10:18-05:00"
@@ -166,17 +166,17 @@
  "thin_alert": true,
  "thin_last_slate": "2026-12-18",
  "kill_gate": {
-  "active": false,
+  "active": true,
   "rule": "pin_solo",
-  "probation_lines": [
-   "New rule, still on trial: first 50 bets (24 so far)."
-  ],
+  "probation_lines": [],
   "n": 173,
   "roi_pct": 3.2,
   "consec_l": null,
-  "trigger": null,
-  "at": "2026-12-18T21:50:01-05:00",
-  "suspended_scopes": [],
+  "trigger": "leash: np1:*",
+  "at": "2026-12-18T22:00:01-05:00",
+  "suspended_scopes": [
+   "np1:*"
+  ],
   "scopes": {
    "pin_solo:*": {
     "n": 173,
@@ -249,17 +249,17 @@
     "held": false
    },
    "np1:*": {
-    "n": 24,
-    "units": -7.36,
-    "S": 1.2806,
-    "S_max": 1.5037,
+    "n": 27,
+    "units": -10.36,
+    "S": 1.9247,
+    "S_max": 1.9247,
     "h": 1.4,
     "C": 0.0,
     "clv_closes": 21,
     "clv_baseline": null,
-    "status": "PROBATION",
+    "status": "SUSPENDED",
     "live_from": "2026-12-08",
-    "suspended": false,
+    "suspended": true,
     "held": false
    }
   }
