@@ -1,11 +1,11 @@
 {
- "ok": true,
+ "ok": false,
  "slate_date": "2026-12-19",
- "started_at": "2026-12-19T09:53:00-05:00",
- "status_at": "2026-12-19T09:53:00-05:00",
- "finished_at": "2026-12-19T09:53:01-05:00",
+ "started_at": "2026-12-19T10:00:01-05:00",
+ "status_at": "2026-12-19T10:00:01-05:00",
+ "finished_at": "2026-12-19T10:00:02-05:00",
  "last_ok_at": "2026-12-19T09:53:00-05:00",
- "failed_step": null,
+ "failed_step": "stats",
  "steps": [
   {
    "step": "rules",
@@ -19,18 +19,18 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "waiting to retry"
+   "status": "failed",
+   "note": "NHL stats did not answer for 1 window(s)"
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "checked in the last 20 minutes"
+   "status": "ok",
+   "note": "2 of 2 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "2 team(s) changed"
   },
   {
    "step": "odds",
@@ -112,7 +112,7 @@
   "nhl_web": "ok",
   "nhl_stats": "failed",
   "odds": "ok",
-  "dailyfaceoff": "failed",
+  "dailyfaceoff": "ok",
   "dailyfaceoff_goalies": "ok"
  },
  "keys": [
@@ -223,15 +223,17 @@
   }
  ],
  "stats_through": "2026-12-16",
- "lineups_at": "2026-12-19T09:20:01-05:00",
- "lineups_note": "Lineups posted for 0 of 2 teams checked so far.",
+ "lineups_at": "2026-12-19T10:00:01-05:00",
+ "lineups_note": "Lineups posted for 0 of 4 teams checked so far.",
  "games_today": 9,
  "record_events": 542,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50501335224",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 35,
   "chain_started_at": "2026-12-18T17:53:32-05:00",
   "run_started_at": "2026-12-19T09:52:57-05:00"
@@ -244,7 +246,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-19T09:53:00-05:00",
+  "at": "2026-12-19T10:00:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
