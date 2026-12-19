@@ -1,9 +1,9 @@
 {
  "ok": false,
  "slate_date": "2026-12-18",
- "started_at": "2026-12-18T23:00:01-05:00",
- "status_at": "2026-12-18T23:00:01-05:00",
- "finished_at": "2026-12-18T23:00:03-05:00",
+ "started_at": "2026-12-18T23:10:01-05:00",
+ "status_at": "2026-12-18T23:10:01-05:00",
+ "finished_at": "2026-12-18T23:10:03-05:00",
  "last_ok_at": "2026-12-18T22:52:22-05:00",
  "failed_step": "stats",
  "steps": [
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "36 graded"
   },
   {
    "step": "gg_grade",
@@ -189,13 +189,11 @@
  "lineups_note": "Lineups posted for 11 of 16 teams checked so far.",
  "games_today": 8,
  "record_events": 542,
- "odds_notes": [
-  "key 1 refused (401)"
- ],
+ "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50440016278",
-  "iteration": 2,
+  "iteration": 3,
   "chain_link": 11,
   "chain_started_at": "2026-12-18T17:53:32-05:00",
   "run_started_at": "2026-12-18T22:52:21-05:00"
@@ -208,7 +206,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-18T23:00:01-05:00",
+  "at": "2026-12-18T23:10:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
