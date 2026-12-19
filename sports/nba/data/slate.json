@@ -31,7 +31,7 @@
   "last_read_at": "2026-12-18T19:40:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-18T22:20:01-05:00"
+   "at": "2026-12-18T22:30:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -351,7 +351,7 @@
    "away": "LAC",
    "home": "MIA",
    "state": "in",
-   "detail": "3:27 - 4th",
+   "detail": "0.4 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -391,8 +391,8 @@
    "start": "2026-12-18T20:00:00-05:00",
    "away": "HOU",
    "home": "MEM",
-   "state": "in",
-   "detail": "2:24 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -432,8 +432,8 @@
    "start": "2026-12-18T20:00:00-05:00",
    "away": "PHX",
    "home": "MIL",
-   "state": "in",
-   "detail": "14.4 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -474,7 +474,7 @@
    "away": "LAL",
    "home": "MIN",
    "state": "in",
-   "detail": "6:35 - 4th",
+   "detail": "44.2 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -515,7 +515,7 @@
    "away": "SAC",
    "home": "NOP",
    "state": "in",
-   "detail": "3:18 - 4th",
+   "detail": "21.3 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -556,7 +556,7 @@
    "away": "CHI",
    "home": "SAS",
    "state": "in",
-   "detail": "1:30 - 4th",
+   "detail": "9.0 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -871,7 +871,11 @@
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-18T19:20:01-05:00",
-   "result": null,
+   "result": {
+    "result": "W",
+    "actual": "0 threes",
+    "units": 1.2
+   },
    "links": null,
    "rank": null
   },
@@ -1030,7 +1034,11 @@
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-18T18:30:01-05:00",
-   "result": null,
+   "result": {
+    "result": "L",
+    "actual": "5 rebounds",
+    "units": -1.0
+   },
    "links": null,
    "rank": null
   },
@@ -1328,6 +1336,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-18T22:20:01-05:00",
- "status_at": "2026-12-18T22:20:01-05:00"
+ "generated_at": "2026-12-18T22:30:01-05:00",
+ "status_at": "2026-12-18T22:30:01-05:00"
 }
