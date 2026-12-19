@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-19T17:30:01-05:00",
+ "finished_at": "2026-12-19T17:40:02-05:00",
  "slate": "2026-12-19",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.3
+   "sec": 0.1
   },
   "rosters": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.3
+   "sec": 0.1
   },
   "lineups": {
    "ok": true,
@@ -88,7 +88,7 @@
   },
   {
    "n": 10,
-   "left": 60,
+   "left": 56,
    "status": "ok"
   },
   {
@@ -107,7 +107,7 @@
    "status": "ok"
   }
  ],
- "pool_left": 1488,
+ "pool_left": 1484,
  "plan": {
   "allowance": 16.0,
   "reads": [
@@ -133,7 +133,7 @@
   "made_at": "2026-12-19T05:00:00-05:00",
   "cost_per_read": 4
  },
- "spent_today": 32,
+ "spent_today": 36,
  "odds_note": "1 game(s) priced",
  "odds_errors": [],
  "unknown_teams": [],
@@ -157,7 +157,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50544324100",
-  "iteration": 5,
+  "iteration": 6,
   "chain_link": 123,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
   "run_started_at": "2026-12-19T16:53:45-05:00"
@@ -173,7 +173,7 @@
   "roi_pct": 2.6,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2026-12-19T17:30:01-05:00",
+  "at": "2026-12-19T17:40:02-05:00",
   "suspended_scopes": [
    "np1:*"
   ],
