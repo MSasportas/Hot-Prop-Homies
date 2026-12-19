@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 1544,
+   "pool_left": 1520,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -27,11 +27,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-18T19:30:00-05:00",
-  "last_read_at": "2026-12-18T19:20:01-05:00",
+  "next_read_at": null,
+  "last_read_at": "2026-12-18T19:40:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-18T19:28:55-05:00"
+   "at": "2026-12-18T19:40:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -39,17 +39,29 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-18T19:28:55-05:00",
+    "at": "2026-12-18T19:40:01-05:00",
     "confirmed": [
      "BKN",
      "BOS",
      "CHA",
+     "CHI",
      "CLE",
      "DET",
      "GS",
+     "HOU",
+     "LAC",
+     "LAL",
+     "MEM",
+     "MIA",
+     "MIL",
+     "MIN",
+     "NO",
      "NY",
      "OKC",
      "ORL",
+     "PHX",
+     "SA",
+     "SAC",
      "TOR",
      "UTAH",
      "WSH"
@@ -65,7 +77,7 @@
    "away": "OKC",
    "home": "CHA",
    "state": "in",
-   "detail": "4:16 - 1st",
+   "detail": "End of 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -114,7 +126,7 @@
    "away": "NYK",
    "home": "WAS",
    "state": "in",
-   "detail": "3:25 - 1st",
+   "detail": "9.8 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -159,7 +171,7 @@
    "away": "GSW",
    "home": "TOR",
    "state": "in",
-   "detail": "4:52 - 1st",
+   "detail": "End of 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -341,10 +353,10 @@
    "state": "pre",
    "detail": "12/18 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
-   "read_at": "2026-12-18T19:20:01-05:00",
+   "read_at": "2026-12-18T19:40:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -358,12 +370,16 @@
     {
      "read": "C",
      "at": "2026-12-18T19:20:01-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-18T19:40:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T19:20:01-05:00",
-   "final": false,
-   "next_check_at": "2026-12-18T19:30:00-05:00",
-   "next_check_read": "X30",
+   "last_check_at": "2026-12-18T19:40:01-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -378,10 +394,10 @@
    "state": "pre",
    "detail": "12/18 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
-   "read_at": "2026-12-18T19:20:01-05:00",
+   "read_at": "2026-12-18T19:40:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -395,12 +411,16 @@
     {
      "read": "C",
      "at": "2026-12-18T19:20:01-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-18T19:40:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T19:20:01-05:00",
-   "final": false,
-   "next_check_at": "2026-12-18T19:30:00-05:00",
-   "next_check_read": "X30",
+   "last_check_at": "2026-12-18T19:40:01-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -415,10 +435,10 @@
    "state": "pre",
    "detail": "12/18 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
-   "read_at": "2026-12-18T19:20:01-05:00",
+   "read_at": "2026-12-18T19:40:01-05:00",
    "picks": 2,
    "checks": [
     {
@@ -432,12 +452,16 @@
     {
      "read": "C",
      "at": "2026-12-18T19:20:01-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-18T19:40:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T19:20:01-05:00",
-   "final": false,
-   "next_check_at": "2026-12-18T19:30:00-05:00",
-   "next_check_read": "X30",
+   "last_check_at": "2026-12-18T19:40:01-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -452,10 +476,10 @@
    "state": "pre",
    "detail": "12/18 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
-   "read_at": "2026-12-18T19:20:01-05:00",
+   "read_at": "2026-12-18T19:40:01-05:00",
    "picks": 3,
    "checks": [
     {
@@ -469,15 +493,19 @@
     {
      "read": "C",
      "at": "2026-12-18T19:20:01-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-18T19:40:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T19:20:01-05:00",
-   "final": false,
-   "next_check_at": "2026-12-18T19:30:00-05:00",
-   "next_check_read": "X30",
+   "last_check_at": "2026-12-18T19:40:01-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
-    "away": false,
+    "away": true,
     "home": true
    }
   },
@@ -489,10 +517,10 @@
    "state": "pre",
    "detail": "12/18 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
-   "read_at": "2026-12-18T19:20:01-05:00",
+   "read_at": "2026-12-18T19:40:01-05:00",
    "picks": 1,
    "checks": [
     {
@@ -506,12 +534,16 @@
     {
      "read": "C",
      "at": "2026-12-18T19:20:01-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-18T19:40:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T19:20:01-05:00",
-   "final": false,
-   "next_check_at": "2026-12-18T19:30:00-05:00",
-   "next_check_read": "X30",
+   "last_check_at": "2026-12-18T19:40:01-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -526,10 +558,10 @@
    "state": "pre",
    "detail": "12/18 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
-   "read_at": "2026-12-18T19:20:01-05:00",
+   "read_at": "2026-12-18T19:40:01-05:00",
    "picks": 1,
    "checks": [
     {
@@ -543,12 +575,16 @@
     {
      "read": "C",
      "at": "2026-12-18T19:20:01-05:00"
+    },
+    {
+     "read": "D",
+     "at": "2026-12-18T19:40:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-18T19:20:01-05:00",
-   "final": false,
-   "next_check_at": "2026-12-18T19:30:00-05:00",
-   "next_check_read": "X30",
+   "last_check_at": "2026-12-18T19:40:01-05:00",
+   "final": true,
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -601,25 +637,14 @@
    "soft_fair": 0.5728,
    "id": "2026-12-18:401910136:3102530:threes:0.5:under",
    "counted": true,
-   "state": "starters",
-   "state_label": "Starters confirmed",
-   "price_final": true,
+   "state": "locked",
+   "state_label": "Locked",
+   "price_final": false,
    "pulled": null,
    "added_at": "2026-12-18T18:50:00-05:00",
    "result": null,
-   "links": {
-    "hardrock": {
-     "id": "4417574272833290634",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4417574272833290634",
-     "price": -155
-    },
-    "draftkings": {
-     "url": "https://sportsbook.draftkings.com/?outcomes=0QA398543791%232408978536_13L42648Q1-503844112Q20",
-     "price": -152,
-     "qualifies": false
-    }
-   },
-   "rank": 1
+   "links": null,
+   "rank": null
   },
   {
    "player": "Kevin Huerter",
@@ -665,25 +690,14 @@
    "soft_fair": 0.4565,
    "id": "2026-12-18:401910138:4066372:rebounds:2.5:under",
    "counted": true,
-   "state": "starters",
-   "state_label": "Starters confirmed",
-   "price_final": true,
+   "state": "locked",
+   "state_label": "Locked",
+   "price_final": false,
    "pulled": null,
    "added_at": "2026-12-18T18:00:01-05:00",
    "result": null,
-   "links": {
-    "hardrock": {
-     "id": "5254531930948501905",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5254531930948501905",
-     "price": 110
-    },
-    "draftkings": {
-     "url": "https://sportsbook.draftkings.com/?outcomes=0QA398541502%232408969648_13L42648Q1-9439206Q20",
-     "price": -104,
-     "qualifies": false
-    }
-   },
-   "rank": 2
+   "links": null,
+   "rank": null
   },
   {
    "player": "Michael Porter Jr.",
@@ -734,9 +748,9 @@
    "soft_fair": null,
    "id": "2026-12-18:401910143:4278104:threes:2.5:under",
    "counted": true,
-   "state": "clear",
-   "state_label": "Injury report clear",
-   "price_final": false,
+   "state": "starters",
+   "state_label": "Starters confirmed",
+   "price_final": true,
    "pulled": null,
    "added_at": "2026-12-18T18:30:01-05:00",
    "result": null,
@@ -752,7 +766,7 @@
      "qualifies": true
     }
    },
-   "rank": 3
+   "rank": 1
   },
   {
    "player": "Svi Mykhailiuk",
@@ -798,25 +812,14 @@
    "soft_fair": 0.4425,
    "id": "2026-12-18:401910136:3133602:threes:1.5:under",
    "counted": true,
-   "state": "starters",
-   "state_label": "Starters confirmed",
-   "price_final": true,
+   "state": "locked",
+   "state_label": "Locked",
+   "price_final": false,
    "pulled": null,
    "added_at": "2026-12-18T18:50:00-05:00",
    "result": null,
-   "links": {
-    "hardrock": {
-     "id": "1669604443951333770",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1669604443951333770",
-     "price": 110
-    },
-    "draftkings": {
-     "url": "https://sportsbook.draftkings.com/?outcomes=0QA398543897%232409243522_13L42648Q1-1691304831Q20",
-     "price": 119,
-     "qualifies": false
-    }
-   },
-   "rank": 4
+   "links": null,
+   "rank": null
   },
   {
    "player": "Jordan Goodwin",
@@ -862,9 +865,9 @@
    "soft_fair": 0.4292,
    "id": "2026-12-18:401910141:4278402:threes:1.5:under",
    "counted": true,
-   "state": "clear",
-   "state_label": "Injury report clear",
-   "price_final": false,
+   "state": "starters",
+   "state_label": "Starters confirmed",
+   "price_final": true,
    "pulled": null,
    "added_at": "2026-12-18T19:20:01-05:00",
    "result": null,
@@ -876,11 +879,11 @@
     },
     "draftkings": {
      "url": "https://sportsbook.draftkings.com/?outcomes=0QA398552382%232409333235_13L42648Q1-1691304831Q20",
-     "price": 119,
+     "price": 115,
      "qualifies": false
     }
    },
-   "rank": 5
+   "rank": 2
   },
   {
    "player": "Jake LaRavia",
@@ -926,9 +929,9 @@
    "soft_fair": 0.5437,
    "id": "2026-12-18:401910142:4592691:rebounds:4.5:under",
    "counted": true,
-   "state": "early",
-   "state_label": "Early",
-   "price_final": false,
+   "state": "starters",
+   "state_label": "Starters confirmed",
+   "price_final": true,
    "pulled": null,
    "added_at": "2026-12-18T18:30:01-05:00",
    "result": null,
@@ -944,7 +947,7 @@
      "qualifies": false
     }
    },
-   "rank": 6
+   "rank": 3
   },
   {
    "player": "Walker Kessler",
@@ -990,9 +993,9 @@
    "soft_fair": 0.4554,
    "id": "2026-12-18:401910142:4433136:rebounds:10.5:under",
    "counted": true,
-   "state": "early",
-   "state_label": "Early",
-   "price_final": false,
+   "state": "starters",
+   "state_label": "Starters confirmed",
+   "price_final": true,
    "pulled": null,
    "added_at": "2026-12-18T18:30:01-05:00",
    "result": null,
@@ -1008,7 +1011,7 @@
      "qualifies": false
     }
    },
-   "rank": 7
+   "rank": 4
   },
   {
    "player": "Ryan Rollins",
@@ -1054,9 +1057,9 @@
    "soft_fair": 0.5521,
    "id": "2026-12-18:401910141:4591725:rebounds:4.5:under",
    "counted": true,
-   "state": "clear",
-   "state_label": "Injury report clear",
-   "price_final": false,
+   "state": "starters",
+   "state_label": "Starters confirmed",
+   "price_final": true,
    "pulled": null,
    "added_at": "2026-12-18T18:30:01-05:00",
    "result": null,
@@ -1072,7 +1075,7 @@
      "qualifies": false
     }
    },
-   "rank": 8
+   "rank": 5
   },
   {
    "player": "Trey Lyles",
@@ -1118,9 +1121,9 @@
    "soft_fair": 0.5346,
    "id": "2026-12-18:401910142:3136196:rebounds:5.5:under",
    "counted": true,
-   "state": "clear",
-   "state_label": "Injury report clear",
-   "price_final": false,
+   "state": "starters",
+   "state_label": "Starters confirmed",
+   "price_final": true,
    "pulled": null,
    "added_at": "2026-12-18T19:20:01-05:00",
    "result": null,
@@ -1132,11 +1135,11 @@
     },
     "draftkings": {
      "url": "https://sportsbook.draftkings.com/?outcomes=0QA398534427%232409210329_13L42648Q1-459759634Q20",
-     "price": -137,
+     "price": -142,
      "qualifies": false
     }
    },
-   "rank": 9
+   "rank": 6
   },
   {
    "player": "Tobias Harris",
@@ -1182,9 +1185,9 @@
    "soft_fair": 0.4232,
    "id": "2026-12-18:401910144:6440:threes:0.5:under",
    "counted": true,
-   "state": "clear",
-   "state_label": "Injury report clear",
-   "price_final": false,
+   "state": "starters",
+   "state_label": "Starters confirmed",
+   "price_final": true,
    "pulled": null,
    "added_at": "2026-12-18T19:20:01-05:00",
    "result": null,
@@ -1196,11 +1199,11 @@
     },
     "draftkings": {
      "url": "https://sportsbook.draftkings.com/?outcomes=0QA398550112%232409016109_13L42648Q1-503844112Q20",
-     "price": 116,
+     "price": 117,
      "qualifies": false
     }
    },
-   "rank": 10
+   "rank": 7
   },
   {
    "player": "Derrick White",
@@ -1246,25 +1249,14 @@
    "soft_fair": 0.4857,
    "id": "2026-12-18:401910136:3078576:rebounds:3.5:under",
    "counted": true,
-   "state": "starters",
-   "state_label": "Starters confirmed",
-   "price_final": true,
+   "state": "locked",
+   "state_label": "Locked",
+   "price_final": false,
    "pulled": null,
    "added_at": "2026-12-18T18:50:00-05:00",
    "result": null,
-   "links": {
-    "hardrock": {
-     "id": "1609861380144497034",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1609861380144497034",
-     "price": -115
-    },
-    "draftkings": {
-     "url": "https://sportsbook.draftkings.com/?outcomes=0QA398544161%232408979060_13L42648Q1647990913Q20",
-     "price": -111,
-     "qualifies": false
-    }
-   },
-   "rank": 11
+   "links": null,
+   "rank": null
   },
   {
    "player": "Kenrich Williams",
@@ -1385,6 +1377,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-18T19:28:55-05:00",
- "status_at": "2026-12-18T19:28:55-05:00"
+ "generated_at": "2026-12-18T19:40:01-05:00",
+ "status_at": "2026-12-18T19:40:01-05:00"
 }
