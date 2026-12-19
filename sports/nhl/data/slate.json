@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-19",
- "generated_at": "2026-12-19T11:10:01-05:00",
- "status_at": "2026-12-19T11:10:01-05:00",
+ "generated_at": "2026-12-19T11:20:01-05:00",
+ "status_at": "2026-12-19T11:20:01-05:00",
  "valid_until": "2026-12-20T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-19T10:30:01-05:00",
-  "next_price_read_at": "2026-12-19T11:15:00-05:00",
+  "prices_at": "2026-12-19T11:20:01-05:00",
+  "next_price_read_at": "2026-12-19T11:30:00-05:00",
   "stats_built_at": "2026-12-17T01:20:01-05:00",
   "stats_through": "2026-12-16",
   "lineups_at": "2026-12-19T11:10:01-05:00",
@@ -16,11 +16,11 @@
   "stats_state": "behind",
   "last_run": {
    "ok": false,
-   "at": "2026-12-19T11:10:01-05:00",
+   "at": "2026-12-19T11:20:01-05:00",
    "failed_step": "stats"
   },
   "pool": {
-   "pulls_left": 2716,
+   "pulls_left": 2711,
    "keys": 9,
    "game_days_left": 10,
    "days_left": 13,
@@ -91,7 +91,7 @@
  "banners": [
   {
    "level": "warn",
-   "text": "Part of the last update failed at 11:10 AM (stats). Some of what is below may be older."
+   "text": "Part of the last update failed at 11:20 AM (stats). Some of what is below may be older."
   },
   {
    "level": "warn",
@@ -132,19 +132,20 @@
      {
       "pull": "B",
       "at": "2026-12-19T10:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-19T11:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-19T11:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": "stats behind",
    "excluded_teams": [
@@ -299,7 +300,7 @@
     },
     "home": {
      "name": "Logan Thompson",
-     "status": "expected"
+     "status": "confirmed"
     }
    },
    "checks": {
@@ -343,7 +344,7 @@
     },
     "home": {
      "name": "Jet Greaves",
-     "status": "expected"
+     "status": "confirmed"
     }
    },
    "checks": {
