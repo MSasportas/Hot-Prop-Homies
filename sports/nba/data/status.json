@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-20T18:00:04-05:00",
+ "finished_at": "2026-12-20T18:10:03-05:00",
  "slate": "2026-12-20",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.3
+   "sec": 0.2
   },
   "rosters": {
    "ok": true,
@@ -21,15 +21,15 @@
   },
   "odds": {
    "ok": true,
-   "sec": 3.0
+   "sec": 0.5
   },
   "engine": {
    "ok": true,
-   "sec": 2.2
+   "sec": 2.3
   },
   "grade": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.5
   },
   "clv": {
    "ok": true,
@@ -136,10 +136,10 @@
   "cost_per_read": 4
  },
  "spent_today": 348,
- "odds_note": "3 game(s) priced",
+ "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
- "graded_now": 0,
+ "graded_now": 1,
  "sources": {
   "espn": {
    "ok": 4,
@@ -150,7 +150,7 @@
    "failed": 0
   },
   "odds": {
-   "ok": 3,
+   "ok": 0,
    "failed": 0
   }
  },
@@ -159,7 +159,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50690121556",
-  "iteration": 3,
+  "iteration": 4,
   "chain_link": 158,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
   "run_started_at": "2026-12-20T17:44:05-05:00"
@@ -171,23 +171,23 @@
   "active": true,
   "rule": "pin_solo",
   "probation_lines": [],
-  "n": 174,
-  "roi_pct": 2.6,
+  "n": 175,
+  "roi_pct": 3.1,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2026-12-20T18:00:04-05:00",
+  "at": "2026-12-20T18:10:03-05:00",
   "suspended_scopes": [
    "np1:*"
   ],
   "scopes": {
    "pin_solo:*": {
-    "n": 174,
-    "units": 4.54,
-    "S": 1.0793,
+    "n": 175,
+    "units": 5.41,
+    "S": 0.8561,
     "S_max": 1.433,
     "h": 2.4,
-    "C": 1.1069,
-    "clv_closes": 78,
+    "C": 1.1037,
+    "clv_closes": 79,
     "clv_baseline": -0.0198,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
@@ -195,13 +195,13 @@
     "held": false
    },
    "pin_solo:rebounds": {
-    "n": 52,
-    "units": 3.39,
-    "S": 0.1823,
+    "n": 53,
+    "units": 4.26,
+    "S": 0.0,
     "S_max": 0.6196,
     "h": 2.8,
     "C": 0.0,
-    "clv_closes": 25,
+    "clv_closes": 26,
     "clv_baseline": null,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
