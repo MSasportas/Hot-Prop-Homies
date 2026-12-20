@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-20",
- "generated_at": "2026-12-20T05:32:39-05:00",
- "status_at": "2026-12-20T05:32:39-05:00",
+ "generated_at": "2026-12-20T06:00:01-05:00",
+ "status_at": "2026-12-20T06:00:01-05:00",
  "valid_until": "2026-12-21T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -9,15 +9,15 @@
   "next_price_read_at": "2026-12-20T06:30:00-05:00",
   "stats_built_at": "2026-12-17T01:20:01-05:00",
   "stats_through": "2026-12-16",
-  "lineups_at": "2026-12-20T05:00:00-05:00",
+  "lineups_at": "2026-12-20T06:00:01-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 0 of 2 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "behind",
   "last_run": {
-   "ok": true,
-   "at": "2026-12-20T05:32:39-05:00",
-   "failed_step": null
+   "ok": false,
+   "at": "2026-12-20T06:00:01-05:00",
+   "failed_step": "stats"
   },
   "pool": {
    "pulls_left": 2643,
@@ -105,6 +105,10 @@
   "tier": 4
  },
  "banners": [
+  {
+   "level": "warn",
+   "text": "Part of the last update failed at 6:00 AM (stats). Some of what is below may be older."
+  },
   {
    "level": "warn",
    "text": "Not covered tonight: ANA, BOS, BUF, CHI, COL, DAL, DET, EDM, LAK, NJD, NSH, NYI, NYR, OTT, PHI, SEA, TBL, WPG (stats behind)."
