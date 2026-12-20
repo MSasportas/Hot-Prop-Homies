@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-20",
- "generated_at": "2026-12-20T18:10:01-05:00",
- "status_at": "2026-12-20T18:10:01-05:00",
+ "generated_at": "2026-12-20T18:20:01-05:00",
+ "status_at": "2026-12-20T18:20:01-05:00",
  "valid_until": "2026-12-21T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-20T17:30:00-05:00",
-  "next_price_read_at": "2026-12-20T18:15:00-05:00",
+  "prices_at": "2026-12-20T18:20:01-05:00",
+  "next_price_read_at": "2026-12-20T18:30:00-05:00",
   "stats_built_at": "2026-12-17T01:20:01-05:00",
   "stats_through": "2026-12-16",
   "lineups_at": "2026-12-20T18:10:01-05:00",
@@ -16,11 +16,11 @@
   "stats_state": "behind",
   "last_run": {
    "ok": false,
-   "at": "2026-12-20T18:10:01-05:00",
+   "at": "2026-12-20T18:20:01-05:00",
    "failed_step": "stats"
   },
   "pool": {
-   "pulls_left": 2590,
+   "pulls_left": 2581,
    "keys": 9,
    "game_days_left": 9,
    "days_left": 12,
@@ -100,14 +100,14 @@
     "reason": "stats behind"
    }
   ],
-  "lines_checked": 116,
+  "lines_checked": 114,
   "flag_reads": 8,
   "tier": 4
  },
  "banners": [
   {
    "level": "warn",
-   "text": "Part of the last update failed at 6:10 PM (stats). Some of what is below may be older."
+   "text": "Part of the last update failed at 6:20 PM (stats). Some of what is below may be older."
   },
   {
    "level": "warn",
@@ -393,19 +393,20 @@
      {
       "pull": "B",
       "at": "2026-12-20T17:30:00-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-20T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-20T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": "stats behind",
    "excluded_teams": [
@@ -441,19 +442,20 @@
      {
       "pull": "B",
       "at": "2026-12-20T17:30:00-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-20T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-20T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": "2026-12-20T17:50:01-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": "stats behind",
    "excluded_teams": [
@@ -489,19 +491,20 @@
      {
       "pull": "B",
       "at": "2026-12-20T17:30:00-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-20T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-20T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": "stats behind",
    "excluded_teams": [
