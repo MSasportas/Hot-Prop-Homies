@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-20",
- "generated_at": "2026-12-20T11:50:49-05:00",
- "status_at": "2026-12-20T11:50:49-05:00",
+ "generated_at": "2026-12-20T12:00:01-05:00",
+ "status_at": "2026-12-20T12:00:01-05:00",
  "valid_until": "2026-12-21T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -15,9 +15,9 @@
   "lineups_state": "ok",
   "stats_state": "behind",
   "last_run": {
-   "ok": false,
-   "at": "2026-12-20T11:50:49-05:00",
-   "failed_step": "stats"
+   "ok": true,
+   "at": "2026-12-20T12:00:01-05:00",
+   "failed_step": null
   },
   "pool": {
    "pulls_left": 2628,
@@ -107,10 +107,6 @@
  "banners": [
   {
    "level": "warn",
-   "text": "Part of the last update failed at 11:50 AM (stats). Some of what is below may be older."
-  },
-  {
-   "level": "warn",
    "text": "Not covered tonight: ANA, BOS, BUF, CHI, COL, DAL, DET, EDM, LAK, NJD, NSH, NYI, NYR, OTT, PHI, SEA, TBL, WPG (stats behind)."
   }
  ],
@@ -185,7 +181,7 @@
     },
     "home": {
      "name": "Jeremy Swayman",
-     "status": "expected"
+     "status": "confirmed"
     }
    },
    "checks": {
@@ -405,7 +401,7 @@
    "goalies": {
     "away": {
      "name": "Dylan Garand",
-     "status": "expected"
+     "status": "confirmed"
     },
     "home": {
      "name": "Ilya Sorokin",
