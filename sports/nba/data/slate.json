@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 1196,
+   "pool_left": 1180,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -27,11 +27,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-20T16:45:00-05:00",
-  "last_read_at": "2026-12-20T16:30:01-05:00",
+  "next_read_at": "2026-12-20T17:00:00-05:00",
+  "last_read_at": "2026-12-20T16:50:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-20T16:40:03-05:00"
+   "at": "2026-12-20T16:50:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -39,7 +39,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-20T16:40:03-05:00",
+    "at": "2026-12-20T16:50:01-05:00",
     "confirmed": [
      "BKN",
      "HOU",
@@ -59,7 +59,7 @@
    "away": "WAS",
    "home": "BKN",
    "state": "in",
-   "detail": "4:52 - 3rd",
+   "detail": "2:10 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -116,7 +116,7 @@
    "away": "HOU",
    "home": "TOR",
    "state": "in",
-   "detail": "0.1 - 2nd",
+   "detail": "Halftime",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -177,7 +177,7 @@
    "away": "PHX",
    "home": "MEM",
    "state": "in",
-   "detail": "End of 1st",
+   "detail": "7:55 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -243,8 +243,8 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-20T16:30:01-05:00",
-   "picks": 0,
+   "read_at": "2026-12-20T16:50:01-05:00",
+   "picks": 1,
    "checks": [
     {
      "read": "X360",
@@ -265,12 +265,16 @@
     {
      "read": "B",
      "at": "2026-12-20T16:30:01-05:00"
+    },
+    {
+     "read": "X75",
+     "at": "2026-12-20T16:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-20T16:30:01-05:00",
+   "last_check_at": "2026-12-20T16:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-20T16:45:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-20T17:00:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -288,7 +292,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-20T16:30:01-05:00",
+   "read_at": "2026-12-20T16:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -310,12 +314,16 @@
     {
      "read": "B",
      "at": "2026-12-20T16:30:01-05:00"
+    },
+    {
+     "read": "X75",
+     "at": "2026-12-20T16:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-20T16:30:01-05:00",
+   "last_check_at": "2026-12-20T16:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-20T16:45:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-20T17:00:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -333,7 +341,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-20T16:00:03-05:00",
+   "read_at": "2026-12-20T16:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -347,12 +355,16 @@
     {
      "read": "X180",
      "at": "2026-12-20T16:00:03-05:00"
+    },
+    {
+     "read": "X135",
+     "at": "2026-12-20T16:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-20T16:00:03-05:00",
+   "last_check_at": "2026-12-20T16:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-20T16:45:00-05:00",
-   "next_check_read": "X135",
+   "next_check_at": "2026-12-20T17:30:00-05:00",
+   "next_check_read": "B",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -370,7 +382,7 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-20T16:00:03-05:00",
+   "read_at": "2026-12-20T16:50:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -384,12 +396,16 @@
     {
      "read": "X180",
      "at": "2026-12-20T16:00:03-05:00"
+    },
+    {
+     "read": "X135",
+     "at": "2026-12-20T16:50:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-20T16:00:03-05:00",
+   "last_check_at": "2026-12-20T16:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-20T16:45:00-05:00",
-   "next_check_read": "X135",
+   "next_check_at": "2026-12-20T17:30:00-05:00",
+   "next_check_read": "B",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -550,16 +566,77 @@
    "result": null,
    "links": null,
    "rank": null
+  },
+  {
+   "player": "Jaren Jackson Jr",
+   "pid": "4277961",
+   "team": "UTA",
+   "opp": "CLE",
+   "home": false,
+   "game_id": "401910152",
+   "start": "2026-12-20T18:00:00-05:00",
+   "bet": "Over 3.5 rebounds",
+   "market": "rebounds",
+   "side": "over",
+   "line": 3.5,
+   "price": 105,
+   "price_at": "2026-12-20T16:50:01-05:00",
+   "read": "X75",
+   "p": 0.4899,
+   "p_pct": 49,
+   "breakeven": 0.4878,
+   "breakeven_pct": 49,
+   "market_fair": null,
+   "n_books": 8,
+   "gap_ev": null,
+   "final_ev": 0.027,
+   "model_p": null,
+   "reason": "Pinnacle moved the over from +102 to -110 (46% to 49%). Hard Rock +105 is 0.4% better than Pinnacle's fair price.",
+   "rule": "pin_solo",
+   "pin_before": 0.4629,
+   "pin_after": 0.4899,
+   "pin_price_before": 102,
+   "pin_price_after": -110,
+   "others_move": 0.0,
+   "n_others": 8,
+   "ev_vs_pin": 0.0043,
+   "window": "90 \u2192 75 min",
+   "gap_vs_pin": 0.036,
+   "book": "hardrock",
+   "books": {
+    "hardrock": {
+     "ev_vs_pin": 0.0043,
+     "price": 105
+    }
+   },
+   "soft_fair": null,
+   "id": "2026-12-20:401910152:4277961:rebounds:3.5:over",
+   "counted": true,
+   "state": "clear",
+   "state_label": "Injury report clear",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-20T16:50:01-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "1764309078284304785",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1764309078284304785",
+     "price": 105
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA398994527%232411660915_13L42648Q11299195355Q20",
+     "price": -110,
+     "qualifies": false
+    }
+   },
+   "rank": 1
   }
  ],
- "empty": {
-  "text": "No picks yet today",
-  "why": "460 lines read. Pinnacle moved alone on 38, none of them bettable yet.",
-  "next": "2026-12-20T16:45:00-05:00"
- },
+ "empty": null,
  "counts": {
   "lines_read": 460,
-  "passing": 5,
+  "passing": 6,
   "games": 10
  },
  "safety_paused": false,
@@ -568,6 +645,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-20T16:40:03-05:00",
- "status_at": "2026-12-20T16:40:03-05:00"
+ "generated_at": "2026-12-20T16:50:01-05:00",
+ "status_at": "2026-12-20T16:50:01-05:00"
 }
