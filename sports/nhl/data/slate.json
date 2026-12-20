@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-20",
- "generated_at": "2026-12-20T18:40:02-05:00",
- "status_at": "2026-12-20T18:40:02-05:00",
+ "generated_at": "2026-12-20T18:50:01-05:00",
+ "status_at": "2026-12-20T18:50:01-05:00",
  "valid_until": "2026-12-21T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -9,15 +9,15 @@
   "next_price_read_at": "2026-12-20T19:15:00-05:00",
   "stats_built_at": "2026-12-17T01:20:01-05:00",
   "stats_through": "2026-12-16",
-  "lineups_at": "2026-12-20T18:30:01-05:00",
+  "lineups_at": "2026-12-20T18:50:01-05:00",
   "goalies_at": null,
-  "lineups_note": "Lineups posted for 6 of 18 teams checked so far.",
+  "lineups_note": "Lineups posted for 9 of 18 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "behind",
   "last_run": {
-   "ok": false,
-   "at": "2026-12-20T18:40:02-05:00",
-   "failed_step": "stats"
+   "ok": true,
+   "at": "2026-12-20T18:50:01-05:00",
+   "failed_step": null
   },
   "pool": {
    "pulls_left": 2576,
@@ -105,10 +105,6 @@
   "tier": 4
  },
  "banners": [
-  {
-   "level": "warn",
-   "text": "Part of the last update failed at 6:40 PM (stats). Some of what is below may be older."
-  },
   {
    "level": "warn",
    "text": "Not covered tonight: ANA, BOS, BUF, CHI, COL, DAL, DET, EDM, LAK, NJD, NSH, NYI, NYR, OTT, PHI, SEA, TBL, WPG (stats behind)."
@@ -371,8 +367,8 @@
    "home": "NJD",
    "start": "2026-12-20T19:00:00-05:00",
    "lineups": {
-    "away": "waiting",
-    "home": "waiting"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "goalies": {
     "away": {
@@ -401,8 +397,8 @@
     ],
     "next_read": null,
     "lineups_at": {
-     "away": null,
-     "home": null
+     "away": "2026-12-20T18:50:01-05:00",
+     "home": "2026-12-20T18:50:01-05:00"
     }
    },
    "started": false,
@@ -420,7 +416,7 @@
    "home": "NYI",
    "start": "2026-12-20T19:00:00-05:00",
    "lineups": {
-    "away": "waiting",
+    "away": "confirmed",
     "home": "confirmed"
    },
    "goalies": {
@@ -450,7 +446,7 @@
     ],
     "next_read": null,
     "lineups_at": {
-     "away": null,
+     "away": "2026-12-20T18:50:01-05:00",
      "home": "2026-12-20T17:50:01-05:00"
     }
    },
