@@ -958,3 +958,10 @@ Ids Z50a, Z50b. New: closed gap ideas compare HR to Pinnacle or to a median fair
 - Z50b WORST: HR price on side S strictly worse than the worst of the other books on S. Bet the OPPOSITE side at HR.
 - 95% CI (2 variants). CLV not computable (NHL has no read after C). Discovery = stored nights through 2026-12-15; forward from 2026-12-16. Bar for forward + Lab card: n >= 60, ROI > 0, controlled CI lo > 0.
 Code: sports/nhl/research/code/run51/z50.py.
+
+## Run 52 (Researcher, 2026-12-20 daily; registered before any test). HR MAIN LINE OFF PINNACLE'S MAIN LINE (line comparison, priority 2)
+Ids Z51a, Z51b. New: Z50 compared prices on the same line; Z47 cut by line level. Here the LINE itself differs: HR's main line (no-vig over closest to 0.5) vs Pinnacle's main line for the same player, shots, read C, both two-sided.
+- Z51a: HR line < Pinnacle line (HR is low): bet OVER at HR's line and price. Z51b: HR line > Pinnacle line: bet UNDER at HR's line. Price -200..+200, 1 bet per player/night, 1u flat, graded from box.
+- Rationale: a lower HR number is an easier over; if it is stale rather than priced in (juice), it is an edge. Falsifier: ROI <= 0 or CI lo <= 0.
+- Discovery through 2026-12-19, forward from 2026-12-20. Bar: n >= 60, ROI > 0, 95% CI lo > 0 (2 variants). CLV not computable (NHL).
+Code: sports/nhl/research/code/run52/z51.py.

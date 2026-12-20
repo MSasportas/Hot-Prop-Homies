@@ -1,3 +1,12 @@
+## 2026-12-20, Run 52 (Researcher scheduled daily; HR MAIN LINE OFF PINNACLE'S MAIN LINE, shots, priority 2)
+Registered before any test: Z51a/Z51b in HYPOTHESES.md (Run 52). Code research/code/run52/z51.py, output z51_results via stdout. Stored data only (68 odds nights), no key. Forward from 2026-12-20 (none yet).
+- Z51a HR line lower than Pinnacle's, bet over at HR: n198 121-77 -8.84u ROI -4.5% [90% CI -13.4,+3.8].
+- Z51b HR line higher than Pinnacle's, bet under at HR: n287 179-108 -7.61u ROI -2.7% [-10.2,+4.9].
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED. High win rates but the price already pays for the line gap; ROI negative both ways. No Lab card. READY FOR SHARP: no.**
+Forward re-score (run_all.sh ran clean; regenerated lab/fwd files not committed): Q16a (Q1b unders, 1 PM A read) n623 +10.1% [+4,+17] p .008, bar p < .0016 NOT met (p drifted up again from .003). Q1b all reads n1583 +4.2% p .043. Nothing READY FOR SHARP.
+Next: (1) re-run z51.py as nights accrue; (2) Engineer: lab_export.py TypeError still open.
+
 ## 2026-12-16, Run 51 (Researcher scheduled daily; HARD ROCK AS BEST/WORST PRICE IN THE MARKET, shots, priority 2)
 Registered before any test: Z50a/Z50b in HYPOTHESES.md (Run 51). Code research/code/run51/z50.py, output z50_results.txt. Stored data only (63 odds nights), no key. Forward from 2026-12-16 (none yet).
 - Z50a HR strictly best price on a side among >= 4 other books, bet that side: n1353 712-641 +10.47u ROI +0.8% [90% CI -3.4,+5.0], 95% [-4.2,+5.7].

@@ -1,3 +1,11 @@
+## 2026-12-20, Run 52b (Researcher scheduled daily; NBA PORT OF Z51: HR MAIN LINE OFF PINNACLE'S MAIN LINE, priority 2)
+Registered before any test: z51na/z51nb in HYPOTHESES.md (Run 52b). Code research/code/run52/nba_z51.py. Stored data only (53 nights), no key. Forward from 2026-12-20 (none yet).
+- z51na HR line below Pinnacle's, bet over at HR (4 markets): n1460 770-690 -116.44u ROI -8.0% [90% CI -11.3,-4.3] CLV_pin -9.6%.
+- z51nb HR line above Pinnacle's, bet under at HR: n809 442-367 -27.55u ROI -3.4% [-8.2,+1.5] CLV_pin -5.8%.
+**Verdict: FAILED. Off-line HR numbers are priced to compensate; the over side loses significantly. No Lab card. READY FOR SHARP: no.**
+Auto-scorer latest entry AH5 (2026-12-20, large solo moves): forward n193 -2.8%, CLV_pin -3.3%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) re-run nba_z51.py as nights accrue; (2) SHR1 scorer (Engineer) still pending.
+
 ## 2026-12-16, Run 51b (Researcher scheduled daily; NBA PORT OF Z50: HR AS BEST/WORST PRICE IN THE MARKET, priority 2)
 
 ## 2026-12-20, AH5 (auto; Large solo (4+ pt solo Pinnacle move))

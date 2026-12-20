@@ -408,3 +408,8 @@ Code: sports/nba/research/code/run50/nba_z49.py.
 ## Run 51b (Researcher, 2026-12-16 daily; registered before any test). NBA PORT OF Z50: HARD ROCK AS THE BEST OR WORST PRICE IN THE MARKET
 Ids z50na, z50nb. Same rules as NHL Z50a/Z50b on points, rebounds, assists, threes pooled, read C, same line, >= 4 other books listing that side, price -200..+200, 1 bet per player/market/night. z50na: HR strictly best price on side S, bet S. z50nb: HR strictly worst on side S, bet the opposite side at HR. CLV_pin vs the last read after C. Discovery through 2026-12-15; forward from 2026-12-16. Bar: n >= 60, ROI > 0, controlled CI lo > 0.
 Code: sports/nba/research/code/run51/nba_z50.py.
+
+## Run 52b (Researcher, 2026-12-20 daily; registered before any test). NBA PORT OF Z51: HR MAIN LINE OFF PINNACLE'S MAIN LINE
+Ids z51na, z51nb. Points, rebounds, assists, threes pooled, read C, HR main line vs Pinnacle main line (both two-sided). z51na: HR line < Pinnacle line, bet OVER at HR. z51nb: HR line > Pinnacle line, bet UNDER at HR. Price -200..+200, 1 bet per player/market/night, graded from box. CLV_pin vs last later Pinnacle read on HR's line where available.
+- Discovery through 2026-12-19, forward from 2026-12-20. Bar: n >= 60, ROI > 0, 95% CI lo > 0.
+Code: sports/nba/research/code/run52/nba_z51.py.
