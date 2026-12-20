@@ -1,11 +1,11 @@
 {
- "ok": true,
+ "ok": false,
  "slate_date": "2026-12-19",
- "started_at": "2026-12-19T21:12:44-05:00",
- "status_at": "2026-12-19T21:12:44-05:00",
- "finished_at": "2026-12-19T21:12:46-05:00",
+ "started_at": "2026-12-19T21:20:01-05:00",
+ "status_at": "2026-12-19T21:20:01-05:00",
+ "finished_at": "2026-12-19T21:20:03-05:00",
  "last_ok_at": "2026-12-19T21:12:44-05:00",
- "failed_step": null,
+ "failed_step": "stats",
  "steps": [
   {
    "step": "rules",
@@ -19,13 +19,13 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "waiting to retry"
+   "status": "failed",
+   "note": "NHL stats did not answer for 1 window(s)"
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "checked in the last 20 minutes"
+   "status": "ok",
+   "note": "2 of 2 team pages read"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "1 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 1 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "35 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -130,7 +130,7 @@
   },
   {
    "n": 4,
-   "left": 170
+   "left": 165
   },
   {
    "n": 5,
@@ -153,14 +153,14 @@
    "left": 500
   }
  ],
- "pool_total": 2660,
+ "pool_total": 2655,
  "allowance": 32.9277,
  "tier": 4,
  "budget_today": 296,
- "budget_used_today": 73,
+ "budget_used_today": 78,
  "prices_state": "ok",
- "prices_at": "2026-12-19T20:30:01-05:00",
- "next_price_read_at": "2026-12-19T21:15:00-05:00",
+ "prices_at": "2026-12-19T21:20:01-05:00",
+ "next_price_read_at": null,
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [
@@ -225,7 +225,7 @@
   }
  ],
  "stats_through": "2026-12-16",
- "lineups_at": "2026-12-19T21:00:01-05:00",
+ "lineups_at": "2026-12-19T21:20:01-05:00",
  "lineups_note": "Lineups posted for 14 of 18 teams checked so far.",
  "games_today": 9,
  "record_events": 542,
@@ -233,7 +233,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50569051713",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 15,
   "chain_started_at": "2026-12-19T13:52:54-05:00",
   "run_started_at": "2026-12-19T21:12:43-05:00"
@@ -246,7 +246,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-19T21:12:44-05:00",
+  "at": "2026-12-19T21:20:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
