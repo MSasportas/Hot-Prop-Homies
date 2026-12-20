@@ -1,3 +1,13 @@
+## 2026-12-20, Run 53 (Researcher scheduled daily; CROSS-MARKET PROPAGATION: PINNACLE SHOTS MOVE, HARD ROCK POINTS STILL, priority 4 (market propagation))
+Registered before any test: XM1a/XM1b in HYPOTHESES.md (Run 53). Code research/code/run53/xm1.py, output xm1_results.txt. Stored data only (68 odds nights), no key. Forward from 2026-12-20 (none graded yet).
+- XM1a FOLLOW (Pinnacle shots fair up/down >= 4 pts B->C on the same line; bet points in the same direction at HR, stale HR points): n5 3-2 +0.13u ROI +2.7% [90% CI -64,+69].
+- XM1b FADE (same rows, opposite side): n5 3-2 +1.13u ROI +22.7% [90% CI -63,+96].
+- CLV: not computable (NHL has no read after C).
+- Exploratory sensitivity, NOT registered, labelled only (xm1_sens_0.02.txt, xm1_sens_0.01.txt): 2-pt threshold XM1a n28 13-15 -14.7%, XM1b n25 -2.0%; 1-pt XM1a n73 39-34 -1.2% [-20,+18], XM1b n68 38-30 +9.9% [-11,+32]. No band clears zero with any margin.
+**Verdict: FAILED for lack of sample (underpowered). At the registered 4-pt threshold the trigger fires about 8 times in 68 nights, so the n >= 150 bar is out of reach for years. Below 2 pts nothing separates from zero. No Lab card. READY FOR SHARP: no.**
+Forward re-score: run_all.sh and score_fwd.py did not finish inside this session (score_fwd timed out at 500 s and did not rewrite research/fwd/scores.md, which is stale through 2026-12-01). Fresh Q16 scorer run: Q16a n402 +8.1% p .043 (bar p < .0016 not met); Q16b n417 +1.9% p .344. Caution for the Data Scientist: Q16a n read 402 today, 546 (Run 50) and 571 (Run 51) on earlier runs; the population has moved both ways between runs, so the earlier READY flag is not reproducible. Q1b/Q1g/Q1c/Q1h figures in this log are from earlier runs and not re-scored today.
+Next: (1) Engineer: score_fwd.py runtime (> 500 s) and the lab_export.py TypeError still open; (2) Data Scientist: explain the Q16a n history (402 / 546 / 571) before any READY flag; (3) CEO: XM1 at 4 pts is a watch-only idea for NHL; a re-registered lower threshold would need a new id; (4) re-run xm1.py as nights accrue.
+
 ## 2026-12-20, Run 52 (Researcher scheduled daily; HR MAIN LINE OFF PINNACLE'S MAIN LINE, shots, priority 2)
 Registered before any test: Z51a/Z51b in HYPOTHESES.md (Run 52). Code research/code/run52/z51.py, output z51_results via stdout. Stored data only (68 odds nights), no key. Forward from 2026-12-20 (none yet).
 - Z51a HR line lower than Pinnacle's, bet over at HR: n198 121-77 -8.84u ROI -4.5% [90% CI -13.4,+3.8].

@@ -413,3 +413,12 @@ Code: sports/nba/research/code/run51/nba_z50.py.
 Ids z51na, z51nb. Points, rebounds, assists, threes pooled, read C, HR main line vs Pinnacle main line (both two-sided). z51na: HR line < Pinnacle line, bet OVER at HR. z51nb: HR line > Pinnacle line, bet UNDER at HR. Price -200..+200, 1 bet per player/market/night, graded from box. CLV_pin vs last later Pinnacle read on HR's line where available.
 - Discovery through 2026-12-19, forward from 2026-12-20. Bar: n >= 60, ROI > 0, 95% CI lo > 0.
 Code: sports/nba/research/code/run52/nba_z51.py.
+
+## Run 53 (Researcher, 2026-12-20 daily; registered before any test). NBA CROSS-MARKET PROPAGATION: PINNACLE POINTS MOVE, HARD ROCK ASSISTS STILL
+Ids XM1na, XM1nb. NBA port of XM1a/b (NHL shots to points). Source market points, target market assists.
+- Rationale: points and assists share the same usage and minutes driver. When Pinnacle re-prices a player's points on news (role, minutes, starter status) and Hard Rock's assists line for him does not move, the assists price is stale. Falsifier: ROI <= 0 or CI lo <= 0.
+- Trigger (read B to read C, same player): Pinnacle main points line (fair closest to 0.5, two-sided, hold 0..0.15) on the SAME line at both reads, fair over moved by delta >= 0.04.
+- XM1na FOLLOW: delta > 0 bets assists OVER at Hard Rock's C price; delta < 0 bets assists UNDER. XM1nb FADE: the opposite side, same rows (context only).
+- Target condition: Hard Rock assists line unchanged B to C, and the bet side's Hard Rock price unchanged B to C. Price -200..+200, first per player per night, 1u flat, graded from box score.
+- Discovery through 2026-12-19; forward from 2026-12-20. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV_pin > 0 (vs the last Pinnacle read after C on the same line).
+Code: sports/nba/research/code/run53/nba_xm1.py.

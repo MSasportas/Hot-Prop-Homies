@@ -965,3 +965,12 @@ Ids Z51a, Z51b. New: Z50 compared prices on the same line; Z47 cut by line level
 - Rationale: a lower HR number is an easier over; if it is stale rather than priced in (juice), it is an edge. Falsifier: ROI <= 0 or CI lo <= 0.
 - Discovery through 2026-12-19, forward from 2026-12-20. Bar: n >= 60, ROI > 0, 95% CI lo > 0 (2 variants). CLV not computable (NHL).
 Code: sports/nhl/research/code/run52/z51.py.
+
+## Run 53 (Researcher, 2026-12-20 daily; registered before any test). CROSS-MARKET PROPAGATION: PINNACLE SHOTS MOVE, HARD ROCK POINTS STILL
+Ids XM1a, XM1b. New: no closed idea moves one market of a player and grades a different market of the same player (R11 compared saves to shots without a move; X37a follows points, not a cross-market move).
+- Rationale: shots are the leading input to points (goals plus assists come from shots and time on ice). If Pinnacle re-prices a player's shot line on news (role, linemate, PP time) and Hard Rock's points price for the same player does not move, the points price is stale. Falsifier: ROI <= 0 or CI lo <= 0.
+- Trigger (read B to read C, same player): Pinnacle main shots line (fair closest to 0.5, two-sided, hold 0..0.15) on the SAME line at both reads, fair over moved by delta >= 0.04 (about 4 pts).
+- XM1a FOLLOW: delta > 0 bets points OVER at Hard Rock's C price; delta < 0 bets points UNDER. XM1b FADE: the opposite side at the same price (companion, for context).
+- Target condition: Hard Rock points line unchanged B to C (same line, two-sided both reads) and the bet side's Hard Rock price unchanged B to C (stale). Price -200..+200, first per player per night, 1u flat, graded from shadow results.
+- Discovery = all stored nights through 2026-12-19. Forward from 2026-12-20. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0. CLV not computable (NHL has no read after C), so the CLV clause cannot be met and stays open.
+Code: sports/nhl/research/code/run53/xm1.py.

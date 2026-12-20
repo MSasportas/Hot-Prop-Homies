@@ -1,3 +1,13 @@
+## 2026-12-20, Run 53 (Researcher scheduled daily; NBA CROSS-MARKET PROPAGATION: PINNACLE POINTS MOVE, HARD ROCK ASSISTS STILL, priority 4 (market propagation))
+Registered before any test: XM1na/XM1nb in HYPOTHESES.md (Run 53). Code research/code/run53/nba_xm1.py, output nba_xm1_results.txt. Stored data only (53 odds nights), no key. Forward from 2026-12-20 (none graded yet).
+- XM1na FOLLOW (Pinnacle points fair up/down >= 4 pts B->C on the same line; bet assists the same direction at HR, stale HR assists): n48 25-23 -0.22u ROI -0.5% [90% CI -23.7,+22.3]; mean CLV_pin -5.6%.
+- XM1nb FADE (same rows, opposite side): n48 25-23 -0.49u ROI -1.0% [90% CI -24.3,+21.5]; mean CLV_pin -6.1%.
+- Exploratory sensitivity, NOT registered (nba_xm1_sens_0.02.txt, nba_xm1_sens_0.01.txt): 2-pt threshold FOLLOW n133 71-62 +0.2% [-13,+13], FADE n133 +3.1% [-11,+17]; 1-pt FOLLOW n249 -4.0% [-14,+6].
+- Observation (n small): after read C, Pinnacle's assists fair moves against the follow side on average (CLV_pin about -6%). The HR assists line does not look stale in the implied direction; it looks as if the book moved the other way later. Not a finding until it has a sample.
+**Verdict: FAILED (CI spans zero, CLV negative, n below bar). No Lab card. READY FOR SHARP: no.**
+Forward: none graded yet. The NBA auto-scorer's latest entry is AH5 (above): forward n193 -2.8%, CLV_pin -3.3%, BELOW BAR.
+Next: (1) re-run nba_xm1.py nightly; at about 0.9 triggers a night the 150-bar is roughly three weeks of forward nights; (2) if the CLV sign holds at n >= 100 forward, the Data Scientist should check whether HR assists is the book that follows Pinnacle late; (3) no new NBA market is stored beyond points, rebounds, assists, threes (combos, blocks and steals need a CEO proposal).
+
 ## 2026-12-20, Run 52b (Researcher scheduled daily; NBA PORT OF Z51: HR MAIN LINE OFF PINNACLE'S MAIN LINE, priority 2)
 Registered before any test: z51na/z51nb in HYPOTHESES.md (Run 52b). Code research/code/run52/nba_z51.py. Stored data only (53 nights), no key. Forward from 2026-12-20 (none yet).
 - z51na HR line below Pinnacle's, bet over at HR (4 markets): n1460 770-690 -116.44u ROI -8.0% [90% CI -11.3,-4.3] CLV_pin -9.6%.
