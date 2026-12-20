@@ -1,11 +1,11 @@
 {
- "ok": true,
- "slate_date": "2026-12-19",
- "started_at": "2026-12-20T04:32:30-05:00",
- "status_at": "2026-12-20T04:32:30-05:00",
- "finished_at": "2026-12-20T04:32:32-05:00",
+ "ok": false,
+ "slate_date": "2026-12-20",
+ "started_at": "2026-12-20T05:00:00-05:00",
+ "status_at": "2026-12-20T05:00:00-05:00",
+ "finished_at": "2026-12-20T05:00:08-05:00",
  "last_ok_at": "2026-12-20T04:32:30-05:00",
- "failed_step": null,
+ "failed_step": "stats",
  "steps": [
   {
    "step": "rules",
@@ -19,23 +19,23 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "waiting to retry"
+   "status": "failed",
+   "note": "NHL stats did not answer for 1 window(s)"
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "no game close enough"
+   "status": "ok",
+   "note": "2 of 2 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "2 team(s) changed"
   },
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "9 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 9 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -75,12 +75,12 @@
   {
    "step": "gamelogs",
    "status": "ok",
-   "note": "473 players"
+   "note": "477 players"
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "129 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -130,7 +130,7 @@
   },
   {
    "n": 4,
-   "left": 165
+   "left": 153
   },
   {
    "n": 5,
@@ -153,34 +153,44 @@
    "left": 500
   }
  ],
- "pool_total": 2655,
- "allowance": 32.9277,
+ "pool_total": 2643,
+ "allowance": 35.8784,
  "tier": 4,
- "budget_today": 296,
- "budget_used_today": 78,
+ "budget_today": 322,
+ "budget_used_today": 12,
  "prices_state": "ok",
- "prices_at": "2026-12-19T21:20:01-05:00",
- "next_price_read_at": null,
+ "prices_at": "2026-12-20T05:00:00-05:00",
+ "next_price_read_at": "2026-12-20T06:30:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
- "lineup_unmatched_names": [
-  "Elias Nils Pettersson"
- ],
+ "lineup_unmatched_names": [],
  "excluded_teams": [
+  {
+   "team": "ANA",
+   "reason": "stats behind"
+  },
   {
    "team": "BOS",
    "reason": "stats behind"
   },
   {
-   "team": "CBJ",
+   "team": "BUF",
    "reason": "stats behind"
   },
   {
-   "team": "CGY",
+   "team": "CHI",
+   "reason": "stats behind"
+  },
+  {
+   "team": "COL",
    "reason": "stats behind"
   },
   {
    "team": "DAL",
+   "reason": "stats behind"
+  },
+  {
+   "team": "DET",
    "reason": "stats behind"
   },
   {
@@ -192,19 +202,31 @@
    "reason": "stats behind"
   },
   {
-   "team": "MIN",
-   "reason": "stats behind"
-  },
-  {
-   "team": "MTL",
-   "reason": "stats behind"
-  },
-  {
    "team": "NJD",
    "reason": "stats behind"
   },
   {
-   "team": "STL",
+   "team": "NSH",
+   "reason": "stats behind"
+  },
+  {
+   "team": "NYI",
+   "reason": "stats behind"
+  },
+  {
+   "team": "NYR",
+   "reason": "stats behind"
+  },
+  {
+   "team": "OTT",
+   "reason": "stats behind"
+  },
+  {
+   "team": "PHI",
+   "reason": "stats behind"
+  },
+  {
+   "team": "SEA",
    "reason": "stats behind"
   },
   {
@@ -212,28 +234,22 @@
    "reason": "stats behind"
   },
   {
-   "team": "TOR",
-   "reason": "stats behind"
-  },
-  {
-   "team": "UTA",
-   "reason": "stats behind"
-  },
-  {
-   "team": "WSH",
+   "team": "WPG",
    "reason": "stats behind"
   }
  ],
  "stats_through": "2026-12-16",
- "lineups_at": "2026-12-19T21:50:01-05:00",
- "lineups_note": "Lineups posted for 14 of 18 teams checked so far.",
+ "lineups_at": "2026-12-20T05:00:00-05:00",
+ "lineups_note": "Lineups posted for 0 of 2 teams checked so far.",
  "games_today": 9,
  "record_events": 542,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50608017363",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 31,
   "chain_started_at": "2026-12-19T13:52:54-05:00",
   "run_started_at": "2026-12-20T04:32:29-05:00"
@@ -246,7 +262,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-20T04:32:30-05:00",
+  "at": "2026-12-20T05:00:00-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
