@@ -1,11 +1,11 @@
 {
- "ok": false,
+ "ok": true,
  "slate_date": "2026-12-20",
- "started_at": "2026-12-20T17:50:01-05:00",
- "status_at": "2026-12-20T17:50:01-05:00",
- "finished_at": "2026-12-20T17:50:04-05:00",
- "last_ok_at": "2026-12-20T17:30:00-05:00",
- "failed_step": "stats",
+ "started_at": "2026-12-20T18:03:23-05:00",
+ "status_at": "2026-12-20T18:03:23-05:00",
+ "finished_at": "2026-12-20T18:03:25-05:00",
+ "last_ok_at": "2026-12-20T18:03:23-05:00",
+ "failed_step": null,
  "steps": [
   {
    "step": "rules",
@@ -19,18 +19,18 @@
   },
   {
    "step": "stats",
-   "status": "failed",
-   "note": "NHL stats did not answer for 1 window(s)"
+   "status": "skipped",
+   "note": "waiting to retry"
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "10 of 10 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
-   "status": "ok",
-   "note": "3 team(s) changed"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "odds",
@@ -243,14 +243,16 @@
  "lineups_note": "Lineups posted for 6 of 18 teams checked so far.",
  "games_today": 9,
  "record_events": 542,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "50686965040",
-  "iteration": 5,
-  "chain_link": 7,
+  "run_id": "50692172912",
+  "iteration": 1,
+  "chain_link": 8,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
-  "run_started_at": "2026-12-20T17:12:56-05:00"
+  "run_started_at": "2026-12-20T18:03:21-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -260,7 +262,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-20T17:50:01-05:00",
+  "at": "2026-12-20T18:03:23-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
