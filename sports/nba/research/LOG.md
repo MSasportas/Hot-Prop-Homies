@@ -1,3 +1,12 @@
+## 2026-12-21, Run 54 (Researcher scheduled daily; NBA CROSS-MARKET: PINNACLE POINTS MOVE, HARD ROCK REBOUNDS STILL, priority 4)
+Registered before any test: XM2na/XM2nb in HYPOTHESES.md (Run 54). Code research/code/run54/nba_xm2.py. Stored data only (54 odds nights), no key. Forward from 2026-12-21 (none graded yet).
+- XM2na FOLLOW (Pinnacle points fair >= 4 pts B->C, bet HR rebounds same direction, stale HR price): n62 25-37 -14.73u ROI -23.8% [90% CI -41.6,-4.8] CLV_pin -5.6%.
+- XM2nb FADE: n62 25-37 -14.38u ROI -23.2% [-41.5,-4.1] CLV_pin -6.5%.
+- Exploratory, NOT registered: 2-pt threshold n165 both sides about -14% (CI below zero); 1-pt similar. Both directions lose, so this is a price/vig cost on rebounds after a move, not a directional signal.
+**Verdict: FAILED (both sides significantly negative, CLV negative). No Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry AH6 (2026-12-21, 90->45 window): forward n72 -6.4%, CLV_pin -3.9%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) no new NBA market stored beyond points/rebounds/assists/threes; (2) re-run nba_xm2.py as nights accrue.
+
 ## 2026-12-20, Run 53 (Researcher scheduled daily; NBA CROSS-MARKET PROPAGATION: PINNACLE POINTS MOVE, HARD ROCK ASSISTS STILL, priority 4 (market propagation))
 
 ## 2026-12-21, AH6 (auto; 90->45 window only)

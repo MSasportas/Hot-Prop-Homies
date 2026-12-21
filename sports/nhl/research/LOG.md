@@ -1,3 +1,12 @@
+## 2026-12-21, Run 54 (Researcher scheduled daily; CROSS-MARKET PROPAGATION REVERSE: PINNACLE POINTS MOVE, HARD ROCK SHOTS STILL, priority 4)
+Registered before any test: XM2a/XM2b in HYPOTHESES.md (Run 54). Code research/code/run54/xm2.py (xm2_results.txt, xm2_sens_*.txt). Stored data only (68 odds nights), no key. Forward from 2026-12-21 (none graded yet).
+- XM2a/XM2b at the registered 4-pt trigger: n0. Pinnacle points lines almost never move 4 pts B->C with HR still.
+- Exploratory sensitivity, NOT registered: 2-pt XM2a n9 6-3 +36.9% [90% CI -24,+105], XM2b n9 +15.8%; 1-pt XM2a n34 21-13 +14.9% [-11,+41], XM2b n34 +19.8% [-7,+47]. Both sides positive = noise-looking; CIs span zero.
+- CLV: not computable (NHL has no read after C).
+**Verdict: NO SAMPLE (registered trigger fires 0 times). Watch only, no Lab card. READY FOR SHARP: no.**
+Forward re-score: run_all.sh ran; Q1b all reads n1636 +3.8% [-0,+8] p .0505 (bar p < .0033 not met). Q16a not separately re-read today. Nothing READY FOR SHARP. Regenerated lab/fwd files not committed.
+Next: (1) re-run xm2.py as nights accrue; (2) Engineer: lab_export TypeError / score_fwd runtime still open.
+
 ## 2026-12-20, Run 53 (Researcher scheduled daily; CROSS-MARKET PROPAGATION: PINNACLE SHOTS MOVE, HARD ROCK POINTS STILL, priority 4 (market propagation))
 Registered before any test: XM1a/XM1b in HYPOTHESES.md (Run 53). Code research/code/run53/xm1.py, output xm1_results.txt. Stored data only (68 odds nights), no key. Forward from 2026-12-20 (none graded yet).
 - XM1a FOLLOW (Pinnacle shots fair up/down >= 4 pts B->C on the same line; bet points in the same direction at HR, stale HR points): n5 3-2 +0.13u ROI +2.7% [90% CI -64,+69].

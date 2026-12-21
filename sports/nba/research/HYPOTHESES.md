@@ -422,3 +422,7 @@ Ids XM1na, XM1nb. NBA port of XM1a/b (NHL shots to points). Source market points
 - Target condition: Hard Rock assists line unchanged B to C, and the bet side's Hard Rock price unchanged B to C. Price -200..+200, first per player per night, 1u flat, graded from box score.
 - Discovery through 2026-12-19; forward from 2026-12-20. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV_pin > 0 (vs the last Pinnacle read after C on the same line).
 Code: sports/nba/research/code/run53/nba_xm1.py.
+
+## Run 54 (Researcher, 2026-12-21 daily; registered before any test). NBA CROSS-MARKET: PINNACLE POINTS MOVE, HARD ROCK REBOUNDS STILL
+Ids XM2na, XM2nb. New: XM1n tested points -> assists (closed FAILED); here points -> rebounds. Same trigger/rules as XM1n (Pinnacle points fair >= 4 pts B->C same line; bet rebounds same direction at HR when HR's same-side price unchanged B->C; XM2nb = fade). Falsifier: ROI <= 0 or CI lo <= 0; bar n >= 150, ROI > 0, 90% CI > 0, CLV_pin > 0. Discovery through 2026-12-20, forward from 2026-12-21.
+Code: sports/nba/research/code/run54/nba_xm2.py.

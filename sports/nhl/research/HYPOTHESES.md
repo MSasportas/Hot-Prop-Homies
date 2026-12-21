@@ -974,3 +974,7 @@ Ids XM1a, XM1b. New: no closed idea moves one market of a player and grades a di
 - Target condition: Hard Rock points line unchanged B to C (same line, two-sided both reads) and the bet side's Hard Rock price unchanged B to C (stale). Price -200..+200, first per player per night, 1u flat, graded from shadow results.
 - Discovery = all stored nights through 2026-12-19. Forward from 2026-12-20. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0. CLV not computable (NHL has no read after C), so the CLV clause cannot be met and stays open.
 Code: sports/nhl/research/code/run53/xm1.py.
+
+## Run 54 (Researcher, 2026-12-21 daily; registered before any test). CROSS-MARKET PROPAGATION, REVERSE: PINNACLE POINTS MOVE, HARD ROCK SHOTS STILL
+Ids XM2a, XM2b. New: XM1 moved shots and graded points; XM2 moves the player's POINTS fair at Pinnacle (read B to C, same line, delta >= 0.04) and grades the Hard Rock SHOTS main line when its same-side price did not move B to C. Same rules, population and bar as XM1 (FOLLOW = XM2a, FADE = XM2b companion). Rationale: a points re-price signals news (role, PP time) that should also lift shots. Falsifier: ROI <= 0 or CI lo <= 0. Discovery through 2026-12-20, forward from 2026-12-21. CLV not computable (NHL).
+Code: sports/nhl/research/code/run54/xm2.py.
