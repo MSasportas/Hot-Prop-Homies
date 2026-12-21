@@ -1,11 +1,11 @@
 {
- "ok": false,
+ "ok": true,
  "slate_date": "2026-12-20",
- "started_at": "2026-12-20T23:20:01-05:00",
- "status_at": "2026-12-20T23:20:01-05:00",
- "finished_at": "2026-12-20T23:20:04-05:00",
- "last_ok_at": "2026-12-20T23:00:01-05:00",
- "failed_step": "stats",
+ "started_at": "2026-12-20T23:33:26-05:00",
+ "status_at": "2026-12-20T23:33:26-05:00",
+ "finished_at": "2026-12-20T23:33:29-05:00",
+ "last_ok_at": "2026-12-20T23:33:26-05:00",
+ "failed_step": null,
  "steps": [
   {
    "step": "rules",
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "failed",
-   "note": "NHL stats did not answer for 1 window(s)"
+   "status": "skipped",
+   "note": "waiting to retry"
   },
   {
    "step": "lineups",
@@ -246,11 +246,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "50723015450",
-  "iteration": 5,
-  "chain_link": 18,
+  "run_id": "50728839558",
+  "iteration": 1,
+  "chain_link": 19,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
-  "run_started_at": "2026-12-20T22:42:51-05:00"
+  "run_started_at": "2026-12-20T23:33:23-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -260,7 +260,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-20T23:20:01-05:00",
+  "at": "2026-12-20T23:33:26-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
