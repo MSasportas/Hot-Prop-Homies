@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 1036,
+   "pool_left": 1032,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -27,11 +27,11 @@
     "D"
    ]
   },
-  "next_read_at": "2026-12-20T20:30:00-05:00",
-  "last_read_at": "2026-12-20T19:40:01-05:00",
+  "next_read_at": "2026-12-20T20:45:00-05:00",
+  "last_read_at": "2026-12-20T20:30:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-20T20:20:01-05:00"
+   "at": "2026-12-20T20:30:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -39,7 +39,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-20T20:20:01-05:00",
+    "at": "2026-12-20T20:30:01-05:00",
     "confirmed": [
      "ATL",
      "BKN",
@@ -48,6 +48,7 @@
      "DET",
      "GS",
      "HOU",
+     "LAC",
      "MEM",
      "MIA",
      "MIL",
@@ -250,7 +251,7 @@
    "away": "UTA",
    "home": "CLE",
    "state": "in",
-   "detail": "2:54 - 4th",
+   "detail": "5.6 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -314,8 +315,8 @@
    "start": "2026-12-20T18:00:00-05:00",
    "away": "SAC",
    "home": "MIA",
-   "state": "in",
-   "detail": "2:15 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -380,7 +381,7 @@
    "away": "OKC",
    "home": "ATL",
    "state": "in",
-   "detail": "Halftime",
+   "detail": "7:27 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -441,7 +442,7 @@
    "away": "SAS",
    "home": "NOP",
    "state": "in",
-   "detail": "Halftime",
+   "detail": "9:37 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -502,7 +503,7 @@
    "away": "DET",
    "home": "BOS",
    "state": "in",
-   "detail": "7:15 - 1st",
+   "detail": "4:24 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -555,7 +556,7 @@
    "away": "GSW",
    "home": "MIL",
    "state": "in",
-   "detail": "6:27 - 1st",
+   "detail": "1:18 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -611,9 +612,9 @@
    "detail": "12/20 - 10:00 PM EST",
    "lineups": {
     "away": "expected",
-    "home": "expected"
+    "home": "confirmed"
    },
-   "read_at": "2026-12-20T18:00:04-05:00",
+   "read_at": "2026-12-20T20:30:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -623,16 +624,20 @@
     {
      "read": "X240",
      "at": "2026-12-20T18:00:04-05:00"
+    },
+    {
+     "read": "B",
+     "at": "2026-12-20T20:30:01-05:00"
     }
    ],
-   "last_check_at": "2026-12-20T18:00:04-05:00",
+   "last_check_at": "2026-12-20T20:30:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-20T20:30:00-05:00",
-   "next_check_read": "B",
+   "next_check_at": "2026-12-20T20:45:00-05:00",
+   "next_check_read": "X75",
    "paused": false,
    "injury_clear": {
     "away": false,
-    "home": true
+    "home": false
    }
   }
  ],
@@ -756,8 +761,8 @@
  ],
  "empty": {
   "text": "No picks yet today",
-  "why": "476 lines read. Pinnacle moved alone on 65, none of them bettable yet.",
-  "next": "2026-12-20T20:30:00-05:00"
+  "why": "476 lines read. Pinnacle moved alone on 67, none of them bettable yet.",
+  "next": "2026-12-20T20:45:00-05:00"
  },
  "counts": {
   "lines_read": 476,
@@ -770,6 +775,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-20T20:20:01-05:00",
- "status_at": "2026-12-20T20:20:01-05:00"
+ "generated_at": "2026-12-20T20:30:01-05:00",
+ "status_at": "2026-12-20T20:30:01-05:00"
 }
