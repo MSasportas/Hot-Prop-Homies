@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-21T17:00:00-05:00",
+ "finished_at": "2026-12-21T17:20:00-05:00",
  "slate": "2026-12-21",
  "ok": true,
  "steps": {
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.6
   },
   "lineups": {
    "ok": true,
@@ -25,7 +25,7 @@
   },
   "engine": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.3
   },
   "grade": {
    "ok": true,
@@ -159,7 +159,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50907928682",
-  "iteration": 2,
+  "iteration": 4,
   "chain_link": 191,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
   "run_started_at": "2026-12-21T16:54:22-05:00"
@@ -175,7 +175,7 @@
   "roi_pct": 3.7,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2026-12-21T17:00:00-05:00",
+  "at": "2026-12-21T17:20:00-05:00",
   "suspended_scopes": [
    "np1:*"
   ],
