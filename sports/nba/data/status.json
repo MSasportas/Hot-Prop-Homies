@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-20T20:30:01-05:00",
+ "finished_at": "2026-12-20T20:40:02-05:00",
  "slate": "2026-12-20",
  "ok": true,
  "steps": {
@@ -21,15 +21,15 @@
   },
   "odds": {
    "ok": true,
-   "sec": 1.1
+   "sec": 0.4
   },
   "engine": {
    "ok": true,
-   "sec": 2.1
+   "sec": 1.9
   },
   "grade": {
    "ok": true,
-   "sec": 0.5
+   "sec": 0.3
   },
   "clv": {
    "ok": true,
@@ -136,13 +136,13 @@
   "cost_per_read": 4
  },
  "spent_today": 408,
- "odds_note": "1 game(s) priced",
+ "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
- "graded_now": 0,
+ "graded_now": 1,
  "sources": {
   "espn": {
-   "ok": 4,
+   "ok": 3,
    "failed": 0
   },
   "rotowire": {
@@ -150,7 +150,7 @@
    "failed": 0
   },
   "odds": {
-   "ok": 1,
+   "ok": 0,
    "failed": 0
   }
  },
@@ -159,7 +159,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50705905580",
-  "iteration": 3,
+  "iteration": 4,
   "chain_link": 161,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
   "run_started_at": "2026-12-20T20:14:15-05:00"
@@ -171,23 +171,23 @@
   "active": true,
   "rule": "pin_solo",
   "probation_lines": [],
-  "n": 175,
-  "roi_pct": 3.1,
+  "n": 176,
+  "roi_pct": 3.7,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2026-12-20T20:30:01-05:00",
+  "at": "2026-12-20T20:40:02-05:00",
   "suspended_scopes": [
    "np1:*"
   ],
   "scopes": {
    "pin_solo:*": {
-    "n": 175,
-    "units": 5.41,
-    "S": 0.8561,
+    "n": 176,
+    "units": 6.46,
+    "S": 0.633,
     "S_max": 1.433,
     "h": 2.4,
-    "C": 1.1037,
-    "clv_closes": 79,
+    "C": 0.0,
+    "clv_closes": 80,
     "clv_baseline": -0.0198,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
@@ -195,13 +195,13 @@
     "held": false
    },
    "pin_solo:rebounds": {
-    "n": 53,
-    "units": 4.26,
+    "n": 54,
+    "units": 5.31,
     "S": 0.0,
     "S_max": 0.6196,
     "h": 2.8,
     "C": 0.0,
-    "clv_closes": 26,
+    "clv_closes": 27,
     "clv_baseline": null,
     "status": "ACTIVE",
     "live_from": "2026-10-28",
