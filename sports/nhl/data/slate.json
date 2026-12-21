@@ -1,26 +1,26 @@
 {
  "slate_date": "2026-12-21",
- "generated_at": "2026-12-21T17:20:01-05:00",
- "status_at": "2026-12-21T17:20:01-05:00",
+ "generated_at": "2026-12-21T17:30:01-05:00",
+ "status_at": "2026-12-21T17:30:01-05:00",
  "valid_until": "2026-12-22T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-21T13:20:01-05:00",
-  "next_price_read_at": "2026-12-21T17:30:00-05:00",
+  "prices_at": "2026-12-21T17:30:01-05:00",
+  "next_price_read_at": "2026-12-21T18:15:00-05:00",
   "stats_built_at": "2026-12-17T01:20:01-05:00",
   "stats_through": "2026-12-16",
-  "lineups_at": "2026-12-21T17:10:01-05:00",
+  "lineups_at": "2026-12-21T17:30:01-05:00",
   "goalies_at": null,
-  "lineups_note": "Lineups posted for 5 of 6 teams checked so far.",
+  "lineups_note": "Lineups posted for 6 of 6 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "behind",
   "last_run": {
    "ok": false,
-   "at": "2026-12-21T17:20:01-05:00",
+   "at": "2026-12-21T17:30:01-05:00",
    "failed_step": "stats"
   },
   "pool": {
-   "pulls_left": 2552,
+   "pulls_left": 2545,
    "keys": 9,
    "game_days_left": 8,
    "days_left": 11,
@@ -68,14 +68,14 @@
     "reason": "stats behind"
    }
   ],
-  "lines_checked": 17,
-  "flag_reads": 1,
+  "lines_checked": 50,
+  "flag_reads": 3,
   "tier": 4
  },
  "banners": [
   {
    "level": "warn",
-   "text": "Part of the last update failed at 5:20 PM (stats). Some of what is below may be older."
+   "text": "Part of the last update failed at 5:30 PM (stats). Some of what is below may be older."
   },
   {
    "level": "warn",
@@ -144,7 +144,7 @@
    "start": "2026-12-21T19:00:00-05:00",
    "lineups": {
     "away": "confirmed",
-    "home": "waiting"
+    "home": "confirmed"
    },
    "goalies": {
     "away": {
@@ -161,15 +161,19 @@
      {
       "pull": "A",
       "at": "2026-12-21T11:00:01-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-21T17:30:01-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-21T17:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-21T18:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-21T16:00:01-05:00",
-     "home": null
+     "home": "2026-12-21T17:30:01-05:00"
     }
    },
    "started": false,
@@ -205,11 +209,15 @@
      {
       "pull": "A",
       "at": "2026-12-21T11:00:01-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-21T17:30:01-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-21T17:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-21T18:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-21T16:00:01-05:00",
