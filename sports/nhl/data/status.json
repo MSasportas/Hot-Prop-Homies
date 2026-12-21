@@ -1,11 +1,11 @@
 {
- "ok": true,
- "slate_date": "2026-12-20",
- "started_at": "2026-12-21T04:32:50-05:00",
- "status_at": "2026-12-21T04:32:50-05:00",
- "finished_at": "2026-12-21T04:32:52-05:00",
+ "ok": false,
+ "slate_date": "2026-12-21",
+ "started_at": "2026-12-21T05:00:01-05:00",
+ "status_at": "2026-12-21T05:00:01-05:00",
+ "finished_at": "2026-12-21T05:00:04-05:00",
  "last_ok_at": "2026-12-21T04:32:50-05:00",
- "failed_step": null,
+ "failed_step": "stats",
  "steps": [
   {
    "step": "rules",
@@ -15,12 +15,12 @@
   {
    "step": "schedule",
    "status": "ok",
-   "note": "9 game(s) today"
+   "note": "5 game(s) today"
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "waiting to retry"
+   "status": "failed",
+   "note": "NHL stats did not answer for 1 window(s)"
   },
   {
    "step": "lineups",
@@ -40,7 +40,7 @@
   {
    "step": "market_menu",
    "status": "skipped",
-   "note": "read this week"
+   "note": "waits for pull A"
   },
   {
    "step": "featured",
@@ -75,7 +75,7 @@
   {
    "step": "gamelogs",
    "status": "ok",
-   "note": "477 players"
+   "note": "263 players"
   },
   {
    "step": "shadow",
@@ -154,71 +154,27 @@
   }
  ],
  "pool_total": 2571,
- "allowance": 35.8784,
+ "allowance": 39.5538,
  "tier": 4,
- "budget_today": 322,
- "budget_used_today": 84,
- "prices_state": "ok",
- "prices_at": "2026-12-20T19:20:01-05:00",
- "next_price_read_at": null,
+ "budget_today": 197,
+ "budget_used_today": 0,
+ "prices_state": "not_yet",
+ "prices_at": null,
+ "next_price_read_at": "2026-12-21T11:00:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [],
  "excluded_teams": [
   {
-   "team": "ANA",
+   "team": "CAR",
    "reason": "stats behind"
   },
   {
-   "team": "BOS",
+   "team": "CBJ",
    "reason": "stats behind"
   },
   {
-   "team": "BUF",
-   "reason": "stats behind"
-  },
-  {
-   "team": "CHI",
-   "reason": "stats behind"
-  },
-  {
-   "team": "COL",
-   "reason": "stats behind"
-  },
-  {
-   "team": "DAL",
-   "reason": "stats behind"
-  },
-  {
-   "team": "DET",
-   "reason": "stats behind"
-  },
-  {
-   "team": "EDM",
-   "reason": "stats behind"
-  },
-  {
-   "team": "LAK",
-   "reason": "stats behind"
-  },
-  {
-   "team": "NJD",
-   "reason": "stats behind"
-  },
-  {
-   "team": "NSH",
-   "reason": "stats behind"
-  },
-  {
-   "team": "NYI",
-   "reason": "stats behind"
-  },
-  {
-   "team": "NYR",
-   "reason": "stats behind"
-  },
-  {
-   "team": "OTT",
+   "team": "FLA",
    "reason": "stats behind"
   },
   {
@@ -226,28 +182,42 @@
    "reason": "stats behind"
   },
   {
-   "team": "SEA",
+   "team": "STL",
    "reason": "stats behind"
   },
   {
-   "team": "TBL",
+   "team": "TOR",
    "reason": "stats behind"
   },
   {
-   "team": "WPG",
+   "team": "UTA",
+   "reason": "stats behind"
+  },
+  {
+   "team": "VAN",
+   "reason": "stats behind"
+  },
+  {
+   "team": "VGK",
+   "reason": "stats behind"
+  },
+  {
+   "team": "WSH",
    "reason": "stats behind"
   }
  ],
  "stats_through": "2026-12-16",
- "lineups_at": "2026-12-20T19:30:01-05:00",
- "lineups_note": "Lineups posted for 9 of 18 teams checked so far.",
- "games_today": 9,
+ "lineups_at": null,
+ "lineups_note": null,
+ "games_today": 5,
  "record_events": 542,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50770867893",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 29,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
   "run_started_at": "2026-12-21T04:32:49-05:00"
@@ -260,7 +230,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-21T04:32:50-05:00",
+  "at": "2026-12-21T05:00:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
