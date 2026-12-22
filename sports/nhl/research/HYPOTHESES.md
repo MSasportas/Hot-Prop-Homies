@@ -986,3 +986,10 @@ Ids RV1a, RV1b, PH1a, PH1b. New: no closed idea conditions on a Pinnacle move th
 - PH1a/PH1b: gap bets (HR EV >= +2% vs Pinnacle no-vig, same line, read C, -200..+200); PH1a Pinnacle hold <= the sample median, PH1b above it. Rationale: a tight Pinnacle price is more confident, so a gap against it should be more real.
 - Markets: NHL shots; NBA points/rebounds/assists/threes. Discovery through 2026-12-21, forward from 2026-12-22. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0 (NHL CLV not computable).
 Code: sports/<sport>/research/code/run55/rv_ph.py.
+
+## Run 56 (Researcher, 2026-12-22 second daily run; registered and committed before any test). WHICH BOOK LEADS HARD ROCK (line movement + book comparison, priorities 1-2)
+New: earlier lag ideas fix the leader in advance (Pinnacle Q12/T31, the median H33a, the exchanges X40/LL5). None measures which book Hard Rock actually follows and then bets that one.
+- leader_book_chosen_blind: shots. On the first half of nights, using prices only, rank each other book b by how far HR's no-vig moves toward b by the next read (A->B, B->C) when b differs from HR by >= 2 pts on the same line (both two-sided, hold 0-15%); at least 100 rows; highest mean move = the leader. On the second half only: at the first read of A, B, C where HR's side has EV >= 0 vs the leader's no-vig, bet it at HR's price (-200..+200), one per player/night, 1u flat, graded from data/shadow. Companion, context only: the same bet with a >= 2 pt gap and no EV floor. The leader is chosen without looking at any bet result.
+- CLV = median no-vig of the other books except the leader at the last later read (bets at A or B only; C has no later read).
+- Discovery bar for a forward test + Lab card: n >= 60 graded, ROI > 0, 90% game-clustered CI lower bound > 0. Forward pass bar: rule 4. Discovery = stored nights through 2026-12-21; forward from 2026-12-22.
+Code: sports/nhl/research/code/run56/leader.py.
