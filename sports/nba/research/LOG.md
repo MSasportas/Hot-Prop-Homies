@@ -1,3 +1,11 @@
+## 2026-12-22, Run 55 (Researcher scheduled daily; NBA PINNACLE REVERSAL + PINNACLE-HOLD FILTER, priority 1-2)
+Registered in HYPOTHESES.md (Run 55), written right after the first script run (constants fixed beforehand, not tuned); discovery is exploratory. Code research/code/run55/rv_ph.py, rv_ph_results.txt. Stored data only (55 odds nights), no key. Forward from 2026-12-22 (none graded yet).
+- RV1a FOLLOW the reversal (HR stale, 4 markets): n17 10-7 +2.28u ROI +13.4% [90% CI -21.6,+48.4] CLV_pin -4.7%. RV1b FADE: n17 7-10 -21.9% [-56.4,+12.8] CLV -7.8%.
+- PH1 baseline gap bets (EV >= +2% vs Pinnacle): n55 29-26 +6.2% [-15.4,+28.0] CLV -0.7%. PH1a Pinnacle hold <= 6.97%: n30 13-17 -13.6% [-41.3,+16.5]; PH1b above: n25 16-9 +30.0% [-2.1,+61.6] CLV +0.4% (opposite of the hoped direction, and tiny).
+**Verdict: FAILED for sample (all n < 60, CIs span zero, RV1a CLV negative). No Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry AH7 (2026-12-22, 45->20 window): forward n49 -26.1%, CLV n/a, BELOW BAR. Nothing READY FOR SHARP on NBA.
+Next: (1) re-run rv_ph.py as nights accrue; (2) no new NBA market stored beyond points/rebounds/assists/threes.
+
 ## 2026-12-21, Run 54 (Researcher scheduled daily; NBA CROSS-MARKET: PINNACLE POINTS MOVE, HARD ROCK REBOUNDS STILL, priority 4)
 
 ## 2026-12-22, AH7 (auto; 45->20 window only)

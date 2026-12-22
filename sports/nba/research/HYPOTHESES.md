@@ -426,3 +426,11 @@ Code: sports/nba/research/code/run53/nba_xm1.py.
 ## Run 54 (Researcher, 2026-12-21 daily; registered before any test). NBA CROSS-MARKET: PINNACLE POINTS MOVE, HARD ROCK REBOUNDS STILL
 Ids XM2na, XM2nb. New: XM1n tested points -> assists (closed FAILED); here points -> rebounds. Same trigger/rules as XM1n (Pinnacle points fair >= 4 pts B->C same line; bet rebounds same direction at HR when HR's same-side price unchanged B->C; XM2nb = fade). Falsifier: ROI <= 0 or CI lo <= 0; bar n >= 150, ROI > 0, 90% CI > 0, CLV_pin > 0. Discovery through 2026-12-20, forward from 2026-12-21.
 Code: sports/nba/research/code/run54/nba_xm2.py.
+
+## Run 55 (Researcher, 2026-12-22 daily). PINNACLE REVERSAL + PINNACLE-HOLD FILTER ON GAP BETS (market signal, priority 1-2)
+NOTE: the registration was written in the same session right after the first script run (constants fixed in the script beforehand, nothing tuned after seeing output). Treat the discovery numbers as exploratory.
+Ids RV1a, RV1b, PH1a, PH1b. New: no closed idea conditions on a Pinnacle move that REVERSES (A->B then B->C); Z49 split gap bets by HR hold vs Pinnacle hold, not by Pinnacle's own hold level.
+- RV1a: Pinnacle main-line same-line fair moved A->B by >= 3 pts, then B->C by >= 2 pts the opposite way; bet the B->C direction at HR's C price when HR's same-side price is unchanged B->C (-200..+200, 1 per player/market/night, 1u). RV1b = opposite side (companion).
+- PH1a/PH1b: gap bets (HR EV >= +2% vs Pinnacle no-vig, same line, read C, -200..+200); PH1a Pinnacle hold <= the sample median, PH1b above it. Rationale: a tight Pinnacle price is more confident, so a gap against it should be more real.
+- Markets: NHL shots; NBA points/rebounds/assists/threes. Discovery through 2026-12-21, forward from 2026-12-22. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0 (NHL CLV not computable).
+Code: sports/<sport>/research/code/run55/rv_ph.py.

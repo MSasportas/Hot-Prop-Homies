@@ -1,3 +1,13 @@
+## 2026-12-22, Run 55 (Researcher scheduled daily; PINNACLE REVERSAL + PINNACLE-HOLD FILTER, shots, priority 1-2)
+Registered in HYPOTHESES.md (Run 55), written right after the first script run (constants fixed beforehand, not tuned); discovery is exploratory. Code research/code/run55/rv_ph.py, rv_ph_results.txt. Stored data only (69 odds nights), no key. Forward from 2026-12-22.
+- RV1a/RV1b (Pinnacle A->B move >= 3 pts then B->C reversal >= 2 pts, HR stale): n0 both. Trigger never fires on stored NHL nights.
+- PH1 baseline gap bets (EV >= +2% vs Pinnacle): n295 140-155 -8.66u ROI -2.9% [90% CI -12.6,+6.6].
+- PH1a Pinnacle hold <= 6.97% (median): n153 76-77 +2.62u ROI +1.7% [-11.4,+14.4]. PH1b hold above: n142 64-78 -11.29u ROI -7.9% [-22.0,+6.4].
+- CLV: not computable (NHL has no read after C).
+**Verdict: FAILED (RV1 no sample; PH1 CIs span zero, direction as hoped but small). Watch note only, no Lab card. READY FOR SHARP: no.**
+Forward re-score (run_all.sh ran clean; regenerated lab/fwd files not committed): Q16a n668 +9.2% [+3,+15] p .005, CLV +3.5%, registered bar p < .0016 NOT met. Q1b read A n947 +9.8% p .001; Q1b reads B/C -4.6%. MM3a -5.4%, MM5a -14.7%, NN2fa/fb -8.6%/-7.3%. Nothing READY FOR SHARP.
+Next: (1) re-run rv_ph.py as nights accrue; (2) Engineer: lab_export TypeError / score_fwd runtime still open.
+
 ## 2026-12-21, Run 54 (Researcher scheduled daily; CROSS-MARKET PROPAGATION REVERSE: PINNACLE POINTS MOVE, HARD ROCK SHOTS STILL, priority 4)
 Registered before any test: XM2a/XM2b in HYPOTHESES.md (Run 54). Code research/code/run54/xm2.py (xm2_results.txt, xm2_sens_*.txt). Stored data only (68 odds nights), no key. Forward from 2026-12-21 (none graded yet).
 - XM2a/XM2b at the registered 4-pt trigger: n0. Pinnacle points lines almost never move 4 pts B->C with HR still.
