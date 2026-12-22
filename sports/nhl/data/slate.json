@@ -1,12 +1,12 @@
 {
  "slate_date": "2026-12-21",
- "generated_at": "2026-12-21T19:23:20-05:00",
- "status_at": "2026-12-21T19:23:20-05:00",
+ "generated_at": "2026-12-21T19:30:01-05:00",
+ "status_at": "2026-12-21T19:30:01-05:00",
  "valid_until": "2026-12-22T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-21T18:20:01-05:00",
-  "next_price_read_at": "2026-12-21T19:30:00-05:00",
+  "prices_at": "2026-12-21T19:30:01-05:00",
+  "next_price_read_at": "2026-12-21T20:15:00-05:00",
   "stats_built_at": "2026-12-17T01:20:01-05:00",
   "stats_through": "2026-12-16",
   "lineups_at": "2026-12-21T19:20:01-05:00",
@@ -15,12 +15,12 @@
   "lineups_state": "ok",
   "stats_state": "behind",
   "last_run": {
-   "ok": true,
-   "at": "2026-12-21T19:23:20-05:00",
-   "failed_step": null
+   "ok": false,
+   "at": "2026-12-21T19:30:01-05:00",
+   "failed_step": "stats"
   },
   "pool": {
-   "pulls_left": 2538,
+   "pulls_left": 2533,
    "keys": 9,
    "game_days_left": 8,
    "days_left": 11,
@@ -68,11 +68,15 @@
     "reason": "stats behind"
    }
   ],
-  "lines_checked": 50,
-  "flag_reads": 3,
+  "lines_checked": 64,
+  "flag_reads": 4,
   "tier": 4
  },
  "banners": [
+  {
+   "level": "warn",
+   "text": "Part of the last update failed at 7:30 PM (stats). Some of what is below may be older."
+  },
   {
    "level": "warn",
    "text": "Not covered tonight: CAR, CBJ, FLA, PHI, STL, TOR, UTA, VAN, VGK, WSH (stats behind)."
@@ -255,11 +259,15 @@
      {
       "pull": "A",
       "at": "2026-12-21T11:00:01-05:00"
+     },
+     {
+      "pull": "B",
+      "at": "2026-12-21T19:30:01-05:00"
      }
     ],
     "next_read": {
-     "pull": "B",
-     "at": "2026-12-21T19:30:00-05:00"
+     "pull": "C",
+     "at": "2026-12-21T20:15:00-05:00"
     },
     "lineups_at": {
      "away": "2026-12-21T18:00:01-05:00",
