@@ -443,3 +443,4 @@ Correction: R28h and several LOG entries say combos are not stored. They are: po
 - Bars (3 variants, all): 1u flat, graded from box, 90% CI clustered by game. Discovery bar for a forward test + Lab card: n >= 60 graded, ROI > 0, 90% CI lower bound > 0. Forward pass bar: rule 4. CLV: leader_book_chosen_blind uses the median no-vig of the other books except the leader at the last later read; combos have no read after C, so CLV is not computable for them.
 - Discovery = stored nights through 2026-12-21; forward from 2026-12-22.
 Code: sports/nba/research/code/run56/.
+Finding (2026-12-22, discovery only): combo_consensus_gap n 2 (untestable). combo_vs_singles n 217 -1.9% [-12.2, +8.9]. leader_book_chosen_blind: leader ProphetX, n 990 -2.0% [-6.9, +3.0], CLV -2.4%. None clears the discovery bar; no Lab card.

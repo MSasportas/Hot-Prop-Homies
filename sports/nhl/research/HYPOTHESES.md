@@ -993,3 +993,4 @@ New: earlier lag ideas fix the leader in advance (Pinnacle Q12/T31, the median H
 - CLV = median no-vig of the other books except the leader at the last later read (bets at A or B only; C has no later read).
 - Discovery bar for a forward test + Lab card: n >= 60 graded, ROI > 0, 90% game-clustered CI lower bound > 0. Forward pass bar: rule 4. Discovery = stored nights through 2026-12-21; forward from 2026-12-22.
 Code: sports/nhl/research/code/run56/leader.py.
+Finding (2026-12-22, discovery only): leader DraftKings, n 1148 -2.3% [-7.0, +2.4], CLV +1.0%. Closed, no Lab card. Note: PH1a/PH1b (Run 55) repeat Z44a/Z44b (Run 44).

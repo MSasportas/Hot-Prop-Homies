@@ -1,3 +1,15 @@
+## 2026-12-22, Run 56 (Researcher, second daily run; NBA COMBO MARKETS (new, priority 4) + WHICH BOOK LEADS HARD ROCK (priority 1-2))
+READY FOR SHARP: no.
+Correction: earlier entries say no NBA market is stored beyond points, rebounds, assists and threes. Combos (P+R, P+A, R+A, PRA) have been stored at the 45-min read since 2026-12-07: 14 nights, 99 games, about 4,400 two-sided Hard Rock lines, 3-6+ other books on most of them. No pull needed.
+Registered and committed before any test: combo_consensus_gap, combo_vs_singles, leader_book_chosen_blind. Code code/run56/combo.py, leader.py. 55 odds nights, stored data only. Forward from 2026-12-22 (none yet).
+- Combo baseline, every Hard Rock main-line side: n 8750, ROI -6.3%, which is just Hard Rock's margin. Overs -9.6% [-13.3, -6.0], unders -2.9% [-6.6, +0.7].
+- combo_consensus_gap (Hard Rock 2%+ better than the other books' median): only 2 bets in 14 nights (2-0). Hard Rock copies the market on combos too. Untestable.
+- combo_vs_singles (combo line out of step with the player's own single lines by 3%+): n 217, 114-103, -4.16u, ROI -1.9% [-12.2, +8.9]. CLV not computable (combos have no read after 45 min). R+A was +11.8% (n 76, CI [-5.0, +29.0]): one of six cuts, noise until shown otherwise.
+- leader_book_chosen_blind: Hard Rock moves most toward ProphetX and Novig (+0.44 and +0.43 of a point per read on training nights, +0.54 and +0.42 on test nights) and little toward Pinnacle (+0.24, +0.18). The exchanges lead, but the drift is far smaller than Hard Rock's margin. Bet when Hard Rock beats ProphetX's fair (EV >= 0), test nights only: n 990, 497-493, -20.27u, ROI -2.0% [-6.9, +3.0], CLV -2.4%. By market (after the fact): points +8.5% [-2.3, +19.6] n 182, but its CLV is -3.8%, so it is not a lead.
+**Verdict: FAILED (combo_vs_singles, leader_book_chosen_blind); NO SAMPLE (combo_consensus_gap). No Lab card.**
+Forward: auto-scorer latest entry AH7 (45->20 window): forward n 49 -26.1%, below bar.
+Next: (1) re-run combo.py as nights accrue (about 7 games a night); (2) proposal for the CEO: save combos at the 20-min read as well, which is the only way to get a CLV on them (costs credits, Matt's call; not urgent, since the first test shows no edge); (3) Engineer: the nightly auto-scorer inserts its entry under the newest header instead of above it, which splits the entry below it.
+
 ## 2026-12-22, Run 55 (Researcher scheduled daily; NBA PINNACLE REVERSAL + PINNACLE-HOLD FILTER, priority 1-2)
 Registered in HYPOTHESES.md (Run 55), written right after the first script run (constants fixed beforehand, not tuned); discovery is exploratory. Code research/code/run55/rv_ph.py, rv_ph_results.txt. Stored data only (55 odds nights), no key. Forward from 2026-12-22 (none graded yet).
 - RV1a FOLLOW the reversal (HR stale, 4 markets): n17 10-7 +2.28u ROI +13.4% [90% CI -21.6,+48.4] CLV_pin -4.7%. RV1b FADE: n17 7-10 -21.9% [-56.4,+12.8] CLV -7.8%.
