@@ -259,12 +259,12 @@ class Suspension(LeashCase):
         self.assertTrue(r["active"])
         self.assertTrue(self.rules()["suspended"])
 
-    def test_only_one_alert_a_day_while_suspended(self):
+    def test_one_alert_per_suspension_then_quiet(self):
         self.trip()
         self.check(NOW + datetime.timedelta(hours=5))
         self.assertEqual(len(self.posts), 1)
         self.check(NOW + datetime.timedelta(hours=25))
-        self.assertEqual(len(self.posts), 2)
+        self.assertEqual(len(self.posts), 1)
 
     def test_the_archive_gets_one_suspended_event(self):
         self.trip()
