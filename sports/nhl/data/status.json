@@ -1,11 +1,11 @@
 {
- "ok": true,
- "slate_date": "2026-12-21",
- "started_at": "2026-12-22T04:33:14-05:00",
- "status_at": "2026-12-22T04:33:14-05:00",
- "finished_at": "2026-12-22T04:33:16-05:00",
+ "ok": false,
+ "slate_date": "2026-12-22",
+ "started_at": "2026-12-22T05:00:00-05:00",
+ "status_at": "2026-12-22T05:00:00-05:00",
+ "finished_at": "2026-12-22T05:00:09-05:00",
  "last_ok_at": "2026-12-22T04:33:14-05:00",
- "failed_step": null,
+ "failed_step": "stats",
  "steps": [
   {
    "step": "rules",
@@ -15,12 +15,12 @@
   {
    "step": "schedule",
    "status": "ok",
-   "note": "5 game(s) today"
+   "note": "11 game(s) today"
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "waiting to retry"
+   "status": "failed",
+   "note": "NHL stats did not answer for 1 window(s)"
   },
   {
    "step": "lineups",
@@ -75,7 +75,7 @@
   {
    "step": "gamelogs",
    "status": "ok",
-   "note": "263 players"
+   "note": "575 players"
   },
   {
    "step": "shadow",
@@ -154,21 +154,27 @@
   }
  ],
  "pool_total": 2518,
- "allowance": 39.5538,
+ "allowance": 41.9667,
  "tier": 4,
- "budget_today": 197,
- "budget_used_today": 53,
- "prices_state": "ok",
- "prices_at": "2026-12-21T21:20:01-05:00",
- "next_price_read_at": null,
+ "budget_today": 461,
+ "budget_used_today": 0,
+ "prices_state": "not_yet",
+ "prices_at": null,
+ "next_price_read_at": "2026-12-22T13:00:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
- "lineup_unmatched_names": [
-  "Elias Nils Pettersson"
- ],
+ "lineup_unmatched_names": [],
  "excluded_teams": [
   {
-   "team": "CAR",
+   "team": "ANA",
+   "reason": "stats behind"
+  },
+  {
+   "team": "BOS",
+   "reason": "stats behind"
+  },
+  {
+   "team": "BUF",
    "reason": "stats behind"
   },
   {
@@ -176,11 +182,55 @@
    "reason": "stats behind"
   },
   {
-   "team": "FLA",
+   "team": "CGY",
    "reason": "stats behind"
   },
   {
-   "team": "PHI",
+   "team": "DAL",
+   "reason": "stats behind"
+  },
+  {
+   "team": "DET",
+   "reason": "stats behind"
+  },
+  {
+   "team": "LAK",
+   "reason": "stats behind"
+  },
+  {
+   "team": "MIN",
+   "reason": "stats behind"
+  },
+  {
+   "team": "MTL",
+   "reason": "stats behind"
+  },
+  {
+   "team": "NJD",
+   "reason": "stats behind"
+  },
+  {
+   "team": "NSH",
+   "reason": "stats behind"
+  },
+  {
+   "team": "NYI",
+   "reason": "stats behind"
+  },
+  {
+   "team": "NYR",
+   "reason": "stats behind"
+  },
+  {
+   "team": "PIT",
+   "reason": "stats behind"
+  },
+  {
+   "team": "SEA",
+   "reason": "stats behind"
+  },
+  {
+   "team": "SJS",
    "reason": "stats behind"
   },
   {
@@ -188,15 +238,11 @@
    "reason": "stats behind"
   },
   {
+   "team": "TBL",
+   "reason": "stats behind"
+  },
+  {
    "team": "TOR",
-   "reason": "stats behind"
-  },
-  {
-   "team": "UTA",
-   "reason": "stats behind"
-  },
-  {
-   "team": "VAN",
    "reason": "stats behind"
   },
   {
@@ -204,23 +250,25 @@
    "reason": "stats behind"
   },
   {
-   "team": "WSH",
+   "team": "WPG",
    "reason": "stats behind"
   }
  ],
  "stats_through": "2026-12-16",
- "lineups_at": "2026-12-21T21:50:01-05:00",
- "lineups_note": "Lineups posted for 10 of 10 teams checked so far.",
- "games_today": 5,
+ "lineups_at": null,
+ "lineups_note": null,
+ "games_today": 11,
  "record_events": 542,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "51023254991",
-  "iteration": 1,
-  "chain_link": 78,
+  "run_id": "51024058777",
+  "iteration": 2,
+  "chain_link": 79,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
-  "run_started_at": "2026-12-22T04:33:13-05:00"
+  "run_started_at": "2026-12-22T04:37:20-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -230,7 +278,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-22T04:33:14-05:00",
+  "at": "2026-12-22T05:00:00-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
