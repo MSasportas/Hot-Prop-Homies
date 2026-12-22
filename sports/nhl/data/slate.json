@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-22",
- "generated_at": "2026-12-22T13:20:01-05:00",
- "status_at": "2026-12-22T13:20:01-05:00",
+ "generated_at": "2026-12-22T13:23:25-05:00",
+ "status_at": "2026-12-22T13:23:25-05:00",
  "valid_until": "2026-12-23T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -15,9 +15,9 @@
   "lineups_state": "not_yet",
   "stats_state": "behind",
   "last_run": {
-   "ok": false,
-   "at": "2026-12-22T13:20:01-05:00",
-   "failed_step": "stats"
+   "ok": true,
+   "at": "2026-12-22T13:23:25-05:00",
+   "failed_step": null
   },
   "pool": {
    "pulls_left": 2504,
@@ -121,10 +121,6 @@
   "tier": 4
  },
  "banners": [
-  {
-   "level": "warn",
-   "text": "Part of the last update failed at 1:20 PM (stats). Some of what is below may be older."
-  },
   {
    "level": "warn",
    "text": "Not covered tonight: ANA, BOS, BUF, CBJ, CGY, DAL, DET, LAK, MIN, MTL, NJD, NSH, NYI, NYR, PIT, SEA, SJS, STL, TBL, TOR, VGK, WPG (stats behind)."
