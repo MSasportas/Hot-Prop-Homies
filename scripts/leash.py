@@ -17,7 +17,7 @@ import reentry
 
 CONFIG_FILE = "leash.json"
 STATE_FILE = "leash.json"
-ALERT_REPEAT_H = 24
+WARN_REPEAT_H = 24
 DISCORD_TIMEOUT_S = 5
 CLV_DIR = "clv"
 GRADED_RESULTS = ("W", "L")
@@ -136,12 +136,16 @@ def rule_held(rules, rule_path):
     return isinstance(block, dict) and block.get("active") is False
 
 
-def scope_label(scope_id):
-    """Plain words for the page: "gap_guard:points" -> "points", "gap_guard:*" -> "all picks", "np1:*" -> "NP1"."""
+def scope_label(scope_id, rule_labels=None):
+    """Plain words for the page: "gap_guard:points" -> "points", "gap_guard:*" -> "all picks", "np1:*" -> the rule's Record label
+    ("pro books vs casual"). `rule_labels` is the sport's record.RULE_LABEL; a rule without one reads as its code."""
     rule, market = scope_id.split(":", 1) if ":" in scope_id else (scope_id, scope_id)
     if market != "*":
         return market
-    return "all picks" if rule in BASE_RULES else rule.upper()
+    if rule in BASE_RULES:
+        return "all picks"
+    label = (rule_labels or {}).get(rule)
+    return label.lower() if label else rule.upper()
 
 
 def probation_text(n, limit):
@@ -228,8 +232,8 @@ def scope_live_from(scope, st):
 
 def check(sport, rule_id, now, sport_dir, env, post=None):
     """Run the leash for one sport. env: dict(common, record, odds, rule_path, default_market).
-    Returns the old kill-gate keys for the rule-level scope plus `scopes`. Sends Discord on a new suspension, a new WATCH, and at
-    most once per ALERT_REPEAT_H while a scope stays suspended."""
+    Returns the old kill-gate keys for the rule-level scope plus `scopes`. Sends Discord once per suspension (never repeated while
+    it stays suspended), and a WATCH at most once per WARN_REPEAT_H."""
     common, record, odds = env["common"], env["record"], env["odds"]
     post = post or (lambda text: discord_post(text, common))
     base = sport_dir or common.ROOT
@@ -272,11 +276,11 @@ def check(sport, rule_id, now, sport_dir, env, post=None):
         if st.get("suspended"):
             if env.get("paper_bets"):
                 reentry.write_summary(common.dpath(), sid, env["paper_bets"](scope, st["pulled_on"]), common.iso(now))
-            if _hours_since(st.get("last_alert_at"), now, common) >= ALERT_REPEAT_H:
+            if not st.get("last_alert_at"):
                 post(suspend_text(sport, sid, res["n"], res["units"]))
                 st["last_alert_at"] = common.iso(now)
         elif res["warn"]:
-            if _hours_since(st.get("last_warn_at"), now, common) >= ALERT_REPEAT_H:
+            if _hours_since(st.get("last_warn_at"), now, common) >= WARN_REPEAT_H:
                 post(watch_text(sport, sid, res["h"]))
                 st["last_warn_at"] = common.iso(now)
         res["suspended"] = bool(st.get("suspended"))

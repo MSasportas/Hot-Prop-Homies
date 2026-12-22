@@ -17,7 +17,7 @@ def check(sport, rule_id, now, sport_dir=None):
 
 def scope_label(scope_id):
     """Page words for a scope id: the whole rule, or the one market."""
-    return leash.scope_label(scope_id)
+    return leash.scope_label(scope_id, record.RULE_LABEL)
 
 
 def restore(scope_id, now, sport_dir=None):

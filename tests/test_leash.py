@@ -259,12 +259,12 @@ class Suspension(LeashCase):
         self.assertTrue(r["active"])
         self.assertTrue(self.rules()["suspended"])
 
-    def test_only_one_alert_a_day_while_suspended(self):
+    def test_one_alert_per_suspension_then_quiet(self):
         self.trip()
         self.check(NOW + datetime.timedelta(hours=5))
         self.assertEqual(len(self.posts), 1)
         self.check(NOW + datetime.timedelta(hours=25))
-        self.assertEqual(len(self.posts), 2)
+        self.assertEqual(len(self.posts), 1)
 
     def test_the_archive_gets_one_suspended_event(self):
         self.trip()
@@ -481,7 +481,8 @@ class RuleScopes(LeashCase):
         self.assertFalse(self.common.read_json(self.rules_path)["np1"]["suspended"])
 
     def test_label_of_a_new_rules_scope(self):
-        self.assertEqual((leash.scope_label("np1:*"), leash.scope_label("q24:*")), ("NP1", "Q24"))
+        labels = {"np1": "Pro books vs casual"}
+        self.assertEqual((leash.scope_label("np1:*", labels), leash.scope_label("q24:*")), ("pro books vs casual", "Q24"))
 
 
 
