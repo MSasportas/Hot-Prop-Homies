@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-21T22:20:03-05:00",
+ "finished_at": "2026-12-21T22:30:01-05:00",
  "slate": "2026-12-21",
  "ok": true,
  "steps": {
@@ -13,11 +13,11 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.2
   },
   "lineups": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.0
   },
   "odds": {
    "ok": true,
@@ -29,7 +29,7 @@
   },
   "grade": {
    "ok": true,
-   "sec": 0.5
+   "sec": 0.6
   },
   "clv": {
    "ok": true,
@@ -37,7 +37,7 @@
   },
   "kill_gate": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.0
   }
  },
  "keys": [
@@ -139,14 +139,14 @@
  "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
- "graded_now": 0,
+ "graded_now": 2,
  "sources": {
   "espn": {
    "ok": 4,
    "failed": 0
   },
   "rotowire": {
-   "ok": 1,
+   "ok": 0,
    "failed": 0
   },
   "odds": {
@@ -159,7 +159,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "50957931940",
-  "iteration": 4,
+  "iteration": 5,
   "chain_link": 197,
   "chain_started_at": "2026-12-16T03:03:40-05:00",
   "run_started_at": "2026-12-21T21:54:01-05:00"
@@ -171,19 +171,19 @@
   "active": true,
   "rule": "pin_solo",
   "probation_lines": [],
-  "n": 176,
-  "roi_pct": 3.7,
+  "n": 178,
+  "roi_pct": 2.5,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2026-12-21T22:20:03-05:00",
+  "at": "2026-12-21T22:30:01-05:00",
   "suspended_scopes": [
    "np1:*"
   ],
   "scopes": {
    "pin_solo:*": {
-    "n": 176,
-    "units": 6.46,
-    "S": 0.633,
+    "n": 178,
+    "units": 4.46,
+    "S": 1.0463,
     "S_max": 1.433,
     "h": 2.4,
     "C": 0.0,
@@ -195,9 +195,9 @@
     "held": false
    },
    "pin_solo:rebounds": {
-    "n": 54,
-    "units": 5.31,
-    "S": 0.0,
+    "n": 55,
+    "units": 4.31,
+    "S": 0.1744,
     "S_max": 0.6196,
     "h": 2.8,
     "C": 0.0,
@@ -237,10 +237,10 @@
     "held": false
    },
    "pin_solo:threes": {
-    "n": 34,
-    "units": 7.21,
-    "S": 0.8802,
-    "S_max": 0.8802,
+    "n": 35,
+    "units": 6.21,
+    "S": 1.1192,
+    "S_max": 1.1192,
     "h": 2.8,
     "C": 0.0,
     "clv_closes": 17,
