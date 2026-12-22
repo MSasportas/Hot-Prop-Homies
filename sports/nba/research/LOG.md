@@ -1,4 +1,13 @@
 ## 2026-12-21, Run 54 (Researcher scheduled daily; NBA CROSS-MARKET: PINNACLE POINTS MOVE, HARD ROCK REBOUNDS STILL, priority 4)
+
+## 2026-12-22, AH7 (auto; 45->20 window only)
+Filter: MOVES in the 45->20 minute window. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 21 nights): n 104 graded 104 54-50 -4.38u ROI -4.2% CLV_pin - (n 0)
+Discovery FAIR (ev_pin>=0): n 10 graded 10 7-3 +3.47u ROI +34.7% CLV_pin - (n 0)
+Forward (>=2026-11-10, 10 nights): n 49 graded 49 20-29 -12.78u ROI -26.1% CLV_pin - (n 0)
+Forward FAIR: n 1 graded 1 0-1 -1.00u ROI -100.0% CLV_pin - (n 0)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered before any test: XM2na/XM2nb in HYPOTHESES.md (Run 54). Code research/code/run54/nba_xm2.py. Stored data only (54 odds nights), no key. Forward from 2026-12-21 (none graded yet).
 - XM2na FOLLOW (Pinnacle points fair >= 4 pts B->C, bet HR rebounds same direction, stale HR price): n62 25-37 -14.73u ROI -23.8% [90% CI -41.6,-4.8] CLV_pin -5.6%.
 - XM2nb FADE: n62 25-37 -14.38u ROI -23.2% [-41.5,-4.1] CLV_pin -6.5%.
