@@ -16,6 +16,7 @@ sys.path.insert(0, HERE)
 import common  # noqa: E402
 import espn  # noqa: E402
 import record  # noqa: E402
+import reentry  # noqa: E402
 import run  # noqa: E402
 from world import World, install_fixture  # noqa: E402
 
@@ -206,7 +207,7 @@ class RecordCuts(unittest.TestCase):
             n = sum(r["w"] + r["l"] for r in c["rows"])
             if c["key"] == "edge":     # edge = Hard Rock vs Pinnacle's fair price: a pick another rule made (NP1, no Pinnacle price) has none
                 other = sum(1 for night in rec["nights"] for e in night["entries"]
-                            if e.get("rule", "pin_solo") != "pin_solo" and e["result"] in ("W", "L") and not e.get("pulled"))
+                            if e.get("rule", "pin_solo") != "pin_solo" and e["result"] in ("W", "L"))
                 self.assertEqual(n + other, hd["n"], c["key"])
             elif c["key"] in ("market", "price"):
                 self.assertEqual(n, hd["n"], c["key"])
@@ -235,7 +236,9 @@ class LabConfig(unittest.TestCase):
         retired = {ev["id"] for ev in events if ev["event"] == "retired"}      # the archive also logs "ready" events for tracks that stay live
         original = (["fast_checks", "pin_judge", "threes_judge"] + ["AH%d" % i for i in range(1, 16)]
                     + ["NP1", "NP2", "NP3", "under_avg_skip", "LVA2", "NP4", "DM1", "DM2", "DM3", "SHR1"])
-        self.assertEqual(ids, [i for i in original if i not in retired])      # auto-retirement removes tracks, never reorders; new tracks are appended
+        # a leash suspension appends a re-test track (scripts/reentry.py); the original tracks are checked without them
+        self.assertEqual([i for i in ids if not i.startswith(reentry.TRACK_PREFIX)],
+                         [i for i in original if i not in retired])             # auto-retirement removes tracks, never reorders; new tracks are appended
         for t in doc["tests"]:
             for k in ("id", "title", "rule", "summary", "need", "gate"):
                 self.assertIn(k, t)

@@ -1693,8 +1693,11 @@ function engineBanners(list) {
   if (trial.length) out.unshift(trialBanner(trial));
   return out;
 }
+/* plain names for the rules an older data file still names by code in the paused line ("paused: NP1." -> "paused: pro books vs casual.") */
+var PAUSED_RULE_NAMES = { NP1: 'pro books vs casual', Q24: '1 PM price' };
+function plainPausedRule(text) { return text.replace(/(paused: )(NP1|Q24)\b/, function (_, lead, code) { return lead + PAUSED_RULE_NAMES[code]; }); }
 function engineBanner(b) {
-  var text = noDK(str(isObj(b) ? b.text : b)); if (!text) return null;
+  var text = plainPausedRule(noDK(str(isObj(b) ? b.text : b))); if (!text) return null;
   var m = /^(.+?[.:])\s+(.+)$/.exec(text);
   return banner(isObj(b) ? b.level : 'warn', m ? m[1] : text, m ? m[2] : '');
 }

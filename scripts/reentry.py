@@ -32,7 +32,7 @@ def track_for(scope_id, sport, pulled_on, pulls):
             "rule": "The pulled %s rule (%s), run on paper from %s: the same picks it would have made, fresh bets only." % (scope_id, sport.upper(), pulled_on),
             "summary": summary_rel(scope_id), "stats": STATS_KEY, "need": NEED, "first_seen": pulled_on,
             "reentry": {"scope": scope_id, "from": pulled_on, "pulls": pulls},
-            "name": "Back from the leash: %s" % where, "plain": "Paper picks of the pulled rule since it was stopped",
+            "name": "Re-test: %s" % where, "plain": "Paper picks of the pulled rule since it was stopped",
             "why": "Stopped by the leash. It can come back only by passing the test again on fresh bets.", "outcome": "review",
             "gate": "Ready after 7 days and 40+ fresh bets in profit (z 1.28; 1.65 after a second pull)."}
 

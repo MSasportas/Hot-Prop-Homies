@@ -481,7 +481,8 @@ class RuleScopes(LeashCase):
         self.assertFalse(self.common.read_json(self.rules_path)["np1"]["suspended"])
 
     def test_label_of_a_new_rules_scope(self):
-        self.assertEqual((leash.scope_label("np1:*"), leash.scope_label("q24:*")), ("NP1", "Q24"))
+        labels = {"np1": "Pro books vs casual"}
+        self.assertEqual((leash.scope_label("np1:*", labels), leash.scope_label("q24:*")), ("pro books vs casual", "Q24"))
 
 
 

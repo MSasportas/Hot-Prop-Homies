@@ -136,12 +136,16 @@ def rule_held(rules, rule_path):
     return isinstance(block, dict) and block.get("active") is False
 
 
-def scope_label(scope_id):
-    """Plain words for the page: "gap_guard:points" -> "points", "gap_guard:*" -> "all picks", "np1:*" -> "NP1"."""
+def scope_label(scope_id, rule_labels=None):
+    """Plain words for the page: "gap_guard:points" -> "points", "gap_guard:*" -> "all picks", "np1:*" -> the rule's Record label
+    ("pro books vs casual"). `rule_labels` is the sport's record.RULE_LABEL; a rule without one reads as its code."""
     rule, market = scope_id.split(":", 1) if ":" in scope_id else (scope_id, scope_id)
     if market != "*":
         return market
-    return "all picks" if rule in BASE_RULES else rule.upper()
+    if rule in BASE_RULES:
+        return "all picks"
+    label = (rule_labels or {}).get(rule)
+    return label.lower() if label else rule.upper()
 
 
 def probation_text(n, limit):

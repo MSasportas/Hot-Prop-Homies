@@ -66,6 +66,7 @@ class World:
         config copy with gap_guard on and pin_solo off; "pin_solo" runs the real config (v2.0)."""
         self.tmp = tempfile.mkdtemp(prefix="pcnba_")
         cfg = json.load(open(os.path.join(ROOT, "config", "rules.json")))
+        cfg["np1"]["suspended"] = False     # the tests set up their own world: a live leash suspension in the real config never reaches them
         if rule == "gap_guard":
             cfg["gap_guard"]["active"] = True
             cfg["pin_solo"]["active"] = False
