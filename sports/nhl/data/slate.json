@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-22",
- "generated_at": "2026-12-22T18:30:01-05:00",
- "status_at": "2026-12-22T18:30:01-05:00",
+ "generated_at": "2026-12-22T18:40:02-05:00",
+ "status_at": "2026-12-22T18:40:02-05:00",
  "valid_until": "2026-12-23T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -9,14 +9,14 @@
   "next_price_read_at": "2026-12-22T19:15:00-05:00",
   "stats_built_at": "2026-12-17T01:20:01-05:00",
   "stats_through": "2026-12-16",
-  "lineups_at": "2026-12-22T18:30:01-05:00",
+  "lineups_at": "2026-12-22T18:40:02-05:00",
   "goalies_at": null,
-  "lineups_note": "Lineups posted for 16 of 20 teams checked so far.",
+  "lineups_note": "Lineups posted for 16 of 22 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "behind",
   "last_run": {
    "ok": false,
-   "at": "2026-12-22T18:30:01-05:00",
+   "at": "2026-12-22T18:40:02-05:00",
    "failed_step": "stats"
   },
   "pool": {
@@ -123,7 +123,7 @@
  "banners": [
   {
    "level": "warn",
-   "text": "Part of the last update failed at 6:30 PM (stats). Some of what is below may be older."
+   "text": "Part of the last update failed at 6:40 PM (stats). Some of what is below may be older."
   },
   {
    "level": "warn",
@@ -295,7 +295,7 @@
    "goalies": {
     "away": {
      "name": "Colten Ellis",
-     "status": "expected"
+     "status": "confirmed"
     },
     "home": {
      "name": "Sergei Murashov",
@@ -392,8 +392,8 @@
    },
    "goalies": {
     "away": {
-     "name": "Anthony Stolarz",
-     "status": "expected"
+     "name": "Sergei Bobrovsky",
+     "status": "confirmed"
     },
     "home": {
      "name": "Michal Postava",
@@ -624,8 +624,8 @@
    "home": "SEA",
    "start": "2026-12-22T21:40:00-05:00",
    "lineups": {
-    "away": "not_checked",
-    "home": "not_checked"
+    "away": "waiting",
+    "home": "waiting"
    },
    "goalies": {
     "away": {
