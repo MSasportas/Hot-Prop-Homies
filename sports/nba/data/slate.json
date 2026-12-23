@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 700,
+   "pool_left": 696,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -26,11 +26,11 @@
     "C"
    ]
   },
-  "next_read_at": "2026-12-22T21:15:00-05:00",
-  "last_read_at": "2026-12-22T21:00:01-05:00",
+  "next_read_at": "2026-12-22T21:30:00-05:00",
+  "last_read_at": "2026-12-22T21:20:02-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-22T21:10:00-05:00"
+   "at": "2026-12-22T21:20:02-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -38,7 +38,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-22T21:10:00-05:00",
+    "at": "2026-12-22T21:20:02-05:00",
     "confirmed": [
      "DET",
      "OKC",
@@ -56,7 +56,7 @@
    "away": "TOR",
    "home": "WAS",
    "state": "in",
-   "detail": "10:11 - 4th",
+   "detail": "6:23 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -117,7 +117,7 @@
    "away": "DET",
    "home": "OKC",
    "state": "in",
-   "detail": "2:58 - 2nd",
+   "detail": "Halftime",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -183,8 +183,8 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-22T21:00:01-05:00",
-   "picks": 0,
+   "read_at": "2026-12-22T21:20:02-05:00",
+   "picks": 1,
    "checks": [
     {
      "read": "X360",
@@ -205,12 +205,16 @@
     {
      "read": "B",
      "at": "2026-12-22T21:00:01-05:00"
+    },
+    {
+     "read": "X75",
+     "at": "2026-12-22T21:20:02-05:00"
     }
    ],
-   "last_check_at": "2026-12-22T21:00:01-05:00",
+   "last_check_at": "2026-12-22T21:20:02-05:00",
    "final": false,
-   "next_check_at": "2026-12-22T21:15:00-05:00",
-   "next_check_read": "X75",
+   "next_check_at": "2026-12-22T21:30:00-05:00",
+   "next_check_read": "X60",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -218,15 +222,77 @@
    }
   }
  ],
- "picks": [],
- "empty": {
-  "text": "No picks yet today",
-  "why": "144 lines read. Pinnacle moved alone on 12, none of them bettable yet.",
-  "next": "2026-12-22T21:15:00-05:00"
- },
+ "picks": [
+  {
+   "player": "Gui Santos",
+   "pid": "4997536",
+   "team": "GSW",
+   "opp": "DAL",
+   "home": true,
+   "game_id": "401910171",
+   "start": "2026-12-22T22:30:00-05:00",
+   "bet": "Under 4.5 rebounds",
+   "market": "rebounds",
+   "side": "under",
+   "line": 4.5,
+   "price": -130,
+   "price_at": "2026-12-22T21:20:02-05:00",
+   "read": "X75",
+   "p": 0.5653,
+   "p_pct": 57,
+   "breakeven": 0.5652,
+   "breakeven_pct": 57,
+   "market_fair": null,
+   "n_books": 7,
+   "gap_ev": null,
+   "final_ev": 0.0592,
+   "model_p": null,
+   "reason": "Pinnacle moved the under from -118 to -153 (51% to 57%). Hard Rock -130 is 0.0% better than Pinnacle's fair price.",
+   "rule": "pin_solo",
+   "pin_before": 0.5061,
+   "pin_after": 0.5653,
+   "pin_price_before": -118,
+   "pin_price_after": -153,
+   "others_move": 0.0143,
+   "n_others": 7,
+   "ev_vs_pin": 0.0001,
+   "window": "90 \u2192 75 min",
+   "gap_vs_pin": 0.0395,
+   "book": "hardrock",
+   "books": {
+    "hardrock": {
+     "ev_vs_pin": 0.0001,
+     "price": -130
+    }
+   },
+   "soft_fair": null,
+   "id": "2026-12-22:401910171:4997536:rebounds:4.5:under",
+   "counted": true,
+   "state": "early",
+   "state_label": "Early",
+   "price_final": false,
+   "pulled": null,
+   "added_at": "2026-12-22T21:20:02-05:00",
+   "result": null,
+   "links": {
+    "hardrock": {
+     "id": "3136604889730384259",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3136604889730384259",
+     "price": -130
+    },
+    "draftkings": {
+     "url": "https://sportsbook.draftkings.com/?outcomes=0QA399417842%232413638985_13L42648Q1-1659398539Q20",
+     "price": -140,
+     "qualifies": false
+    }
+   },
+   "rank": 1
+  }
+ ],
+ "empty": null,
  "counts": {
   "lines_read": 144,
-  "passing": 0,
+  "passing": 1,
   "games": 3
  },
  "safety_paused": false,
@@ -235,6 +301,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-22T21:10:00-05:00",
- "status_at": "2026-12-22T21:10:00-05:00"
+ "generated_at": "2026-12-22T21:20:02-05:00",
+ "status_at": "2026-12-22T21:20:02-05:00"
 }
