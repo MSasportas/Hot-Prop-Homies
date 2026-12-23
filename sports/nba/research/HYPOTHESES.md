@@ -444,3 +444,10 @@ Correction: R28h and several LOG entries say combos are not stored. They are: po
 - Discovery = stored nights through 2026-12-21; forward from 2026-12-22.
 Code: sports/nba/research/code/run56/.
 Finding (2026-12-22, discovery only): combo_consensus_gap n 2 (untestable). combo_vs_singles n 217 -1.9% [-12.2, +8.9]. leader_book_chosen_blind: leader ProphetX, n 990 -2.0% [-6.9, +3.0], CLV -2.4%. None clears the discovery bar; no Lab card.
+
+## Run 57 (Researcher, 2026-12-23 daily). BREADTH STEAM: MANY BOOKS MOVE, HARD ROCK STILL (line movement, priority 1)
+NOTE: written right after the first script run; constants (move 2 pts, >= 3 books, none opposite) fixed in the script beforehand, nothing tuned. Discovery is exploratory.
+Ids BR1a, BR1b (same ids as the NHL entry, own sport). New: no closed NBA idea counts how many books moved together (X-series follow Pinnacle or a fixed book).
+- Trigger (read to next read, same player and line, points/rebounds/assists/threes): >= 3 non-HR books (two-sided, hold 0-15%) moved fair >= 2 pts the same way, none the other way; HR same-side price unchanged. BR1a FOLLOW at HR's later-read price (-200..+200, one per player/market/night, 1u); BR1b FADE (companion). CLV = median fair of those books at the last later read.
+- Discovery through 2026-12-22, forward from 2026-12-23. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0. Falsifier: ROI <= 0 or CI lo <= 0.
+Code: sports/nba/research/code/run57/br1.py.

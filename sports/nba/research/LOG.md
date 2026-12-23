@@ -1,3 +1,11 @@
+## 2026-12-23, Run 57 (Researcher scheduled daily; NBA BREADTH STEAM: MANY BOOKS MOVE, HARD ROCK STILL, priority 1)
+Registered in HYPOTHESES.md (Run 57), written right after the first script run (constants fixed beforehand, nothing tuned); discovery is exploratory. Code code/run57/br1.py, br1_results_nba.txt. Stored data only (56 odds nights), no key. Forward from 2026-12-23 (none graded yet).
+- BR1a FOLLOW (>= 3 non-HR books move fair >= 2 pts the same way, none opposite, HR same-side price unchanged; points/rebounds/assists/threes): n399 220-179 +23.39u ROI +5.9% [90% CI -1.6, +13.8] CLV -3.8% (n318).
+- BR1b FADE (companion): n397 177-220 -69.79u ROI -17.6% [-25.1, -10.6] CLV -8.3%.
+**Verdict: FAILED for now. Follow is positive on results but the CI spans zero and the CLV is negative (-3.8%): Hard Rock's price is not actually stale, the herd move is already priced by the time we would bet. Fade is clearly bad. No Lab card. READY FOR SHARP: no.** Watch only; forward bets from 2026-12-23 will show if the results hold.
+Forward: auto-scorer latest entry AH8 (2026-12-23, unders in last 90 min): forward n85 -1.2%, CLV -3.1%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) re-run br1.py as nights accrue; (2) Engineer: the nightly auto-scorer still inserts its entry under the newest header (splits the entry below it).
+
 ## 2026-12-22, Run 56 (Researcher, second daily run; NBA COMBO MARKETS (new, priority 4) + WHICH BOOK LEADS HARD ROCK (priority 1-2))
 
 ## 2026-12-23, AH8 (auto; Unders in last 90 min)

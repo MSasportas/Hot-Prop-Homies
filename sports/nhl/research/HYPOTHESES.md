@@ -994,3 +994,11 @@ New: earlier lag ideas fix the leader in advance (Pinnacle Q12/T31, the median H
 - Discovery bar for a forward test + Lab card: n >= 60 graded, ROI > 0, 90% game-clustered CI lower bound > 0. Forward pass bar: rule 4. Discovery = stored nights through 2026-12-21; forward from 2026-12-22.
 Code: sports/nhl/research/code/run56/leader.py.
 Finding (2026-12-22, discovery only): leader DraftKings, n 1148 -2.3% [-7.0, +2.4], CLV +1.0%. Closed, no Lab card. Note: PH1a/PH1b (Run 55) repeat Z44a/Z44b (Run 44).
+
+## Run 57 (Researcher, 2026-12-23 daily). BREADTH STEAM: MANY BOOKS MOVE, HARD ROCK STILL (line movement, priority 1)
+NOTE: written in the same session right after the first script run; the constants (move 2 pts, >= 3 books, none opposite) were fixed in the script beforehand and nothing was tuned. Discovery numbers are exploratory.
+Ids BR1a, BR1b. New: NN4 follows only the exchanges and Q19 only Pinnacle; no closed idea counts how many books moved together.
+- Trigger (read to the next read, A->B and B->C, same player and line): >= 3 non-Hard-Rock books (two-sided, hold 0-15%) moved their no-vig fair >= 2 pts the same way and none moved >= 2 pts the other way; Hard Rock's same-side price unchanged and two-sided.
+- BR1a FOLLOW at HR's later-read price (-200..+200, one per player/market/night, 1u). BR1b FADE (opposite side, companion). Rationale: when many books move together it is public news, not one book's noise, and a slow book should lag. Falsifier: ROI <= 0 or CI lo <= 0.
+- CLV = median no-vig of those books at the last later read. Discovery through 2026-12-22, forward from 2026-12-23. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0.
+Code: sports/nhl/research/code/run57/br1.py (same file under nba).
