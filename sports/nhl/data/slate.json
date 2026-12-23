@@ -1,26 +1,26 @@
 {
  "slate_date": "2026-12-22",
- "generated_at": "2026-12-22T20:50:01-05:00",
- "status_at": "2026-12-22T20:50:01-05:00",
+ "generated_at": "2026-12-22T21:00:01-05:00",
+ "status_at": "2026-12-22T21:00:01-05:00",
  "valid_until": "2026-12-23T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-22T20:50:01-05:00",
-  "next_price_read_at": "2026-12-22T20:55:00-05:00",
+  "prices_at": "2026-12-22T21:00:01-05:00",
+  "next_price_read_at": null,
   "stats_built_at": "2026-12-17T01:20:01-05:00",
   "stats_through": "2026-12-16",
-  "lineups_at": "2026-12-22T20:40:01-05:00",
+  "lineups_at": "2026-12-22T21:00:01-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 17 of 22 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "behind",
   "last_run": {
    "ok": false,
-   "at": "2026-12-22T20:50:01-05:00",
+   "at": "2026-12-22T21:00:01-05:00",
    "failed_step": "stats"
   },
   "pool": {
-   "pulls_left": 2441,
+   "pulls_left": 2436,
    "keys": 9,
    "game_days_left": 7,
    "days_left": 10,
@@ -123,7 +123,7 @@
  "banners": [
   {
    "level": "warn",
-   "text": "Part of the last update failed at 8:50 PM (stats). Some of what is below may be older."
+   "text": "Part of the last update failed at 9:00 PM (stats). Some of what is below may be older."
   },
   {
    "level": "warn",
@@ -654,19 +654,20 @@
      {
       "pull": "B",
       "at": "2026-12-22T20:10:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-22T21:00:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-22T20:55:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": "stats behind",
    "excluded_teams": [
