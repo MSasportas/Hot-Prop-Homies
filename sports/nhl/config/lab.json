@@ -223,6 +223,21 @@
    "plain": "Bet points when Hard Rock pays 5%+ more than Pinnacle's fair price",
    "why": "Pinnacle is the book pros trust most. If Hard Rock pays more, that is a bargain.",
    "outcome": "review"
+  },
+  {
+   "id": "fwd_R30a_gap_under",
+   "title": "Unders: other books rate the under 5+ points likelier",
+   "rule": "Shots, research only, paper. Under at Hard Rock's posted price on the first read when 5+ books quote and the books' fair under beats Hard Rock's fair under by 5+ points, price -200 or better. Counting from Dec 23. Full rule: research/HYPOTHESES.md (R30a).",
+   "summary": "research/fwd/lab.json",
+   "base": "root",
+   "stats": "R30a gap under",
+   "need": 300,
+   "gate": "Ready at 40+ bets when it is in profit (z 1.28); a closing line that clearly loses holds it.",
+   "first_seen": "2026-12-23",
+   "name": "Unders: books disagree",
+   "plain": "Bet the under when other books rate it 5+ points likelier than Hard Rock",
+   "why": "Past games hinted the other books know something Hard Rock misses. We only watch it, no picks.",
+   "outcome": "review"
   }
  ],
  "retired_count": 14,
