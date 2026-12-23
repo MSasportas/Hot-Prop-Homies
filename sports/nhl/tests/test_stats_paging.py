@@ -9,6 +9,7 @@ from unittest import mock
 import helpers   # noqa: F401  (puts scripts/ on the path)
 import common
 import nhl
+import stats
 
 CAP = 100
 
@@ -91,6 +92,37 @@ class Paging(unittest.TestCase):
         before = dict(nhl.SOURCES.get("nhl_stats", {"failed": 0}))["failed"]
         pull(FakeApi(450, fail_on=2))
         self.assertEqual(nhl.SOURCES["nhl_stats"]["failed"], before + 1)
+
+    def test_a_failed_pull_says_which_page_and_why(self):
+        pull(FakeApi(450, fail_on=3))
+        self.assertIn("start 200", nhl.STATS_LAST_ERROR[0])
+        self.assertIn("HTTP 503", nhl.STATS_LAST_ERROR[0])
+        pull(FakeApi(50))
+        self.assertIsNone(nhl.STATS_LAST_ERROR[0])
+
+
+class WeekFallback(unittest.TestCase):
+    """stats.pull_window: a week the source will not give whole is asked for one game day at a time."""
+
+    def run_pull(self, answers):
+        def fake(report, season, d0, d1):
+            return answers(report, d0, d1)
+        with mock.patch.object(nhl, "stats_report", fake):
+            return stats.pull_window(20262027, "2026-12-15", "2026-12-21", ["2026-12-15", "2026-12-17"])
+
+    def test_whole_week_answers_no_day_requests(self):
+        asked = []
+        sk, tm = self.run_pull(lambda r, a, b: asked.append((a, b)) or [{"r": r}])
+        self.assertEqual(asked, [("2026-12-15", "2026-12-21")] * 2)
+        self.assertEqual((len(sk), len(tm)), (1, 1))
+
+    def test_a_week_that_fails_is_rebuilt_from_its_game_days(self):
+        sk, tm = self.run_pull(lambda r, a, b: None if a != b else [{"day": a}])
+        self.assertEqual([r["day"] for r in sk], ["2026-12-15", "2026-12-17"])
+        self.assertEqual(len(tm), 2)
+
+    def test_one_failed_day_fails_the_window_whole(self):
+        self.assertEqual(self.run_pull(lambda r, a, b: None if a != b or a == "2026-12-17" else [{}]), (None, None))
 
 
 if __name__ == "__main__":

@@ -181,6 +181,25 @@ def expected_team_games(sched_games, season):
     return out
 
 
+def pull_window(season, d0, d1, game_days):
+    """(skater rows, team rows) for one 7-day window, or (None, None). When the whole-week pull fails, ask for each
+    game day alone: a smaller query gets past a source that chokes on the big one. All days must answer, so a window
+    file never loses rows it already held."""
+    sk = nhl.stats_report("skater/summary", season, d0, d1)
+    tm = nhl.stats_report("team/summary", season, d0, d1) if sk is not None else None
+    if sk is not None and tm is not None:
+        return sk, tm
+    sk, tm = [], []
+    for day in game_days:
+        part_sk = nhl.stats_report("skater/summary", season, day, day)
+        part_tm = nhl.stats_report("team/summary", season, day, day) if part_sk is not None else None
+        if part_sk is None or part_tm is None:
+            return None, None
+        sk += part_sk
+        tm += part_tm
+    return sk, tm
+
+
 def update_season(season, season_start, sched_games, now, ops):
     """Fetch the window(s) that hold finished games we do not have verified yet.
     Returns dict(status ok|skipped|failed, note). Never raises for a source failure."""
@@ -206,9 +225,9 @@ def update_season(season, season_start, sched_games, now, ops):
     todo = sorted({w for w in windows(season_start, max(due.values())) if any(w[0] <= d <= w[1] for d in due.values())})
     failed, changed = [], False
     for d0, d1 in todo:
-        sk = nhl.stats_report("skater/summary", season, d0, d1)
-        tm = nhl.stats_report("team/summary", season, d0, d1) if sk is not None else None
-        if sk is None or tm is None:
+        game_days = sorted({d for d in expected.values() if d0 <= d <= d1})
+        sk, tm = pull_window(season, d0, d1, game_days)
+        if sk is None:
             failed.append(d0)
             continue
         doc = compact(season, sk, tm)
@@ -235,9 +254,11 @@ def update_season(season, season_start, sched_games, now, ops):
         through = d
     meta["through"] = through
     meta["waiting"] = sorted(still)[:40]
+    meta["last_error"] = nhl.STATS_LAST_ERROR[0] if failed else None
     common.write_json(meta_path(), meta)
     if failed and not changed:
-        return {"status": "failed", "note": "NHL stats did not answer for %d window(s)" % len(failed)}
+        why = " (%s)" % nhl.STATS_LAST_ERROR[0] if nhl.STATS_LAST_ERROR[0] else ""
+        return {"status": "failed", "note": "NHL stats did not answer for %d window(s)%s" % (len(failed), why)}
     note = "%d window(s) read" % (len(todo) - len(failed))
     if still:
         note += ", %d team-games still missing" % len(still)

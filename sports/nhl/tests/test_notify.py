@@ -249,6 +249,27 @@ class T(unittest.TestCase):
         notify.notify(low2)
         self.assertEqual(len(self.srv.posts), 3)                # next day again
 
+    def test_stats_outage_told_once_per_outage_on_a_game_day(self):
+        def stale(day, through, games=({"id": 1},)):
+            return dict(slate(date=day), games=list(games), status={"prices_state": "ok", "stats_through": through})
+        self.at("11:00", "2026-10-15")
+        notify.notify(stale("2026-10-15", "2026-10-13"))               # 2 days behind: not yet an outage
+        self.assertEqual(len(self.srv.posts), 0)
+        notify.notify(stale("2026-10-15", "2026-10-12", games=()))     # no games tonight: silent
+        self.assertEqual(len(self.srv.posts), 0)
+        notify.notify(stale("2026-10-15", "2026-10-12"))
+        notify.notify(stale("2026-10-15", "2026-10-12"))
+        self.assertEqual(len(self.srv.posts), 1)
+        self.assertIn("NHL stats are stuck** since Oct 12", self.texts()[0])
+        self.at("11:00", "2026-10-16")
+        notify.notify(stale("2026-10-16", "2026-10-12"))               # same outage, next day: not told again
+        self.assertEqual(len(self.srv.posts), 1)
+        notify.notify(stale("2026-10-16", "2026-10-15"))               # caught up: outage over
+        self.assertIsNone(self.state()["stats_stale"])
+        self.at("11:00", "2026-10-20")
+        notify.notify(stale("2026-10-20", "2026-10-16"))               # a new outage is told
+        self.assertEqual(len(self.srv.posts), 2)
+
     def test_info_banner_and_empty_night_silent(self):
         sl = slate(banners=[{"level": "info", "text": "Prices checked at 1 PM (shots). Odds pulls later."}])
         self.assertEqual(notify.notify(sl), 0)
@@ -354,7 +375,7 @@ class T(unittest.TestCase):
     def test_state_has_only_ids_and_times(self):
         notify.notify(slate([pick(1)]))
         st = self.state()
-        self.assertEqual(set(st), {"picks", "pulled", "final", "sent", "action", "hello"})
+        self.assertEqual(set(st), {"picks", "pulled", "final", "sent", "action", "hello", "stats_stale"})
         self.assertNotIn("http", json.dumps(st))
 
 

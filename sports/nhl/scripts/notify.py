@@ -10,6 +10,8 @@ Sends (all plain text, one webhook post each):
              from then on only a scratch can pull them. A pick first shown at that read says "Price final" in its NEW block
              instead. Sent only while fewer than FINAL_ROOM messages went out that ET day, so it never crowds out a pick or pull
   ACTION     odds keys refused / odds pool low or empty (the page's own sentence), once per ET day each
+  STATS      NHL stats more than STATS_STALE_DAYS behind on a game day (no NHL picks can be made): once per outage,
+             not per day; the outage ends, and the next one may tell again, when the stats catch up
   hello      once, the first time the webhook works
 Never: no-pick nights, heartbeats, lineup checks, grading, errors, vetoes. Quiet 12:30 AM to 8:00 AM ET (items are held:
 they are still open at 8:00 and go out then). At most 12 messages per ET day (FINAL pings stop at 9). A new price or Early -> Lineup confirmed never
@@ -27,6 +29,7 @@ import json
 import os
 import urllib.error
 import urllib.request
+from datetime import date
 
 import common
 import odds
@@ -43,6 +46,7 @@ HELLO = ("Prop Check notifications are on. You'll get a message only when there 
          "when one is pulled, or when odds keys need attention.")
 CHECK = "Bet only at this price or better. If Hard Rock shows worse, skip it."
 KEEP_DAYS = 2
+STATS_STALE_DAYS = 2        # stats_through this many days or more behind the slate date, on a game day, is an outage
 
 
 def state_path():
@@ -116,11 +120,12 @@ def load_state():
     st.setdefault("sent", {})               # ET date -> messages sent that day
     st.setdefault("action", {})             # ET date -> ["refused", "pool"] already told
     st.setdefault("hello", None)
+    st.setdefault("stats_stale", None)      # stats_through date the current stats outage was told at, or None
     return st
 
 
 def _prune(st, today):
-    from datetime import date, timedelta
+    from datetime import timedelta
     d0 = date.fromisoformat(today)
     keep = {(d0 - timedelta(days=i)).isoformat() for i in range(KEEP_DAYS)}
     for k in ("picks", "pulled", "final"):
@@ -272,6 +277,28 @@ def build_actions(slate, st, today):
     return [(c, t) for c, t in out if c not in told]
 
 
+def stats_outage(slate):
+    """The slate's stats_through date when the stats are too far behind on a game day, else None."""
+    s = slate.get("status") or {}
+    through = s.get("stats_through")
+    if not through or not slate.get("games"):
+        return None
+    try:
+        lag = (date.fromisoformat(slate["slate_date"]) - date.fromisoformat(through)).days
+    except (KeyError, TypeError, ValueError):
+        return None
+    return through if lag > STATS_STALE_DAYS else None
+
+
+def build_stats_outage(slate, st):
+    """The one message for a stats outage, or None when there is none or it was already told."""
+    through = stats_outage(slate)
+    if not through or st["stats_stale"]:
+        return None
+    since = date.fromisoformat(through).strftime("%b %-d")
+    return "⚠️ **NHL stats are stuck** since %s, so there are no NHL picks until they catch up. Nothing for you to do." % since
+
+
 # ---------------------------------------------------------------- the entry point
 def notify(slate=None, sender=None):
     """Called at the end of a run. Returns the number of messages sent. Raises nothing."""
@@ -338,6 +365,11 @@ def _notify(slate, sender):
             for i in fin[1]:
                 st["final"][i] = stamp
         post(fin[0], mark_final)
+    if not stats_outage(slate):
+        st["stats_stale"] = None                               # the outage is over: the next one is told again
+    outage = build_stats_outage(slate, st)
+    if outage:
+        post(outage, lambda: st.__setitem__("stats_stale", stats_outage(slate)))
     for code, text in build_actions(slate, st, today):
         post("⚠️ **Needs you:** " + text, lambda c=code: st["action"].setdefault(today, []).append(c))
     _save(st, before)

@@ -17,6 +17,7 @@ import common
 WEB = "https://api-web.nhle.com/v1"
 STATS = "https://api.nhle.com/stats/rest/en"
 SOURCES = {}          # name -> {"ok": n, "failed": n}
+STATS_LAST_ERROR = [None]   # why the latest stats REST pull failed ("HTTP 403", "no rows", ...); None after a good pull
 REGULAR = 2           # gameType / gameTypeId of regular-season games
 STATS_PAGE = 100      # the stats API answers at most 100 rows per request, whatever limit is asked
 STATS_SORT = {"skater/summary": ("gameId", "playerId"), "team/summary": ("gameId", "teamId")}   # one row per pair: a fixed order keeps pages from overlapping
@@ -170,13 +171,16 @@ def stats_url(report, season, d0, d1, start=0):
 
 
 def _stats_pages(report, season, d0, d1):
-    """Every page of one report window, joined: {"data": [...], "total": n}. None if any page fails (no partial data)."""
+    """Every page of one report window, joined: {"data": [...], "total": n}. None if any page fails (no partial data);
+    STATS_LAST_ERROR then says which page failed and how."""
     rows, total = [], None
     while total is None or len(rows) < total:
         r = common.http_get(stats_url(report, season, d0, d1, len(rows)), timeout=60)
         time.sleep(0.3)                                    # be polite between page pulls
         js = r.json() if r.ok else None
         if not (isinstance(js, dict) and isinstance(js.get("data"), list) and isinstance(js.get("total"), int)):
+            STATS_LAST_ERROR[0] = "%s %s..%s start %d: %s" % (report, d0, d1, len(rows),
+                                                              r.error or ("HTTP %d, odd body" % r.status))
             return None
         total = js["total"]
         if not js["data"]:
@@ -197,5 +201,9 @@ def stats_report(report, season, d0, d1):
         js = _stats_pages(report, season, d0, d1)
         _record("%s_%s_%s_%s.json" % (report.replace("/", "_"), season, d0, d1), js)
     ok = isinstance(js, dict) and isinstance(js.get("data"), list) and js.get("total", len(js["data"])) == len(js["data"])
+    if ok:
+        STATS_LAST_ERROR[0] = None
+    elif js is not None:
+        STATS_LAST_ERROR[0] = "%s %s..%s: source returned %s of %s rows" % (report, d0, d1, len(js.get("data") or []), js.get("total"))
     note("nhl_stats", ok)
     return js["data"] if ok else None
