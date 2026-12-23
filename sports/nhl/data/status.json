@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-22",
- "started_at": "2026-12-22T19:53:10-05:00",
- "status_at": "2026-12-22T19:53:10-05:00",
- "finished_at": "2026-12-22T19:53:11-05:00",
- "last_ok_at": "2026-12-22T19:53:10-05:00",
+ "started_at": "2026-12-22T20:00:01-05:00",
+ "status_at": "2026-12-22T20:00:01-05:00",
+ "finished_at": "2026-12-22T20:00:03-05:00",
+ "last_ok_at": "2026-12-22T20:00:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "1 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 2 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "book_probe",
@@ -79,8 +79,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "33 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -134,7 +134,7 @@
   },
   {
    "n": 5,
-   "left": 456
+   "left": 451
   },
   {
    "n": 6,
@@ -153,14 +153,14 @@
    "left": 500
   }
  ],
- "pool_total": 2456,
+ "pool_total": 2451,
  "allowance": 41.9667,
  "tier": 4,
  "budget_today": 461,
- "budget_used_today": 62,
+ "budget_used_today": 67,
  "prices_state": "ok",
- "prices_at": "2026-12-22T19:20:01-05:00",
- "next_price_read_at": "2026-12-22T20:00:00-05:00",
+ "prices_at": "2026-12-22T20:00:01-05:00",
+ "next_price_read_at": "2026-12-22T20:10:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [
@@ -265,7 +265,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "51212711789",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 108,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
   "run_started_at": "2026-12-22T19:53:09-05:00"
@@ -278,7 +278,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-22T19:53:10-05:00",
+  "at": "2026-12-22T20:00:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
