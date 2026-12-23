@@ -1,4 +1,13 @@
 ## 2026-12-22, Run 56 (Researcher, second daily run; NBA COMBO MARKETS (new, priority 4) + WHICH BOOK LEADS HARD ROCK (priority 1-2))
+
+## 2026-12-23, AH8 (auto; Unders in last 90 min)
+Filter: MOVES where side = under AND window in last 90 min. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 24 nights): n 165 graded 165 100-65 +15.60u ROI +9.5% CLV_pin -3.1% (n 117)
+Discovery FAIR (ev_pin>=0): n 27 graded 27 12-15 -4.52u ROI -16.7% CLV_pin -0.6% (n 19)
+Forward (>=2026-11-10, 11 nights): n 85 graded 85 47-38 -1.05u ROI -1.2% CLV_pin -3.1% (n 63)
+Forward FAIR: n 9 graded 9 1-8 -7.23u ROI -80.3% CLV_pin -1.2% (n 8)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 READY FOR SHARP: no.
 Correction: earlier entries say no NBA market is stored beyond points, rebounds, assists and threes. Combos (P+R, P+A, R+A, PRA) have been stored at the 45-min read since 2026-12-07: 14 nights, 99 games, about 4,400 two-sided Hard Rock lines, 3-6+ other books on most of them. No pull needed.
 Registered and committed before any test: combo_consensus_gap, combo_vs_singles, leader_book_chosen_blind. Code code/run56/combo.py, leader.py. 55 odds nights, stored data only. Forward from 2026-12-22 (none yet).

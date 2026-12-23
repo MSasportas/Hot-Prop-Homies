@@ -26,7 +26,7 @@
    "z_min_repeat": 1.65
   }
  },
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "tests": [
   {
    "id": "fast_checks",
@@ -533,27 +533,27 @@
     "live_state": null
    },
    "ci": {
-    "n": 182,
+    "n": 184,
     "min_n": 30,
     "shown": true,
-    "roi": 0.083918,
+    "roi": 0.080865,
     "roi_text": "+8%",
     "range_text": "-6% to +22%",
-    "units_range_text": "-10u to +41u",
+    "units_range_text": "-11u to +40u",
     "label_key": "too_early",
     "label_text": "Too early to tell",
     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-    "se": 0.070937,
-    "se_iid": 0.070937,
-    "se_cluster": 0.062973,
-    "clusters": 34,
+    "se": 0.070469,
+    "se_iid": 0.070469,
+    "se_cluster": 0.062306,
+    "clusters": 35,
     "crit": 1.96,
-    "lo95": -0.055115,
-    "hi95": 0.222951,
-    "lo80": -0.006991,
-    "hi80": 0.174826,
-    "hit_wilson_lo95": 0.4988,
-    "hit_wilson_hi95": 0.6411
+    "lo95": -0.057251,
+    "hi95": 0.218981,
+    "lo80": -0.009445,
+    "hi80": 0.171174,
+    "hit_wilson_lo95": 0.4984,
+    "hit_wilson_hi95": 0.64
    }
   },
   {
