@@ -223,12 +223,13 @@ def update_season(season, season_start, sched_games, now, ops):
         return {"status": "skipped", "note": "waiting to retry"}
     meta["last_attempt_at"] = common.iso(now)
     todo = sorted({w for w in windows(season_start, max(due.values())) if any(w[0] <= d <= w[1] for d in due.values())})
-    failed, changed = [], False
+    failed, changed, last_error = [], False, None
     for d0, d1 in todo:
         game_days = sorted({d for d in expected.values() if d0 <= d <= d1})
         sk, tm = pull_window(season, d0, d1, game_days)
         if sk is None:
             failed.append(d0)
+            last_error = nhl.STATS_LAST_ERROR[0]       # a later good window resets it; keep this run's last failure
             continue
         doc = compact(season, sk, tm)
         ok, bad = verify_window(doc, meta)
@@ -254,10 +255,10 @@ def update_season(season, season_start, sched_games, now, ops):
         through = d
     meta["through"] = through
     meta["waiting"] = sorted(still)[:40]
-    meta["last_error"] = nhl.STATS_LAST_ERROR[0] if failed else None
+    meta["last_error"] = last_error
     common.write_json(meta_path(), meta)
     if failed and not changed:
-        why = " (%s)" % nhl.STATS_LAST_ERROR[0] if nhl.STATS_LAST_ERROR[0] else ""
+        why = " (%s)" % last_error if last_error else ""
         return {"status": "failed", "note": "NHL stats did not answer for %d window(s)%s" % (len(failed), why)}
     note = "%d window(s) read" % (len(todo) - len(failed))
     if still:

@@ -46,6 +46,7 @@ HELLO = ("Prop Check notifications are on. You'll get a message only when there 
          "when one is pulled, or when odds keys need attention.")
 CHECK = "Bet only at this price or better. If Hard Rock shows worse, skip it."
 KEEP_DAYS = 2
+NO_STATS = "none"            # stats_stale marker for an outage with no stats_through date at all
 STATS_STALE_DAYS = 2        # stats_through this many days or more behind the slate date, on a game day, is an outage
 
 
@@ -277,17 +278,30 @@ def build_actions(slate, st, today):
     return [(c, t) for c, t in out if c not in told]
 
 
-def stats_outage(slate):
-    """The slate's stats_through date when the stats are too far behind on a game day, else None."""
-    s = slate.get("status") or {}
-    through = s.get("stats_through")
-    if not through or not slate.get("games"):
-        return None
+def stats_lag_days(slate):
+    """Days the stats trail the slate date, or None when stats_through is missing or unreadable."""
+    through = (slate.get("status") or {}).get("stats_through")
     try:
-        lag = (date.fromisoformat(slate["slate_date"]) - date.fromisoformat(through)).days
+        return (date.fromisoformat(slate["slate_date"]) - date.fromisoformat(through)).days
     except (KeyError, TypeError, ValueError):
         return None
-    return through if lag > STATS_STALE_DAYS else None
+
+
+def stats_outage(slate):
+    """The slate's stats_through date (NO_STATS when there is none at all) when the stats are too far behind
+    on a game day, else None."""
+    if not slate.get("games"):
+        return None
+    lag = stats_lag_days(slate)
+    if lag is None:
+        return (slate.get("status") or {}).get("stats_through") or NO_STATS
+    return slate["status"]["stats_through"] if lag > STATS_STALE_DAYS else None
+
+
+def stats_caught_up(slate):
+    """True once the stats are within STATS_STALE_DAYS of the slate date, whether or not there are games tonight."""
+    lag = stats_lag_days(slate)
+    return lag is not None and lag <= STATS_STALE_DAYS
 
 
 def build_stats_outage(slate, st):
@@ -295,8 +309,8 @@ def build_stats_outage(slate, st):
     through = stats_outage(slate)
     if not through or st["stats_stale"]:
         return None
-    since = date.fromisoformat(through).strftime("%b %-d")
-    return "⚠️ **NHL stats are stuck** since %s, so there are no NHL picks until they catch up. Nothing for you to do." % since
+    since = "since " + date.fromisoformat(through).strftime("%b %-d") if through != NO_STATS else "with no stats at all"
+    return "⚠️ **NHL stats are stuck** %s, so there are no NHL picks until they catch up. Nothing for you to do." % since
 
 
 # ---------------------------------------------------------------- the entry point
@@ -365,7 +379,7 @@ def _notify(slate, sender):
             for i in fin[1]:
                 st["final"][i] = stamp
         post(fin[0], mark_final)
-    if not stats_outage(slate):
+    if stats_caught_up(slate):
         st["stats_stale"] = None                               # the outage is over: the next one is told again
     outage = build_stats_outage(slate, st)
     if outage:

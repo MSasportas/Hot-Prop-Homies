@@ -270,6 +270,29 @@ class T(unittest.TestCase):
         notify.notify(stale("2026-10-20", "2026-10-16"))               # a new outage is told
         self.assertEqual(len(self.srv.posts), 2)
 
+    def test_stats_outage_over_an_off_day_is_not_told_twice(self):
+        def stale(day, through, games=({"id": 1},)):
+            return dict(slate(date=day), games=list(games), status={"prices_state": "ok", "stats_through": through})
+        self.at("11:00", "2026-10-15")
+        notify.notify(stale("2026-10-15", "2026-10-12"))
+        self.assertEqual(len(self.srv.posts), 1)
+        self.at("11:00", "2026-10-16")
+        notify.notify(stale("2026-10-16", "2026-10-12", games=()))     # no games: still stale, still the same outage
+        self.at("11:00", "2026-10-17")
+        notify.notify(stale("2026-10-17", "2026-10-12"))
+        self.assertEqual(len(self.srv.posts), 1)
+        notify.notify(stale("2026-10-17", "2026-10-16", games=()))     # caught up on an off day: outage over
+        self.assertIsNone(self.state()["stats_stale"])
+
+    def test_stats_outage_with_no_stats_date_at_all_is_told_once(self):
+        def blind(day):
+            return dict(slate(date=day), games=[{"id": 1}], status={"prices_state": "ok", "stats_through": None})
+        self.at("11:00", "2026-10-15")
+        notify.notify(blind("2026-10-15"))
+        notify.notify(blind("2026-10-15"))
+        self.assertEqual(len(self.srv.posts), 1)
+        self.assertIn("no stats at all", self.texts()[0])
+
     def test_info_banner_and_empty_night_silent(self):
         sl = slate(banners=[{"level": "info", "text": "Prices checked at 1 PM (shots). Odds pulls later."}])
         self.assertEqual(notify.notify(sl), 0)
