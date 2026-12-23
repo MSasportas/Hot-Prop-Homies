@@ -1,5 +1,5 @@
 """lab_export.py: research/fwd/lab.json for the page's Lab tab (Matt 2026-11-12: everything being tested shows in the Lab).
-Reads the forward scorers' own files (ll.json, mm.json, nn.json, r28.json) and writes one totals block per variant. Research only.
+Reads the forward scorers' own files (ll.json, mm.json, nn.json, r28.json, r30.json) and writes one totals block per variant. Research only.
 `updated_at` is stamped on every successful export: lab_retire.py refuses a file older than a day.
 Tests auto-retired by scripts/lab_retire.py are skipped. Run from sports/nhl (run_all.sh does): python3 research/code/fwd/lab_export.py
 """
@@ -9,7 +9,7 @@ import os
 import sys
 
 
-SRC = ("ll", "mm", "nn", "r28")
+SRC = ("ll", "mm", "nn", "r28", "r30")
 
 
 def retired_names(summary):

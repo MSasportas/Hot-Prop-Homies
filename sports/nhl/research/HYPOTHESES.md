@@ -1002,3 +1002,8 @@ Ids BR1a, BR1b. New: NN4 follows only the exchanges and Q19 only Pinnacle; no cl
 - BR1a FOLLOW at HR's later-read price (-200..+200, one per player/market/night, 1u). BR1b FADE (opposite side, companion). Rationale: when many books move together it is public news, not one book's noise, and a slow book should lag. Falsifier: ROI <= 0 or CI lo <= 0.
 - CLV = median no-vig of those books at the last later read. Discovery through 2026-12-22, forward from 2026-12-23. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0.
 Code: sports/nhl/research/code/run57/br1.py (same file under nba).
+
+
+## Run 30 (2026-12-23, Researcher). Registered before any forward bet. Forward only from 2026-12-23 reads. Pass bar: n >= 300 graded, ROI > 0, p < 0.05, CLV > 0. Paper only: no picks, no Discord.
+
+- R30a Cross-book consensus gap, unders only (refines backtest idea 23, which was +3.7% over 1,624 bets on 2026-27 data to Dec 10, both sides, gap >= 3 pts, >= 3 books). Shots, open (A) read. Bet the Hard Rock under at its posted price when >= 5 books quote the line and the consensus median fair under minus Hard Rock's no-vig fair under >= 5 pts (fair_over - cons_fair_over_med), under priced -200 or better. First read per game/player/line/night. Need 300. Data: data/shadow. Scorer: research/code/r30/score_r30.py. Overlap: DP1 (dispersion filter, not the gap), Q12 (Pinnacle fair, not consensus).
