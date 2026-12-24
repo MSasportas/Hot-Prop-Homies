@@ -249,6 +249,50 @@ class T(unittest.TestCase):
         notify.notify(low2)
         self.assertEqual(len(self.srv.posts), 3)                # next day again
 
+    @staticmethod
+    def stats_slate(day, state, through="2026-10-12", games=({"id": 1},)):
+        return dict(slate(date=day), games=list(games),
+                    status={"prices_state": "ok", "stats_state": state, "stats_through": through})
+
+    def test_stats_outage_told_once_per_outage_on_a_game_day(self):
+        self.at("11:00", "2026-10-15")
+        notify.notify(self.stats_slate("2026-10-15", "behind", games=()))   # no games tonight: silent
+        self.assertEqual(len(self.srv.posts), 0)
+        notify.notify(self.stats_slate("2026-10-15", "behind"))
+        notify.notify(self.stats_slate("2026-10-15", "behind"))
+        self.assertEqual(len(self.srv.posts), 1)
+        self.assertIn("NHL stats are stuck** as of Oct 15", self.texts()[0])
+        self.at("11:00", "2026-10-16")
+        notify.notify(self.stats_slate("2026-10-16", "behind"))             # same outage, next day: not told again
+        self.assertEqual(len(self.srv.posts), 1)
+        notify.notify(self.stats_slate("2026-10-16", "ok"))                 # caught up: outage over
+        self.assertIsNone(self.state()["stats_stale"])
+        self.at("11:00", "2026-10-20")
+        notify.notify(self.stats_slate("2026-10-20", "behind"))             # a new outage is told
+        self.assertEqual(len(self.srv.posts), 2)
+
+    def test_stats_outage_across_off_days_is_told_once(self):
+        self.at("11:00", "2026-10-15")
+        notify.notify(self.stats_slate("2026-10-15", "behind"))
+        self.assertEqual(len(self.srv.posts), 1)
+        for day in ("2026-10-16", "2026-10-17"):
+            self.at("11:00", day)
+            notify.notify(self.stats_slate(day, "ok", games=()))            # off day reports ok: says nothing
+        self.at("11:00", "2026-10-18")
+        notify.notify(self.stats_slate("2026-10-18", "behind"))
+        self.assertEqual(len(self.srv.posts), 1)
+
+    def test_long_break_with_stats_caught_up_is_not_an_outage(self):
+        self.at("11:00", "2026-12-27")
+        notify.notify(self.stats_slate("2026-12-27", "ok", through="2026-12-23"))
+        self.assertEqual(len(self.srv.posts), 0)
+
+    def test_opening_night_with_old_or_no_stats_date_is_not_an_outage(self):
+        self.at("11:00", "2026-10-07")
+        notify.notify(self.stats_slate("2026-10-07", "ok", through="2026-04-16"))
+        notify.notify(self.stats_slate("2026-10-07", "ok", through=None))
+        self.assertEqual(len(self.srv.posts), 0)
+
     def test_info_banner_and_empty_night_silent(self):
         sl = slate(banners=[{"level": "info", "text": "Prices checked at 1 PM (shots). Odds pulls later."}])
         self.assertEqual(notify.notify(sl), 0)
@@ -354,7 +398,7 @@ class T(unittest.TestCase):
     def test_state_has_only_ids_and_times(self):
         notify.notify(slate([pick(1)]))
         st = self.state()
-        self.assertEqual(set(st), {"picks", "pulled", "final", "sent", "action", "hello"})
+        self.assertEqual(set(st), {"picks", "pulled", "final", "sent", "action", "hello", "stats_stale"})
         self.assertNotIn("http", json.dumps(st))
 
 

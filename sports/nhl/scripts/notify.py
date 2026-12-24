@@ -10,6 +10,8 @@ Sends (all plain text, one webhook post each):
              from then on only a scratch can pull them. A pick first shown at that read says "Price final" in its NEW block
              instead. Sent only while fewer than FINAL_ROOM messages went out that ET day, so it never crowds out a pick or pull
   ACTION     odds keys refused / odds pool low or empty (the page's own sentence), once per ET day each
+  STATS      the engine reports stats_state "behind" on a game day (finished games unverified, so no NHL picks): once per outage,
+             not per day; it ends, and the next one may tell again, on the next game day the stats are fine
   hello      once, the first time the webhook works
 Never: no-pick nights, heartbeats, lineup checks, grading, errors, vetoes. Quiet 12:30 AM to 8:00 AM ET (items are held:
 they are still open at 8:00 and go out then). At most 12 messages per ET day (FINAL pings stop at 9). A new price or Early -> Lineup confirmed never
@@ -27,6 +29,7 @@ import json
 import os
 import urllib.error
 import urllib.request
+from datetime import date
 
 import common
 import odds
@@ -116,11 +119,12 @@ def load_state():
     st.setdefault("sent", {})               # ET date -> messages sent that day
     st.setdefault("action", {})             # ET date -> ["refused", "pool"] already told
     st.setdefault("hello", None)
+    st.setdefault("stats_stale", None)      # slate date the current stats outage was told at, or None
     return st
 
 
 def _prune(st, today):
-    from datetime import date, timedelta
+    from datetime import timedelta
     d0 = date.fromisoformat(today)
     keep = {(d0 - timedelta(days=i)).isoformat() for i in range(KEEP_DAYS)}
     for k in ("picks", "pulled", "final"):
@@ -272,6 +276,25 @@ def build_actions(slate, st, today):
     return [(c, t) for c, t in out if c not in told]
 
 
+def stats_behind(slate):
+    """True on a game day when the engine itself says the stats are behind (finished games unverified, or the
+    stats could not be built): the state that withholds NHL picks. A long break or a new season is not behind."""
+    return bool(slate.get("games")) and (slate.get("status") or {}).get("stats_state") == "behind"
+
+
+def stats_recovered(slate):
+    """True on a game day when the engine has the stats it needs. Off days say nothing either way."""
+    return bool(slate.get("games")) and (slate.get("status") or {}).get("stats_state") != "behind"
+
+
+def build_stats_outage(slate, st):
+    """The one message for a stats outage, or None when there is none or it was already told."""
+    if not stats_behind(slate) or st["stats_stale"]:
+        return None
+    since = date.fromisoformat(slate["slate_date"]).strftime("%b %-d")
+    return "⚠️ **NHL stats are stuck** as of %s, so there are no NHL picks until they catch up. Nothing for you to do." % since
+
+
 # ---------------------------------------------------------------- the entry point
 def notify(slate=None, sender=None):
     """Called at the end of a run. Returns the number of messages sent. Raises nothing."""
@@ -338,6 +361,11 @@ def _notify(slate, sender):
             for i in fin[1]:
                 st["final"][i] = stamp
         post(fin[0], mark_final)
+    if stats_recovered(slate):
+        st["stats_stale"] = None                               # the outage is over: the next one is told again
+    outage = build_stats_outage(slate, st)
+    if outage:
+        post(outage, lambda: st.__setitem__("stats_stale", slate["slate_date"]))
     for code, text in build_actions(slate, st, today):
         post("⚠️ **Needs you:** " + text, lambda c=code: st["action"].setdefault(today, []).append(c))
     _save(st, before)

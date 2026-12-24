@@ -1,7 +1,9 @@
 """2026-11-20: the stats API answers at most 100 rows per request. nhl.stats_report pages through a window and
 returns every row, or None (never a partial list) when any page fails or the source comes up short of its own total."""
 import json
+import os
 import random
+import tempfile
 import unittest
 import urllib.parse
 from unittest import mock
@@ -9,6 +11,7 @@ from unittest import mock
 import helpers   # noqa: F401  (puts scripts/ on the path)
 import common
 import nhl
+import stats
 
 CAP = 100
 
@@ -91,6 +94,73 @@ class Paging(unittest.TestCase):
         before = dict(nhl.SOURCES.get("nhl_stats", {"failed": 0}))["failed"]
         pull(FakeApi(450, fail_on=2))
         self.assertEqual(nhl.SOURCES["nhl_stats"]["failed"], before + 1)
+
+    def test_a_failed_pull_says_which_page_and_why(self):
+        pull(FakeApi(450, fail_on=3))
+        self.assertIn("start 200", nhl.STATS_LAST_ERROR[0])
+        self.assertIn("HTTP 503", nhl.STATS_LAST_ERROR[0])
+        pull(FakeApi(50))
+        self.assertIsNone(nhl.STATS_LAST_ERROR[0])
+
+
+class WeekFallback(unittest.TestCase):
+    """stats.pull_window: a week the source will not give whole is asked for one game day at a time."""
+
+    def run_pull(self, answers):
+        def fake(report, season, d0, d1):
+            return answers(report, d0, d1)
+        with mock.patch.object(nhl, "stats_report", fake):
+            return stats.pull_window(20262027, "2026-12-15", "2026-12-21", ["2026-12-15", "2026-12-17"])
+
+    def test_whole_week_answers_no_day_requests(self):
+        asked = []
+        sk, tm = self.run_pull(lambda r, a, b: asked.append((a, b)) or [{"r": r}])
+        self.assertEqual(asked, [("2026-12-15", "2026-12-21")] * 2)
+        self.assertEqual((len(sk), len(tm)), (1, 1))
+
+    def test_a_week_that_fails_is_rebuilt_from_its_game_days(self):
+        sk, tm = self.run_pull(lambda r, a, b: None if a != b else [{"day": a}])
+        self.assertEqual([r["day"] for r in sk], ["2026-12-15", "2026-12-17"])
+        self.assertEqual(len(tm), 2)
+
+    def test_one_failed_day_fails_the_window_whole(self):
+        self.assertEqual(self.run_pull(lambda r, a, b: None if a != b or a == "2026-12-17" else [{}]), (None, None))
+
+
+class LastError(unittest.TestCase):
+    """stats.update_season: meta["last_error"] keeps this run's last failed window even if a later one succeeds."""
+
+    def update(self, answers):
+        tmp = tempfile.mkdtemp(prefix="pc_stats_")
+        calls = []
+
+        def fake_pull(season, d0, d1, game_days):
+            calls.append(d0)
+            return answers(len(calls))
+
+        with mock.patch.object(stats, "meta_path", lambda: os.path.join(tmp, "meta.json")), \
+                mock.patch.object(stats, "window_dir", lambda season: tmp), \
+                mock.patch.object(stats, "expected_team_games", lambda g, s: {"1:A": "2026-10-02", "2:A": "2026-10-10"}), \
+                mock.patch.object(stats, "pull_window", fake_pull), \
+                mock.patch.object(stats, "compact", lambda *a: {"doc": 1}), \
+                mock.patch.object(stats, "verify_window", lambda doc, meta: ({}, {})):
+            result = stats.update_season(20262027, "2026-10-01", [], common.parse_iso("2026-10-12T12:00:00+00:00"), {})
+        return result, common.read_json(os.path.join(tmp, "meta.json"), {})
+
+    def answers(self, n):
+        if n == 1:
+            nhl.STATS_LAST_ERROR[0] = "HTTP 503"
+            return None, None
+        nhl.STATS_LAST_ERROR[0] = None
+        return [], []
+
+    def test_a_later_good_window_does_not_erase_the_earlier_failure(self):
+        _, meta = self.update(self.answers)
+        self.assertEqual(meta["last_error"], "HTTP 503")
+
+    def test_no_failed_window_leaves_no_error(self):
+        _, meta = self.update(lambda n: ([], []))
+        self.assertIsNone(meta["last_error"])
 
 
 if __name__ == "__main__":
