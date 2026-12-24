@@ -284,9 +284,9 @@ class Run:
         return book_probe.check(self.now, self.slate, self.games, self.started, self.cfg, dry_run=self.dry_run)
 
     def block_new(self):
-        """No NEW picks this run: stats missing or behind for half the slate, or the safety pause. Shown picks are still
+        """No NEW picks this run: stats missing, or the safety pause. A team whose stats are behind blocks only its own game (paper.game_blocked). Shown picks are still
         looked after."""
-        return bool(self.stats_missing or self.too_far_behind() or self.safety)
+        return bool(self.stats_missing or self.safety)
 
     def do_gapguard(self):
         self.load_schedule()
@@ -338,7 +338,7 @@ class Run:
             return {"status": "skipped", "note": "no schedule"}
         inp = self.build_inputs()
         self.safety = engine.safety_pause(inp.events, self.cfg)
-        # stats missing, or behind for half the slate or more, or the safety pause: keep shown picks, add none
+        # stats missing, or the safety pause: keep shown picks, add none
         new, self.extra = engine.evaluate(inp, paper.read_events() + paper.live_watch_events(self.cfg), block_new=self.block_new())
         record.append(new)
         self.events = inp.events + new
@@ -346,11 +346,8 @@ class Run:
         shown = sum(1 for e in new if e["t"] == "shown")
         return {"note": "%d new event(s), %d newly shown" % (len(new), shown) if new else "no change"}
 
-    def too_far_behind(self):
-        if not self.games:
-            return False
-        hit = sum(1 for g in self.games if g["away"] in self.behind or g["home"] in self.behind)
-        return hit * 2 >= len(self.games)
+    def all_games_blocked(self):
+        return bool(self.games) and all(paper.game_blocked(self.behind, g) for g in self.games)
 
     def do_grade(self):
         self.load_schedule()
@@ -556,7 +553,7 @@ class Run:
             "reads_done": reads_done,
             "prices_state": ps, "prices_at": prices_at, "next_price_read_at": common.iso(nxt) if nxt else None,
             "stats_built_at": self.stats_built_at, "stats_through": self.stats_through,
-            "stats_state": "behind" if (self.stats_missing or self.too_far_behind()) else "ok",
+            "stats_state": "behind" if (self.stats_missing or self.all_games_blocked()) else "ok",
             "stats_missing": self.stats_missing, "lineups_at": lineups_at, "lineups_note": lineup_note,
             "lineups_state": lineups_state,
             "last_run": last_run, "pool": pool,
