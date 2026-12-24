@@ -1,3 +1,13 @@
+## 2026-12-24, Run 58 (Researcher scheduled daily; NHL STALE FOR A FULL READ: PERSISTENT VS FRESH GAP, shots, priority 3)
+**READY FOR SHARP: Q16a (shots unders at the 1 PM read, Hard Rock 1%+ better than the other books' median), same flag as Runs 56-57, not new. Forward n 709 graded, +8.3% [90% CI +2,+14], CLV +3.5%, p .013 (unchanged since yesterday's re-score). Clears the daily-run bar; does NOT clear its own stricter registered bar (p < .0016).**
+Registered in HYPOTHESES.md (Run 58) before the run; constants copied from the gap-bet definition, not tuned. Code code/run58/rt_st.py, rt_st_results_nhl.txt. Stored data only (70 odds nights), no key. Forward from 2026-12-24 (none yet).
+- ST1a PERSISTENT (EV >= +2% vs median of >= 3 books at this read and the previous one, HR price unchanged): n63 36-27 +12.42u ROI +19.7% [90% CI -1.5,+41.3] CLV +3.8%.
+- ST1b FRESH (same EV, not shown at the previous read): n563 273-290 -9.27u ROI -1.6% [-9.2,+5.8] CLV +3.8%.
+- Both have the same CLV, so persistence does not add price value; the ROI gap is within noise at n63.
+**Verdict: FAILED the discovery bar (ST1a n63, CI lo -1.5; direction as hoped, small sample). Watch only, no Lab card. READY FOR SHARP: no (new idea).**
+Forward re-score (run_all.sh ran clean in ~1 min; regenerated lab/fwd files not committed): Q16a n709 +8.3% p .013 CLV +3.5%; Q1b all n1724 +3.8% [-0,+7] p .052 (read A n994 +9.0% p .002, reads B/C -3.4%); Q21a n458 +12.5% [+5,+20] p .003; Q24 n671 +5.4% [-1,+12]; MM4 n74 -26.1%; MM5a n238 -14.6%; NN2fa/fb -9.8%/-7.1%; R30a n0.
+Next: (1) Sharp: decide on Q16a / Q24 / Q21a as one idea; (2) re-run rt_st.py as nights accrue (ST1a needs ~90 more bets for n150).
+
 ## 2026-12-23, Run 57 (Researcher scheduled daily; BREADTH STEAM: MANY BOOKS MOVE, HARD ROCK STILL, shots, priority 1)
 **READY FOR SHARP: Q16a (shots unders at the 1 PM read, Hard Rock 1%+ better than the other books' median), same flag as Run 56, not new. Forward nights 2026-10-30 to 2026-12-22: n 709 graded, +8.3% [90% CI +2, +14], CLV +3.5%, p .013. It clears the daily-run bar (n >= 150, ROI > 0, CI > 0, CLV > 0); it does NOT clear its own stricter registered bar (p < .0016); p has drifted up from .005 as n grew. Review it together with q24 / Q21a (same bets).** Q16a is the under half of Q1b at 1 PM.
 Registered in HYPOTHESES.md (Run 57), written right after the first script run (constants fixed beforehand, nothing tuned); discovery is exploratory. Code research/code/run57/br1.py, br1_results_nhl.txt. Stored data only (70 odds nights), no key. Forward from 2026-12-23 (none yet).

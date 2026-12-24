@@ -451,3 +451,10 @@ Ids BR1a, BR1b (same ids as the NHL entry, own sport). New: no closed NBA idea c
 - Trigger (read to next read, same player and line, points/rebounds/assists/threes): >= 3 non-HR books (two-sided, hold 0-15%) moved fair >= 2 pts the same way, none the other way; HR same-side price unchanged. BR1a FOLLOW at HR's later-read price (-200..+200, one per player/market/night, 1u); BR1b FADE (companion). CLV = median fair of those books at the last later read.
 - Discovery through 2026-12-22, forward from 2026-12-23. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0. Falsifier: ROI <= 0 or CI lo <= 0.
 Code: sports/nba/research/code/run57/br1.py.
+
+## Run 58 (Researcher, 2026-12-24 daily). PRICE TIMING: WHICH READ HAS THE GAP BET WITH THE BEST CLV (priority 3)
+NOTE: registered before the first run. Constants (EV >= +2%, >= 3 other books, hold 0-15%) copied from the gap-bet definition in Z47nb/PH1, not tuned. Discovery is exploratory.
+Id RT1 (by read A/B/C). New: X36a/b compared only B vs C for one filter; no closed idea scores the same gap bet at each of A, B, C and reads CLV off the close.
+- RT1: at each read A, B, C, bet the HR main-line side (points/rebounds/assists/threes, two-sided, -200..+200) whose EV vs the median no-vig of >= 3 other books is >= +2%, one per player/market/night per read, 1u. CLV = median fair of those books at the last later read (none for C is not computable, reported n/a).
+- Discovery through 2026-12-23, forward from 2026-12-24. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0 in one read. Falsifier: no read has ROI > 0 with CI lo > 0.
+Code: sports/nba/research/code/run58/rt_st.py.

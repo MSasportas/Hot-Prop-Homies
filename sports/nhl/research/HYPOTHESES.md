@@ -1007,3 +1007,10 @@ Code: sports/nhl/research/code/run57/br1.py (same file under nba).
 ## Run 30 (2026-12-23, Researcher). Registered before any forward bet. Forward only from 2026-12-23 reads. Pass bar: n >= 300 graded, ROI > 0, p < 0.05, CLV > 0. Paper only: no picks, no Discord.
 
 - R30a Cross-book consensus gap, unders only (refines backtest idea 23, which was +3.7% over 1,624 bets on 2026-27 data to Dec 10, both sides, gap >= 3 pts, >= 3 books). Shots, open (A) read. Bet the Hard Rock under at its posted price when >= 5 books quote the line and the consensus median fair under minus Hard Rock's no-vig fair under >= 5 pts (fair_over - cons_fair_over_med), under priced -200 or better. First read per game/player/line/night. Need 300. Data: data/shadow. Scorer: research/code/r30/score_r30.py. Overlap: DP1 (dispersion filter, not the gap), Q12 (Pinnacle fair, not consensus).
+
+## Run 58 (Researcher, 2026-12-24 daily). STALE FOR A FULL READ: PERSISTENT VS FRESH GAP (price timing, priority 3)
+NOTE: registered before the first run. Constants (EV >= +2%, >= 3 other books, hold 0-15%) copied from the gap-bet definition, not tuned. Discovery is exploratory. New: Q-series bet the gap at one read; none splits it by whether Hard Rock already showed the same gap at the previous read.
+Ids ST1a, ST1b (NBA has no ST1; NBA ran RT1 today).
+- ST1a PERSISTENT: shots, read B or C. HR side has EV >= +2% vs the median no-vig of >= 3 other books at this read AND at the previous read with the same HR price and line (HR did not close the gap in a full interval). Bet at HR's price (-200..+200), one per player/night, 1u. ST1b FRESH: same EV at this read, but not at the previous read or the HR price changed. CLV = median fair of those books at the last later read (n/a at C).
+- Discovery through 2026-12-23, forward from 2026-12-24. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0. Falsifier: ST1a ROI <= ST1b ROI or CI lo <= 0.
+Code: sports/nhl/research/code/run58/rt_st.py.

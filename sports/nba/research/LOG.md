@@ -1,3 +1,11 @@
+## 2026-12-24, Run 58 (Researcher scheduled daily; NBA PRICE TIMING: GAP BET BY READ, priority 3)
+Registered in HYPOTHESES.md (Run 58) before the run; constants copied from the gap-bet definition, not tuned. Code code/run58/rt_st.py, rt_st_results_nba.txt. Stored data only (57 odds nights), no key. Forward from 2026-12-24 (none graded yet).
+- RT1 (HR EV >= +2% vs median of >= 3 other books, one per player/market/night per read): read A n20 12-8 +5.33u ROI +26.7% [90% CI -12.9,+65.1] CLV +2.7%; read B n43 20-23 -1.6% [-26.8,+23.7] CLV -0.4%; read C n31 17-14 +16.4% [-18.3,+50.2] CLV +1.8%; read D (context, not registered) n43 +0.7%, CLV n/a.
+- Hard Rock almost never sits 2%+ off the median of 3+ books on NBA (20-43 bets in 57 nights per read): the sample is too thin to say anything on timing.
+**Verdict: NO SAMPLE (all n < 60, CIs span zero). No Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry AH9 (2026-12-24, breadth steam), forward n783 -7.8%, CLV -3.8%; nothing READY FOR SHARP on NBA.
+Next: (1) re-run rt_st.py as nights accrue; (2) still open for the Engineer: the nightly auto-scorer inserts its entry under the newest header.
+
 ## 2026-12-23, Run 57 (Researcher scheduled daily; NBA BREADTH STEAM: MANY BOOKS MOVE, HARD ROCK STILL, priority 1)
 
 ## 2026-12-24, AH9 (auto; 2-4 books following (consensus middle band))
