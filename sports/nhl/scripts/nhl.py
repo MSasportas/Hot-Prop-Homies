@@ -230,12 +230,15 @@ def boxscore_rows(game_id, game_date):
         if box.get("gameState") not in ("OFF", "FINAL"):
             return None
         sides = {"away": box["awayTeam"], "home": box["homeTeam"]}
+        goals = {side: sides[side]["score"] for side in sides}
+        if box["gameOutcome"]["lastPeriodType"] == "SO":
+            goals[max(goals, key=goals.get)] -= 1           # the shootout winner's one goal is in the score; the stats REST leaves it out
         skaters, teams = [], []
         for side, opp_side in (("away", "home"), ("home", "away")):
             me, opp = sides[side], sides[opp_side]
             teams.append({"gameId": game_id, "gameDate": game_date, "opponentTeamAbbrev": opp["abbrev"],
                           "homeRoad": "H" if side == "home" else "R", "shotsForPerGame": me["sog"],
-                          "shotsAgainstPerGame": opp["sog"], "goalsFor": me["score"], "goalsAgainst": opp["score"]})
+                          "shotsAgainstPerGame": opp["sog"], "goalsFor": goals[side], "goalsAgainst": goals[opp_side]})
             group = box["playerByGameStats"][side + "Team"]
             for pos_group, code in (("forwards", "F"), ("defense", "D")):
                 for p in group[pos_group]:
