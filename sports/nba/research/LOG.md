@@ -1,4 +1,13 @@
 ## 2026-12-23, Run 57 (Researcher scheduled daily; NBA BREADTH STEAM: MANY BOOKS MOVE, HARD ROCK STILL, priority 1)
+
+## 2026-12-24, AH9 (auto; 2-4 books following (consensus middle band))
+Filter: MOVES where 2-4 other books moved >= 1 pt the same way. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 55 nights): n 999 graded 973 502-471 -35.71u ROI -3.7% CLV_pin -3.9% (n 848)
+Discovery FAIR (ev_pin>=0): n 89 graded 85 44-41 +1.73u ROI +2.0% CLV_pin -0.3% (n 75)
+Forward (>=2026-11-10, 42 nights): n 783 graded 761 376-385 -59.45u ROI -7.8% CLV_pin -3.8% (n 666)
+Forward FAIR: n 69 graded 65 30-35 -7.33u ROI -11.3% CLV_pin -0.2% (n 59)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
 Registered in HYPOTHESES.md (Run 57), written right after the first script run (constants fixed beforehand, nothing tuned); discovery is exploratory. Code code/run57/br1.py, br1_results_nba.txt. Stored data only (56 odds nights), no key. Forward from 2026-12-23 (none graded yet).
 - BR1a FOLLOW (>= 3 non-HR books move fair >= 2 pts the same way, none opposite, HR same-side price unchanged; points/rebounds/assists/threes): n399 220-179 +23.39u ROI +5.9% [90% CI -1.6, +13.8] CLV -3.8% (n318).
 - BR1b FADE (companion): n397 177-220 -69.79u ROI -17.6% [-25.1, -10.6] CLV -8.3%.
