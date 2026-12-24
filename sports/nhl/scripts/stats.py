@@ -306,6 +306,8 @@ def update_season(season, season_start, sched_games, now, ops):
     meta["through"] = through
     meta["waiting"] = sorted(still)[:40]
     meta["last_error"] = last_error
+    if nhl.STATS_FORM_USED[0]:
+        meta["stats_form"] = nhl.STATS_FORM_USED[0]         # which request form the stats REST last accepted
     if from_box:
         meta["last_source"] = "boxscore"
         meta["fallback_at"] = common.iso(now)

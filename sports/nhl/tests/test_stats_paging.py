@@ -103,6 +103,65 @@ class Paging(unittest.TestCase):
         self.assertIsNone(nhl.STATS_LAST_ERROR[0])
 
 
+class RequestForm(unittest.TestCase):
+    """2026-12-24: the stats REST answered HTTP 400 "Unsupported request (SEASON)" to seasonId in the filter.
+    The window is asked for by dates alone first; a 400 moves to the next form, anything else does not."""
+
+    def setUp(self):
+        nhl.STATS_FORM_USED[0] = None
+
+    def pull_with(self, accepts, status=400):
+        urls = []
+
+        def get(url, timeout=25, **kw):
+            urls.append(url)
+            exp = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["cayenneExp"][0]
+            if accepts("seasonId" in exp):
+                return common.Http(200, {}, json.dumps({"data": [{"playerId": 1}], "total": 1}).encode())
+            return common.Http(status, {}, b'{"message":"Unsupported request (SEASON)"}', "HTTP %d" % status)
+        with mock.patch.object(common, "http_get", get), mock.patch.object(nhl.time, "sleep"):
+            rows = nhl.stats_report("skater/summary", 20262027, "2026-12-22", "2026-12-22")
+        return rows, urls
+
+    def test_dates_alone_are_asked_first_and_recorded(self):
+        rows, urls = self.pull_with(lambda has_season: not has_season)
+        self.assertEqual((rows, len(urls)), ([{"playerId": 1}], 1))
+        self.assertNotIn("seasonId", urls[0])
+        self.assertEqual(nhl.STATS_FORM_USED[0], "dates")
+
+    def test_a_400_falls_back_to_the_season_form(self):
+        rows, urls = self.pull_with(lambda has_season: has_season)
+        self.assertEqual((rows, len(urls)), ([{"playerId": 1}], 2))
+        self.assertEqual(nhl.STATS_FORM_USED[0], "season_and_dates")
+
+    def test_the_form_that_worked_is_asked_first_next_time(self):
+        self.pull_with(lambda has_season: has_season)
+        _, urls = self.pull_with(lambda has_season: has_season)
+        self.assertEqual(len(urls), 1)
+
+    def test_a_server_error_does_not_try_another_form(self):
+        rows, urls = self.pull_with(lambda has_season: False, status=503)
+        self.assertEqual((rows, len(urls)), (None, 1))
+        self.assertIsNone(nhl.STATS_FORM_USED[0])
+
+    def test_both_forms_refused_is_a_failure_that_names_the_answer(self):
+        rows, urls = self.pull_with(lambda has_season: False)
+        self.assertEqual((rows, len(urls)), (None, 2))
+        self.assertIn("Unsupported request (SEASON)", nhl.STATS_LAST_ERROR[0])
+
+    def test_the_accepted_form_is_written_to_the_meta(self):
+        tmp = tempfile.mkdtemp(prefix="pc_stats_")
+        nhl.STATS_FORM_USED[0] = "dates"
+        with mock.patch.object(stats, "meta_path", lambda: os.path.join(tmp, "meta.json")), \
+                mock.patch.object(stats, "window_dir", lambda season: tmp), \
+                mock.patch.object(stats, "expected_team_games", lambda g, s: {"1:A": "2026-10-02"}), \
+                mock.patch.object(stats, "pull_window", lambda *a: ([], [])), \
+                mock.patch.object(stats, "compact", lambda *a: {"doc": 1}), \
+                mock.patch.object(stats, "verify_window", lambda doc, meta: ({}, {})):
+            stats.update_season(20262027, "2026-10-01", [], common.parse_iso("2026-10-12T12:00:00+00:00"), {})
+        self.assertEqual(common.read_json(os.path.join(tmp, "meta.json"), {})["stats_form"], "dates")
+
+
 class WeekFallback(unittest.TestCase):
     """stats.pull_window: a week the source will not give whole is asked for one game day at a time."""
 

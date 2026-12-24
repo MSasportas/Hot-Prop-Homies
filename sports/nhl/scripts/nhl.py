@@ -17,8 +17,12 @@ import common
 WEB = "https://api-web.nhle.com/v1"
 STATS = "https://api.nhle.com/stats/rest/en"
 SOURCES = {}          # name -> {"ok": n, "failed": n}
+STATS_LAST_STATUS = [None]  # HTTP status of the request behind STATS_LAST_ERROR
 STATS_LAST_ERROR = [None]   # why the latest stats REST pull failed ("HTTP 403", "no rows", ...); None after a good pull
 REGULAR = 2           # gameType / gameTypeId of regular-season games
+STATS_FORMS = ("dates", "season_and_dates")   # ways to name the games in a stats request, most likely to be accepted first
+STATS_FORM_USED = [None]    # the form the latest good pull was accepted in (meta["stats_form"]); None before one
+BAD_REQUEST = 400     # HTTP status of a request the stats REST will not take: the next form is tried
 STATS_PAGE = 100      # the stats API answers at most 100 rows per request, whatever limit is asked
 ERROR_BODY_CHARS = 200   # how much of a refused request's answer is kept for the status line (the URL is never kept)
 STATS_SORT = {"skater/summary": ("gameId", "playerId"), "team/summary": ("gameId", "teamId")}   # one row per pair: a fixed order keeps pages from overlapping
@@ -163,20 +167,23 @@ def goalie_shots(pbp, team):
 
 
 # ---------------------------------------------------------------- stats REST (per-game rows)
-def stats_url(report, season, d0, d1, start=0):
-    exp = 'seasonId=%s and gameTypeId=%d and gameDate>="%s" and gameDate<="%s"' % (season, REGULAR, d0, d1)
+def stats_url(report, season, d0, d1, start=0, form=STATS_FORMS[-1]):
+    """The window is named by its dates alone ("dates") or with the season id as well ("season_and_dates").
+    2026-12-24: the stats REST began answering the second with HTTP 400 {"message":"Unsupported request (SEASON)"}."""
+    season_clause = "seasonId=%s and " % season if form == "season_and_dates" else ""
+    exp = '%sgameTypeId=%d and gameDate>="%s" and gameDate<="%s"' % (season_clause, REGULAR, d0, d1)
     sort = json.dumps([{"property": p, "direction": "ASC"} for p in STATS_SORT[report]])
     q = urllib.parse.urlencode({"isAggregate": "false", "isGame": "true", "limit": STATS_PAGE, "start": start,
                                 "sort": sort, "cayenneExp": exp})
     return "%s/%s?%s" % (STATS, report, q)
 
 
-def _stats_pages(report, season, d0, d1):
+def _stats_pages(report, season, d0, d1, form):
     """Every page of one report window, joined: {"data": [...], "total": n}. None if any page fails (no partial data);
-    STATS_LAST_ERROR then says which page failed and how."""
+    STATS_LAST_ERROR then says which page failed and how, STATS_LAST_STATUS its HTTP status."""
     rows, total = [], None
     while total is None or len(rows) < total:
-        r = common.http_get(stats_url(report, season, d0, d1, len(rows)), timeout=60)
+        r = common.http_get(stats_url(report, season, d0, d1, len(rows), form), timeout=60)
         time.sleep(0.3)                                    # be polite between page pulls
         js = r.json() if r.ok else None
         if not (isinstance(js, dict) and isinstance(js.get("data"), list) and isinstance(js.get("total"), int)):
@@ -184,12 +191,29 @@ def _stats_pages(report, season, d0, d1):
             if not r.ok and r.body:
                 why += " " + " ".join(r.text().split())[:ERROR_BODY_CHARS]
             STATS_LAST_ERROR[0] = "%s %s..%s start %d: %s" % (report, d0, d1, len(rows), why)
+            STATS_LAST_STATUS[0] = r.status
             return None
         total = js["total"]
         if not js["data"]:
             break                                          # the source ran dry before its own total: the check below fails it
         rows += js["data"]
     return {"data": rows, "total": total}
+
+
+def _stats_pages_any_form(report, season, d0, d1):
+    """_stats_pages in the form that last worked first, then the others, moving on only when the source calls the
+    request itself bad (HTTP 400): a timeout or a 5xx says nothing about the form, so a wrong guess costs one request."""
+    used = STATS_FORM_USED[0]
+    forms = ([used] if used else []) + [f for f in STATS_FORMS if f != used]
+    for form in forms:
+        STATS_LAST_STATUS[0] = None
+        js = _stats_pages(report, season, d0, d1, form)
+        if js is not None:
+            STATS_FORM_USED[0] = form
+            return js
+        if STATS_LAST_STATUS[0] != BAD_REQUEST:
+            return None
+    return None
 
 
 def stats_report(report, season, d0, d1):
@@ -201,7 +225,7 @@ def stats_report(report, season, d0, d1):
         if isinstance(js, list):
             js = {"data": js, "total": len(js)}
     else:
-        js = _stats_pages(report, season, d0, d1)
+        js = _stats_pages_any_form(report, season, d0, d1)
         _record("%s_%s_%s_%s.json" % (report.replace("/", "_"), season, d0, d1), js)
     ok = isinstance(js, dict) and isinstance(js.get("data"), list) and js.get("total", len(js["data"])) == len(js["data"])
     if ok:
