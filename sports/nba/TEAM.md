@@ -35,11 +35,13 @@ feed's `app.hardrock.bet/?deep_link_value=betslip/<id>` only opens the app, so w
 (NHL, tested on Matt's phone). No link from the feed = no button; a full URL is never shown. Code: `odds.bet_links`, `run.publish`
 (`links`), `notify.bet_buttons`, root `index.html` `betRow`. DraftKings is untested on a phone: Matt taps the first one.
 
+**Reads (2026-12-24):** extra checks X135 and X75 dropped; closing reads (every game holding a pick) draw from their own reserve and no longer wait for spare credits; the 11 AM read counts as a base read the pool must always cover.
+
 **Customer facts (fixed; locked in the setup interview 2026-10-25, Matt):**
 | Fact | Locked value |
 |---|---|
 | Book | **Hard Rock** Florida. A pick needs a real Hard Rock number. DraftKings adds a second button when it passes the same check (Matt, 2026-11-03 9:46 AM) |
-| Markets | **Player rebounds and 3-pointers made (threes added 2026-10-26; points and assists removed 2026-11-30). Main line only. Over and under.** Everything else is out |
+| Markets | **Player rebounds and 3-pointers made (threes added 2026-10-26; points and assists removed 2026-11-30). Main line only. Over and under, except threes UNDERS are pulled (2026-12-24, 27 bets -6.85u, recent 5-15; threes overs stay live).** Everything else is out |
 | Price | No single leg worse than -200. Plus money is fine |
 | Parlays | **Off** |
 | When Matt bets | **The last hour before tip** (the page must be sharpest then) |
@@ -60,7 +62,7 @@ Nothing edited or dropped. It is the only reporting Matt wants.
 Sharp (betting method, final call) · Data Scientist (data, model, samples, judging the Record) · **Researcher (2026-10-28, Matt: find
 an honest way to get winning bets; rules in research/RESEARCH.md; writes research/ only)** · UX (page) · Engineer (all code) ·
 QA (tests every change before it goes live, real browser at 380px, hasn't seen the build).
-Rule changes: the Data Scientist names the sample first; the Sharp decides; log it in section 8. Customer facts (section 1) never change
+Rule changes: the Data Scientist names the sample first; the Sharp decides; log it in section 8. Standing tight-leash order (Matt): a market or side that goes cold is pulled on the Sharp's call with the CEO's approval, no new sign-off from Matt. Customer facts (section 1) never change
 without Matt.
 
 ## 6. Reviews (scheduled tasks; each reads this file first and updates it last)

@@ -328,11 +328,47 @@ def make_plan(pool_left, games_left, games_today, cfg):
             "pool_at_plan": pool_left, "games_left": games_left, "games_today": games_today}
 
 
-def spare_ok(pool_left, games_left_month, plan, cost):
-    """A spare read may spend `cost` only if what's left still pays the planned (non-spare) reads of every game left this month,
-    today's included (spare reads run before them: A is the morning read)."""
-    base = len([r for r in plan["reads"] if r not in (plan.get("spare") or [])])
-    return pool_left - cost >= base * cost * games_left_month
+def spare_ok(pool_left, games_left_month, plan, cost, reserve=0, ahead=0):
+    """An optional read (an extra check) may spend `cost` only if what's left still pays every planned read of every game left this
+    month, today's included (A counts: the 11 AM read is a base read, Matt 2026-12-24), plus `reserve` (the closing reads' budget)
+    and `ahead` (credits the higher-priority extra checks still need)."""
+    base = len(plan["reads"])
+    return pool_left - cost >= base * cost * games_left_month + reserve + ahead
+
+
+def close_reserve(slate, cfg, spent_today):
+    """Credits held back for the closing reads of the rest of the month (reads.close.reserve_per_day, ~4 credits per expected
+    pick). Today's closing reads already made come off today's share, so the hold shrinks as they are paid."""
+    c = cfg["reads"].get("close") or {}
+    if not c.get("active"):
+        return 0
+    per_day = c.get("reserve_per_day", 0)
+    return per_day * days_to_reset(slate) - min(spent_today, per_day)
+
+
+def extra_ahead(read, cfg, games_left_month, cost):
+    """Credits the extra checks ranked above `read` still need (reads.extra.tiers: earlier tiers first), so a lower tier only spends
+    what the higher tiers don't need."""
+    ahead = 0
+    for tier in (cfg["reads"].get("extra") or {}).get("tiers") or []:
+        names = ["X%d" % int(m) for m in tier]
+        if read in names:
+            return ahead
+        ahead += len(names) * cost * games_left_month
+    return ahead
+
+
+def extra_ok(read, slate, pool_left, games_left_month, plan, cost, cfg, closed_spent):
+    """May the extra check `read` run? Priority: base reads, closing reads (their reserve is held back), then the extra tiers in
+    order. The last reads.extra.endgame_days of the month an extra runs only with endgame_multiple times the planned reads' cost
+    in the pool."""
+    x = cfg["reads"]["extra"]
+    reserve = close_reserve(slate, cfg, closed_spent)
+    if not spare_ok(pool_left, games_left_month, plan, cost, reserve, extra_ahead(read, cfg, games_left_month, cost)):
+        return False
+    if days_to_reset(slate) <= x["endgame_days"]:
+        return pool_left >= x["endgame_multiple"] * cost * games_left_month
+    return True
 
 
 def due_times(game, games, cfg):
@@ -615,6 +651,7 @@ def run_reads(now, slate, games, games_left_month, cfg, matcher_for, started, te
     due = due_reads(now, games, rs, done, started, cfg)
     doc = common.read_json(odds_path(slate)) or {"date": slate, "fetches": []}
     failed, no_budget = [], []
+    closed_spent = close_spent(slate)
     for d in due:
         g = d["game"]
         if dry_run:
@@ -626,8 +663,9 @@ def run_reads(now, slate, games, games_left_month, cfg, matcher_for, started, te
         if pool.total_left() < cost:
             no_budget.append(g["id"])
             continue
-        if d["read"] in extra_reads(cfg) and not spare_ok(pool.total_left(), games_left_month, plan, cost):
-            continue                                       # an extra check never spends what the planned reads need this month
+        if d["read"] in extra_reads(cfg) and not extra_ok(d["read"], slate, pool.total_left(), games_left_month, plan, cost, cfg,
+                                                          closed_spent):
+            continue                                       # an extra check never spends what the planned and closing reads need
         ev = day["events"].get(str(g["id"]))
         if not ev:
             failed.append(g["id"])
@@ -672,6 +710,12 @@ def close_path(slate):
     return common.dpath("odds_close", "%s.json" % slate)
 
 
+def close_spent(slate):
+    """Credits today's closing reads have cost so far."""
+    doc = common.read_json(close_path(slate)) or {}
+    return sum(f.get("cost") or 0 for f in doc.get("fetches", []))
+
+
 def pick_games(slate):
     """Game ids holding a Record pick on this slate (ids are slate:game:player:market:line:side)."""
     out = set()
@@ -688,8 +732,9 @@ def pick_games(slate):
 def close_reads(now, slate, games, games_left_month, cfg, matcher_for, started, day, plan, pool, client):
     """The closing read (reads.close; Matt, 2026-11-12): one late read, close.min..close.latest_min before tip, ONLY for games
     that hold a Record pick, so every pick gets a closing price (research/code/clv). Kept in data/odds_close/, never in
-    data/odds/: the engine never sees it, so it can make, change or pull no pick. It spends only credits the month's planned
-    reads don't need. Returns how many were made."""
+    data/odds/: the engine never sees it, so it can make, change or pull no pick. It has its own reserved budget
+    (close_reserve), held back from every extra check, so it is not gated on the spare credits: one read per game holding a
+    pick while the pool can pay it. Returns how many were made."""
     c = (cfg["reads"].get("close") or {})
     if not c.get("active") or (pool.fixture and not os.environ.get("PC_CLOSE_TEST")):
         return 0
@@ -704,7 +749,7 @@ def close_reads(now, slate, games, games_left_month, cfg, matcher_for, started, 
         if started.get(g["id"]) or gid not in held or gid in seen or not (c["latest_min"] <= mins <= c["min"] + 0.5):
             continue
         ev = day["events"].get(gid)
-        if not ev or not spare_ok(pool.total_left(), games_left_month, plan, cost):
+        if not ev or pool.total_left() < cost:
             continue
         payload, spent = client.event_odds(ev, g["away"], g["home"], slate, "E", g["id"], links=False)
         if payload is None:
