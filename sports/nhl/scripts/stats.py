@@ -15,12 +15,15 @@ is left out of tonight's picks, by name.
 """
 import glob
 import os
+import time
 from datetime import date, timedelta
 
 import common
 import nhl
 
 SKF = ["pid", "gid", "date", "team", "opp", "home", "toi", "shots", "goals", "assists", "points"]
+BOX_PAUSE_SEC = 0.3        # between boxscore requests, as between stats pages
+BOX_RETRY_MIN = 30         # after a boxscore pull missed games, wait this long before asking again
 TMF = ["gid", "date", "team", "opp", "home", "sf", "sa", "gf", "ga"]
 
 
@@ -181,6 +184,37 @@ def expected_team_games(sched_games, season):
     return out
 
 
+def boxscore_window(games):
+    """(skater rows, team rows, game ids not read) for {game id: date} read from the api-web boxscores, one request
+    every BOX_PAUSE_SEC. A game whose boxscore is missing or not final is left out and listed; (None, None, ids)
+    when none could be read."""
+    sk, tm, missed = [], [], []
+    for n, (gid, day) in enumerate(sorted(games.items())):
+        if n:
+            time.sleep(BOX_PAUSE_SEC)
+        rows = nhl.boxscore_rows(gid, day)
+        if rows is None:
+            missed.append(gid)
+            continue
+        sk += rows[0]
+        tm += rows[1]
+    return (sk, tm, missed) if len(missed) < len(games) else (None, None, missed)
+
+
+def merge_window(held, new):
+    """Compact window doc `held` with the games in `new` replacing their old rows. A player already held keeps the
+    name it has: the boxscore's short name never overwrites a full one."""
+    if not held:
+        return new
+    gids = {r[1] for r in new["skaters"]} | {r[0] for r in new["teams"]}
+    skaters = [r for r in held["skaters"] if r[1] not in gids] + new["skaters"]
+    teams = [r for r in held["teams"] if r[0] not in gids] + new["teams"]
+    skaters.sort(key=lambda r: (r[2], r[1], r[0]))
+    teams.sort(key=lambda r: (r[1], r[0], r[2]))
+    return dict(new, players=dict(new["players"], **{k: v for k, v in held["players"].items() if v[0]}),
+                skaters=skaters, teams=teams)
+
+
 def pull_window(season, d0, d1, game_days):
     """(skater rows, team rows) for one 7-day window, or (None, None). When the whole-week pull fails, ask for each
     game day alone: a smaller query gets past a source that chokes on the big one. All days must answer, so a window
@@ -223,17 +257,33 @@ def update_season(season, season_start, sched_games, now, ops):
         return {"status": "skipped", "note": "waiting to retry"}
     meta["last_attempt_at"] = common.iso(now)
     todo = sorted({w for w in windows(season_start, max(due.values())) if any(w[0] <= d <= w[1] for d in due.values())})
-    failed, changed, last_error = [], False, None
+    failed, changed, last_error, from_box = [], False, None, []
+    box_failed = common.parse_iso(meta.get("box_failed_at"))
+    box_held = bool(box_failed) and box_failed <= now < box_failed + timedelta(minutes=BOX_RETRY_MIN)
+    meta.pop("box_failed_at", None)
     for d0, d1 in todo:
         game_days = sorted({d for d in expected.values() if d0 <= d <= d1})
+        path = os.path.join(window_dir(season), "%s.json.gz" % d0)
         sk, tm = pull_window(season, d0, d1, game_days)
         if sk is None:
-            failed.append(d0)
-            last_error = nhl.STATS_LAST_ERROR[0]       # a later good window resets it; keep this run's last failure
-            continue
-        doc = compact(season, sk, tm)
+            rest_error = nhl.STATS_LAST_ERROR[0]
+            games = {int(k.split(":")[0]): d for k, d in due.items() if d0 <= d <= d1}   # only games not verified yet
+            if box_held:
+                missed = list(games)
+            else:
+                sk, tm, missed = boxscore_window(games)
+            if missed:
+                meta["box_failed_at"] = common.iso(box_failed if box_held else now)
+            if sk is None:
+                failed.append(d0)
+                last_error = rest_error                # a later good window resets it; keep this run's last failure
+                continue
+            from_box.append(d0)
+            last_error = rest_error
+            doc = merge_window(common.read_gz_json(path), compact(season, sk, tm))
+        else:
+            doc = compact(season, sk, tm)
         ok, bad = verify_window(doc, meta)
-        path = os.path.join(window_dir(season), "%s.json.gz" % d0)
         if common.read_gz_json(path) != doc:
             common.write_gz_json(path, doc)
             changed = True
@@ -256,11 +306,18 @@ def update_season(season, season_start, sched_games, now, ops):
     meta["through"] = through
     meta["waiting"] = sorted(still)[:40]
     meta["last_error"] = last_error
+    if from_box:
+        meta["last_source"] = "boxscore"
+        meta["fallback_at"] = common.iso(now)
+    elif len(failed) < len(todo):
+        meta["last_source"] = "stats REST"
     common.write_json(meta_path(), meta)
     if failed and not changed:
         why = " (%s)" % last_error if last_error else ""
         return {"status": "failed", "note": "NHL stats did not answer for %d window(s)%s" % (len(failed), why)}
     note = "%d window(s) read" % (len(todo) - len(failed))
+    if from_box:
+        note += ", %d from boxscores" % len(from_box)
     if still:
         note += ", %d team-games still missing" % len(still)
     return {"status": "ok", "note": note}

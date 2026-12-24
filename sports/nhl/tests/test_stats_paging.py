@@ -127,6 +127,101 @@ class WeekFallback(unittest.TestCase):
         self.assertEqual(self.run_pull(lambda r, a, b: None if a != b or a == "2026-12-17" else [{}]), (None, None))
 
 
+def box(away_sog=30, home_sog=28):
+    def skaters(n, sog):
+        return [{"playerId": i, "name": {"default": "P. %d" % i}, "toi": "15:30", "sog": sog if i == 0 else 0,
+                 "goals": 0, "assists": 0, "points": 0} for i in range(n)]
+    side = lambda: {"forwards": skaters(12, 0), "defense": skaters(6, 0), "goalies": [{"playerId": 99, "toi": "60:00"}]}
+    pbg = {"awayTeam": side(), "homeTeam": side()}
+    pbg["awayTeam"]["forwards"][0].update(sog=away_sog, goals=1, points=1)
+    pbg["homeTeam"]["forwards"][1].update(sog=home_sog)
+    pbg["homeTeam"]["defense"][0]["toi"] = "00:00"
+    return {"gameState": "OFF", "gameOutcome": {"lastPeriodType": "REG"}, "awayTeam": {"abbrev": "BOS", "score": 1, "sog": away_sog},
+            "homeTeam": {"abbrev": "STL", "score": 0, "sog": home_sog}, "playerByGameStats": pbg}
+
+
+class BoxscoreFallback(unittest.TestCase):
+    """2026-12-24: the stats REST answered HTTP 400 to every request for games after 12-17. The same rows come from api-web."""
+
+    def test_a_400_keeps_the_start_of_its_answer_for_the_status_line(self):
+        body = b'{"message": "Bad   request:\n unknown sort"}' + b"x" * 500
+        api = mock.Mock(return_value=common.Http(400, {}, body, "HTTP 400"))
+        with mock.patch.object(common, "http_get", api):
+            self.assertIsNone(nhl.stats_report("skater/summary", 20262027, "2026-12-22", "2026-12-22"))
+        err = nhl.STATS_LAST_ERROR[0]
+        self.assertIn("HTTP 400 {\"message\": \"Bad request: unknown sort", err)
+        self.assertLessEqual(len(err.split("HTTP 400 ")[1]), nhl.ERROR_BODY_CHARS)
+
+    def test_boxscore_rows_have_the_shape_compact_reads(self):
+        with mock.patch.object(nhl, "boxscore", lambda gid: box()):
+            sk, tm = nhl.boxscore_rows(2026020551, "2026-12-17")
+        doc = stats.compact(20262027, sk, tm)
+        self.assertEqual(len(doc["teams"]), 2)
+        self.assertEqual(len(doc["skaters"]), 35)            # 36 dressed, one with no ice time
+        away = next(t for t in doc["teams"] if t[2] == "BOS")
+        self.assertEqual(away, [2026020551, "2026-12-17", "BOS", "STL", 0, 30, 28, 1, 0])
+        self.assertEqual(sum(1 for r in doc["skaters"] if r[3] == "STL"), 17)
+        self.assertEqual(doc["skaters"][0][6], 930)
+        self.assertEqual({v[1] for v in doc["players"].values()}, {"F", "D"})
+
+    def test_boxscore_rows_pass_the_shot_check(self):
+        with mock.patch.object(nhl, "boxscore", lambda gid: box()):
+            sk, tm = nhl.boxscore_rows(2026020551, "2026-12-17")
+        ok, bad = stats.verify_window(stats.compact(20262027, sk, tm), {}, fetch_pbp=False)
+        self.assertEqual((sorted(ok), bad), (["2026020551:BOS", "2026020551:STL"], {}))
+
+    def test_a_game_not_final_or_missing_gives_nothing(self):
+        for b in (None, dict(box(), gameState="LIVE"), {"gameState": "OFF"}):
+            with mock.patch.object(nhl, "boxscore", lambda gid, b=b: b):
+                self.assertIsNone(nhl.boxscore_rows(1, "2026-12-17"))
+
+    def test_a_shootout_winners_goal_is_left_out_like_the_stats_REST_does(self):
+        b = dict(box(), gameOutcome={"lastPeriodType": "SO"})
+        b["awayTeam"], b["homeTeam"] = dict(b["awayTeam"], score=3), dict(b["homeTeam"], score=2)
+        b["playerByGameStats"]["awayTeam"]["forwards"][0].update(goals=1)
+        b["playerByGameStats"]["awayTeam"]["forwards"][1].update(goals=1)
+        b["playerByGameStats"]["homeTeam"]["forwards"][0].update(goals=2)
+        with mock.patch.object(nhl, "boxscore", lambda gid: b):
+            sk, tm = nhl.boxscore_rows(1, "2026-12-17")
+        gf = {t["opponentTeamAbbrev"]: (t["goalsFor"], t["goalsAgainst"]) for t in tm}
+        self.assertEqual((gf["STL"], gf["BOS"]), ((2, 2), (2, 2)))
+        for abbrev, goals in (("BOS", 2), ("STL", 2)):
+            self.assertEqual(sum(r["goals"] for r in sk if r["teamAbbrev"] == abbrev), goals)
+
+    def test_an_overtime_score_is_kept_whole(self):
+        b = dict(box(), gameOutcome={"lastPeriodType": "OT"})
+        with mock.patch.object(nhl, "boxscore", lambda gid: b):
+            _, tm = nhl.boxscore_rows(1, "2026-12-17")
+        self.assertEqual({(t["goalsFor"], t["goalsAgainst"]) for t in tm}, {(1, 0), (0, 1)})
+
+    def test_boxscore_window_reads_what_it_can_and_names_the_rest(self):
+        boxes = {1: box(), 3: box()}
+        with mock.patch.object(nhl, "boxscore", lambda gid: boxes.get(gid)), mock.patch.object(stats.time, "sleep") as nap:
+            sk, tm, missed = stats.boxscore_window({1: "2026-12-17", 2: "2026-12-17", 3: "2026-12-17"})
+        self.assertEqual((len(sk), len(tm), missed), (70, 4, [2]))
+        self.assertEqual(nap.call_count, 2)                  # a pause between requests, not before the first
+
+    def test_no_boxscore_readable_gives_nothing(self):
+        with mock.patch.object(nhl, "boxscore", lambda gid: None), mock.patch.object(stats.time, "sleep"):
+            self.assertEqual(stats.boxscore_window({1: "2026-12-17"}), (None, None, [1]))
+
+    def test_merge_keeps_held_games_and_full_names(self):
+        held = {"players": {"0": ["Alex Full", "F"], "7": ["Seven Full", "D"]},
+                "skaters": [[0, 10, "2026-12-16", "BOS", "STL", 0, 900, 1, 0, 0, 0], [7, 10, "2026-12-16", "STL", "BOS", 1, 900, 1, 0, 0, 0],
+                            [0, 11, "2026-12-17", "BOS", "STL", 0, 900, 1, 0, 0, 0]],
+                "teams": [[10, "2026-12-16", "BOS", "STL", 0, 30, 28, 1, 0], [11, "2026-12-17", "BOS", "STL", 0, 1, 1, 1, 0]]}
+        new = {"season": 1, "skater_fields": [], "team_fields": [], "players": {"0": ["A. P", "F"], "5": ["B. Q", "F"]},
+               "skaters": [[0, 11, "2026-12-17", "BOS", "STL", 0, 930, 2, 0, 0, 0]],
+               "teams": [[11, "2026-12-17", "BOS", "STL", 0, 2, 2, 1, 0]]}
+        out = stats.merge_window(held, new)
+        self.assertEqual(out["players"]["0"][0], "Alex Full")
+        self.assertEqual(out["players"]["5"][0], "B. Q")
+        self.assertEqual([r[1] for r in out["skaters"]], [10, 10, 11])
+        self.assertEqual([r[7] for r in out["skaters"] if r[1] == 11], [2])
+        self.assertEqual([t[5] for t in out["teams"]], [30, 2])
+        self.assertIs(stats.merge_window(None, new), new)
+
+
 class LastError(unittest.TestCase):
     """stats.update_season: meta["last_error"] keeps this run's last failed window even if a later one succeeds."""
 
@@ -146,6 +241,49 @@ class LastError(unittest.TestCase):
                 mock.patch.object(stats, "verify_window", lambda doc, meta: ({}, {})):
             result = stats.update_season(20262027, "2026-10-01", [], common.parse_iso("2026-10-12T12:00:00+00:00"), {})
         return result, common.read_json(os.path.join(tmp, "meta.json"), {})
+
+    def update_with_boxscores(self, tmp, now, box_window, due=None):
+        """One update_season where the stats REST refuses, so the boxscores are asked."""
+        expected = {"1:A": "2026-10-02", "1:B": "2026-10-02", "2:A": "2026-10-03", "2:B": "2026-10-03"}
+        nhl.STATS_LAST_ERROR[0] = "HTTP 400 bad sort"
+        with mock.patch.object(stats, "meta_path", lambda: os.path.join(tmp, "meta.json")), \
+                mock.patch.object(stats, "window_dir", lambda season: tmp), \
+                mock.patch.object(stats, "expected_team_games", lambda g, s: expected), \
+                mock.patch.object(stats, "pull_window", lambda *a: (None, None)), \
+                mock.patch.object(stats, "boxscore_window", box_window), \
+                mock.patch.object(stats, "compact", lambda *a: {"doc": 1}), \
+                mock.patch.object(stats, "merge_window", lambda held, new: new), \
+                mock.patch.object(stats, "verify_window", lambda doc, meta: ({"1:A": 1, "1:B": 1}, {})):
+            return stats.update_season(20262027, "2026-10-01", [], common.parse_iso(now), {})
+
+    def test_boxscore_fallback_is_named_in_the_note_and_the_meta(self):
+        tmp = tempfile.mkdtemp(prefix="pc_stats_")
+        seen = []
+        result = self.update_with_boxscores(tmp, "2026-10-12T12:00:00+00:00", lambda g: seen.append(dict(g)) or ([], [], []))
+        meta = common.read_json(os.path.join(tmp, "meta.json"), {})
+        self.assertIn("1 window(s) read, 1 from boxscores", result["note"])
+        self.assertEqual((meta["last_error"], meta["last_source"]), ("HTTP 400 bad sort", "boxscore"))
+        self.assertEqual(common.parse_iso(meta["fallback_at"]), common.parse_iso("2026-10-12T12:00:00+00:00"))
+        self.assertEqual(seen, [{1: "2026-10-02", 2: "2026-10-03"}])
+
+    def test_games_already_verified_are_not_pulled_again(self):
+        tmp = tempfile.mkdtemp(prefix="pc_stats_")
+        common.write_json(os.path.join(tmp, "meta.json"), {"season": 20262027, "verified": {"1:A": 1, "1:B": 1}, "bad": {}})
+        seen = []
+        self.update_with_boxscores(tmp, "2026-10-12T12:00:00+00:00", lambda g: seen.append(dict(g)) or ([], [], []))
+        self.assertEqual(seen, [{2: "2026-10-03"}])
+
+    def test_a_missed_boxscore_holds_the_next_pull_for_thirty_minutes(self):
+        tmp = tempfile.mkdtemp(prefix="pc_stats_")
+        calls = []
+        miss = lambda g: calls.append(1) or (None, None, list(g))
+        r1 = self.update_with_boxscores(tmp, "2026-10-12T12:00:00+00:00", miss)
+        self.assertEqual((r1["status"], len(calls)), ("failed", 1))
+        self.assertIn("HTTP 400 bad sort", r1["note"])
+        self.update_with_boxscores(tmp, "2026-10-12T12:15:00+00:00", miss)
+        self.assertEqual(len(calls), 1)                      # inside the hold: no boxscore requests
+        self.update_with_boxscores(tmp, "2026-10-12T12:31:00+00:00", miss)
+        self.assertEqual(len(calls), 2)
 
     def answers(self, n):
         if n == 1:

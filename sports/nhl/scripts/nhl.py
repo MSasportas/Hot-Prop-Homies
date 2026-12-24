@@ -20,6 +20,7 @@ SOURCES = {}          # name -> {"ok": n, "failed": n}
 STATS_LAST_ERROR = [None]   # why the latest stats REST pull failed ("HTTP 403", "no rows", ...); None after a good pull
 REGULAR = 2           # gameType / gameTypeId of regular-season games
 STATS_PAGE = 100      # the stats API answers at most 100 rows per request, whatever limit is asked
+ERROR_BODY_CHARS = 200   # how much of a refused request's answer is kept for the status line (the URL is never kept)
 STATS_SORT = {"skater/summary": ("gameId", "playerId"), "team/summary": ("gameId", "teamId")}   # one row per pair: a fixed order keeps pages from overlapping
 
 
@@ -179,8 +180,10 @@ def _stats_pages(report, season, d0, d1):
         time.sleep(0.3)                                    # be polite between page pulls
         js = r.json() if r.ok else None
         if not (isinstance(js, dict) and isinstance(js.get("data"), list) and isinstance(js.get("total"), int)):
-            STATS_LAST_ERROR[0] = "%s %s..%s start %d: %s" % (report, d0, d1, len(rows),
-                                                              r.error or ("HTTP %d, odd body" % r.status))
+            why = r.error or ("HTTP %d, odd body" % r.status)
+            if not r.ok and r.body:
+                why += " " + " ".join(r.text().split())[:ERROR_BODY_CHARS]
+            STATS_LAST_ERROR[0] = "%s %s..%s start %d: %s" % (report, d0, d1, len(rows), why)
             return None
         total = js["total"]
         if not js["data"]:
@@ -207,3 +210,46 @@ def stats_report(report, season, d0, d1):
         STATS_LAST_ERROR[0] = "%s %s..%s: source returned %s of %s rows" % (report, d0, d1, len(js.get("data") or []), js.get("total"))
     note("nhl_stats", ok)
     return js["data"] if ok else None
+
+
+# ---------------------------------------------------------------- the same rows from the boxscore
+def _toi_seconds(toi):
+    try:
+        m, sec = str(toi).split(":")
+        return int(m) * 60 + int(sec)
+    except ValueError:
+        return 0
+
+
+def boxscore_rows(game_id, game_date):
+    """One finished game as the stats REST would give it: (skater rows, team rows), the field names stats.compact reads.
+    Built from the api-web boxscore for when the stats REST refuses us. None when the boxscore is missing or not final.
+    Names are the boxscore's short form ("A. Ovechkin"); the model keys on player id, so only a display fallback differs."""
+    box = boxscore(game_id)
+    try:
+        if box.get("gameState") not in ("OFF", "FINAL"):
+            return None
+        sides = {"away": box["awayTeam"], "home": box["homeTeam"]}
+        goals = {side: sides[side]["score"] for side in sides}
+        if box["gameOutcome"]["lastPeriodType"] == "SO":
+            goals[max(goals, key=goals.get)] -= 1           # the shootout winner's one goal is in the score; the stats REST leaves it out
+        skaters, teams = [], []
+        for side, opp_side in (("away", "home"), ("home", "away")):
+            me, opp = sides[side], sides[opp_side]
+            teams.append({"gameId": game_id, "gameDate": game_date, "opponentTeamAbbrev": opp["abbrev"],
+                          "homeRoad": "H" if side == "home" else "R", "shotsForPerGame": me["sog"],
+                          "shotsAgainstPerGame": opp["sog"], "goalsFor": goals[side], "goalsAgainst": goals[opp_side]})
+            group = box["playerByGameStats"][side + "Team"]
+            for pos_group, code in (("forwards", "F"), ("defense", "D")):
+                for p in group[pos_group]:
+                    toi = _toi_seconds(p.get("toi"))
+                    if toi:
+                        skaters.append({"playerId": p["playerId"], "skaterFullName": p["name"]["default"],
+                                        "positionCode": code, "gameId": game_id, "gameDate": game_date,
+                                        "teamAbbrev": me["abbrev"], "opponentTeamAbbrev": opp["abbrev"],
+                                        "homeRoad": "H" if side == "home" else "R", "timeOnIcePerGame": toi,
+                                        "shots": p["sog"], "goals": p["goals"], "assists": p["assists"],
+                                        "points": p["points"]})
+        return skaters, teams
+    except (KeyError, TypeError, AttributeError):
+        return None
