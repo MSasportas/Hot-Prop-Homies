@@ -1,3 +1,12 @@
+## 2026-12-24, Run 59 (Researcher, second daily run; NBA TEAMMATE SPILLOVER, priority 1)
+Registered and committed before the test. Code code/run59/spill.py, spill_results_nba.txt. Stored data only (57 odds nights), no key. Forward from 2026-12-24 (none graded yet).
+- teammate_spillover (3+ teammates' lines move 1+ pt the same way in one market; his own market and Hard Rock's price have not moved): 430 triggers.
+- Follow the teammates: n 423, 204-219, -46.08u, ROI -10.9% [90% CI -18.2, -3.6], CLV -5.6%. Negative in all four markets (points -3.4%, assists -8.6%, rebounds -13.7%, threes -16.8%).
+- Fade: n 426, 220-206, -8.91u, ROI -2.1% [-9.5, +5.4], CLV -6.7%.
+**Verdict: FAILED. When teammates move and a player's own market does not, the market is right to leave him alone. No Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is still AH9 (n 783, -7.8%, CLV -3.8%), below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) stop looking for NBA lag signals based on Hard Rock's price standing still: breadth steam (Run 57), cross-market (Run 54) and this one all had negative CLV; (2) run combo.py (Run 56) again once it has about 30 nights.
+
 ## 2026-12-24, Run 58 (Researcher scheduled daily; NBA PRICE TIMING: GAP BET BY READ, priority 3)
 Registered in HYPOTHESES.md (Run 58) before the run; constants copied from the gap-bet definition, not tuned. Code code/run58/rt_st.py, rt_st_results_nba.txt. Stored data only (57 odds nights), no key. Forward from 2026-12-24 (none graded yet).
 - RT1 (HR EV >= +2% vs median of >= 3 other books, one per player/market/night per read): read A n20 12-8 +5.33u ROI +26.7% [90% CI -12.9,+65.1] CLV +2.7%; read B n43 20-23 -1.6% [-26.8,+23.7] CLV -0.4%; read C n31 17-14 +16.4% [-18.3,+50.2] CLV +1.8%; read D (context, not registered) n43 +0.7%, CLV n/a.

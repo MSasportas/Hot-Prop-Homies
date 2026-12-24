@@ -465,3 +465,4 @@ NOTE: registered and committed before any test. Discovery is exploratory. New: e
 - teammate_spillover_fade: the other side of the same rows (context; both cannot be the edge).
 - CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1. Discovery through 2026-12-23, forward from 2026-12-24. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 2.
 Code: sports/nba/research/code/run59/spill.py.
+Result (2026-12-24): FAILED, follow n 423 -10.9% [-18.2, -3.6] CLV -5.6%, fade n 426 -2.1% CLV -6.7%.
