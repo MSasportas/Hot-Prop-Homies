@@ -30,7 +30,7 @@
   "last_read_at": "2026-12-23T19:30:00-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-23T19:30:00-05:00"
+   "at": "2026-12-23T19:40:04-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -38,7 +38,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-23T19:30:00-05:00",
+    "at": "2026-12-23T19:40:04-05:00",
     "confirmed": [
      "ATL",
      "BKN",
@@ -48,12 +48,17 @@
      "CLE",
      "DET",
      "HOU",
+     "MEM",
      "MIA",
+     "MIL",
+     "MIN",
+     "NO",
      "NY",
      "ORL",
      "PHI",
      "POR",
      "SA",
+     "TOR",
      "UTAH",
      "WSH"
     ]
@@ -68,7 +73,7 @@
    "away": "DET",
    "home": "ATL",
    "state": "in",
-   "detail": "2:47 - 1st",
+   "detail": "9:43 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -109,7 +114,7 @@
    "away": "CHA",
    "home": "ORL",
    "state": "in",
-   "detail": "1:44 - 1st",
+   "detail": "0.1 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -150,7 +155,7 @@
    "away": "CLE",
    "home": "WAS",
    "state": "in",
-   "detail": "3:18 - 1st",
+   "detail": "End of 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -390,8 +395,8 @@
    "state": "pre",
    "detail": "12/23 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "read_at": "2026-12-23T19:20:01-05:00",
    "picks": 1,
@@ -427,8 +432,8 @@
    "state": "pre",
    "detail": "12/23 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "read_at": "2026-12-23T19:20:01-05:00",
    "picks": 0,
@@ -465,7 +470,7 @@
    "detail": "12/23 - 8:00 PM EST",
    "lineups": {
     "away": "expected",
-    "home": "expected"
+    "home": "confirmed"
    },
    "read_at": "2026-12-23T19:20:01-05:00",
    "picks": 0,
@@ -649,8 +654,8 @@
    "soft_fair": null,
    "id": "2026-12-23:401910180:5041935:threes:1.5:over",
    "counted": true,
-   "state": "clear",
-   "state_label": "Injury report clear",
+   "state": "starters",
+   "state_label": "Starters confirmed",
    "price_final": false,
    "pulled": null,
    "added_at": "2026-12-23T18:30:00-05:00",
@@ -740,6 +745,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-23T19:30:00-05:00",
- "status_at": "2026-12-23T19:30:00-05:00"
+ "generated_at": "2026-12-23T19:40:04-05:00",
+ "status_at": "2026-12-23T19:40:04-05:00"
 }
