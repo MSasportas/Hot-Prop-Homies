@@ -1,9 +1,9 @@
 ## 4. Current rules (v2.6, 2026-11-03). Source of truth: `config/rules.json` (`pin_solo`, `watch.pin_judge`)
 
-> **LIVE STATE — v2.6 · 2026-12-08 · replace this block on every rule change, do not annotate**
-> Markets: rebounds, threes (main line, over/under) · Parlays: off
+> **LIVE STATE — v2.6 · 2026-12-24 · replace this block on every rule change, do not annotate**
+> Markets: rebounds (over/under), threes OVER only (threes unders pulled 2026-12-24, `pin_solo.suspended_sides`; re-open only with 30+ new threes unders and a Sharp restore; section 8) · Parlays: off
 > Rule: pin_solo — Pinnacle moves ≥2 pts between back-to-back reads; Hard Rock quotes same line both reads at or better than Pinnacle's fair price (-200..+200, ≤15 min old, one pick per player/market/night). DraftKings adds a second button when it also passes.
-> Reads: X360, X240, X180, X135, B, X75, X60, C, X30, D · under-avg-skip filter: OFF since 2026-12-08 (`pin_solo.under_avg_skip.active` false; section 8)
+> Reads: A, X360, X240, X180, B, X60, C, X30, D (X135 and X75 dropped 2026-12-24; priority C, B, D, A, then closing reads, then X360/X240/X180, then X60/X30; closing reads have their own reserve of 40 credits a day) · under-avg-skip filter: OFF since 2026-12-08 (`pin_solo.under_avg_skip.active` false; section 8)
 > Source of truth: `config/rules.json` beats this file on any rule value conflict.
 **LIVE v2.6 (Matt, 2026-11-03 9:46 AM): Hard Rock only makes picks; the other books don't matter; DraftKings adds a button when it
 agrees.** Rule: between back-to-back checks, Pinnacle moves 2+ pts on a line; Hard Rock quotes that same line on both checks at a

@@ -60,6 +60,32 @@ class TestPinSolo(unittest.TestCase):
         self.w.run("2026-10-25T16:41:00-04:00")
         self.assertFalse([e for e in self.w.events() if e["t"] == "pulled"])
 
+    def set_suspended_sides(self, sides):
+        cfg = json.load(open(self.w.config))
+        cfg["pin_solo"]["suspended_sides"] = sides
+        json.dump(cfg, open(self.w.config, "w"))
+
+    def run_under_move(self):
+        write(self.w, "2026-10-25T19:30:00Z", (-110, -120), (-102, -118), (-105, -115))
+        self.w.run("2026-10-25T15:31:00-04:00")
+        write(self.w, "2026-10-25T20:15:00Z", (-110, -120), (112, -149), (-105, -115))
+        self.w.run("2026-10-25T16:16:00-04:00")
+
+    def test_suspended_side_makes_no_pick_for_that_market_and_side(self):
+        self.set_suspended_sides({"rebounds": ["under"]})
+        self.run_under_move()
+        self.assertEqual(self.shown(), [])
+
+    def test_suspended_side_leaves_the_other_side_and_other_markets_live(self):
+        self.set_suspended_sides({"rebounds": ["over"], "threes": ["under"]})
+        self.run_under_move()
+        self.assertEqual([e["pick"]["side"] for e in self.shown()], ["under"])
+
+    def test_live_config_pulls_threes_unders_only(self):
+        cfg = json.load(open(os.path.join(os.path.dirname(HERE), "config", "rules.json")))
+        self.assertEqual(cfg["pin_solo"]["suspended_sides"], {"threes": ["under"]})
+        self.assertFalse(cfg["pin_solo"].get("suspended_markets"))
+
     def test_others_moving_no_longer_matters(self):
         # v2.5 (Matt): the other books moved with Pinnacle; only Pinnacle and the pick book's same line matter now.
         # DraftKings moved to -135 (worse than Pinnacle's fair price): Hard Rock alone, with only a Hard Rock button
