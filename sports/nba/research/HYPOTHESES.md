@@ -458,3 +458,10 @@ Id RT1 (by read A/B/C). New: X36a/b compared only B vs C for one filter; no clos
 - RT1: at each read A, B, C, bet the HR main-line side (points/rebounds/assists/threes, two-sided, -200..+200) whose EV vs the median no-vig of >= 3 other books is >= +2%, one per player/market/night per read, 1u. CLV = median fair of those books at the last later read (none for C is not computable, reported n/a).
 - Discovery through 2026-12-23, forward from 2026-12-24. Bar: n >= 150 graded, ROI > 0, 90% CI lo > 0, CLV > 0 in one read. Falsifier: no read has ROI > 0 with CI lo > 0.
 Code: sports/nba/research/code/run58/rt_st.py.
+
+## Run 59 (Researcher, 2026-12-24, second daily run). TEAMMATE SPILLOVER (priority 1) 
+NOTE: registered and committed before any test. Discovery is exploratory. New: earlier move tests look at the player's own line (Pinnacle, exchange, breadth); none uses his teammates' lines as the signal.
+- teammate_spillover_follow: consecutive reads X to Y (A to B, or B to C). Points, rebounds, assists, threes. For each player, own move and each teammate's move = change in the median no-vig over chance of the >= 3 other books that quote the same line two-sided at both reads. Trigger: >= 3 measured teammates (same team, same game, same market), their mean move >= 1.0 pt in one direction, the player's own market move < 1.0 pt either way, and Hard Rock's line and both prices unchanged. Bet him the way his teammates moved, at Hard Rock's read Y price, -200..+200, first per player/market/night, 1u.
+- teammate_spillover_fade: the other side of the same rows (context; both cannot be the edge).
+- CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1. Discovery through 2026-12-23, forward from 2026-12-24. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 2.
+Code: sports/nba/research/code/run59/spill.py.
