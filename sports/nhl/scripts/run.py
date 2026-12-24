@@ -19,6 +19,7 @@ Steps, in order, each allowed to fail without stopping the others:
     lineup_history  first today-dated page and last state before puck  -> data/state/lineup_history/
     market_menu     once a week: every market key Hard Rock lists      -> data/state/market_menu.json
     featured        sides + totals, tracked only, after each shots read -> data/featured/<slate>.json
+    team_totals     team goal totals, paper only, one read per game + grading -> data/team_totals/<slate>.json
     book_probe      once: every book with NHL shots (~5 credits)       -> data/state/book_probe.json
     gapguard  Gap + Guard: flags, vetoes, pulls, CLV, grades        -> data/paper/ (the Gap + Guard research log)
     engine    flags -> picks: show / pull / lock                     -> appends to the Record
@@ -51,6 +52,7 @@ import live        # noqa: E402
 import lineups     # noqa: E402
 import market_menu  # noqa: E402
 import featured  # noqa: E402
+import team_totals  # noqa: E402
 import gamelogs  # noqa: E402
 import book_probe   # noqa: E402
 import names       # noqa: E402
@@ -64,9 +66,9 @@ import shadow      # noqa: E402
 import stats       # noqa: E402
 import kill_gate   # noqa: E402
 
-STEPS = ["rules", "schedule", "stats", "lineups", "lineup_history", "odds", "market_menu", "featured", "book_probe", "gapguard", "engine", "grade",
+STEPS = ["rules", "schedule", "stats", "lineups", "lineup_history", "odds", "market_menu", "featured", "team_totals", "book_probe", "gapguard", "engine", "grade",
          "live", "gamelogs", "shadow", "gg_grade", "kill_gate", "slate", "record", "status"]
-SOFT = ("lineup_history", "market_menu", "featured", "book_probe", "live", "gamelogs", "shadow", "gg_grade", "kill_gate")  # team logs: a failure is a "warn", never a failed run
+SOFT = ("lineup_history", "market_menu", "featured", "team_totals", "book_probe", "live", "gamelogs", "shadow", "gg_grade", "kill_gate")  # team logs: a failure is a "warn", never a failed run
 
 
 def save_headshots(people):
@@ -272,6 +274,10 @@ class Run:
     def do_featured(self):
         self.load_schedule()
         return featured.check(self.now, self.slate, self.games, self.started, self.cfg, dry_run=self.dry_run)
+
+    def do_team_totals(self):
+        self.load_schedule()
+        return team_totals.check(self.now, self.slate, self.games, self.started, self.cfg, dry_run=self.dry_run)
 
     def do_book_probe(self):
         self.load_schedule()
@@ -721,6 +727,7 @@ def run(only=None, dry_run=False):
     r.step("odds", r.do_odds)
     r.soft_step("market_menu", r.do_market_menu)
     r.soft_step("featured", r.do_featured)                   # sides + totals, tracked only (Matt 2026-11-03)
+    r.soft_step("team_totals", r.do_team_totals)             # team goal totals, paper only (Matt 2026-12-24)
     r.soft_step("book_probe", r.do_book_probe)               # once: every book the feed has for NHL shots (TEAM.md item 24)
     r.step("gapguard", r.do_gapguard)                       # the Gap + Guard log: where every pick comes from
     # m8: a pick enters the Record in the same commit that first shows it. Events are appended by the engine and
