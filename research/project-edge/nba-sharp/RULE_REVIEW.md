@@ -1,0 +1,9 @@
+# Existing NBA rules on economic merit (record.json 215 graded bets, replication on stored odds)
+Base: HR margin ~6.3%; unders hit 51.6% vs 50.4% HR-devig (market is over-shaded ~1.2pt; Pinnacle too: 48.9% vs 48.4% realised), so blind unders -4.1%, blind overs -8.5%. A rule needs a real edge above those.
+| Rule | Record | CLV vs Pinnacle close (n w/ close) | Verdict |
+|---|---|---|---|
+| pin_solo (live) | 96-85 +3.23u, ROI +1.8%, SE ~7% | -0.8% (n81; 95% roughly -1.1..+0.6 of zero) | Unproven, not broken. Keep live at 1u under the leash; no evidence of edge OR defect. Post Dec-10: 19 bets -3.56u. Best slices (11AM->90 min +7.5u n41, 60->45 +4.2u n7) are timing cuts picked after the fact: do NOT promote. |
+| NP1 (suspended) | live 15-19 -5.32u | -2.3% (n21) | My replication reproduces all 34 live bets exactly (same units). Paper over Dec 8-23: 122 signals +5.19u (+4.3%, z 0.8); 46 signals since suspension +7.9u. Full-history 302 bets +11.4%, but decays: explore +19%, validate +3.5%. Keep SUSPENDED (CLV negative, pooled z 1.85 below the 3.2 bar after 76 tests); keep paper-scoring; revisit at 150 forward signals with ROI>+3% AND CLV>=0. |
+| threes unders pull | 27 bets 10-17 -6.85u: pin_solo 15 bets 7-8 -0.85u, NP1 12 bets 3-9 -6.0u | -0.8%/-2.9% | Pull is reasonable, but economics say: blind threes unders -5.7% (no better than other cells); the -6.85u is in line with the hold plus a bad stretch (4-14 since Dec 12, 18 bets). Keep pulled; no restore without 30 paper bets. |
+| points/assists off | points 29-29 -4.5u; assists 15-15 -1.6u | pts under CLV -0.6%; ast under +2.5% (n9) | Both are negative-ROI in base population (-6.4%) and flat in record; leaving them off is correct, small cost. |
+| rebounds (live) | 44-34 +5.75u (+7.4%) | +0.4% over / -1.2% under | Best bucket but n78, SE ~11%: do not read as edge. |

@@ -14,6 +14,7 @@ CEO policy lives in the root `CLAUDE.md`; this page holds the detail. Nothing he
 | Agent files, orchestration, CLAUDE.md | CEO decides, Engineer builds | Engineer | QA | QA SHIP + attestation |
 | Docs only (`docs/`, `ideas/`) | requesting agent | Engineer | light QA (read and consistency check by a real QA spawn) | QA SHIP (light) + attestation |
 | Brand | Brand Strategist, then UX | Engineer | UX, QA | QA SHIP + Page check |
+| Project Edge research loop (standing process, weekly) | Researcher, per `research/project-edge/LOOP.md` | Researcher (research files); logging or code via Engineer | DS gate (pre-registration, BH over the one registry); QA validates in a separate activation; Sharps decide rule changes; Matt approves anything live | QA SHIP + attestation (light for docs only, full for code or logging) |
 
 ## One owner, one PR
 The CEO names one spec owner per task. The Engineer checks open PRs for the same task before opening one and pushes to the existing PR if found (this stopped duplicates like PRs 39-42). Same-day small changes from one owner share one PR. CEO closes any duplicate.
