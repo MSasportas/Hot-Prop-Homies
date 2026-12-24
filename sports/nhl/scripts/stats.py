@@ -181,10 +181,23 @@ def expected_team_games(sched_games, season):
     return out
 
 
-def pull_window(season, d0, d1, game_days):
+def boxscore_window(games):
+    """(skater rows, team rows) for {game id: date} read from the api-web boxscores, or (None, None) if any game is missing."""
+    sk, tm = [], []
+    for gid, day in sorted(games.items()):
+        rows = nhl.boxscore_rows(gid, day)
+        if rows is None:
+            return None, None
+        sk += rows[0]
+        tm += rows[1]
+    return sk, tm
+
+
+def pull_window(season, d0, d1, game_days, games=None):
     """(skater rows, team rows) for one 7-day window, or (None, None). When the whole-week pull fails, ask for each
     game day alone: a smaller query gets past a source that chokes on the big one. All days must answer, so a window
-    file never loses rows it already held."""
+    file never loses rows it already held. When the stats REST refuses even that, `games` ({game id: date} of every
+    finished game in the window) is read from the boxscores instead; the shot check in verify_window still applies."""
     sk = nhl.stats_report("skater/summary", season, d0, d1)
     tm = nhl.stats_report("team/summary", season, d0, d1) if sk is not None else None
     if sk is not None and tm is not None:
@@ -194,7 +207,7 @@ def pull_window(season, d0, d1, game_days):
         part_sk = nhl.stats_report("skater/summary", season, day, day)
         part_tm = nhl.stats_report("team/summary", season, day, day) if part_sk is not None else None
         if part_sk is None or part_tm is None:
-            return None, None
+            return boxscore_window(games) if games else (None, None)
         sk += part_sk
         tm += part_tm
     return sk, tm
@@ -226,7 +239,8 @@ def update_season(season, season_start, sched_games, now, ops):
     failed, changed, last_error = [], False, None
     for d0, d1 in todo:
         game_days = sorted({d for d in expected.values() if d0 <= d <= d1})
-        sk, tm = pull_window(season, d0, d1, game_days)
+        in_window = {int(k.split(":")[0]): d for k, d in expected.items() if d0 <= d <= d1}
+        sk, tm = pull_window(season, d0, d1, game_days, in_window)
         if sk is None:
             failed.append(d0)
             last_error = nhl.STATS_LAST_ERROR[0]       # a later good window resets it; keep this run's last failure
