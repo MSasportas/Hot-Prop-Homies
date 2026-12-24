@@ -1,0 +1,6 @@
+# NBA drawdown since Dec 11: variance, not a defect (my count: 49 bets -8.9u after Dec 11, 50 / -9.9u including Dec 11; the -7.9u/48 figure depends on the cut)
+- Where it sits: NP1 (suspended) 31 bets -6.3u; pin_solo 19 bets -3.6u. Threes unders 4-14 -10.0u (12 of them NP1). Rebounds unders +3.5u (14-9).
+- Is it luck? Hit 42% vs 51% needed. Under a zero-edge model SD of 50 bets is 7.0u, so -9.9u is z -1.4 (8%); under the true HR-hold baseline (-6%) it is about -1 SD. Not unusual for a 50-bet window.
+- Did the market change? League-wide, overs hit 50.1% after Dec 11 vs 48.0% before (+2pt), which costs every under bet about 2 pts of hit rate; threes overs rose 48.0 -> 50.1. That is a mild shift, not a break.
+- Is the engine defective? No evidence: all 218 graded entries match the box score (only 2 VOIDs, DNPs); my independent NP1 replication reproduces all 34 live NP1 bets with identical units; prices posted equal first/last price. One open item: live NP1 took 36 of 76 replicable signals Dec 8-18 (the 40 not taken were +0.83u), reason not visible from stored data (max_age/dedupe suspected); ask Engineer to log skip reasons.
+- Real issue: no demonstrated edge. CLV vs Pinnacle close is negative for both rules (pin_solo -0.8% n81, NP1 -2.3% n21) and only 47% of bets have a close. The +11u Oct-Nov run was within noise of a zero-edge model (z 0.6 over 165 bets).
