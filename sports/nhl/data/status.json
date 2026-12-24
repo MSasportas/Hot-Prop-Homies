@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-23",
- "started_at": "2026-12-23T19:50:01-05:00",
- "status_at": "2026-12-23T19:50:01-05:00",
- "finished_at": "2026-12-23T19:50:22-05:00",
- "last_ok_at": "2026-12-23T19:50:01-05:00",
+ "started_at": "2026-12-23T20:20:01-05:00",
+ "status_at": "2026-12-23T20:20:01-05:00",
+ "finished_at": "2026-12-23T20:20:02-05:00",
+ "last_ok_at": "2026-12-23T20:20:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,8 +19,8 @@
   },
   {
    "step": "stats",
-   "status": "ok",
-   "note": "2 window(s) read, 2 from boxscores"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "lineups",
@@ -99,8 +99,8 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "0 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
@@ -173,11 +173,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "51469366759",
-  "iteration": 6,
-  "chain_link": 156,
+  "run_id": "51478304509",
+  "iteration": 3,
+  "chain_link": 158,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
-  "run_started_at": "2026-12-23T19:04:14-05:00"
+  "run_started_at": "2026-12-23T20:00:50-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -187,7 +187,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-23T19:50:01-05:00",
+  "at": "2026-12-23T20:20:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
