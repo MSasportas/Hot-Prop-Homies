@@ -320,7 +320,8 @@ def evaluate(inp, gg_events=(), block_new=False):
         for fl in sorted(flags, key=lambda f: (f["read_at"], -f["final_ev"], f["id"])):
             rid = pick_id(inp.slate, fl["game_id"], fl["pid"], fl["market"], fl["line"], fl["side"])
             g = inp.games.get(fl["game_id"])
-            if rid in singles or (fl["pid"], fl["market"]) in posted or g is None or sched.started(g, now):
+            if rid in singles or (fl["pid"], fl["market"]) in posted or g is None or sched.started(g, now) \
+                    or paper.game_blocked(inp.behind, g):
                 continue
             fresh.append((rid, fl, g))
             if not (gg.get(fl["id"]) or {}).get("pull"):
@@ -335,7 +336,7 @@ def evaluate(inp, gg_events=(), block_new=False):
         cands = []
         for f in (inp.odds_doc or {}).get("fetches") or []:
             g = inp.games.get(f.get("game_id"))
-            if g is None or sched.started(g, now) or f.get("pull") not in qc["reads"] or \
+            if g is None or sched.started(g, now) or paper.game_blocked(inp.behind, g) or f.get("pull") not in qc["reads"] or \
                     (now - common.parse_iso(f["at"])).total_seconds() > qc["max_age_min"] * 60:
                 continue                                    # never a new pick from an old read
             cands += [(f, g, r) for r in q24.signals(f, inp.cfg)]
@@ -521,6 +522,9 @@ def build_slate(inp, events, extra):
             by.setdefault(x["reason"], []).append(x["team"])
         for why, ts in sorted(by.items()):
             banners.append({"level": "warn", "text": "Not covered tonight: %s (%s)." % (", ".join(ts), why)})
+        blocked = sum(1 for g in inp.games.values() if paper.game_blocked(inp.behind, g))
+        if blocked and status["stats_state"] != "behind":
+            banners.append({"level": "warn", "text": "Stats behind for %d game%s; the rest are live." % (blocked, "" if blocked == 1 else "s")})
     sp = f.get("safety_pause")
     if sp:
         banners.append({"level": "warn", "text": sp["text"]})

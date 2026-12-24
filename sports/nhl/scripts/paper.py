@@ -53,6 +53,11 @@ SUMMARY_NIGHTS = 7
 _LOG = ("paper",)           # the live log. A watch track (see watch_tracks) swaps this for its own folder while it runs
 
 
+def game_blocked(behind, g):
+    """True when either team of the game has stale stats. The opponent's stats feed the model, so either one blocks the game."""
+    return g["away"] in behind or g["home"] in behind
+
+
 def pdir():
     return common.dpath(*_LOG)
 
@@ -372,14 +377,15 @@ class Paper:
         # nothing new is flagged from this read; flags already alive are still looked after above and below.
         passed = []
         behind = getattr(self.inp, "behind", None) or {}
+        blocked = game_blocked(behind, g)
         for (pid, line), pair in sorted(view["pairs"].items() if allow_new else []):
             if pair["over"] is None or pair["under"] is None or pair["why"] is not None:
                 continue
             if pair["team"] not in (g["away"], g["home"]) or not line_ok(line, T):
                 continue
             team = pair["team"]
-            if team in behind:
-                continue                                  # this team's stats are behind: no model, no flag
+            if blocked:
+                continue                                  # a team's stats are behind: no model, no flag
             entry = view["others"].get((pid, line))
             if not entry or len(entry["pairs"]) < T["books_min"]:
                 continue                                  # cheap exit before the model runs
@@ -829,8 +835,8 @@ def explain(inp, cfg, odds_doc, games, now):
                        "read": f["pull"], "n_books": 0, "market_fair": None, "gap_ev": None, "final_ev": None}
                 if pair["over"] is None or pair["under"] is None or pair["why"] is not None:
                     row["verdict"] = "feed check: %s" % (pair["why"] or "one side missing")
-                elif pair["team"] in (getattr(inp, "behind", None) or {}):
-                    row["verdict"] = "team excluded: stats behind"
+                elif game_blocked(getattr(inp, "behind", None) or {}, g):
+                    row["verdict"] = "game excluded: stats behind"
                 else:
                     a = p.assess_lazy(side, line, pair[side], view["others"].get((pid, line)), g, pair["team"], pid, True)
                     row.update(n_books=a["n_books"], market_fair=a["market_fair"], gap_ev=a["gap_ev"], final_ev=a["final_ev"])
