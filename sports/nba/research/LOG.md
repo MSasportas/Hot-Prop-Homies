@@ -1,3 +1,11 @@
+## 2026-12-25, Run 60 (Researcher scheduled daily; NBA LINE MISMATCH VS CONSENSUS LINE, priority 2)
+Registered in HYPOTHESES.md (Run 60) before the run; same rule as NHL, nothing tuned. Code code/run60/lm.py, lm_results_nba.txt. Stored data only (58 odds nights), no key. Forward from 2026-12-25 (none graded yet).
+- line_mismatch_follow (Hard Rock's main line >= 0.5 off the median main line of >= 3 books; lower: over, higher: under; points, rebounds, assists, threes): n 3442 (disc), 1995-1447, -44.88u, ROI -1.3% [90% CI -3.5, +1.0], CLV -5.4%.
+- line_mismatch_fade: n 3629, 1515-2114, -408.87u, ROI -11.3% [-14.0, -8.7], CLV -6.6%.
+**Verdict: FAILED. Follow is close to break-even on results but its CLV is -5.4%, so there is no price edge; fade clearly loses. No Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is AH10 (2026-12-25, large move unders), forward n 764 -3.2%, CLV -2.9%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) a price-timing view of the existing gap bet is thin (Run 58), so wait for nights; (2) stop NBA lag/line-difference ideas, all CLV-negative; (3) try a prop-market proposal only if Matt wants feed reads.
+
 ## 2026-12-24, Run 59 (Researcher, second daily run; NBA TEAMMATE SPILLOVER, priority 1)
 
 ## 2026-12-25, AH10 (auto; Large move unders by size band (3-4 vs 4+))

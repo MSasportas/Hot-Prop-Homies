@@ -1,3 +1,12 @@
+## 2026-12-25, Run 60 (Researcher scheduled daily; LINE MISMATCH VS CONSENSUS LINE, shots, priority 2)
+**READY FOR SHARP: Q16a (shots unders at the 1 PM read) and Q21a (same bets, puck 6.5+ h away), same flags as Runs 56-59, not new. Forward re-score today, no new graded nights since Run 59: Q16a n 709 graded, +8.3% [90% CI +2, +14], CLV +3.5%, p .013; Q21a n 458, +12.5% [+5, +20], CLV +3.5%, p .003. Both clear the daily-run bar; neither clears its own stricter registered bar. Review as one idea with Q24.**
+Registered in HYPOTHESES.md (Run 60) before the run; constants fixed, nothing tuned. Code code/run60/lm.py, lm_results_nhl.txt. Stored data only (70 odds nights), no key. Forward from 2026-12-25 (none yet).
+- line_mismatch_follow (Hard Rock's main line >= 0.5 off the median main line of >= 3 books; lower line: over, higher: under): n 627 (disc), 397-230, -9.74u, ROI -1.6% [90% CI -6.6, +3.4], CLV -2.1%.
+- line_mismatch_fade: n 732, 260-472, -123.74u, ROI -16.9% [-24.0, -9.7], CLV -15.2%.
+**Verdict: FAILED. Hard Rock's odd line is not a free edge; the price on the odd line already pays for it (follow -1.6%, CLV negative). No Lab card. READY FOR SHARP: no (new idea).**
+Forward re-score: run_all.sh ran clean in ~40 s (regenerated lab/fwd files not committed): Q1b read A n 994 +9.0% p .002, reads B/C -3.4%; Q24 n 671 +5.4% [-1, +12]; NN2fa/fb -9.8%/-7.1%; NN4 n 21 -36%; R30a n 0.
+Next: (1) Sharp: decide Q16a / Q21a / Q24 as one rule (6.5+ h early unders); (2) new-market angle still open: props we do not bet but need stored feed reads (proposal to CEO if wanted).
+
 ## 2026-12-24, Run 59 (Researcher, second daily run; TEAMMATE SPILLOVER, priority 1; Q21a RE-CHECKED BY HOURS TO PUCK, priority 3)
 **READY FOR SHARP: Q21a (shots, Hard Rock 1%+ better than the other books' median at the early read, puck 6.5+ hours away). Forward nights 2026-11-04 to 2026-12-22: n 458 graded, ROI +12.5% [90% CI +5, +20], CLV +3.5%, p .003. It clears the daily-run bar (n >= 150, ROI > 0, CI > 0, CLV > 0). It does NOT clear its own stricter registered bar (p < .00125).** Q16a also still clears the daily-run bar (n 709, +8.3% [+2, +14], CLV +3.5%, p .013). These are one idea, not two: Q16a's gain comes from the same long-lead games.
 Correction: early_gap_long_runway was registered today as new. It is not: it repeats Q21a/Q21b (registered 2026-11-04). My duplicate search missed it. Count it as a re-run; it adds no forward test.

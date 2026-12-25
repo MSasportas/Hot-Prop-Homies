@@ -1023,3 +1023,11 @@ NOTE: registered and committed before any test. Discovery is exploratory. New: e
 - early_gap_long_runway: every Q1b bet exactly as score_fwd.py makes it with pull = "A" (Hard Rock 1%+ better than the other books' median), split by hours from the read to puck drop (shadow ctx.start): SHORT < 5 h, MID 5 to 6.5 h, LONG > 6.5 h. Hypothesis: the longer the runway, the softer Hard Rock's early price, so LONG beats the rest on ROI and CLV. Metric: ROI, CLV per band, and the bootstrap (by game) 90% CI of LONG minus the rest. The parent bets are already seen as positive, so only the difference is a test. Bar: difference CI low > 0 and LONG CLV > the rest. Falsifier: otherwise. Variants: 1.
 Code: sports/nhl/research/code/run59/spill.py, runway.py.
 Result (2026-12-24): teammate_spillover FAILED, follow n 42 -2.6% CLV -6.5%, fade -18.2%. early_gap_long_runway is a DUPLICATE of Q21a/Q21b (found after the run), closed as a re-run; Q21a stays the forward test.
+
+## Run 60 (Researcher, 2026-12-25). LINE MISMATCH VS CONSENSUS LINE (priority 2)
+NOTE: registered and committed before any test. Discovery is exploratory. New: gap bets compare prices on one shared line; Z51 compares Hard Rock's line to Pinnacle's alone. This uses the MEDIAN main line of >= 3 other books.
+- line_mismatch_follow: shots, read B or C (NBA: any read A-D, same code). Each book's main line per player = its two-sided line with the no-vig over chance closest to 0.5. Consensus line = median of >= 3 other books' main lines. Trigger: Hard Rock's main line differs from the consensus line by >= 0.5. If Hard Rock's line is lower, bet OVER at Hard Rock's line and price; if higher, bet UNDER. -200..+200, first read per player/market/night, 1u.
+- line_mismatch_fade: the other side of the same rows (context; both cannot be the edge).
+- CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1 (n/a when no book quotes Hard Rock's line). Discovery through 2026-12-24, forward from 2026-12-25. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 2.
+Code: sports/nhl/research/code/run60/lm.py.
+Result (2026-12-25): FAILED, follow n 627 -1.6% CLV -2.1%, fade n 732 -16.9% CLV -15.2%.

@@ -466,3 +466,11 @@ NOTE: registered and committed before any test. Discovery is exploratory. New: e
 - CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1. Discovery through 2026-12-23, forward from 2026-12-24. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 2.
 Code: sports/nba/research/code/run59/spill.py.
 Result (2026-12-24): FAILED, follow n 423 -10.9% [-18.2, -3.6] CLV -5.6%, fade n 426 -2.1% CLV -6.7%.
+
+## Run 60 (Researcher, 2026-12-25). LINE MISMATCH VS CONSENSUS LINE (priority 2)
+NOTE: registered and committed before any test. Same rule as NHL Run 60. Discovery is exploratory; forward from 2026-12-25.
+- line_mismatch_follow: points, rebounds, assists, threes, any read A-D. Each book's main line per player = its two-sided line with the no-vig over chance closest to 0.5. Consensus line = median of >= 3 other books' main lines. Trigger: Hard Rock's main line differs from the consensus line by >= 0.5. Lower: bet OVER at Hard Rock's line and price; higher: bet UNDER. -200..+200, first read per player/market/night, 1u.
+- line_mismatch_fade: the other side of the same rows (context).
+- CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1 (n/a when no book quotes Hard Rock's line). Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 2.
+Code: sports/nba/research/code/run60/lm.py.
+Result (2026-12-25): FAILED, follow n 3442 -1.3% CLV -5.4%, fade n 3629 -11.3% CLV -6.6%.
