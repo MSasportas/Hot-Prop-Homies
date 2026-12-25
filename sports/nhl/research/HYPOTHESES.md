@@ -1041,3 +1041,4 @@ NOTE: registered and committed before any test. Only quote-shape counts (prices,
 - All: -200..+200, first qualifying read per player/market/night, 1u. CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1; also shown without the two exchanges, because the first rule selects on their price. Placebo: random side on the same rows, 1,000 shuffles.
 - Discovery through 2026-12-25, forward from 2026-12-26. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 4 (2 bets, 2 context).
 Code: sports/nhl/research/code/run61/ex.py.
+Result (2026-12-25): both FAILED. odd_line_exchange_value n 162 -2.6% [-13.4, +7.6] CLV +2.1% (-0.4% without the exchanges); rest n 507 -12.7%. exchange_one_sided_missing n 101 -9.1% CLV -3.0%; listed n 103 -4.6% CLV -13.4%.

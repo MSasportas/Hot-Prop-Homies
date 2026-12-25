@@ -1,3 +1,14 @@
+## 2026-12-25, Run 61 (Researcher, second daily run; NBA EXCHANGE PRICE ON HARD ROCK'S ODD LINE, priority 2; ONE-SIDED EXCHANGE QUOTES, priority 1)
+Registered and committed before the test (aff295d41), same rules as NHL, nothing tuned. Code code/run61/ex.py, ex_results_nba.txt (per market too). Stored data only (58 odds files, the last one today and not graded), no key. Forward from 2026-12-26 (none yet).
+- odd_line_exchange_value (Hard Rock's line 0.5+ off the other books' median line AND 2%+ better than novig/prophetx at that exact line): n 366, 180-186, -12.84u, ROI -3.5% [90% CI -11.9, +4.8], CLV -1.4% (-4.0% without the two exchanges).
+- odd_line_exchange_rest (context, no 2% gap): n 3013, 1559-1454, -112.05u, ROI -3.7% [-6.6, -1.0], CLV -4.7%. Same result as the bets above, so the exchange price adds nothing on NBA odd lines.
+- exchange_one_sided_missing (exchanges offer only one side at Hard Rock's line; bet the other): n 173, 93-80, +3.49u, ROI +2.0% [-11.7, +14.9], CLV -4.9%. Slightly up, but the CI spans zero and CLV is negative.
+- exchange_one_sided_listed (context): n 177, 78-99, -35.51u, ROI -20.1% [-31.5, -8.2], CLV -6.7%. A clear loser, mostly overs (160 of 177). The other side does not win enough to be the edge.
+- Placebo (random side, same rows): 24.2% of shuffles match or beat odd_line_exchange_value, 8.3% exchange_one_sided_missing.
+**Verdict: both FAILED. No Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is AH10 (2026-12-25, large move unders), forward n 764, -3.2%, CLV -2.9%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) re-run ex.py in about a month to see if exchange_one_sided_missing holds up, watch only; (2) stop testing Hard Rock's odd lines, Runs 60 and 61 both lose; (3) re-run combo.py (Run 56) once it has about 30 nights.
+
 ## 2026-12-25, Run 60 (Researcher scheduled daily; NBA LINE MISMATCH VS CONSENSUS LINE, priority 2)
 Registered in HYPOTHESES.md (Run 60) before the run; same rule as NHL, nothing tuned. Code code/run60/lm.py, lm_results_nba.txt. Stored data only (58 odds nights), no key. Forward from 2026-12-25 (none graded yet).
 - line_mismatch_follow (Hard Rock's main line >= 0.5 off the median main line of >= 3 books; lower: over, higher: under; points, rebounds, assists, threes): n 3442 (disc), 1995-1447, -44.88u, ROI -1.3% [90% CI -3.5, +1.0], CLV -5.4%.
