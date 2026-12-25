@@ -1,4 +1,13 @@
 ## 2026-12-24, Run 59 (Researcher, second daily run; NBA TEAMMATE SPILLOVER, priority 1)
+
+## 2026-12-25, AH10 (auto; Large move unders by size band (3-4 vs 4+))
+Filter: MOVES: unders, split 3-4 pts vs 4+ pts. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 56 nights): n 991 graded 963 509-454 -29.13u ROI -3.0% CLV_pin -3.0% (n 868)
+Discovery FAIR (ev_pin>=0): n 134 graded 130 66-64 -4.17u ROI -3.2% CLV_pin +0.2% (n 116)
+Forward (>=2026-11-10, 42 nights): n 764 graded 740 391-349 -24.04u ROI -3.2% CLV_pin -2.9% (n 666)
+Forward FAIR: n 98 graded 94 43-51 -12.50u ROI -13.3% CLV_pin +0.3% (n 87)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
 Registered and committed before the test. Code code/run59/spill.py, spill_results_nba.txt. Stored data only (57 odds nights), no key. Forward from 2026-12-24 (none graded yet).
 - teammate_spillover (3+ teammates' lines move 1+ pt the same way in one market; his own market and Hard Rock's price have not moved): 430 triggers.
 - Follow the teammates: n 423, 204-219, -46.08u, ROI -10.9% [90% CI -18.2, -3.6], CLV -5.6%. Negative in all four markets (points -3.4%, assists -8.6%, rebounds -13.7%, threes -16.8%).
