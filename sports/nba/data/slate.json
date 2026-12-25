@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 344,
+   "pool_left": 336,
    "low": true,
    "refused": false,
    "no_keys": false,
@@ -25,11 +25,11 @@
     "C"
    ]
   },
-  "next_read_at": "2026-12-25T11:15:00-05:00",
-  "last_read_at": "2026-12-25T09:00:01-05:00",
+  "next_read_at": "2026-12-25T11:30:00-05:00",
+  "last_read_at": "2026-12-25T11:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-25T11:00:01-05:00"
+   "at": "2026-12-25T11:20:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -37,7 +37,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-25T11:00:01-05:00",
+    "at": "2026-12-25T11:20:01-05:00",
     "confirmed": []
    },
    "grade": true
@@ -55,13 +55,18 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-25T09:00:01-05:00",
+   "read_at": "2026-12-25T11:20:01-05:00",
    "picks": 0,
-   "checks": [],
-   "last_check_at": null,
+   "checks": [
+    {
+     "read": "C",
+     "at": "2026-12-25T11:20:01-05:00"
+    }
+   ],
+   "last_check_at": "2026-12-25T11:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-25T11:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-25T11:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -169,7 +174,7 @@
  "empty": {
   "text": "No picks yet today",
   "why": "214 lines read. Pinnacle hasn't moved alone on any of them yet.",
-  "next": "2026-12-25T11:15:00-05:00"
+  "next": "2026-12-25T11:30:00-05:00"
  },
  "counts": {
   "lines_read": 214,
@@ -182,6 +187,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-25T11:00:01-05:00",
- "status_at": "2026-12-25T11:00:01-05:00"
+ "generated_at": "2026-12-25T11:20:01-05:00",
+ "status_at": "2026-12-25T11:20:01-05:00"
 }
