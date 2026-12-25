@@ -1031,3 +1031,13 @@ NOTE: registered and committed before any test. Discovery is exploratory. New: g
 - CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1 (n/a when no book quotes Hard Rock's line). Discovery through 2026-12-24, forward from 2026-12-25. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 2.
 Code: sports/nhl/research/code/run60/lm.py.
 Result (2026-12-25): FAILED, follow n 627 -1.6% CLV -2.1%, fade n 732 -16.9% CLV -15.2%.
+
+## Run 61 (Researcher, 2026-12-25). EXCHANGE PRICE ON HARD ROCK'S ODD LINE; ONE-SIDED EXCHANGE QUOTES (priorities 2 and 1)
+NOTE: registered and committed before any test. Only quote-shape counts (prices, no results) were looked at first. Discovery is exploratory. New: Run 60 bet every odd line blind; this bets only when an exchange quoting that exact line says Hard Rock underprices it. LL5 uses the exchanges as the fair on any line; this is only the odd-line subset, so it overlaps LL5. One-sided quotes were never tested.
+- odd_line_exchange_value: shots, read B or C (as Run 60). Same trigger as line_mismatch (Hard Rock's main line >= 0.5 off the median main line of >= 3 other books). Exchange fair = mean of novig and prophetx no-vig at Hard Rock's exact line (each two-sided, hold 0-15%, updated < 60 min before the read; at least one). Bet the side, either direction, with EV >= +2% vs that fair at Hard Rock's price.
+- odd_line_exchange_rest: context, same odd lines where neither side reaches +2%; bet the better side. Must do worse than the rule above if the exchange price means anything.
+- exchange_one_sided_missing: shots, read A, B or C. Hard Rock's main line is two-sided; at that exact line at least one exchange (updated < 60 min) offers only one side and no exchange offers the other side. Nobody will sell the missing side, so bet the MISSING side at Hard Rock.
+- exchange_one_sided_listed: the listed side of the same rows (context; both cannot be the edge).
+- All: -200..+200, first qualifying read per player/market/night, 1u. CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1; also shown without the two exchanges, because the first rule selects on their price. Placebo: random side on the same rows, 1,000 shuffles.
+- Discovery through 2026-12-25, forward from 2026-12-26. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 4 (2 bets, 2 context).
+Code: sports/nhl/research/code/run61/ex.py.
