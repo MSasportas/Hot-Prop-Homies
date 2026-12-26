@@ -1,4 +1,13 @@
 ## 2026-12-25, Run 61 (Researcher, second daily run; NBA EXCHANGE PRICE ON HARD ROCK'S ODD LINE, priority 2; ONE-SIDED EXCHANGE QUOTES, priority 1)
+
+## 2026-12-26, AH11 (auto; Morning overs vs unders)
+Filter: MOVES in 11AM->90 window, split by side. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 22 nights): n 801 graded 788 411-377 -31.42u ROI -4.0% CLV_pin -4.7% (n 777)
+Discovery FAIR (ev_pin>=0): n 40 graded 40 26-14 +10.87u ROI +27.2% CLV_pin -0.5% (n 39)
+Forward (>=2026-11-10, 11 nights): n 349 graded 344 178-166 -17.80u ROI -5.2% CLV_pin -5.0% (n 335)
+Forward FAIR: n 9 graded 9 5-4 +0.03u ROI +0.3% CLV_pin -1.9% (n 8)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
 Registered and committed before the test (2855dbf44), same rules as NHL, nothing tuned. Code code/run61/ex.py, ex_results_nba.txt (per market too). Stored data only (58 odds files, the last one today and not graded), no key. Forward from 2026-12-26 (none yet).
 - odd_line_exchange_value (Hard Rock's line 0.5+ off the other books' median line AND 2%+ better than novig/prophetx at that exact line): n 366, 180-186, -12.84u, ROI -3.5% [90% CI -11.9, +4.8], CLV -1.4% (-4.0% without the two exchanges).
 - odd_line_exchange_rest (context, no 2% gap): n 3013, 1559-1454, -112.05u, ROI -3.7% [-6.6, -1.0], CLV -4.7%. Same result as the bets above, so the exchange price adds nothing on NBA odd lines.

@@ -26,7 +26,7 @@
    "z_min_repeat": 1.65
   }
  },
- "updated": "2026-12-24",
+ "updated": "2026-12-26",
  "tests": [
   {
    "id": "fast_checks",
@@ -461,27 +461,27 @@
     "live_state": null
    },
    "ci": {
-    "n": 206,
+    "n": 207,
     "min_n": 30,
     "shown": true,
-    "roi": 0.090827,
-    "roi_text": "+9%",
-    "range_text": "-4% to +22%",
-    "units_range_text": "-8u to +45u",
+    "roi": 0.096427,
+    "roi_text": "+10%",
+    "range_text": "-3% to +23%",
+    "units_range_text": "-7u to +47u",
     "label_key": "leaning_up",
     "label_text": "Leaning winner, not proven",
     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-    "se": 0.066178,
-    "se_iid": 0.066178,
-    "se_cluster": 0.056478,
-    "clusters": 36,
+    "se": 0.066095,
+    "se_iid": 0.066095,
+    "se_cluster": 0.056477,
+    "clusters": 37,
     "crit": 1.96,
-    "lo95": -0.03888,
-    "hi95": 0.220533,
-    "lo80": 0.006016,
-    "hi80": 0.175637,
-    "hit_wilson_lo95": 0.5094,
-    "hit_wilson_hi95": 0.6431
+    "lo95": -0.033118,
+    "hi95": 0.225971,
+    "lo80": 0.011722,
+    "hi80": 0.181131,
+    "hit_wilson_lo95": 0.5116,
+    "hit_wilson_hi95": 0.6449
    }
   },
   {
