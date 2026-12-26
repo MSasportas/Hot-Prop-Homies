@@ -25,11 +25,11 @@
     "C"
    ]
   },
-  "next_read_at": "2026-12-26T18:00:00-05:00",
+  "next_read_at": "2026-12-26T18:15:00-05:00",
   "last_read_at": "2026-12-26T17:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-26T17:50:01-05:00"
+   "at": "2026-12-26T18:00:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -37,7 +37,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-26T17:50:01-05:00",
+    "at": "2026-12-26T18:00:01-05:00",
     "confirmed": [
      "ATL",
      "BKN",
@@ -87,8 +87,8 @@
    "start": "2026-12-26T15:30:00-05:00",
    "away": "CHA",
    "home": "ATL",
-   "state": "in",
-   "detail": "14.2 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -117,7 +117,7 @@
    "away": "IND",
    "home": "UTA",
    "state": "in",
-   "detail": "7:03 - 2nd",
+   "detail": "3:53 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -160,7 +160,7 @@
     }
    ],
    "last_check_at": "2026-12-26T17:20:01-05:00",
-   "final": false,
+   "final": true,
    "next_check_at": null,
    "next_check_read": null,
    "paused": false,
@@ -185,8 +185,8 @@
    "checks": [],
    "last_check_at": null,
    "final": false,
-   "next_check_at": "2026-12-26T18:00:00-05:00",
-   "next_check_read": "X60",
+   "next_check_at": "2026-12-26T18:15:00-05:00",
+   "next_check_read": "C",
    "paused": false,
    "injury_clear": {
     "away": false,
@@ -270,7 +270,7 @@
  "empty": {
   "text": "No picks yet today",
   "why": "314 lines read. Pinnacle hasn't moved alone on any of them yet.",
-  "next": "2026-12-26T18:00:00-05:00"
+  "next": "2026-12-26T18:15:00-05:00"
  },
  "counts": {
   "lines_read": 314,
@@ -283,6 +283,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-26T17:50:01-05:00",
- "status_at": "2026-12-26T17:50:01-05:00"
+ "generated_at": "2026-12-26T18:00:01-05:00",
+ "status_at": "2026-12-26T18:00:01-05:00"
 }
