@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 320,
+   "pool_left": 312,
    "low": true,
    "refused": false,
    "no_keys": false,
@@ -25,11 +25,11 @@
     "C"
    ]
   },
-  "next_read_at": "2026-12-25T19:15:00-05:00",
-  "last_read_at": "2026-12-25T16:20:01-05:00",
+  "next_read_at": "2026-12-25T19:30:00-05:00",
+  "last_read_at": "2026-12-25T19:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-25T19:10:01-05:00"
+   "at": "2026-12-25T19:20:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -37,7 +37,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-25T19:10:01-05:00",
+    "at": "2026-12-25T19:20:01-05:00",
     "confirmed": [
      "BOS",
      "LAL",
@@ -115,7 +115,7 @@
    "away": "PHI",
    "home": "LAL",
    "state": "in",
-   "detail": "End of 3rd",
+   "detail": "8:26 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -149,13 +149,18 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-25T09:00:01-05:00",
+   "read_at": "2026-12-25T19:20:01-05:00",
    "picks": 0,
-   "checks": [],
-   "last_check_at": null,
+   "checks": [
+    {
+     "read": "C",
+     "at": "2026-12-25T19:20:01-05:00"
+    }
+   ],
+   "last_check_at": "2026-12-25T19:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-25T19:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-25T19:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -190,11 +195,11 @@
  "picks": [],
  "empty": {
   "text": "No picks yet today",
-  "why": "230 lines read. Pinnacle hasn't moved alone on any of them yet.",
-  "next": "2026-12-25T19:15:00-05:00"
+  "why": "232 lines read. Pinnacle hasn't moved alone on any of them yet.",
+  "next": "2026-12-25T19:30:00-05:00"
  },
  "counts": {
-  "lines_read": 230,
+  "lines_read": 232,
   "passing": 0,
   "games": 5
  },
@@ -204,6 +209,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-25T19:10:01-05:00",
- "status_at": "2026-12-25T19:10:01-05:00"
+ "generated_at": "2026-12-25T19:20:01-05:00",
+ "status_at": "2026-12-25T19:20:01-05:00"
 }
