@@ -1,26 +1,26 @@
 {
  "slate_date": "2026-12-26",
- "generated_at": "2026-12-26T17:00:01-05:00",
- "status_at": "2026-12-26T17:00:01-05:00",
+ "generated_at": "2026-12-26T17:20:01-05:00",
+ "status_at": "2026-12-26T17:20:01-05:00",
  "valid_until": "2026-12-27T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-26T16:30:01-05:00",
-  "next_price_read_at": "2026-12-26T17:15:00-05:00",
+  "prices_at": "2026-12-26T17:20:01-05:00",
+  "next_price_read_at": "2026-12-26T17:30:00-05:00",
   "stats_built_at": "2026-12-23T19:50:01-05:00",
   "stats_through": "2026-12-22",
-  "lineups_at": "2026-12-26T17:00:01-05:00",
+  "lineups_at": "2026-12-26T17:20:01-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 13 of 16 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-26T17:00:01-05:00",
+   "at": "2026-12-26T17:20:01-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 2406,
+   "pulls_left": 2401,
    "keys": 9,
    "game_days_left": 6,
    "days_left": 6,
@@ -32,11 +32,7 @@
   "tier": 4
  },
  "banners": [],
- "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "16 lines read, none cleared both checks. Next read at 5:15 PM."
- },
+ "empty": null,
  "games": [
   {
    "id": 2026020601,
@@ -66,20 +62,21 @@
      {
       "pull": "B",
       "at": "2026-12-26T16:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-26T17:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-26T17:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-26T15:00:01-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 0,
+   "reads_done": true,
+   "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -494,7 +491,72 @@
    "excluded_teams": []
   }
  ],
- "picks": [],
+ "picks": [
+  {
+   "id": "2026-12-26:2026020601:8480426:points:0.5:over",
+   "price": 190,
+   "first_price": 190,
+   "first_price_at": "2026-12-26T17:20:01-05:00",
+   "worst_price": 190,
+   "p": 0.3538,
+   "breakeven": 0.3448,
+   "p_pct": 35,
+   "breakeven_pct": 34,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-26T17:20:01-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-26T17:20:01-05:00",
+     "price": 190
+    }
+   ],
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 1,
+   "tier": "main",
+   "game_id": 2026020601,
+   "player": "C. D'Astous",
+   "player_id": 8480426,
+   "team": "TBL",
+   "opp": "FLA",
+   "home": false,
+   "start": "2026-12-26T18:00:00-05:00",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "bet": "Over 0.5 points",
+   "price_at": "2026-12-26T17:20:01-05:00",
+   "gap_pct": 3.2,
+   "market_fair_pct": 35.6,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 35.4,
+    "model_pct": 34.6
+   },
+   "rule": "gap_guard",
+   "settled": "lineup",
+   "settled_label": "Lineup confirmed",
+   "reason": "6 other books say 35.6%; Hard Rock's +190 only needs 34.5%. Our model agrees (our blend: 35.4%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/3624516274280858029",
+   "links": {
+    "hardrock": {
+     "id": "3624516274280858029",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3624516274280858029"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 106,
+   "games_this_season": 36
+  }
+ ],
  "parlays": [],
  "parlays_note": "Parlays are not offered: there is no evidence for them yet."
 }

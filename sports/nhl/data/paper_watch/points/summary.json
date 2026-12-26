@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-26T17:00:01-05:00",
+ "generated_at": "2026-12-26T17:20:01-05:00",
  "slate": "2026-12-26",
  "active": true,
  "window": {
@@ -10,7 +10,42 @@
   "checkpoint": "2026-11-02"
  },
  "tonight": {
-  "flags": [],
+  "flags": [
+   {
+    "id": "2026-12-26:2026020601:8480426:0.5:over",
+    "kind": "flag",
+    "slate": "2026-12-26",
+    "game_id": 2026020601,
+    "player": "C. D'Astous",
+    "team": "TBL",
+    "opp": "FLA",
+    "game": "TBL @ FLA",
+    "start": "2026-12-26T18:00:00-05:00",
+    "side": "over",
+    "line": 0.5,
+    "bet": "OVER 0.5 points",
+    "price": 190,
+    "gap_pct": 3.2,
+    "final_pct": 2.6,
+    "market_fair_pct": 35.6,
+    "final_p_pct": 35.4,
+    "n_books": 6,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-26T17:20:01-05:00",
+    "read_pull": "C",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": 0.1,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": 35.6,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "vetoes": [],
   "capped": []
  },
@@ -3983,7 +4018,7 @@
  ],
  "nov2": {
   "gaps_measured": 93,
-  "gaps_logged": 109,
+  "gaps_logged": 110,
   "graded_picks": 67,
   "w": 34,
   "l": 33,
@@ -4011,7 +4046,7 @@
   "clv_passed_mean": 0.0449755921171414,
   "clv_vetoed_mean": 0.03995772088548188,
   "nights": 55,
-  "nights_with_flags": 29,
+  "nights_with_flags": 30,
   "population_slope": null,
   "checkpoint": "2026-11-02"
  }
