@@ -28,7 +28,7 @@
   },
   "night_z_min": 1.0
  },
- "updated": "2026-12-20",
+ "updated": "2026-12-27",
  "tests": [
   {
    "id": "q24",
@@ -196,20 +196,6 @@
    "outcome": "review"
   },
   {
-   "id": "fwd_NN6_fade_soft",
-   "title": "Bet against soft-book moves",
-   "rule": "Shots, research only. Run 26, counting from Nov 11. Full rule: research/HYPOTHESES.md (NN6).",
-   "summary": "research/fwd/lab.json",
-   "base": "root",
-   "stats": "NN6 fade soft",
-   "need": 300,
-   "gate": "Ready at 40+ bets when it is in profit (z 1.28); a closing line that clearly loses holds it.",
-   "name": "Against casual-book moves",
-   "plain": "Bet against a move that only casual books made",
-   "why": "If casual books move and the top books stay put, the move may be wrong.",
-   "outcome": "review"
-  },
-  {
    "id": "fwd_R28a_points_gap",
    "title": "Points: Hard Rock 5%+ better than Pinnacle",
    "rule": "Points, research only. Last read before the game: Hard Rock's price is 5%+ better than Pinnacle's fair price, price -200 to +120. Counting from Nov 21. Full rule: research/HYPOTHESES.md (Run 28).",
@@ -240,7 +226,7 @@
    "outcome": "review"
   }
  ],
- "retired_count": 14,
+ "retired_count": 15,
  "queued": [
   {
    "id": "fwd_R28c_rest_mirror",
