@@ -1,0 +1,35 @@
+nba odds nights 59, last 2026-12-26, forward from 2026-12-27
+carryover funnel: {'prop-reads with a previous game': 51556, 'same line, market priced both times': 31748, 'Hard Rock prices identical': 2752, 'market moved 2+ pts, HR repriced': 18214, 'market moved 2+ pts, HR identical': 142}
+identical prices expected by coincidence alone: 1889, seen 2752
+dense_lag_curve: {'all Pinnacle moves': 1396, 'HR still': 533, 'next read, same line': 470, 'next read, HR followed': 77, 'next read, HR went the other way': 19, 'last read, same line': 420, 'last read, HR followed': 147, 'last read, HR went the other way': 41, 'HR price already changed in the same interval': 863}
+(dense rules: CLV = Pinnacle at the last later read; 'ex-exch' column = median of the other books without Pinnacle)
+dense_read_pinnacle_lag disc       n 50 21-29 -9.33u ROI -18.7% CI90 [-39.6, +2.9] CLV +0.2% (n 38) ex-exch -2.7% (n 42) | overs 13 | placebo -6.9%, >= real 82.4%
+dense_read_pinnacle_lag fwd        bets 0 graded 0
+   points                             n 19 7-12 -5.91u ROI -31.1% CI90 [-63.2, +3.2] CLV +0.4% (n 11) ex-exch -3.0% (n 13) | overs 3 | placebo -5.5%, >= real 88.4%
+   rebounds                           n 19 10-9 +0.61u ROI +3.2% CI90 [-33.5, +40.7] CLV +0.9% (n 15) ex-exch -1.9% (n 17) | overs 7 | placebo -6.8%, >= real 30.6%
+   assists                            n 5 2-3 -0.98u ROI -19.6% CI90 [-100.0, +60.8] CLV +0.5% (n 5) ex-exch -3.6% (n 5) | overs 1 | placebo -6.3%, >= real 58.0%
+   threes                             n 7 2-5 -3.05u ROI -43.6% CI90 [-100.0, +17.9] CLV -2.1% (n 7) ex-exch -3.3% (n 7) | overs 2 | placebo -14.5%, >= real 76.8%
+dense_read_pinnacle_lag_blind disc n 485 250-235 -17.57u ROI -3.6% CI90 [-11.0, +4.0] CLV -3.9% (n 417) ex-exch -4.6% (n 450) | overs 219 | placebo -6.5%, >= real 24.1%
+dense_read_pinnacle_lag_blind fwd  bets 0 graded 0
+   points                             n 209 103-106 -17.51u ROI -8.4% CI90 [-19.1, +2.1] CLV -4.1% (n 170) ex-exch -4.8% (n 189) | overs 91 | placebo -6.7%, >= real 57.6%
+   rebounds                           n 140 68-72 -12.53u ROI -9.0% CI90 [-22.3, +4.4] CLV -3.2% (n 120) ex-exch -4.4% (n 129) | overs 70 | placebo -6.2%, >= real 64.8%
+   assists                            n 71 44-27 +11.35u ROI +16.0% CI90 [-2.6, +33.9] CLV -4.4% (n 64) ex-exch -5.0% (n 69) | overs 33 | placebo -6.5%, >= real 1.9%
+   threes                             n 65 35-30 +1.11u ROI +1.7% CI90 [-20.7, +22.6] CLV -3.9% (n 63) ex-exch -4.1% (n 63) | overs 25 | placebo -6.9%, >= real 22.2%
+prior_game_carryover_blind disc    n 115 69-46 +15.82u ROI +13.8% CI90 [-0.7, +28.1] CLV -3.8% (n 111) ex-exch -4.0% (n 108) | overs 61 | placebo -5.6%, >= real 1.7%
+prior_game_carryover_blind fwd     bets 0 graded 0
+   points                             n 41 24-17 +3.72u ROI +9.1% CI90 [-14.7, +31.8] CLV -4.4% (n 38) ex-exch -4.6% (n 37) | overs 23 | placebo -6.4%, >= real 16.1%
+   rebounds                           n 28 23-5 +16.37u ROI +58.5% CI90 [+33.5, +81.7] CLV -3.8% (n 28) ex-exch -4.1% (n 27) | overs 15 | placebo -3.5%, >= real 0.0%
+   assists                            n 23 9-14 -6.62u ROI -28.8% CI90 [-58.9, +4.8] CLV -4.6% (n 23) ex-exch -4.0% (n 22) | overs 9 | placebo -9.0%, >= real 84.8%
+   threes                             n 23 13-10 +2.35u ROI +10.2% CI90 [-23.8, +45.1] CLV -1.9% (n 22) ex-exch -2.7% (n 22) | overs 14 | placebo -3.1%, >= real 36.9%
+prior_game_carryover_value disc    n 8 4-4 -0.32u ROI -3.9% CI90 [-56.6, +53.6] CLV -1.9% (n 8) ex-exch -3.1% (n 8) | overs 0 | placebo -10.9%, >= real 39.4%
+prior_game_carryover_value fwd     bets 0 graded 0
+   points                             n 1 1-0 +0.87u ROI +87.0% CI90 [+87.0, +87.0] CLV -2.7% (n 1) ex-exch -4.9% (n 1) | overs 0 | placebo -8.8%, >= real 48.8%
+   rebounds                           n 1 1-0 +0.61u ROI +60.6% CI90 [+60.6, +60.6] CLV -2.7% (n 1) ex-exch -4.9% (n 1) | overs 0 | placebo -21.6%, >= real 48.8%
+   assists                            n 3 1-2 -1.09u ROI -36.4% CI90 [-100.0, +27.3] CLV -1.4% (n 3) ex-exch -0.7% (n 3) | overs 0 | placebo -16.1%, >= real 61.4%
+   threes                             n 3 1-2 -0.70u ROI -23.3% CI90 [-100.0, +53.3] CLV -2.0% (n 3) ex-exch -4.4% (n 3) | overs 0 | placebo -6.5%, >= real 64.5%
+prior_game_repriced_value disc     n 43 15-28 -14.60u ROI -34.0% CI90 [-57.0, -11.4] CLV +0.1% (n 38) ex-exch -1.9% (n 35) | overs 6 | placebo -7.3%, >= real 98.5%
+prior_game_repriced_value fwd      bets 0 graded 0
+   points                             n 9 2-7 -5.21u ROI -57.9% CI90 [-100.0, -14.6] CLV -1.3% (n 8) ex-exch -2.2% (n 7) | overs 1 | placebo -3.9%, >= real 96.8%
+   rebounds                           n 8 3-5 -3.18u ROI -39.8% CI90 [-80.1, +1.1] CLV +0.9% (n 8) ex-exch -4.1% (n 7) | overs 1 | placebo -10.4%, >= real 85.1%
+   assists                            n 19 6-13 -7.28u ROI -38.3% CI90 [-70.8, -3.0] CLV -0.1% (n 18) ex-exch -1.9% (n 17) | overs 3 | placebo -7.3%, >= real 90.7%
+   threes                             n 7 4-3 +1.07u ROI +15.4% CI90 [-47.5, +78.2] CLV +2.3% (n 4) ex-exch +2.3% (n 4) | overs 1 | placebo -7.2%, >= real 51.1%

@@ -1061,3 +1061,4 @@ Market: shots.
 - All: first qualifying read of A, B, C per player/market/night, -200..+200, 1u flat. CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1. Placebo: random side on the same rows, 1,000 shuffles.
 - Discovery through 2026-12-26, forward from 2026-12-27. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 3.
 Code: sports/nhl/research/code/run63/co.py.
+Result (2026-12-27): FAILED. value n 27 -21.6% CLV +2.5%; blind n 136 +0.3% CLV -3.9%; control n 497 -0.0% CLV +2.1%.

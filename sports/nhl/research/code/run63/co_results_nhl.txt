@@ -1,0 +1,10 @@
+nhl odds nights 71, last 2026-12-26, forward from 2026-12-27
+carryover funnel: {'prop-reads with a previous game': 19142, 'same line, market priced both times': 14961, 'Hard Rock prices identical': 459, 'market moved 2+ pts, HR repriced': 8568, 'market moved 2+ pts, HR identical': 199}
+identical prices expected by coincidence alone: 244, seen 459
+(dense rules: CLV = Pinnacle at the last later read; 'ex-exch' column = median of the other books without Pinnacle)
+prior_game_carryover_blind disc    n 136 73-63 +0.40u ROI +0.3% CI90 [-12.5, +13.1] CLV -3.9% (n 114) ex-exch -3.7% (n 114) | overs 68 | placebo -6.9%, >= real 18.3%
+prior_game_carryover_blind fwd     bets 0 graded 0
+prior_game_carryover_value disc    n 27 11-16 -5.84u ROI -21.6% CI90 [-50.7, +8.2] CLV +2.5% (n 20) ex-exch +2.8% (n 20) | overs 11 | placebo -9.2%, >= real 76.3%
+prior_game_carryover_value fwd     bets 0 graded 0
+prior_game_repriced_value disc     n 497 258-239 -0.23u ROI -0.0% CI90 [-7.0, +6.9] CLV +2.1% (n 449) ex-exch +2.0% (n 449) | overs 110 | placebo -7.0%, >= real 5.0%
+prior_game_repriced_value fwd      bets 0 graded 0

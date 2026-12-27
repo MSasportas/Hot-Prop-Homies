@@ -508,3 +508,4 @@ Markets: points, rebounds, assists, threes.
 - CLV for the dense rules = Pinnacle no-vig at the last later read, same line; also shown as the median of the other books without Pinnacle, because Pinnacle picked the bet.
 - Discovery through 2026-12-26, forward from 2026-12-27. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 5.
 Code: sports/nba/research/code/run63/co.py.
+Result (2026-12-27): FAILED. dense lag n 50 -18.7% CLV +0.2%, blind n 485 -3.6% CLV -3.9%; carryover value n 8 -3.9%, blind n 115 +13.8% CLV -3.8% (rebounds only), control n 43 -34.0%. Run 59 spillover re-run with a price-only comparison: follow n 1173 -6.6%, fade n 1179 -5.8%, still FAILED.
