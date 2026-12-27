@@ -29,7 +29,7 @@
   "last_read_at": "2026-12-26T19:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-26T19:30:01-05:00"
+   "at": "2026-12-26T19:40:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -37,14 +37,18 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-26T19:30:01-05:00",
+    "at": "2026-12-26T19:40:01-05:00",
     "confirmed": [
      "ATL",
      "BKN",
      "CHA",
+     "CHI",
+     "DAL",
+     "DET",
      "IND",
      "NO",
      "ORL",
+     "PHX",
      "POR",
      "TOR",
      "UTAH",
@@ -118,8 +122,8 @@
    "start": "2026-12-26T17:00:00-05:00",
    "away": "IND",
    "home": "UTA",
-   "state": "in",
-   "detail": "16.3 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -148,7 +152,7 @@
    "away": "NOP",
    "home": "BKN",
    "state": "in",
-   "detail": "9:07 - 3rd",
+   "detail": "5:12 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -177,7 +181,7 @@
    "away": "TOR",
    "home": "ORL",
    "state": "in",
-   "detail": "4:07 - 1st",
+   "detail": "22.8 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -208,8 +212,8 @@
    "state": "pre",
    "detail": "12/26 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "read_at": "2026-12-26T19:20:01-05:00",
    "picks": 0,
@@ -237,8 +241,8 @@
    "state": "pre",
    "detail": "12/26 - 8:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "read_at": "2026-12-26T19:20:01-05:00",
    "picks": 0,
@@ -300,6 +304,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-26T19:30:01-05:00",
- "status_at": "2026-12-26T19:30:01-05:00"
+ "generated_at": "2026-12-26T19:40:01-05:00",
+ "status_at": "2026-12-26T19:40:01-05:00"
 }
