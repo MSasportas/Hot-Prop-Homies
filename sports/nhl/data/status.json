@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-27",
- "started_at": "2026-12-27T15:30:01-05:00",
- "status_at": "2026-12-27T15:30:01-05:00",
- "finished_at": "2026-12-27T15:30:03-05:00",
- "last_ok_at": "2026-12-27T15:30:01-05:00",
+ "started_at": "2026-12-27T15:33:23-05:00",
+ "status_at": "2026-12-27T15:33:23-05:00",
+ "finished_at": "2026-12-27T15:33:24-05:00",
+ "last_ok_at": "2026-12-27T15:33:23-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "4 of 4 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "1 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 6 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "team_totals",
@@ -84,8 +84,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "34 line read(s) logged"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -104,8 +104,8 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "0 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
@@ -118,7 +118,7 @@
   "nhl_stats": "failed",
   "odds": "ok",
   "dailyfaceoff": "ok",
-  "dailyfaceoff_goalies": "ok"
+  "dailyfaceoff_goalies": "failed"
  },
  "keys": [
   {
@@ -178,11 +178,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "52161549574",
-  "iteration": 6,
-  "chain_link": 337,
+  "run_id": "52167516366",
+  "iteration": 1,
+  "chain_link": 338,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
-  "run_started_at": "2026-12-27T14:43:22-05:00"
+  "run_started_at": "2026-12-27T15:33:20-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -192,7 +192,7 @@
   "roi_pct": 3.8,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-27T15:30:01-05:00",
+  "at": "2026-12-27T15:33:23-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
