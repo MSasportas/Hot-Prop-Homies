@@ -1,3 +1,12 @@
+## 2026-12-27, Run 62 (Researcher scheduled daily; NBA SLATE-SIZE TRADER CAPACITY ON GAP BETS, priority 2; NEWLY LISTED PROPS, priority 2)
+Registered and committed before the test (Run 62 in HYPOTHESES.md); same rule as NHL, nothing tuned. Code code/run62/sl.py, sl_results_nba.txt. Stored data only (59 odds nights), no key. Forward from 2026-12-27 (none yet).
+- NOT TESTABLE: the NBA base gap bet (points/rebounds/assists/threes, read B/C, HR EV >= +2% vs median of >= 3 fresh books on the same line) fires only 74 times in 58 nights. Big slate n 50, +11.6% [-14.8, +37.0], CLV +0.2%; small slate n 24, -5.7% [-39.8, +30.7], CLV +1.2%; big minus small CI [-29.1, +61.4]. Newly listed n 13 vs old n 56, diff CI [-63.5, +48.2]. Nothing can be read from these counts.
+- Context: the NBA gap bet is rare because NBA props on one exact line rarely have 3 fresh other books, so slate-capacity ideas need a different (looser) trigger before they can be tried.
+**Verdict: INCONCLUSIVE (n 74, far below 150). No Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is AH12 (2026-12-27, solo large 3+ pt Pinnacle move), forward n 443, -3.9%, CLV -3.4%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) stop NBA line/price-difference ideas around Hard Rock, all CLV-negative through Runs 56-62; (2) a prop-market proposal needs feed reads for blocks/steals (Matt's call).
+
+
 ## 2026-12-25, Run 61 (Researcher, second daily run; NBA EXCHANGE PRICE ON HARD ROCK'S ODD LINE, priority 2; ONE-SIDED EXCHANGE QUOTES, priority 1)
 
 ## 2026-12-27, AH12 (auto; Solo large (3+ pt, solo Pinnacle))

@@ -493,3 +493,4 @@ NOTE: registered and committed before any test; constants fixed now, nothing tun
 - newly_listed_gap / old_listed_gap: base gap bets split by whether Hard Rock already quoted that player in that market in the same game at an earlier read (OLD) or first lists him at B or C while it quoted other players in that market at the earlier read (NEW). Hypothesis: late-added props are priced off a thin feed, so NEW has higher ROI and CLV.
 - CLV = median no-vig of the other books at the last later read, same line, times decimal price, minus 1. Discovery through 2026-12-26, forward from 2026-12-27. Bar: group n >= 150 graded, ROI > 0, 90% CI low > 0, CLV > 0, and for the split the difference CI low > 0. Falsifier: otherwise. Variants: 4.
 Code: sports/nba/research/code/run62/sl.py.
+Result (2026-12-27): INCONCLUSIVE, base gap bet fires only 74 times (big 50, small 24, newly listed 13); no verdict possible.
