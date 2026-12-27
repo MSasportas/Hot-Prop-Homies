@@ -485,3 +485,11 @@ NOTE: registered and committed before any test. Only quote-shape counts (prices,
 - Discovery through 2026-12-25, forward from 2026-12-26. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 4 (2 bets, 2 context).
 Code: sports/nba/research/code/run61/ex.py.
 Result (2026-12-25): both FAILED. odd_line_exchange_value n 366 -3.5% [-11.9, +4.8] CLV -1.4%; rest n 3013 -3.7%. exchange_one_sided_missing n 173 +2.0% [-11.7, +14.9] CLV -4.9%; listed n 177 -20.1% CLV -6.7%.
+
+## Run 62 (Researcher, 2026-12-27). SLATE-SIZE TRADER CAPACITY ON GAP BETS (priority 2); NEWLY LISTED PROPS (priority 2)
+NOTE: registered and committed before any test; constants fixed now, nothing tuned. Discovery is exploratory. New: CC1/T4 (NHL) tested slate size as a model-calibration term, never on the market gap bet; NBA never. Newly listed props were never tested.
+- Base gap bet (both ideas): points, rebounds, assists, threes, reads B or C. Hard Rock main line per player/market; >= 3 other books two-sided at that exact line, hold 0-15%, updated < 60 min before the read; fair = median no-vig. Bet the side with EV >= +2% at Hard Rock's price, -200..+200, first qualifying read per player/market/night, 1u.
+- slate_big_gap / slate_small_gap: base gap bets split by games on the night (distinct game ids with odds that day): BIG = above the median slate size of all stored nights, SMALL = at or below. Hypothesis: with more games Hard Rock's traders have less time per prop, so BIG has higher ROI and CLV than SMALL. Test = BIG minus SMALL ROI, game-clustered bootstrap 90% CI, and CLV of each.
+- newly_listed_gap / old_listed_gap: base gap bets split by whether Hard Rock already quoted that player in that market in the same game at an earlier read (OLD) or first lists him at B or C while it quoted other players in that market at the earlier read (NEW). Hypothesis: late-added props are priced off a thin feed, so NEW has higher ROI and CLV.
+- CLV = median no-vig of the other books at the last later read, same line, times decimal price, minus 1. Discovery through 2026-12-26, forward from 2026-12-27. Bar: group n >= 150 graded, ROI > 0, 90% CI low > 0, CLV > 0, and for the split the difference CI low > 0. Falsifier: otherwise. Variants: 4.
+Code: sports/nba/research/code/run62/sl.py.
