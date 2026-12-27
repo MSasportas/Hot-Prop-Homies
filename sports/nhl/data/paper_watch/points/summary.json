@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-27T14:00:01-05:00",
+ "generated_at": "2026-12-27T14:20:01-05:00",
  "slate": "2026-12-27",
  "active": true,
  "window": {
@@ -11,7 +11,42 @@
  },
  "tonight": {
   "flags": [],
-  "vetoes": [],
+  "vetoes": [
+   {
+    "id": "2026-12-27:2026020612:8485391:0.5:over",
+    "kind": "veto",
+    "slate": "2026-12-27",
+    "game_id": 2026020612,
+    "player": "A. Frondell",
+    "team": "CHI",
+    "opp": "PHI",
+    "game": "CHI vs PHI",
+    "start": "2026-12-27T15:00:00-05:00",
+    "side": "over",
+    "line": 0.5,
+    "bet": "OVER 0.5 points",
+    "price": 130,
+    "gap_pct": 4.9,
+    "final_pct": 2.6,
+    "market_fair_pct": 45.6,
+    "final_p_pct": 44.6,
+    "n_books": 6,
+    "guard": "veto",
+    "cap": null,
+    "flagged_at": "2026-12-27T14:20:01-05:00",
+    "read_pull": "C",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": 0.9,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": 45.6,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "capped": []
  },
  "nights": [
@@ -4228,7 +4263,7 @@
  ],
  "nov2": {
   "gaps_measured": 99,
-  "gaps_logged": 116,
+  "gaps_logged": 117,
   "graded_picks": 72,
   "w": 35,
   "l": 37,
