@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-26",
- "started_at": "2026-12-26T20:40:01-05:00",
- "status_at": "2026-12-26T20:40:01-05:00",
- "finished_at": "2026-12-26T20:40:02-05:00",
- "last_ok_at": "2026-12-26T20:40:01-05:00",
+ "started_at": "2026-12-26T20:50:00-05:00",
+ "status_at": "2026-12-26T20:50:00-05:00",
+ "finished_at": "2026-12-26T20:50:03-05:00",
+ "last_ok_at": "2026-12-26T20:50:00-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,13 +19,13 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "1 window(s) read, 1 from boxscores"
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "6 of 6 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -172,7 +172,7 @@
   "Elias Nils Pettersson"
  ],
  "excluded_teams": [],
- "stats_through": "2026-12-22",
+ "stats_through": "2026-12-26",
  "lineups_at": "2026-12-26T20:40:01-05:00",
  "lineups_note": "Lineups posted for 16 of 22 teams checked so far.",
  "games_today": 11,
@@ -181,7 +181,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "52036178021",
-  "iteration": 4,
+  "iteration": 5,
   "chain_link": 298,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
   "run_started_at": "2026-12-26T20:10:41-05:00"
@@ -194,7 +194,7 @@
   "roi_pct": 6.6,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-26T20:40:01-05:00",
+  "at": "2026-12-26T20:50:00-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
