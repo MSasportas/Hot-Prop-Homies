@@ -1,26 +1,26 @@
 {
  "slate_date": "2026-12-26",
- "generated_at": "2026-12-26T21:00:01-05:00",
- "status_at": "2026-12-26T21:00:01-05:00",
+ "generated_at": "2026-12-26T21:20:01-05:00",
+ "status_at": "2026-12-26T21:20:01-05:00",
  "valid_until": "2026-12-27T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-26T20:30:01-05:00",
-  "next_price_read_at": "2026-12-26T21:15:00-05:00",
+  "prices_at": "2026-12-26T21:20:01-05:00",
+  "next_price_read_at": null,
   "stats_built_at": "2026-12-26T20:50:00-05:00",
   "stats_through": "2026-12-26",
-  "lineups_at": "2026-12-26T21:00:01-05:00",
+  "lineups_at": "2026-12-26T21:20:01-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 16 of 22 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-26T21:00:01-05:00",
+   "at": "2026-12-26T21:20:01-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 2352,
+   "pulls_left": 2343,
    "keys": 9,
    "game_days_left": 6,
    "days_left": 6,
@@ -35,7 +35,7 @@
  "empty": {
   "code": "none_qualified",
   "text": "No picks yet today",
-  "sub": "171 lines read, none cleared both checks. Today's earlier picks are on the Live tab. Next read at 9:15 PM."
+  "sub": "171 lines read, none cleared both checks. Today's earlier picks are on the Live tab."
  },
  "games": [
   {
@@ -434,19 +434,20 @@
      {
       "pull": "B",
       "at": "2026-12-26T20:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-26T21:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-26T21:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-26T19:00:01-05:00",
      "home": "2026-12-26T19:00:01-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -479,19 +480,20 @@
      {
       "pull": "B",
       "at": "2026-12-26T20:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-26T21:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-26T21:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -524,19 +526,20 @@
      {
       "pull": "B",
       "at": "2026-12-26T20:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-26T21:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-26T21:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": null,
      "home": "2026-12-26T19:00:01-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
