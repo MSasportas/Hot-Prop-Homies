@@ -29,11 +29,11 @@
     "C"
    ]
   },
-  "next_read_at": "2026-12-27T18:30:00-05:00",
+  "next_read_at": "2026-12-27T19:00:00-05:00",
   "last_read_at": "2026-12-27T18:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-27T18:20:01-05:00"
+   "at": "2026-12-27T18:30:02-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -41,7 +41,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-27T18:20:01-05:00",
+    "at": "2026-12-27T18:30:02-05:00",
     "confirmed": [
      "BKN",
      "CHA",
@@ -52,6 +52,7 @@
      "NY",
      "OKC",
      "ORL",
+     "SA",
      "SAC",
      "UTAH",
      "WSH"
@@ -86,7 +87,7 @@
    "next_check_read": null,
    "paused": false,
    "injury_clear": {
-    "away": true,
+    "away": false,
     "home": true
    }
   },
@@ -96,7 +97,7 @@
    "away": "WAS",
    "home": "CLE",
    "state": "in",
-   "detail": "7:27 - 1st",
+   "detail": "2:24 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -125,7 +126,7 @@
    "away": "CHA",
    "home": "MIA",
    "state": "in",
-   "detail": "7:04 - 1st",
+   "detail": "2:27 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -154,7 +155,7 @@
    "away": "BKN",
    "home": "NYK",
    "state": "in",
-   "detail": "8:08 - 1st",
+   "detail": "3:34 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -183,7 +184,7 @@
    "away": "MIL",
    "home": "ORL",
    "state": "in",
-   "detail": "6:57 - 1st",
+   "detail": "2:21 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -212,7 +213,7 @@
    "away": "UTA",
    "home": "SAC",
    "state": "in",
-   "detail": "6:43 - 1st",
+   "detail": "2:17 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -256,8 +257,8 @@
    ],
    "last_check_at": "2026-12-27T18:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-27T18:30:00-05:00",
-   "next_check_read": "X30",
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -273,7 +274,7 @@
    "detail": "12/27 - 7:00 PM EST",
    "lineups": {
     "away": "expected",
-    "home": "expected"
+    "home": "confirmed"
    },
    "read_at": "2026-12-27T18:20:01-05:00",
    "picks": 0,
@@ -285,8 +286,8 @@
    ],
    "last_check_at": "2026-12-27T18:20:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-27T18:30:00-05:00",
-   "next_check_read": "X30",
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -314,7 +315,7 @@
    "paused": false,
    "injury_clear": {
     "away": true,
-    "home": false
+    "home": true
    }
   },
   {
@@ -394,7 +395,7 @@
  "empty": {
   "text": "No picks yet today",
   "why": "482 lines read. Pinnacle hasn't moved alone on any of them yet.",
-  "next": "2026-12-27T18:30:00-05:00"
+  "next": "2026-12-27T19:00:00-05:00"
  },
  "counts": {
   "lines_read": 482,
@@ -407,6 +408,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-27T18:20:01-05:00",
- "status_at": "2026-12-27T18:20:01-05:00"
+ "generated_at": "2026-12-27T18:30:02-05:00",
+ "status_at": "2026-12-27T18:30:02-05:00"
 }
