@@ -1051,3 +1051,13 @@ NOTE: registered and committed before any test; constants fixed now, nothing tun
 - CLV = median no-vig of the other books at the last later read, same line, times decimal price, minus 1. Discovery through 2026-12-26, forward from 2026-12-27. Bar: group n >= 150 graded, ROI > 0, 90% CI low > 0, CLV > 0, and for the split the difference CI low > 0. Falsifier: otherwise. Variants: 4.
 Code: sports/nhl/research/code/run62/sl.py.
 Result (2026-12-27): slate_big_gap n 492 +4.3% CLV +3.9% vs slate_small_gap n 148 -11.6% CLV +3.5%; diff CI90 [-0.2, +32.5], CLV equal: FAILED (watch). newly_listed_gap n 48 -8.7%: FAILED (n too small).
+
+## Run 63 (Researcher, 2026-12-27, second daily run). PRICE CARRIED OVER FROM THE PREVIOUS GAME (line movement, priority 1)
+NOTE: registered and committed before any test; constants fixed now, nothing tuned. Discovery is exploratory. New: every earlier move test compares reads on the SAME day; X1/K5 compared Hard Rock with its own previous number but never with what the other books did since; ST1 is a gap that persists between two reads of one day.
+Market: shots.
+- prior_game_carryover_value: Hard Rock's main line for the player today AND both prices are identical to Hard Rock's last read of his previous stored game (1 to 14 days earlier, same market). At that exact line >= 3 other books are two-sided (hold 0-15%, updated < 60 min before the read) both then and now, and their median no-vig over chance moved >= 2 pts between the two. Bet the side they moved toward, at Hard Rock's price, only if EV >= 0 vs today's median. Rationale: a price copied from the last game has not been re-rated, the rest of the market has.
+- prior_game_carryover_blind: same trigger, no EV condition (context).
+- prior_game_repriced_value: same line, same >= 2 pt market move and EV >= 0, but Hard Rock's prices are NOT identical to last game (control). The carryover idea only means something if it beats this control.
+- All: first qualifying read of A, B, C per player/market/night, -200..+200, 1u flat. CLV = median no-vig of the other books at the last later read, same line, times the decimal price, minus 1. Placebo: random side on the same rows, 1,000 shuffles.
+- Discovery through 2026-12-26, forward from 2026-12-27. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 3.
+Code: sports/nhl/research/code/run63/co.py.
