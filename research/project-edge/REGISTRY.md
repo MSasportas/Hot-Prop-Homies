@@ -46,10 +46,28 @@ Full hypothesis text, design and results: [nhl-sharp/HYPOTHESES.md](nhl-sharp/HY
 
 | ID | What | Judged at |
 |---|---|---|
-| W1 | NHL late-slot (>= 21:00 ET) shots 1.5 unders, first read | n >= 150 forward, ROI > 0, LB90 > 0, CLV >= baseline |
+| W1 | NHL late-slot (>= 21:00 ET) shots 1.5 unders, first read | n >= 150 forward, ROI > 0, LB90 > 0, CLV >= baseline. Status 12-27: 31 rows, 13-18, all from 12-26 (one night, correlated); the 12-27 shadow has 0 rows starting >= 21:00 ET, so n is unchanged (QA claim 5). DS built the log from shadow; no standalone log exists |
 | W2 | NHL pull-C vs pull-B CLV | n >= 100 each, after the final-read log exists |
 | X5 | NBA pin_solo frozen at v2.6, tested on Dec 25+ only | n >= 300 bets or CLV >= 0 over >= 200 closes |
 | X6 | NHL line 1.5 and read C vs read B | once each at n >= 100, BH over the family |
 
-## Cycle 2 counting
-New tests in cycle 2 are charged against K = ~976 (plus whatever cycle 2 adds). Each new cycle appends its tests here before any outcome is read.
+## Cycle 2 counting (reconciled, QA section 6)
+Cycle 2 added 80 counted rows: X4 33 + NHL-20 39 (T1 24, T2 12, T3 1, L1 2) + NBA Sharp 8 (C2N-1..8). No double count between X4 and NHL-20. One K for everything in force: **K = 1,056 lenient (976 + 80) / 1,163 gross (1,083 + 80)**. A survivor must clear BH at q < 0.10 under both.
+
+The three authors reported different K figures because each added only its own rows to 976 (gross in brackets): DS 1,009 (1,116), NHL Sharp 1,015 (1,122), NBA Sharp 984 (1,091). Those are superseded by the combined figure above. Effect: DS cycle 2 q-values were understated by about 5%; no survivor status changes. The cycle 1 976 vs 1,083 question stays open as the two columns above; DS recommends 1,083 as primary. Source: [cycle2/qa-validation.md](cycle2/qa-validation.md).
+
+Cycle 2 reports: [cycle2/ds.md](cycle2/ds.md), [cycle2/ds_prereg.md](cycle2/ds_prereg.md), [cycle2/nhl-sharp.md](cycle2/nhl-sharp.md), [cycle2/nba-sharp.md](cycle2/nba-sharp.md). Each new cycle appends its tests here before any outcome is read.
+
+## Hypotheses (cycle 2)
+
+| ID | Sport | Owner | Hypothesis | Status |
+|---|---|---|---|---|
+| C2-X4 (33 rows) | both | Data Scientist | De-vig method comparison (proportional, power, Shin, over-hold) by side; 33 rows in [cycle2/tbl_X4_devig.csv](cycle2/tbl_X4_devig.csv) | DONE. 3 BH survivors (C2-X4-L6, B15, B16, all NHL25 over-hold): descriptive, over-hold de-vig is shadow-only, no live change. They are one finding on one data set (over-hold understates P(over) by about 3pp; under-hold is equally worse, so asymmetric allocation is the error). NHL26 and NBA26 same sign, not significant |
+| NHL-20 | NHL | NHL Sharp | Schedule density (3-in-4) mispriced in player props (T1 bets 24 cells, T2 mechanism 12 cells, 2 logging rows) | FAIL (0 of 18 pass, 0 mechanism leads; density is already priced) |
+| NHL-21 | NHL | NHL Sharp | HR main puck line vs HR h2h + total (Skellam) | moved to logging: pooled n 90 < 150, NOT RUN, no result read; counted (1 row); forward log L2 |
+| NBA S1 | NBA | NBA Sharp | Close coverage is cadence: add a last-read-before-tip close for every shown pick | logging / not run; blocked on Matt's credit call |
+| NBA S2 | NBA | NBA Sharp | Restore B/D read so pin_solo can fire (X5 clock restart) | logging / not run; blocked on Matt's credit call |
+| NBA S3 | NBA | NBA Sharp | NP1 pro-vs-casual split, paper only, read at n=150 | logging / not run (n=4) |
+| NBA S4 | NBA | NBA Sharp | HR late teammate-prop repricing after rotation player Out | logging / not run (free injury log) |
+| NBA S5 | NBA | NBA Sharp | Game lines vs pace/rest | logging / not run; Matt's call on credits |
+| X3 | NHL | Data Scientist | NHL dense mechanism test on 2025-26 history | not testable: 2025-26 history is Hard Rock only, no consensus |
