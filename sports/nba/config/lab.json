@@ -26,7 +26,7 @@
    "z_min_repeat": 1.65
   }
  },
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "tests": [
   {
    "id": "fast_checks",
@@ -164,31 +164,6 @@
     "hi80": -0.601592,
     "hit_wilson_lo95": 0.0162,
     "hit_wilson_hi95": 0.3774
-   }
-  },
-  {
-   "id": "AH7",
-   "title": "45->20 window only",
-   "rule": "Filter on the live rule's Pinnacle-move picks: in the 45->20 minute window. Counting from Nov 10.",
-   "summary": "research/lab_ah.json",
-   "stats": "AH7",
-   "need": 150,
-   "gate": "Ready at 40+ bets when it is in profit (z 1.28); a closing line that clearly loses holds it.",
-   "name": "45 to 20 min before tip",
-   "plain": "Of our real picks, the ones made 45 to 20 minutes before tip",
-   "why": "We check if picks do better at certain times before the game.",
-   "outcome": "filter",
-   "ci": {
-    "n": 1,
-    "min_n": 30,
-    "shown": false,
-    "roi": null,
-    "roi_text": null,
-    "range_text": null,
-    "units_range_text": null,
-    "label_key": "too_few",
-    "label_text": "Too early to tell",
-    "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)"
    }
   },
   {
@@ -461,42 +436,28 @@
     "live_state": null
    },
    "ci": {
-    "n": 207,
+    "n": 210,
     "min_n": 30,
     "shown": true,
-    "roi": 0.096427,
+    "roi": 0.096372,
     "roi_text": "+10%",
-    "range_text": "-3% to +23%",
+    "range_text": "-3% to +22%",
     "units_range_text": "-7u to +47u",
     "label_key": "leaning_up",
     "label_text": "Leaning winner, not proven",
     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-    "se": 0.066095,
-    "se_iid": 0.066095,
-    "se_cluster": 0.056477,
-    "clusters": 37,
+    "se": 0.065462,
+    "se_iid": 0.065462,
+    "se_cluster": 0.05565,
+    "clusters": 38,
     "crit": 1.96,
-    "lo95": -0.033118,
-    "hi95": 0.225971,
-    "lo80": 0.011722,
-    "hi80": 0.181131,
-    "hit_wilson_lo95": 0.5116,
-    "hit_wilson_hi95": 0.6449
+    "lo95": -0.031931,
+    "hi95": 0.224676,
+    "lo80": 0.012479,
+    "hi80": 0.180265,
+    "hit_wilson_lo95": 0.5134,
+    "hit_wilson_hi95": 0.6456
    }
-  },
-  {
-   "id": "NP2",
-   "title": "Fade soft-book move (sharp did not follow)",
-   "rule": "Consecutive reads, HR over and under identical. >= 3 soft and >= 2 sharp books fresh at both reads. dT = soft median fair over change, dS = sharp mean change. Event abs(dT) >= 0.02 and dS x sign(dT) < 0.005. Bet HR against the soft direction if EV vs later sharp mean >= 0, price -200..+200, first per player/market/night.",
-   "summary": "research/lab_np.json",
-   "stats": "NP2",
-   "need": 150,
-   "discovery": "Discovery Oct 25-Nov 14 (21 nights): 23 candidate pairs before EV gate; 0 clear EV >= 0 (sample too thin; sharp never pricing the fade side favorably at HR's stale price).",
-   "gate": "Ready at 40+ bets when it is in profit (z 1.28); a closing line that clearly loses holds it.",
-   "name": "Against casual-book moves",
-   "plain": "Bet against a move that only casual books made",
-   "why": "If casual books move and the top books stay put, the move may be wrong.",
-   "outcome": "review"
   },
   {
    "id": "NP3",
@@ -578,7 +539,7 @@
    }
   }
  ],
- "retired_count": 12,
+ "retired_count": 14,
  "queued": [
   {
    "id": "R28a_b2b_under",

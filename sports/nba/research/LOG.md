@@ -1,5 +1,14 @@
 ## 2026-12-25, Run 61 (Researcher, second daily run; NBA EXCHANGE PRICE ON HARD ROCK'S ODD LINE, priority 2; ONE-SIDED EXCHANGE QUOTES, priority 1)
 
+## 2026-12-27, AH12 (auto; Solo large (3+ pt, solo Pinnacle))
+Filter: MOVES where move >= 3 pts AND others < 1 pt. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 55 nights): n 553 graded 545 287-258 -8.43u ROI -1.5% CLV_pin -3.3% (n 466)
+Discovery FAIR (ev_pin>=0): n 88 graded 85 44-41 +0.23u ROI +0.3% CLV_pin -0.5% (n 76)
+Forward (>=2026-11-10, 42 nights): n 443 graded 435 224-211 -17.01u ROI -3.9% CLV_pin -3.4% (n 380)
+Forward FAIR: n 65 graded 62 28-34 -8.90u ROI -14.4% CLV_pin -0.3% (n 57)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: BELOW BAR
+
+
 ## 2026-12-26, AH11 (auto; Morning overs vs unders)
 Filter: MOVES in 11AM->90 window, split by side. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
 Discovery (<2026-11-10, 22 nights): n 801 graded 788 411-377 -31.42u ROI -4.0% CLV_pin -4.7% (n 777)
