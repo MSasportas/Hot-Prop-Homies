@@ -62,7 +62,7 @@ Cycle 2 reports: [cycle2/ds.md](cycle2/ds.md), [cycle2/ds_prereg.md](cycle2/ds_p
 
 | ID | Sport | Owner | Hypothesis | Status |
 |---|---|---|---|---|
-| C2-X4 (33 rows) | both | Data Scientist | De-vig method comparison (proportional, power, Shin, over-hold) by side; 33 rows in [cycle2/tbl_X4_devig.csv](cycle2/tbl_X4_devig.csv) | DONE. 3 BH survivors (C2-X4-L6, B15, B16, all NHL25 over-hold): descriptive, over-hold de-vig is shadow-only, no live change. They are one finding on one data set (over-hold understates P(over) by about 3pp; under-hold is equally worse, so asymmetric allocation is the error). NHL26 and NBA26 same sign, not significant |
+| C2-X4 (33 rows) | both | Data Scientist | De-vig method comparison (proportional, power, Shin, over-hold) by side; 33 rows | DONE. 3 BH survivors (C2-X4-L6, B15, B16, all NHL25 over-hold): descriptive, over-hold de-vig is shadow-only, no live change. They are one finding on one data set (over-hold understates P(over) by about 3pp; under-hold is equally worse, so asymmetric allocation is the error). NHL26 and NBA26 same sign, not significant |
 | NHL-20 | NHL | NHL Sharp | Schedule density (3-in-4) mispriced in player props (T1 bets 24 cells, T2 mechanism 12 cells, 2 logging rows) | FAIL (0 of 18 pass, 0 mechanism leads; density is already priced) |
 | NHL-21 | NHL | NHL Sharp | HR main puck line vs HR h2h + total (Skellam) | moved to logging: pooled n 90 < 150, NOT RUN, no result read; counted (1 row); forward log L2 |
 | NBA S1 | NBA | NBA Sharp | Close coverage is cadence: add a last-read-before-tip close for every shown pick | logging / not run; blocked on Matt's credit call |
