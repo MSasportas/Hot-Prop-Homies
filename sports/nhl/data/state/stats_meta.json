@@ -1213,12 +1213,14 @@
   "2026020607:NSH": 1,
   "2026020608:MIN": 1,
   "2026020608:WPG": 1,
-  "2026020604:TOR": 1
+  "2026020604:TOR": 1,
+  "2026020605:CBJ": 1,
+  "2026020605:WSH": 1
  },
  "bad": {
   "2026020604:MTL": {
    "reason": "skater shots above team shots",
-   "at": "2026-12-26T22:00:01-05:00"
+   "at": "2026-12-26T22:40:01-05:00"
   }
  },
  "goalie_shots": {
@@ -1231,13 +1233,13 @@
   "2026020461:STL": 1,
   "2026020483:TBL": 0
  },
- "last_attempt_at": "2026-12-26T22:00:01-05:00",
- "built_at": "2026-12-26T22:00:01-05:00",
+ "last_attempt_at": "2026-12-26T22:40:01-05:00",
+ "built_at": "2026-12-26T22:40:01-05:00",
  "through": "2026-12-22",
  "waiting": [
   "2026020604:MTL"
  ],
  "last_error": "skater/summary 2026-12-22..2026-12-22 start 0: HTTP 400 {\"message\":\"Unsupported request (SEASON)\"}",
  "last_source": "boxscore",
- "fallback_at": "2026-12-26T22:00:01-05:00"
+ "fallback_at": "2026-12-26T22:40:01-05:00"
 }
