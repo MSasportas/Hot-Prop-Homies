@@ -1,14 +1,14 @@
 {
  "slate_date": "2026-12-26",
- "generated_at": "2026-12-26T21:50:01-05:00",
- "status_at": "2026-12-26T21:50:01-05:00",
+ "generated_at": "2026-12-26T22:00:01-05:00",
+ "status_at": "2026-12-26T22:00:01-05:00",
  "valid_until": "2026-12-27T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
   "prices_at": "2026-12-26T21:20:01-05:00",
   "next_price_read_at": null,
-  "stats_built_at": "2026-12-26T21:50:01-05:00",
-  "stats_through": "2026-12-26",
+  "stats_built_at": "2026-12-26T22:00:01-05:00",
+  "stats_through": "2026-12-22",
   "lineups_at": "2026-12-26T21:50:01-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 18 of 22 teams checked so far.",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-26T21:50:01-05:00",
+   "at": "2026-12-26T22:00:01-05:00",
    "failed_step": null
   },
   "pool": {
@@ -33,9 +33,9 @@
  },
  "banners": [],
  "empty": {
-  "code": "none_qualified",
-  "text": "No picks yet today",
-  "sub": "171 lines read, none cleared both checks. Today's earlier picks are on the Live tab."
+  "code": "all_started",
+  "text": "Every game has started.",
+  "sub": "Tonight's picks are on the Live tab."
  },
  "games": [
   {
@@ -446,8 +446,8 @@
      "home": "2026-12-26T19:00:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -492,8 +492,8 @@
      "home": "2026-12-26T21:50:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -538,8 +538,8 @@
      "home": "2026-12-26T19:00:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -851,7 +851,11 @@
    ],
    "pulled": null,
    "price_final": false,
-   "graded": null,
+   "graded": {
+    "result": "L",
+    "actual": "had 0",
+    "units": -1.0
+   },
    "rank": null,
    "tier": "main",
    "game_id": 2026020603,
