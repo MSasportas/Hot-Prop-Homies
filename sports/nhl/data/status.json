@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-27",
- "started_at": "2026-12-27T19:03:08-05:00",
- "status_at": "2026-12-27T19:03:08-05:00",
- "finished_at": "2026-12-27T19:03:09-05:00",
- "last_ok_at": "2026-12-27T19:03:08-05:00",
+ "started_at": "2026-12-27T19:20:01-05:00",
+ "status_at": "2026-12-27T19:20:01-05:00",
+ "finished_at": "2026-12-27T19:20:02-05:00",
+ "last_ok_at": "2026-12-27T19:20:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "2 of 2 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "1 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 1 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "team_totals",
@@ -84,8 +84,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "38 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -139,7 +139,7 @@
   },
   {
    "n": 5,
-   "left": 273
+   "left": 268
   },
   {
    "n": 6,
@@ -158,14 +158,14 @@
    "left": 500
   }
  ],
- "pool_total": 2273,
+ "pool_total": 2268,
  "allowance": 61.6579,
  "tier": 4,
  "budget_today": 431,
- "budget_used_today": 70,
+ "budget_used_today": 75,
  "prices_state": "ok",
- "prices_at": "2026-12-27T18:30:01-05:00",
- "next_price_read_at": "2026-12-27T19:15:00-05:00",
+ "prices_at": "2026-12-27T19:20:01-05:00",
+ "next_price_read_at": null,
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [
@@ -180,11 +180,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "52192012001",
-  "iteration": 1,
-  "chain_link": 345,
+  "run_id": "52192930475",
+  "iteration": 2,
+  "chain_link": 346,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
-  "run_started_at": "2026-12-27T19:03:06-05:00"
+  "run_started_at": "2026-12-27T19:10:44-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -194,7 +194,7 @@
   "roi_pct": 3.8,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-27T19:03:08-05:00",
+  "at": "2026-12-27T19:20:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
