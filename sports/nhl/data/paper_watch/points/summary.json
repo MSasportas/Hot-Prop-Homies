@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-28T18:10:02-05:00",
+ "generated_at": "2026-12-28T18:20:01-05:00",
  "slate": "2026-12-28",
  "active": true,
  "window": {
@@ -11,6 +11,40 @@
  },
  "tonight": {
   "flags": [
+   {
+    "id": "2026-12-28:2026020621:8480801:0.5:under",
+    "kind": "flag",
+    "slate": "2026-12-28",
+    "game_id": 2026020621,
+    "player": "B. Tkachuk",
+    "team": "FLA",
+    "opp": "NSH",
+    "game": "FLA vs NSH",
+    "start": "2026-12-28T19:00:00-05:00",
+    "side": "under",
+    "line": 0.5,
+    "bet": "UNDER 0.5 points",
+    "price": 160,
+    "gap_pct": 5.8,
+    "final_pct": 5.4,
+    "market_fair_pct": 40.7,
+    "final_p_pct": 40.5,
+    "n_books": 6,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-28T18:20:01-05:00",
+    "read_pull": "C",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": -0.1,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": 40.7,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   },
    {
     "id": "2026-12-28:2026020621:8477933:0.5:under",
     "kind": "flag",
@@ -37,11 +71,15 @@
     "settled": "Lineup confirmed",
     "frozen_settled": "Lineup confirmed",
     "move30_pct": null,
-    "pulled": null,
+    "pulled": {
+     "reason": "price moved, gap gone",
+     "detail": "gap -6.4% at +155",
+     "at": "2026-12-28T18:20:01-05:00"
+    },
     "locked": false,
-    "state": "open",
-    "close_fair_pct": null,
-    "clv_pct": null,
+    "state": "pulled",
+    "close_fair_pct": 36.7,
+    "clv_pct": 0.9,
     "result": null,
     "units": null
    }
@@ -4302,8 +4340,8 @@
   }
  ],
  "nov2": {
-  "gaps_measured": 99,
-  "gaps_logged": 118,
+  "gaps_measured": 100,
+  "gaps_logged": 119,
   "graded_picks": 72,
   "w": 35,
   "l": 37,
@@ -4311,15 +4349,15 @@
   "units": 8.818181818181817,
   "wins_z": 0.3264475703950159,
   "clv_gaps": {
-   "n": 99,
-   "mean": 0.044500594357054786,
-   "lb80": 0.042033491146596665,
+   "n": 100,
+   "mean": 0.04414620663289071,
+   "lb80": 0.0417658010064908,
    "pos_share": 1.0
   },
   "clv_flags": {
-   "n": 61,
-   "mean": 0.04665575861237735,
-   "lb80": 0.04336176949139117,
+   "n": 62,
+   "mean": 0.04604940479509136,
+   "lb80": 0.042816267911589545,
    "pos_share": 1.0
   },
   "clv_vetoed": {
@@ -4328,7 +4366,7 @@
    "lb80": 0.03744364944350148,
    "pos_share": 1.0
   },
-  "clv_passed_mean": 0.04665575861237735,
+  "clv_passed_mean": 0.04604940479509136,
   "clv_vetoed_mean": 0.04104098857877385,
   "nights": 57,
   "nights_with_flags": 31,
