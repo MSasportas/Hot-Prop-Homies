@@ -513,3 +513,10 @@ Result (2026-12-27): FAILED. dense lag n 50 -18.7% CLV +0.2%, blind n 485 -3.6% 
 ## Run 64 (Researcher, 2026-12-28). DE-VIG METHOD ON THE GAP BET: POWER vs PROPORTIONAL (priority 2)
 NOTE: same rule as NHL Run 64 (sports/nhl/research/HYPOTHESES.md, registered before any test); NBA markets points, rebounds, assists, threes, reads B or C. gap_prop, gap_power, gap_prop_only. Discovery through 2026-12-27, forward from 2026-12-28. Bar: n >= 150 graded, ROI > 0, 90% CI low > 0, CLV > 0. Code: sports/nba/research/code/run64/dv.py.
 Result (2026-12-28): INCONCLUSIVE. gap_prop n 74 +6.0%, gap_power n 75 +4.7%, gap_prop_only n 17; far below 150.
+
+## Run 65 (Researcher, 2026-12-28, second daily run). BOOKS ON A NEIGHBOR LINE MOVED TO HARD ROCK'S LINE (book comparison, priority 2)
+NOTE: registered and committed before any test; only ladder counts were seen first (no results). Same rule and constants as NHL Run 65 (sports/nhl/research/HYPOTHESES.md, holds the full text). New: this is the looser trigger Runs 62 and 64 asked for; Run 60 used the line difference with no price, Run 61 only the exchanges' price.
+- translated_gap / translated_rest: points, rebounds, assists, threes, reads A, B or C. Line shift learned from the novig and prophetx ladders of strictly earlier nights (median, at least 50 rows per market and line). >= 4 other books priced at Hard Rock's line, at least 1 moved from a line exactly 1.0 away, fewer than 3 on the exact line. Bet EV >= +2% vs the median, -200..+200, first per player/market/night, 1u; rest = the better side of the same rows without a 2% gap (context).
+- CLV = same median at the last later read, times decimal price, minus 1. Placebo: random side, 1,000 shuffles.
+- Discovery through 2026-12-27, forward from 2026-12-28. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: otherwise. Variants: 2.
+Code: sports/nba/research/code/run65/tl.py.
