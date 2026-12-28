@@ -33,7 +33,7 @@
   "last_read_at": "2026-12-27T20:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-27T20:30:03-05:00"
+   "at": "2026-12-27T20:40:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -41,7 +41,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-27T20:30:03-05:00",
+    "at": "2026-12-27T20:40:01-05:00",
     "confirmed": [
      "ATL",
      "BKN",
@@ -53,12 +53,15 @@
      "HOU",
      "IND",
      "LAC",
+     "LAL",
+     "MEM",
      "MIA",
      "MIL",
      "MIN",
      "NY",
      "OKC",
      "ORL",
+     "PHI",
      "POR",
      "SA",
      "SAC",
@@ -134,7 +137,7 @@
    "away": "CHA",
    "home": "MIA",
    "state": "in",
-   "detail": "34.7 - 4th",
+   "detail": "14.3 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -162,8 +165,8 @@
    "start": "2026-12-27T18:00:00-05:00",
    "away": "BKN",
    "home": "NYK",
-   "state": "in",
-   "detail": "3:27 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -220,8 +223,8 @@
    "start": "2026-12-27T18:00:00-05:00",
    "away": "UTA",
    "home": "SAC",
-   "state": "in",
-   "detail": "0.1 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -250,7 +253,7 @@
    "away": "POR",
    "home": "DET",
    "state": "in",
-   "detail": "11:57 - 3rd",
+   "detail": "8:36 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -279,7 +282,7 @@
    "away": "ATL",
    "home": "SAS",
    "state": "in",
-   "detail": "6:42 - 3rd",
+   "detail": "2:06 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -308,7 +311,7 @@
    "away": "IND",
    "home": "DEN",
    "state": "in",
-   "detail": "2:24 - 1st",
+   "detail": "0.0 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -368,7 +371,7 @@
    "state": "pre",
    "detail": "12/27 - 9:00 PM EST",
    "lineups": {
-    "away": "expected",
+    "away": "confirmed",
     "home": "confirmed"
    },
    "read_at": "2026-12-27T20:20:01-05:00",
@@ -385,7 +388,7 @@
    "next_check_read": null,
    "paused": false,
    "injury_clear": {
-    "away": false,
+    "away": true,
     "home": true
    }
   },
@@ -397,8 +400,8 @@
    "state": "pre",
    "detail": "12/27 - 9:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "read_at": "2026-12-27T20:20:01-05:00",
    "picks": 0,
@@ -436,6 +439,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-27T20:30:03-05:00",
- "status_at": "2026-12-27T20:30:03-05:00"
+ "generated_at": "2026-12-27T20:40:01-05:00",
+ "status_at": "2026-12-27T20:40:01-05:00"
 }
