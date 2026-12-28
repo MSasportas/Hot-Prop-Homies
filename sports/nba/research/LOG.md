@@ -1,4 +1,13 @@
 ## 2026-12-27, Run 63 (Researcher, second daily run; PINNACLE LAG ON THE DENSE READS, priority 1; PRICE CARRIED OVER FROM THE PREVIOUS GAME, priority 1)
+
+## 2026-12-28, AH14 (auto; Small FAIR moves (2-3 pt, ev_pin >= 0))
+Filter: MOVES where move 2-3 pts AND ev_pin >= 0 (the small-move FAIR question). MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 21 nights): n 33 graded 33 14-19 -4.96u ROI -15.0% CLV_pin +0.6% (n 28)
+Discovery FAIR (ev_pin>=0): n 33 graded 33 14-19 -4.96u ROI -15.0% CLV_pin +0.6% (n 28)
+Forward (>=2026-11-10, 16 nights): n 28 graded 28 11-17 -5.38u ROI -19.2% CLV_pin +0.4% (n 23)
+Forward FAIR: n 28 graded 28 11-17 -5.38u ROI -19.2% CLV_pin +0.4% (n 23)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered and committed before the test. Code code/run63/co.py, co_results_nba.txt (per market too). Stored data only (59 odds nights; dense X reads from Nov 12), no key. Forward from 2026-12-27 (none yet).
 - dense_lag_curve (how fast Hard Rock follows a 2+ pt Pinnacle move, reads at most 130 min apart): 1,396 moves. In 863 (62%) Hard Rock's price had already changed by the same read (either direction). Of the 533 where it had not, and where the line was still up later, 77 of 470 (16%) had followed by the next read and 147 of 420 (35%) by the last read. When Hard Rock is slow it mostly never follows.
 - dense_read_pinnacle_lag (Hard Rock still, EV >= 0 vs Pinnacle): n 50, 21-29, -9.33u, ROI -18.7% [90% CI -39.6, +2.9], CLV +0.2% vs Pinnacle, -2.7% vs the other books.

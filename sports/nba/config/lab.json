@@ -26,7 +26,7 @@
    "z_min_repeat": 1.65
   }
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "tests": [
   {
    "id": "fast_checks",
@@ -359,27 +359,27 @@
    "why": "Small moves are common. We check if the fairly priced ones pay.",
    "outcome": "filter",
    "ci": {
-    "n": 27,
+    "n": 28,
     "min_n": 30,
     "shown": false,
-    "roi": -0.241852,
+    "roi": -0.192143,
     "roi_text": null,
     "range_text": null,
     "units_range_text": null,
     "label_key": "too_few",
     "label_text": "Too early to tell",
     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-    "se": 0.202997,
-    "se_iid": 0.194597,
-    "se_cluster": 0.202997,
-    "clusters": 15,
-    "crit": 2.0555,
-    "lo95": -0.659118,
-    "hi95": 0.175415,
-    "lo80": -0.508788,
-    "hi80": 0.025084,
-    "hit_wilson_lo95": 0.2153,
-    "hit_wilson_hi95": 0.5577
+    "se": 0.202791,
+    "se_iid": 0.193995,
+    "se_cluster": 0.202791,
+    "clusters": 16,
+    "crit": 2.0518,
+    "lo95": -0.608235,
+    "hi95": 0.223949,
+    "lo80": -0.45855,
+    "hi80": 0.074264,
+    "hit_wilson_lo95": 0.2357,
+    "hit_wilson_hi95": 0.5759
    }
   },
   {
@@ -436,27 +436,27 @@
     "live_state": null
    },
    "ci": {
-    "n": 210,
+    "n": 217,
     "min_n": 30,
     "shown": true,
-    "roi": 0.096372,
-    "roi_text": "+10%",
-    "range_text": "-3% to +22%",
-    "units_range_text": "-7u to +47u",
+    "roi": 0.088194,
+    "roi_text": "+9%",
+    "range_text": "-4% to +21%",
+    "units_range_text": "-8u to +47u",
     "label_key": "leaning_up",
     "label_text": "Leaning winner, not proven",
     "method": "roi=mean(units); se=max(iid, night-cluster CR1); z for n>=100 else t(n-1)",
-    "se": 0.065462,
-    "se_iid": 0.065462,
-    "se_cluster": 0.05565,
-    "clusters": 38,
+    "se": 0.064552,
+    "se_iid": 0.064552,
+    "se_cluster": 0.05443,
+    "clusters": 39,
     "crit": 1.96,
-    "lo95": -0.031931,
-    "hi95": 0.224676,
-    "lo80": 0.012479,
-    "hi80": 0.180265,
-    "hit_wilson_lo95": 0.5134,
-    "hit_wilson_hi95": 0.6456
+    "lo95": -0.038325,
+    "hi95": 0.214714,
+    "lo80": 0.005468,
+    "hi80": 0.170921,
+    "hit_wilson_lo95": 0.5095,
+    "hit_wilson_hi95": 0.6399
    }
   },
   {
