@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Behind the scenes: research only. Not picks, not on the Record, never sent to Discord.",
  "market": "points",
- "generated_at": "2026-12-28T17:10:00-05:00",
+ "generated_at": "2026-12-28T17:30:01-05:00",
  "slate": "2026-12-28",
  "active": true,
  "window": {
@@ -10,7 +10,42 @@
   "checkpoint": "2026-11-02"
  },
  "tonight": {
-  "flags": [],
+  "flags": [
+   {
+    "id": "2026-12-28:2026020621:8477933:0.5:under",
+    "kind": "flag",
+    "slate": "2026-12-28",
+    "game_id": 2026020621,
+    "player": "S. Reinhart",
+    "team": "FLA",
+    "opp": "NSH",
+    "game": "FLA vs NSH",
+    "start": "2026-12-28T19:00:00-05:00",
+    "side": "under",
+    "line": 0.5,
+    "bet": "UNDER 0.5 points",
+    "price": 175,
+    "gap_pct": 3.2,
+    "final_pct": 4.9,
+    "market_fair_pct": 37.5,
+    "final_p_pct": 38.2,
+    "n_books": 6,
+    "guard": "pass",
+    "cap": null,
+    "flagged_at": "2026-12-28T17:30:01-05:00",
+    "read_pull": "B",
+    "settled": "Lineup confirmed",
+    "frozen_settled": "Lineup confirmed",
+    "move30_pct": null,
+    "pulled": null,
+    "locked": false,
+    "state": "open",
+    "close_fair_pct": null,
+    "clv_pct": null,
+    "result": null,
+    "units": null
+   }
+  ],
   "vetoes": [],
   "capped": []
  },
@@ -4268,7 +4303,7 @@
  ],
  "nov2": {
   "gaps_measured": 99,
-  "gaps_logged": 117,
+  "gaps_logged": 118,
   "graded_picks": 72,
   "w": 35,
   "l": 37,
@@ -4296,7 +4331,7 @@
   "clv_passed_mean": 0.04665575861237735,
   "clv_vetoed_mean": 0.04104098857877385,
   "nights": 57,
-  "nights_with_flags": 30,
+  "nights_with_flags": 31,
   "population_slope": null,
   "checkpoint": "2026-11-02"
  }
