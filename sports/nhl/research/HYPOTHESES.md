@@ -1085,3 +1085,5 @@ NOTE: registered and committed before any test; only ladder counts were seen fir
 - Bars. translated_gap: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. early_under_matched_control: n >= 150 GAP bets in the band and 90% game-clustered CI low of the excess > 0. The GAP bets themselves were already seen, so this checks an open result; it is not new forward evidence. Falsifier: otherwise. Variants: 4.
 - Discovery through 2026-12-27, forward from 2026-12-28.
 Code: sports/nhl/research/code/run65/tl.py, eu.py.
+Result (2026-12-28): translated_gap CLEARED the discovery bar: n 157, 111-46, +17.67u, ROI +11.3% [+1.9, +21.0], CLV +4.5% (exact-line books only: +3.7%); translated_rest n 469 -13.4% CLV -5.2%. Post hoc: 125 of 157 are also Q1b bets, the other 32 +9.6% [-13.0, +30.5]; without the best 3 nights +3.8% [-6.1, +13.7]. FORWARD TEST from 2026-12-28, same rule and constants, NHL only.
+Result (2026-12-28): early_under_matched_control PASSED at 6.5+ h (nights from 11-04: gap n 436 +14.1% vs matched control -9.4%, excess +23.5 pts [+14.6, +32.0]); no excess under 6.5 h (n 239, +1.3 [-11.0, +13.8]).

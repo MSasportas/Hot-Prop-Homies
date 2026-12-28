@@ -28,7 +28,7 @@
   },
   "night_z_min": 1.0
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "tests": [
   {
    "id": "q24",
@@ -238,6 +238,17 @@
    "need": 300,
    "gate": "Passes only at 300 graded with a clear profit and beating the close.",
    "first_seen": "2026-11-21"
+  },
+  {
+   "id": "fwd_translated_gap",
+   "title": "Hard Rock beats books on the next line over",
+   "rule": "Shots, research only, paper. When fewer than 3 books have Hard Rock's exact line, books one line away are adjusted to it (4+ books in all); bet Hard Rock's side when it pays 2%+ more than their middle fair price, price -200 to +200. Counting from Dec 28. Waiting for a live scorer. Full rule: research/HYPOTHESES.md (Run 65).",
+   "summary": "research/fwd/lab.json",
+   "base": "root",
+   "stats": "translated gap",
+   "need": 150,
+   "gate": "Ready at 40+ bets when it is in profit (z 1.28); a closing line that clearly loses holds it.",
+   "first_seen": "2026-12-28"
   }
  ],
  "queued_note": "Tracks registered past the 25-live-tracks cap. Their summaries already collect nightly; the Lab tab and auto-retirement ignore this list. Move an entry into tests[] when a live track retires."

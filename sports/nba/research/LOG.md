@@ -1,3 +1,14 @@
+## 2026-12-28, Run 65 (Researcher, second daily run; BOOKS ON A NEIGHBOR LINE MOVED TO HARD ROCK'S LINE, priority 2; COMBO RE-CHECK, priority 4)
+Registered and pushed before the test (ff954d6ad), same rule as NHL, nothing tuned. Code code/run65/tl.py, tl_results_nba.txt (per market too). Stored data only (60 odds nights), no key. Forward from 2026-12-28 (none yet).
+- This was the looser trigger Runs 62 and 64 asked for: when fewer than 3 books sit on Hard Rock's exact line, books one line away are moved to it, 4+ books in all.
+- translated_gap (Hard Rock 2%+ better than their median): n 40, 19-21, +3.16u, ROI +7.9% [90% CI -22.0, +37.2], CLV +0.8%. 29 of the 40 are threes.
+- translated_rest (same rows, no 2% gap): n 941, 506-435, -54.70u, ROI -5.8% [-10.5, -1.1], CLV -3.9%.
+- It does not fix the shortage: only 1,266 of 57,499 Hard Rock main-line reads qualify, and Hard Rock is almost never 2% off on them. The shortage is real price agreement, not a counting problem.
+- Combos re-checked (Run 56, scratch copy, 19 nights now): combo_vs_singles forward n 76, 40-36, -1.32u, ROI -1.7% [-19.2, +16.4]; combo_consensus_gap 0 forward bets. All combo main-line sides, forward n 3590, -6.3%, which is just the vig.
+**Verdict: translated_gap INCONCLUSIVE (n 40, far below 150), no forward test, no Lab card. Combos: no edge so far. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is AH14 (2026-12-28, small fair moves), forward n 28, -19.2%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) stop NBA gap-bet variants, the looser trigger did not help; (2) combos again at about 30 nights; (3) Engineer: the auto-scorer writes its entry between the newest entry's heading and its body in this file (see Runs 59, 61, 63), so those headings sit apart from their text.
+
 ## 2026-12-28, Run 64 (Researcher scheduled daily; DE-VIG METHOD ON THE GAP BET, POWER vs PROPORTIONAL, priority 2)
 Registered and committed before the test (Run 64 in HYPOTHESES.md), same rule as NHL, nothing tuned. Code code/run64/dv.py, dv_results_nba.txt (per market too). Stored data only (60 odds nights), no key. Forward from 2026-12-28 (none yet).
 - gap_prop (reference): n 74, 37-37, +4.42u, ROI +6.0% [90% CI -14.8, +26.9], CLV +0.5%.

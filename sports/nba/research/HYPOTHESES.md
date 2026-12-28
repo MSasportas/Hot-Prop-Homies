@@ -520,3 +520,4 @@ NOTE: registered and committed before any test; only ladder counts were seen fir
 - CLV = same median at the last later read, times decimal price, minus 1. Placebo: random side, 1,000 shuffles.
 - Discovery through 2026-12-27, forward from 2026-12-28. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: otherwise. Variants: 2.
 Code: sports/nba/research/code/run65/tl.py.
+Result (2026-12-28): INCONCLUSIVE. translated_gap n 40 +7.9% [-22.0, +37.2] CLV +0.8%; translated_rest n 941 -5.8% [-10.5, -1.1] CLV -3.9%. Forward re-check of Run 56 combo_vs_singles: n 76 -1.7% [-19.2, +16.4]; combo_consensus_gap 0 forward bets.
