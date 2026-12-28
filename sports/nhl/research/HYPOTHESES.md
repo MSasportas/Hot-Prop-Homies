@@ -1062,3 +1062,15 @@ Market: shots.
 - Discovery through 2026-12-26, forward from 2026-12-27. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 3.
 Code: sports/nhl/research/code/run63/co.py.
 Result (2026-12-27): FAILED. value n 27 -21.6% CLV +2.5%; blind n 136 +0.3% CLV -3.9%; control n 497 -0.0% CLV +2.1%.
+
+## Run 64 (Researcher, 2026-12-28). DE-VIG METHOD ON THE GAP BET: POWER vs PROPORTIONAL (book comparison, priority 2)
+NOTE: registered and committed before any test; constants fixed now, nothing tuned. Discovery is exploratory. New: every earlier gap test removes the vig proportionally (Y4 only recalibrated the book's fair with a model). Books load the margin unevenly (more on the longshot side), so proportional fair overstates the longshot side and a gap that only shows under proportional may be vig, not value. Same code and bets as Run 62's base gap bet except for the fair.
+- Base: shots (NBA: points, rebounds, assists, threes), reads B or C, Hard Rock main line per player/market; >= 3 other books two-sided at that exact line, hold 0-15%, updated < 60 min before the read. -200..+200, first qualifying read per player/market/night, 1u.
+- gap_prop (reference): fair = median of proportional no-vig; bet the side with EV >= +2%.
+- gap_power: each book's no-vig by the power method (find k so that q_over^k + q_under^k = 1, q = implied probability); fair = median; bet the side with EV >= +2% on that fair.
+- gap_prop_only (context): proportional EV >= +2% but power EV < +2% (the gap exists only because of the de-vig method). Must do worse than gap_power if the method matters.
+- CLV = median proportional no-vig of the other books at the last later read, same line, times decimal price, minus 1. Placebo: random side on the same rows, 1,000 shuffles.
+- Discovery through 2026-12-27, forward from 2026-12-28. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 3.
+Code: sports/nhl/research/code/run64/dv.py (NBA: sports/nba/research/code/run64/dv.py, same file).
+
+Result (2026-12-28): FAILED. gap_prop n 649 -0.1% CLV +3.8%; gap_power n 752 -0.3% [-6.1, +5.6] CLV +3.2%; gap_prop_only n 121 +12.3% [-6.1, +30.7] (lead only).

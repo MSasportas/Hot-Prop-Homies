@@ -1,3 +1,12 @@
+## 2026-12-28, Run 64 (Researcher scheduled daily; DE-VIG METHOD ON THE GAP BET, POWER vs PROPORTIONAL, priority 2)
+Registered and committed before the test (Run 64 in HYPOTHESES.md), same rule as NHL, nothing tuned. Code code/run64/dv.py, dv_results_nba.txt (per market too). Stored data only (60 odds nights), no key. Forward from 2026-12-28 (none yet).
+- gap_prop (reference): n 74, 37-37, +4.42u, ROI +6.0% [90% CI -14.8, +26.9], CLV +0.5%.
+- gap_power: n 75, 40-35, +3.54u, ROI +4.7% [-14.7, +23.3], CLV +0.7%.
+- gap_prop_only: n 17, 8-9, +1.75u, ROI +10.3% [-32.4, +54.4], CLV +1.2%.
+**Verdict: INCONCLUSIVE (n 74, far below 150, same rarity as Run 62: NBA props rarely have 3 fresh other books at one exact line). The method changes 1 bet in 75. No Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is AH14 (2026-12-28, small fair moves), forward n 28, -19.2%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) stop NBA gap-bet variants on exact-line consensus until a looser trigger is proposed; (2) nothing else new today, no second idea registered (no meaningful untested idea that fits stored data).
+
 ## 2026-12-27, Run 63 (Researcher, second daily run; PINNACLE LAG ON THE DENSE READS, priority 1; PRICE CARRIED OVER FROM THE PREVIOUS GAME, priority 1)
 
 ## 2026-12-28, AH14 (auto; Small FAIR moves (2-3 pt, ev_pin >= 0))

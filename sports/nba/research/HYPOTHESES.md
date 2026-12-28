@@ -509,3 +509,7 @@ Markets: points, rebounds, assists, threes.
 - Discovery through 2026-12-26, forward from 2026-12-27. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 5.
 Code: sports/nba/research/code/run63/co.py.
 Result (2026-12-27): FAILED. dense lag n 50 -18.7% CLV +0.2%, blind n 485 -3.6% CLV -3.9%; carryover value n 8 -3.9%, blind n 115 +13.8% CLV -3.8% (rebounds only), control n 43 -34.0%. Run 59 spillover re-run with a price-only comparison: follow n 1173 -6.6%, fade n 1179 -5.8%, still FAILED.
+
+## Run 64 (Researcher, 2026-12-28). DE-VIG METHOD ON THE GAP BET: POWER vs PROPORTIONAL (priority 2)
+NOTE: same rule as NHL Run 64 (sports/nhl/research/HYPOTHESES.md, registered before any test); NBA markets points, rebounds, assists, threes, reads B or C. gap_prop, gap_power, gap_prop_only. Discovery through 2026-12-27, forward from 2026-12-28. Bar: n >= 150 graded, ROI > 0, 90% CI low > 0, CLV > 0. Code: sports/nba/research/code/run64/dv.py.
+Result (2026-12-28): INCONCLUSIVE. gap_prop n 74 +6.0%, gap_power n 75 +4.7%, gap_prop_only n 17; far below 150.

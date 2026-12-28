@@ -1,3 +1,14 @@
+## 2026-12-28, Run 64 (Researcher scheduled daily; DE-VIG METHOD ON THE GAP BET, POWER vs PROPORTIONAL, priority 2)
+**READY FOR SHARP: Q16a (shots unders at the 1 PM read) and Q21a (same bets, puck 6.5+ h away), same flags as Runs 56-63, not new. Re-scored today (scratch run, files not committed): Q16a n 741 graded, +8.4% [90% CI +3, +14], p .006; Q21a n 478, +13.2% [+6, +21], p .002; Q24 n 707, +5.7% [-0, +12], p .051; Q15a n 635, +5.3%. Both flagged ones clear the daily-run bar, neither clears its own stricter registered bar. Review as one idea with Q24.**
+Registered and committed before the test (Run 64 in HYPOTHESES.md); nothing tuned. Code code/run64/dv.py, dv_results_nhl.txt. Stored data only (72 odds nights), no key. Forward from 2026-12-28 (none yet).
+Idea: the books load their margin unevenly, so a gap that only appears when the vig is removed proportionally may be vig, not value. Same base gap bet as Run 62 (shots, read B/C, HR EV >= +2% vs median of >= 3 fresh books, same line); only the fair changes.
+- gap_prop (reference): n 649, 318-331, -0.58u, ROI -0.1% [90% CI -7.0, +7.0], CLV +3.8%.
+- gap_power (power-method fair): n 752, 393-359, -2.07u, ROI -0.3% [-6.1, +5.6], CLV +3.2%.
+- gap_prop_only (gap only under proportional): n 121, 59-62, +14.85u, ROI +12.3% [-6.1, +30.7], CLV +2.2%. It should have been worse than gap_power if the method mattered; it is not, but the CI spans zero.
+**Verdict: FAILED (both CIs span zero, ROI about 0). The de-vig method does not separate winning gaps from losing ones. gap_prop_only is a lead only (n 121), not a candidate. No Lab card. READY FOR SHARP: no (new idea).**
+Forward: run_all.sh ran clean; Lab tile staleness (q24) still open for CEO from Run 62.
+Next: (1) Sharp: decide Q16a / Q21a / Q24 as one rule; (2) no further de-vig-method ideas; (3) re-run dv.py in a month to see if gap_prop_only forward gets to n 150.
+
 ## 2026-12-27, Run 63 (Researcher, second daily run; PRICE CARRIED OVER FROM THE PREVIOUS GAME, priority 1; LINEUP SCORER BUG FOUND)
 **READY FOR SHARP: Q16a (shots unders at the 1 PM read) and Q21a (same bets, puck 6.5+ h away), same flags as Runs 56-62, not new. No new graded nights since Run 62: Q16a n 720, +8.2% [90% CI +2, +14], CLV +3.5%, p .009; Q21a n 466, +12.2% [+5, +20], CLV +3.5%, p .004. Both clear the daily-run bar; neither clears its own stricter registered bar. Review as one idea with Q24.**
 Registered and committed before the test. Code code/run63/co.py, co_results_nhl.txt. Stored data only (71 odds nights), no key. Forward from 2026-12-27 (none yet).
