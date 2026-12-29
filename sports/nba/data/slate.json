@@ -18,7 +18,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 24,
+   "pool_left": 16,
    "low": true,
    "refused": false,
    "no_keys": false,
@@ -29,11 +29,11 @@
     "C"
    ]
   },
-  "next_read_at": "2026-12-28T21:45:00-05:00",
-  "last_read_at": "2026-12-28T20:15:56-05:00",
+  "next_read_at": "2026-12-28T22:00:00-05:00",
+  "last_read_at": "2026-12-28T21:50:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2026-12-28T21:40:01-05:00"
+   "at": "2026-12-28T21:50:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -41,7 +41,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-28T21:40:01-05:00",
+    "at": "2026-12-28T21:50:01-05:00",
     "confirmed": [
      "BOS",
      "CLE",
@@ -61,7 +61,7 @@
    "away": "NOP",
    "home": "TOR",
    "state": "in",
-   "detail": "7:38 - 4th",
+   "detail": "4:01 - 4th",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -90,7 +90,7 @@
    "away": "CLE",
    "home": "BOS",
    "state": "in",
-   "detail": "7:30 - 3rd",
+   "detail": "5:00 - 3rd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -119,7 +119,7 @@
    "away": "GSW",
    "home": "PHX",
    "state": "in",
-   "detail": "11:03 - 2nd",
+   "detail": "7:28 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -153,13 +153,18 @@
     "away": "expected",
     "home": "expected"
    },
-   "read_at": "2026-12-28T11:00:01-05:00",
+   "read_at": "2026-12-28T21:50:01-05:00",
    "picks": 0,
-   "checks": [],
-   "last_check_at": null,
+   "checks": [
+    {
+     "read": "C",
+     "at": "2026-12-28T21:50:01-05:00"
+    }
+   ],
+   "last_check_at": "2026-12-28T21:50:01-05:00",
    "final": false,
-   "next_check_at": "2026-12-28T21:45:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2026-12-28T22:00:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -170,11 +175,11 @@
  "picks": [],
  "empty": {
   "text": "No picks yet today",
-  "why": "190 lines read. Pinnacle hasn't moved alone on any of them yet.",
-  "next": "2026-12-28T21:45:00-05:00"
+  "why": "204 lines read. Pinnacle hasn't moved alone on any of them yet.",
+  "next": "2026-12-28T22:00:00-05:00"
  },
  "counts": {
-  "lines_read": 190,
+  "lines_read": 204,
   "passing": 0,
   "games": 4
  },
@@ -184,6 +189,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-28T21:40:01-05:00",
- "status_at": "2026-12-28T21:40:01-05:00"
+ "generated_at": "2026-12-28T21:50:01-05:00",
+ "status_at": "2026-12-28T21:50:01-05:00"
 }
