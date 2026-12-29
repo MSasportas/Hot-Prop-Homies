@@ -1,4 +1,13 @@
 ## 2026-12-28, Run 65 (Researcher, second daily run; BOOKS ON A NEIGHBOR LINE MOVED TO HARD ROCK'S LINE, priority 2; COMBO RE-CHECK, priority 4)
+
+## 2026-12-29, AH15 (auto; Late + FAIR (last 90 min, ev_pin >= 0))
+Filter: MOVES where window is last 90 min AND ev_pin >= 0. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 16 nights): n 34 graded 34 16-18 -3.39u ROI -10.0% CLV_pin -0.6% (n 22)
+Discovery FAIR (ev_pin>=0): n 34 graded 34 16-18 -3.39u ROI -10.0% CLV_pin -0.6% (n 22)
+Forward (>=2026-11-10, 7 nights): n 12 graded 12 1-11 -10.23u ROI -85.3% CLV_pin -1.1% (n 9)
+Forward FAIR: n 12 graded 12 1-11 -10.23u ROI -85.3% CLV_pin -1.1% (n 9)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered and pushed before the test (ff954d6ad), same rule as NHL, nothing tuned. Code code/run65/tl.py, tl_results_nba.txt (per market too). Stored data only (60 odds nights), no key. Forward from 2026-12-28 (none yet).
 - This was the looser trigger Runs 62 and 64 asked for: when fewer than 3 books sit on Hard Rock's exact line, books one line away are moved to it, 4+ books in all.
 - translated_gap (Hard Rock 2%+ better than their median): n 40, 19-21, +3.16u, ROI +7.9% [90% CI -22.0, +37.2], CLV +0.8%. 29 of the 40 are threes.
