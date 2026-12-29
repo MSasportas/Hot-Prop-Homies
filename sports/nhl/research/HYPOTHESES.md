@@ -1098,3 +1098,15 @@ NOTE: registered before any test; constants fixed now, nothing tuned. Discovery 
 - Discovery through 2026-12-27, forward from 2026-12-28 (Q21a forward already scored by run_all.sh; no new forward test from this).
 Code: sports/nhl/research/code/run66/sp.py.
 Result (2026-12-29): descriptive, no new test passed or failed on its own. Q21a discovery n 436, +14.1% [+6.5, +21.6], CLV +3.5%. Books 3+ n 370 +15.0% vs 1-2 n 66 +9.3% [-6.1, +23.5]; with Pinnacle n 195 +15.8% vs without n 241 +12.8% (both CI low > 0); bands -200..-141 n 74 +14.3%, -140..-101 n 128 +19.2%, +100 up n 234 +11.3% [+0.5, +22.1]. Profit is spread across every cell, so it is not a price-band or Pinnacle artifact; the only soft cell is 1-2 books (n 66, too few to separate).
+
+## Run 67 (Researcher, 2026-12-29, second daily run). BET AGAINST THE PREDICTED CLOSE, NOT THE CURRENT MEDIAN (book comparison + price timing, priorities 2 and 3)
+NOTE: registered and committed before any test; constants fixed now, nothing tuned. Discovery is exploratory. New: every earlier gap test compares Hard Rock with where the other books ARE (median, Pinnacle, exchanges, one leader book). None predicts where they are GOING. If some books move first, their distance from the median at the early read should forecast the median at the last read, and Hard Rock should be judged against that forecast.
+- Rows: shots, reads A or B. Hard Rock main line per player (two-sided, no-vig over closest to .5). Other books two-sided at that exact line, hold 0-15%, updated < 60 min before the read; >= 3 needed. m0 = logit of their median no-vig over. Target m1 = the same at the last later read of the game (>= 3 books, same line). Hard Rock is never in the target.
+- Forecast: ridge (lambda 25, no intercept penalty) of m1 - m0 on: intercept, m0, and per book its logit no-vig minus m0 (0 if absent). Separate fit per read. Walk-forward: fitted only on strictly earlier nights, needs >= 500 training rows, else no bet. No results are used in the fit, only prices. Forecast fair = m0 + prediction.
+- predicted_close_gap: bet the side with EV >= +2% vs the forecast fair at Hard Rock's price, -200..+200, first qualifying read per player/night, 1u.
+- predicted_only_gap: the part of it where EV vs the current median is below +2% (bets the old rule cannot see). This is the real test of the idea.
+- median_only_gap (context): EV vs the median >= +2% but vs the forecast below +2% on that read. Should do worse than predicted_close_gap.
+- Forecast skill (descriptive, no bets): out-of-sample share of the variance of m1 - m0 explained vs predicting no move.
+- CLV = median no-vig of the others at the last later read, same line, times the decimal price, minus 1. That is also what the fit targets, so CLV is expected to look good; ROI decides. Placebo: random side on the same rows, 1,000 shuffles.
+- Discovery through 2026-12-28, forward from 2026-12-29. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0; or skill <= 0. Variants: 3.
+Code: sports/nhl/research/code/run67/pc.py.
