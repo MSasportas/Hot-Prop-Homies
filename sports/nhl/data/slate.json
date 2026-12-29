@@ -1,26 +1,26 @@
 {
  "slate_date": "2026-12-29",
- "generated_at": "2026-12-29T18:00:01-05:00",
- "status_at": "2026-12-29T18:00:01-05:00",
+ "generated_at": "2026-12-29T18:20:01-05:00",
+ "status_at": "2026-12-29T18:20:01-05:00",
  "valid_until": "2026-12-30T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
-  "prices_at": "2026-12-29T17:30:01-05:00",
-  "next_price_read_at": "2026-12-29T18:15:00-05:00",
+  "prices_at": "2026-12-29T18:20:01-05:00",
+  "next_price_read_at": "2026-12-29T18:30:00-05:00",
   "stats_built_at": "2026-12-29T00:20:01-05:00",
   "stats_through": "2026-12-28",
-  "lineups_at": "2026-12-29T18:00:01-05:00",
+  "lineups_at": "2026-12-29T18:20:01-05:00",
   "goalies_at": null,
   "lineups_note": "Lineups posted for 13 of 18 teams checked so far.",
   "lineups_state": "ok",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-29T18:00:01-05:00",
+   "at": "2026-12-29T18:20:01-05:00",
    "failed_step": null
   },
   "pool": {
-   "pulls_left": 2166,
+   "pulls_left": 2153,
    "keys": 9,
    "game_days_left": 3,
    "days_left": 3,
@@ -62,19 +62,20 @@
      {
       "pull": "B",
       "at": "2026-12-29T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-29T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-29T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-29T16:00:00-05:00",
      "home": "2026-12-29T16:00:00-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -107,20 +108,21 @@
      {
       "pull": "B",
       "at": "2026-12-29T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-29T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-29T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-29T16:00:00-05:00",
      "home": "2026-12-29T16:00:00-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 1,
+   "reads_done": true,
+   "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -152,20 +154,21 @@
      {
       "pull": "B",
       "at": "2026-12-29T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-29T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-29T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-29T16:00:00-05:00",
      "home": "2026-12-29T16:00:00-05:00"
     }
    },
    "started": false,
-   "reads_done": false,
-   "picks": 1,
+   "reads_done": true,
+   "picks": 2,
    "excluded_reason": null,
    "excluded_teams": []
   },
@@ -197,19 +200,20 @@
      {
       "pull": "B",
       "at": "2026-12-29T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-29T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-29T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-29T16:00:00-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -242,19 +246,20 @@
      {
       "pull": "B",
       "at": "2026-12-29T17:30:01-05:00"
+     },
+     {
+      "pull": "C",
+      "at": "2026-12-29T18:20:01-05:00"
      }
     ],
-    "next_read": {
-     "pull": "C",
-     "at": "2026-12-29T18:15:00-05:00"
-    },
+    "next_read": null,
     "lineups_at": {
      "away": "2026-12-29T16:00:00-05:00",
      "home": null
     }
    },
    "started": false,
-   "reads_done": false,
+   "reads_done": true,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -531,7 +536,7 @@
     }
    ],
    "pulled": null,
-   "price_final": false,
+   "price_final": true,
    "graded": null,
    "rank": 1,
    "tier": "main",
@@ -595,7 +600,7 @@
     }
    ],
    "pulled": null,
-   "price_final": false,
+   "price_final": true,
    "graded": null,
    "rank": 2,
    "tier": "main",
@@ -636,6 +641,70 @@
    "games_this_season": 39
   },
   {
+   "id": "2026-12-29:2026020628:8476887:shots:2.5:under",
+   "price": 130,
+   "first_price": 130,
+   "first_price_at": "2026-12-29T18:20:01-05:00",
+   "worst_price": 130,
+   "p": 0.4558,
+   "breakeven": 0.4348,
+   "p_pct": 45,
+   "breakeven_pct": 43,
+   "state": "lineup",
+   "history": [
+    {
+     "at": "2026-12-29T18:20:01-05:00",
+     "text": "Lineup confirmed"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-29T18:20:01-05:00",
+     "price": 130
+    }
+   ],
+   "pulled": null,
+   "price_final": true,
+   "graded": null,
+   "rank": 3,
+   "tier": "main",
+   "game_id": 2026020628,
+   "player": "F. Forsberg",
+   "player_id": 8476887,
+   "team": "NSH",
+   "opp": "TBL",
+   "home": false,
+   "start": "2026-12-29T19:00:00-05:00",
+   "market": "shots",
+   "line": 2.5,
+   "side": "under",
+   "bet": "Under 2.5 shots on goal",
+   "price_at": "2026-12-29T18:20:01-05:00",
+   "gap_pct": 4.5,
+   "market_fair_pct": 45.4,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 45.6,
+    "model_pct": 47.7
+   },
+   "rule": "gap_guard",
+   "settled": "lineup",
+   "settled_label": "Lineup confirmed",
+   "reason": "6 other books say 45.4%; Hard Rock's +130 only needs 43.5%. Our model agrees (our blend: 45.6%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/4860711492516970898",
+   "links": {
+    "hardrock": {
+     "id": "4860711492516970898",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4860711492516970898"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 121,
+   "games_this_season": 39
+  },
+  {
    "id": "2026-12-29:2026020627:8482116:points:0.5:under",
    "price": 170,
    "first_price": 170,
@@ -650,6 +719,10 @@
     {
      "at": "2026-12-29T17:30:01-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-29T18:20:01-05:00",
+     "text": "Pulled: Hard Rock moved it to +160"
     }
    ],
    "prices": [
@@ -658,10 +731,15 @@
      "price": 170
     }
    ],
-   "pulled": null,
+   "pulled": {
+    "at": "2026-12-29T18:20:01-05:00",
+    "reason": "Hard Rock moved it to +160",
+    "if_bet": "Got +170? Still a good bet. Don't bet it at +160.",
+    "code": "gap_gone"
+   },
    "price_final": false,
    "graded": null,
-   "rank": 3,
+   "rank": null,
    "tier": "main",
    "game_id": 2026020627,
    "player": "T. St\u00fctzle",
