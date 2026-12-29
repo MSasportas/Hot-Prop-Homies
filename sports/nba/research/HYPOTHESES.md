@@ -536,3 +536,4 @@ NOTE: registered and committed before any test. Same rule and constants as NHL R
 - predicted_close_gap / predicted_only_gap / median_only_gap: points, rebounds, assists, threes; reads A, B or C (D is the later read); >= 2 other books on Hard Rock's exact line at the read and at the last later read (NBA rows with 3 are too rare, Runs 62-66; fixed now, before any result). One ridge per read, markets pooled, fitted on strictly earlier nights, >= 500 rows. First qualifying read per player/market/night.
 - Discovery through 2026-12-28, forward from 2026-12-29. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: otherwise, or forecast skill <= 0. Variants: 3.
 Code: sports/nba/research/code/run67/pc.py (same file).
+Result (2026-12-29): FAILED. Forecast skill out of sample +4.2% / +2.9% / +2.1% (A / B / C). predicted_close_gap n 161 +3.1% [-11.3, +17.6] CLV +1.6%; predicted_only_gap n 37 -3.5% [-34.5, +29.4] CLV +3.3%; median_only_gap n 6.

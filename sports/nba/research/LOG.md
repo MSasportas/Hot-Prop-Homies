@@ -1,3 +1,14 @@
+## 2026-12-29, Run 67 (Researcher, second daily run; BET AGAINST THE PREDICTED CLOSE, priorities 2 and 3)
+Registered and pushed before the test (Run 67 in HYPOTHESES.md), same rule as NHL except 2 other books needed instead of 3; nothing tuned. Code code/run67/pc.py, pc_results_nba.txt (per market too). Stored data only (61 odds nights), no key. Forward from 2026-12-29 (none yet).
+- Idea: forecast where the other books' median will be at the last read (prices only, fitted on earlier nights) and judge Hard Rock against that instead of today's median.
+- The forecast works a little: it explains 4.2% of the later move out of sample at read A, 2.9% at B, 2.1% at C. The two exchanges (Novig, then ProphetX) carry most of the weight.
+- predicted_close_gap: n 161, 77-84, +4.98u, ROI +3.1% [90% CI -11.3, +17.6], CLV +1.6%. Read A n 58 +8.4% [-17.9, +32.7]. 153 of 161 are unders.
+- predicted_only_gap (bets the old median rule cannot see, the real test): n 37, 15-22, -1.28u, ROI -3.5% [-34.5, +29.4], CLV +3.3%.
+- median_only_gap (bets the forecast drops): n 6, 4-2, too few to read.
+**Verdict: FAILED (n 161, CI spans zero; the new bets lose). No forward test, no Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is still AH15 (2026-12-29), forward n 12, 1-11, -85.3%, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) stop NBA gap-bet variants: five in a row (Runs 62, 64, 65, 66, 67) found too few bets or no edge; (2) next idea should use what this run showed, that the exchanges move before the sportsbooks early in the day, as a timing signal and not another fair price; (3) combos again at about 30 nights.
+
 ## 2026-12-29, Run 66 (Researcher, daily; EARLY-READ GAP VS MATCHED NO-GAP CONTROL, NBA, priority 3)
 Registered before the test (Run 66 in HYPOTHESES.md); nothing tuned. Code code/run66/eg.py, eg_results.txt. Stored data only (61 odds nights), no key. Forward from 2026-12-28 (none yet).
 - Idea: NHL Run 65 found the early gap beats a matched no-gap control; NBA never checked. Gap = HR EV >= +1% vs the median of fresh other books at the exact line (points, rebounds, assists, threes), control = same market, line and price bin with EV < +1%.

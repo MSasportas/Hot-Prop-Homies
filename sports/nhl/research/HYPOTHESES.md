@@ -1110,3 +1110,4 @@ NOTE: registered and committed before any test; constants fixed now, nothing tun
 - CLV = median no-vig of the others at the last later read, same line, times the decimal price, minus 1. That is also what the fit targets, so CLV is expected to look good; ROI decides. Placebo: random side on the same rows, 1,000 shuffles.
 - Discovery through 2026-12-28, forward from 2026-12-29. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0; or skill <= 0. Variants: 3.
 Code: sports/nhl/research/code/run67/pc.py.
+Result (2026-12-29): FAILED. Forecast skill out of sample +9.1% (read A), +1.9% (B). predicted_close_gap n 905 +2.5% [-3.3, +7.9] CLV +4.1%; predicted_only_gap n 45 +3.5% [-22.1, +29.2] CLV +3.0%; median_only_gap n 23 +30.0% [-3.8, +62.1] CLV +0.8%.
