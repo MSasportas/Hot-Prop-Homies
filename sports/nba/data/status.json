@@ -1,5 +1,5 @@
 {
- "finished_at": "2026-12-28T23:20:02-05:00",
+ "finished_at": "2026-12-28T23:30:01-05:00",
  "slate": "2026-12-28",
  "ok": true,
  "steps": {
@@ -13,7 +13,7 @@
   },
   "injuries": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.3
   },
   "lineups": {
    "ok": true,
@@ -29,7 +29,7 @@
   },
   "grade": {
    "ok": true,
-   "sec": 0.0
+   "sec": 0.6
   },
   "clv": {
    "ok": true,
@@ -138,7 +138,7 @@
  "graded_now": 0,
  "sources": {
   "espn": {
-   "ok": 2,
+   "ok": 3,
    "failed": 0
   },
   "rotowire": {
@@ -155,7 +155,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "52443022287",
-  "iteration": 5,
+  "iteration": 6,
   "chain_link": 150,
   "chain_started_at": "2026-12-24T11:01:58-05:00",
   "run_started_at": "2026-12-28T22:44:03-05:00"
@@ -171,7 +171,7 @@
   "roi_pct": 1.8,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2026-12-28T23:20:02-05:00",
+  "at": "2026-12-28T23:30:01-05:00",
   "suspended_scopes": [
    "np1:*"
   ],
