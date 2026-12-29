@@ -1,10 +1,10 @@
 {
  "ok": true,
- "slate_date": "2026-12-28",
- "started_at": "2026-12-29T04:33:39-05:00",
- "status_at": "2026-12-29T04:33:39-05:00",
- "finished_at": "2026-12-29T04:33:40-05:00",
- "last_ok_at": "2026-12-29T04:33:39-05:00",
+ "slate_date": "2026-12-29",
+ "started_at": "2026-12-29T05:00:01-05:00",
+ "status_at": "2026-12-29T05:00:01-05:00",
+ "finished_at": "2026-12-29T05:00:10-05:00",
+ "last_ok_at": "2026-12-29T05:00:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -15,7 +15,7 @@
   {
    "step": "schedule",
    "status": "ok",
-   "note": "7 game(s) today"
+   "note": "11 game(s) today"
   },
   {
    "step": "stats",
@@ -75,12 +75,12 @@
   {
    "step": "live",
    "status": "skipped",
-   "note": "no change"
+   "note": "no started game with a pick"
   },
   {
    "step": "gamelogs",
    "status": "ok",
-   "note": "356 players"
+   "note": "587 players"
   },
   {
    "step": "shadow",
@@ -104,8 +104,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -159,29 +159,29 @@
   }
  ],
  "pool_total": 2204,
- "allowance": 73.1613,
+ "allowance": 91.8333,
  "tier": 4,
- "budget_today": 512,
- "budget_used_today": 64,
- "prices_state": "ok",
- "prices_at": "2026-12-28T20:50:00-05:00",
- "next_price_read_at": null,
+ "budget_today": 1010,
+ "budget_used_today": 0,
+ "prices_state": "not_yet",
+ "prices_at": null,
+ "next_price_read_at": "2026-12-29T13:00:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
- "lineup_unmatched_names": [
-  "Elias Nils Pettersson"
- ],
+ "lineup_unmatched_names": [],
  "excluded_teams": [],
  "stats_through": "2026-12-28",
- "lineups_at": "2026-12-28T21:10:01-05:00",
- "lineups_note": "Lineups posted for 9 of 14 teams checked so far.",
- "games_today": 7,
+ "lineups_at": null,
+ "lineups_note": null,
+ "games_today": 11,
  "record_events": 572,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "52492096026",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 412,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
   "run_started_at": "2026-12-29T04:33:38-05:00"
@@ -194,7 +194,7 @@
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-29T04:33:39-05:00",
+  "at": "2026-12-29T05:00:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
