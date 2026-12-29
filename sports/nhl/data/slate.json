@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-28",
- "generated_at": "2026-12-28T18:50:01-05:00",
- "status_at": "2026-12-28T18:50:01-05:00",
+ "generated_at": "2026-12-28T19:00:01-05:00",
+ "status_at": "2026-12-28T19:00:01-05:00",
  "valid_until": "2026-12-29T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-28T18:50:01-05:00",
+   "at": "2026-12-28T19:00:01-05:00",
    "failed_step": null
   },
   "pool": {
@@ -32,7 +32,11 @@
   "tier": 4
  },
  "banners": [],
- "empty": null,
+ "empty": {
+  "code": "none_qualified",
+  "text": "No picks yet today",
+  "sub": "93 lines read, none cleared both checks. Today's earlier pick is on the Live tab. Next read at 8:00 PM."
+ },
  "games": [
   {
    "id": 2026020619,
@@ -120,8 +124,8 @@
      "home": "2026-12-28T16:00:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -166,8 +170,8 @@
      "home": "2026-12-28T16:00:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -212,8 +216,8 @@
      "home": "2026-12-28T16:00:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -258,8 +262,8 @@
      "home": null
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -304,8 +308,8 @@
      "home": "2026-12-28T16:00:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
@@ -353,70 +357,6 @@
   }
  ],
  "picks": [
-  {
-   "id": "2026-12-28:2026020621:8480801:points:0.5:under",
-   "price": 160,
-   "first_price": 160,
-   "first_price_at": "2026-12-28T18:20:01-05:00",
-   "worst_price": 160,
-   "p": 0.4053,
-   "breakeven": 0.3846,
-   "p_pct": 40,
-   "breakeven_pct": 38,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-28T18:20:01-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-28T18:20:01-05:00",
-     "price": 160
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020621,
-   "player": "B. Tkachuk",
-   "player_id": 8480801,
-   "team": "FLA",
-   "opp": "NSH",
-   "home": true,
-   "start": "2026-12-28T19:00:00-05:00",
-   "market": "points",
-   "line": 0.5,
-   "side": "under",
-   "bet": "Under 0.5 points",
-   "price_at": "2026-12-28T18:20:01-05:00",
-   "gap_pct": 5.8,
-   "market_fair_pct": 40.7,
-   "n_books": 6,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 40.5,
-    "model_pct": 39.8
-   },
-   "rule": "gap_guard",
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "6 other books say 40.7%; Hard Rock's +160 only needs 38.5%. Our model agrees (our blend: 40.5%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5601453231527035308",
-   "links": {
-    "hardrock": {
-     "id": "5601453231527035308",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5601453231527035308"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 98,
-   "games_this_season": 38
-  },
   {
    "id": "2026-12-28:2026020621:8477933:points:0.5:under",
    "price": 175,
@@ -488,6 +428,74 @@
    },
    "thin": false,
    "games_used": 102,
+   "games_this_season": 38
+  },
+  {
+   "id": "2026-12-28:2026020621:8480801:points:0.5:under",
+   "price": 160,
+   "first_price": 160,
+   "first_price_at": "2026-12-28T18:20:01-05:00",
+   "worst_price": 160,
+   "p": 0.4053,
+   "breakeven": 0.3846,
+   "p_pct": 40,
+   "breakeven_pct": 38,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-28T18:20:01-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-28T19:00:01-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-28T18:20:01-05:00",
+     "price": 160
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020621,
+   "player": "B. Tkachuk",
+   "player_id": 8480801,
+   "team": "FLA",
+   "opp": "NSH",
+   "home": true,
+   "start": "2026-12-28T19:00:00-05:00",
+   "market": "points",
+   "line": 0.5,
+   "side": "under",
+   "bet": "Under 0.5 points",
+   "price_at": "2026-12-28T18:20:01-05:00",
+   "gap_pct": 5.8,
+   "market_fair_pct": 40.7,
+   "n_books": 6,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 40.5,
+    "model_pct": 39.8
+   },
+   "rule": "gap_guard",
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "6 other books say 40.7%; Hard Rock's +160 only needs 38.5%. Our model agrees (our blend: 40.5%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/5601453231527035308",
+   "links": {
+    "hardrock": {
+     "id": "5601453231527035308",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5601453231527035308"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 98,
    "games_this_season": 38
   }
  ],
