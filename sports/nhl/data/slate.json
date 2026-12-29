@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-28",
- "generated_at": "2026-12-28T21:10:01-05:00",
- "status_at": "2026-12-28T21:10:01-05:00",
+ "generated_at": "2026-12-28T21:30:01-05:00",
+ "status_at": "2026-12-28T21:30:01-05:00",
  "valid_until": "2026-12-29T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-28T21:10:01-05:00",
+   "at": "2026-12-28T21:30:01-05:00",
    "failed_step": null
   },
   "pool": {
@@ -32,7 +32,11 @@
   "tier": 4
  },
  "banners": [],
- "empty": null,
+ "empty": {
+  "code": "all_started",
+  "text": "Every game has started.",
+  "sub": "Tonight's picks are on the Live tab."
+ },
  "games": [
   {
    "id": 2026020619,
@@ -350,78 +354,14 @@
      "home": null
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
   }
  ],
  "picks": [
-  {
-   "id": "2026-12-28:2026020625:8482730:shots:1.5:under",
-   "price": 145,
-   "first_price": 145,
-   "first_price_at": "2026-12-28T20:00:01-05:00",
-   "worst_price": 145,
-   "p": 0.4382,
-   "breakeven": 0.4082,
-   "p_pct": 43,
-   "breakeven_pct": 41,
-   "state": "lineup",
-   "history": [
-    {
-     "at": "2026-12-28T20:00:01-05:00",
-     "text": "Lineup confirmed"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2026-12-28T20:00:01-05:00",
-     "price": 145
-    }
-   ],
-   "pulled": null,
-   "price_final": true,
-   "graded": null,
-   "rank": 1,
-   "tier": "main",
-   "game_id": 2026020625,
-   "player": "B. Clarke",
-   "player_id": 8482730,
-   "team": "LAK",
-   "opp": "VAN",
-   "home": false,
-   "start": "2026-12-28T21:30:00-05:00",
-   "market": "shots",
-   "line": 1.5,
-   "side": "under",
-   "bet": "Under 1.5 shots on goal",
-   "price_at": "2026-12-28T20:00:01-05:00",
-   "gap_pct": 8.0,
-   "market_fair_pct": 44.1,
-   "n_books": 8,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 43.8,
-    "model_pct": 44.6
-   },
-   "rule": "gap_guard",
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "8 other books say 44.1%; Hard Rock's +145 only needs 40.8%. Our model agrees (our blend: 43.8%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/4383989157419155847",
-   "links": {
-    "hardrock": {
-     "id": "4383989157419155847",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4383989157419155847"
-    },
-    "draftkings": null
-   },
-   "thin": false,
-   "games_used": 118,
-   "games_this_season": 36
-  },
   {
    "id": "2026-12-28:2026020621:8477933:points:0.5:under",
    "price": 175,
@@ -562,6 +502,74 @@
    "thin": false,
    "games_used": 98,
    "games_this_season": 38
+  },
+  {
+   "id": "2026-12-28:2026020625:8482730:shots:1.5:under",
+   "price": 145,
+   "first_price": 145,
+   "first_price_at": "2026-12-28T20:00:01-05:00",
+   "worst_price": 145,
+   "p": 0.4382,
+   "breakeven": 0.4082,
+   "p_pct": 43,
+   "breakeven_pct": 41,
+   "state": "locked",
+   "history": [
+    {
+     "at": "2026-12-28T20:00:01-05:00",
+     "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-28T21:30:01-05:00",
+     "text": "Locked"
+    }
+   ],
+   "prices": [
+    {
+     "at": "2026-12-28T20:00:01-05:00",
+     "price": 145
+    }
+   ],
+   "pulled": null,
+   "price_final": false,
+   "graded": null,
+   "rank": null,
+   "tier": "main",
+   "game_id": 2026020625,
+   "player": "B. Clarke",
+   "player_id": 8482730,
+   "team": "LAK",
+   "opp": "VAN",
+   "home": false,
+   "start": "2026-12-28T21:30:00-05:00",
+   "market": "shots",
+   "line": 1.5,
+   "side": "under",
+   "bet": "Under 1.5 shots on goal",
+   "price_at": "2026-12-28T20:00:01-05:00",
+   "gap_pct": 8.0,
+   "market_fair_pct": 44.1,
+   "n_books": 8,
+   "guard": {
+    "verdict": "agrees",
+    "ours_pct": 43.8,
+    "model_pct": 44.6
+   },
+   "rule": "gap_guard",
+   "settled": "goalie",
+   "settled_label": "Goalie confirmed",
+   "reason": "8 other books say 44.1%; Hard Rock's +145 only needs 40.8%. Our model agrees (our blend: 43.8%).",
+   "link": "https://app.hardrock.bet/?deep_link_value=betslip/4383989157419155847",
+   "links": {
+    "hardrock": {
+     "id": "4383989157419155847",
+     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4383989157419155847"
+    },
+    "draftkings": null
+   },
+   "thin": false,
+   "games_used": 118,
+   "games_this_season": 36
   }
  ],
  "parlays": [],

@@ -1,6 +1,6 @@
 {
  "slate_date": "2026-12-28",
- "generated_at": "2026-12-28T21:20:49-05:00",
+ "generated_at": "2026-12-28T21:30:01-05:00",
  "games": [
   {
    "game_id": 2026020621,
@@ -8,20 +8,41 @@
    "schedule_state": "OK",
    "period": 3,
    "period_type": "REG",
-   "clock": "11:36",
+   "clock": "08:21",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "NSH",
-    "score": 1,
-    "sog": 25
+    "score": 2,
+    "sog": 27
    },
    "home": {
     "abbrev": "FLA",
     "score": 2,
-    "sog": 32
+    "sog": 36
    },
-   "updated_at": "2026-12-28T21:20:49-05:00"
+   "updated_at": "2026-12-28T21:30:01-05:00"
+  },
+  {
+   "game_id": 2026020625,
+   "state": "PRE",
+   "schedule_state": "OK",
+   "period": null,
+   "period_type": null,
+   "clock": null,
+   "in_intermission": false,
+   "running": false,
+   "away": {
+    "abbrev": "LAK",
+    "score": null,
+    "sog": null
+   },
+   "home": {
+    "abbrev": "VAN",
+    "score": null,
+    "sog": null
+   },
+   "updated_at": "2026-12-28T21:30:01-05:00"
   }
  ],
  "picks": {
@@ -34,6 +55,11 @@
    "game_id": 2026020621,
    "market": "points",
    "stat": 0
+  },
+  "2026-12-28:2026020625:8482730:shots:1.5:under": {
+   "game_id": 2026020625,
+   "market": "shots",
+   "stat": null
   }
  }
 }
