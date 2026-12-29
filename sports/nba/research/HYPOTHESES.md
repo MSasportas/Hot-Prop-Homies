@@ -521,3 +521,12 @@ NOTE: registered and committed before any test; only ladder counts were seen fir
 - Discovery through 2026-12-27, forward from 2026-12-28. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: otherwise. Variants: 2.
 Code: sports/nba/research/code/run65/tl.py.
 Result (2026-12-28): INCONCLUSIVE. translated_gap n 40 +7.9% [-22.0, +37.2] CLV +0.8%; translated_rest n 941 -5.8% [-10.5, -1.1] CLV -3.9%. Forward re-check of Run 56 combo_vs_singles: n 76 -1.7% [-19.2, +16.4]; combo_consensus_gap 0 forward bets.
+
+## Run 66 (Researcher, 2026-12-29). EARLY-READ GAP VS MATCHED NO-GAP CONTROL, NBA (price timing, priority 3)
+NOTE: registered before any test; constants fixed now, nothing tuned. Discovery is exploratory. New for NBA: NHL Run 65 found the early (1 PM) under gap is not just "bet unders early" (matched no-gap unders lose). No NBA idea has asked whether the early-read gap beats a matched no-gap control; gap bets so far were pooled over reads.
+- Base: points, rebounds, assists, threes; reads A (10 AM) and C; Hard Rock main line per player/market (two-sided, no-vig over closest to .5); >= 1 other book updated < 60 min before the read, two-sided at the exact line, hold 0-15%; GAP = side with EV >= +1% vs the median no-vig of those books, -200..+200, first qualifying read per player/market/night. CONTROL = same rows, EV < +1%, the better side.
+- early_gap_nba: read A, by side (over/under). Matched control: same market, line and Hard Rock implied-probability 5-point bin; excess = mean GAP profit minus mean matched CONTROL profit. Read C reported alongside (context).
+- Bars: n >= 150 graded GAP bets, ROI > 0, 90% game-clustered CI low of the excess > 0, CLV > 0 (CLV = median no-vig of the others at the last later read, same line). Falsifier: otherwise. Variants: 4 (A/C x side).
+- Discovery through 2026-12-27, forward from 2026-12-28.
+Code: sports/nba/research/code/run66/eg.py.
+Result (2026-12-29): INCONCLUSIVE. Read A gap n 71, +7.0% vs matched control -5.1%, excess +12.1 [-7.4, +33.3], CLV +0.0%; read C gap n 105, excess +6.9 [-12.4, +26.1], CLV +1.7%. Below the 150 bar.

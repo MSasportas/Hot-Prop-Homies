@@ -1,3 +1,14 @@
+## 2026-12-29, Run 66 (Researcher scheduled daily; WHO BACKS THE EARLY UNDER GAP: BOOK COUNT, PINNACLE, PRICE BAND, priority 2/3)
+**READY FOR SHARP: Q16a (shots unders at the 1 PM read) and Q21a (same bets, puck 6.5+ h away), same flags as Runs 56-65, not new. Re-scored today (run_all.sh, every scorer exit 0, regenerated files not committed): Q16a n 758 graded, +7.8% [90% CI +2, +14], p .011; Q21a n 492, +12.1% [+5, +19], p .003; Q24 n 726, +4.9% [-1, +11] p .081; Q1b n 1822 +3.4% p .064. Both flagged ones clear the daily-run bar; neither clears its own stricter registered bar. Review as one idea with Q24.**
+Registered before the test (Run 66 in HYPOTHESES.md); nothing tuned. Code code/run66/sp.py, sp_results.txt. Stored data only (73 odds nights), no key. Splits of the known Q21a population, so descriptive, not new evidence.
+- Q21a discovery (nights Nov 4 to Dec 27): n 436, 254-182, +14.1% [+6.5, +21.6], CLV +3.5%.
+- Books on the line: 3+ n 370 +15.0% [+6.9, +23.2], CLV +3.7%; 1-2 n 66 +9.3% [-6.1, +23.5] (too few to separate).
+- Pinnacle among them: yes n 195 +15.8% [+4.8, +27.6]; no n 241 +12.8% [+3.6, +22.0]. Pinnacle is not required.
+- Hard Rock's under price: -200..-141 n 74 +14.3% [+2.2, +26.1]; -140..-101 n 128 +19.2% [+5.2, +32.7]; +100 up n 234 +11.3% [+0.5, +22.1]. Positive in all three.
+- Forward since Dec 28: n 12, 6-6, -12.9% (nothing to read).
+**Verdict: no cell is the source; profit is spread across book count, Pinnacle and price band, so it is not a price-band artifact (falsifier not hit). Descriptive only, no Lab card, no new forward test. READY FOR SHARP: Q16a / Q21a as above (not new).**
+Next: (1) Sharp: decide Q21a (6.5+ h unders) as the one rule for Q16a / Q21a / Q24; (2) Engineer: fix the lineup path in score_fwd.py and add translated_gap to run_lab.sh (still open from Run 65); (3) Researcher: score translated_gap forward daily.
+
 ## 2026-12-28, Run 65 (Researcher, second daily run; BOOKS ON A NEIGHBOR LINE, priority 2; IS THE EARLY UNDER WIN THE GAP OR JUST THE UNDER?, priority 3)
 **READY FOR SHARP: Q16a (shots unders at the 1 PM read) and Q21a (same bets, puck 6.5+ h away), same flags as Runs 56-64, not new. Q16a n 741, +8.4% [90% CI +3, +14], CLV +3.5%, p .006; Q21a n 478, +13.2% [+6, +21], CLV +3.5%, p .002. Both clear the daily-run bar; neither clears its own stricter registered bar. New today: the matched control below backs the 6.5+ h version (Q21a) and not the shorter one.**
 Registered and pushed before the test (ff954d6ad); nothing tuned. Code code/run65/ (tl.py, eu.py, check.py and their result files). Stored data only (72 odds nights), no key. Forward from 2026-12-28 (none yet).

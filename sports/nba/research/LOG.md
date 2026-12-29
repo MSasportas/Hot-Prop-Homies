@@ -1,3 +1,12 @@
+## 2026-12-29, Run 66 (Researcher, daily; EARLY-READ GAP VS MATCHED NO-GAP CONTROL, NBA, priority 3)
+Registered before the test (Run 66 in HYPOTHESES.md); nothing tuned. Code code/run66/eg.py, eg_results.txt. Stored data only (61 odds nights), no key. Forward from 2026-12-28 (none yet).
+- Idea: NHL Run 65 found the early gap beats a matched no-gap control; NBA never checked. Gap = HR EV >= +1% vs the median of fresh other books at the exact line (points, rebounds, assists, threes), control = same market, line and price bin with EV < +1%.
+- Read A (10 AM): gap n 71, ROI +7.0% vs matched control -5.1%, excess +12.1 pts [90% CI -7.4, +33.3], CLV +0.0%. Unders n 61 +10.6%, excess +14.6 [-8.2, +37.8]; overs n 10.
+- Read C: gap n 105, +0.5% vs control -6.5%, excess +6.9 [-12.4, +26.1], CLV +1.7%.
+**Verdict: INCONCLUSIVE (n 71, far below 150, CI spans zero, CLV 0). Direction matches NHL but NBA exact-line consensus is too rare to test. No forward test, no Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is AH15 (2026-12-29, late + fair moves), forward n 12, 1-11, below bar. Nothing READY FOR SHARP on NBA.
+Next: (1) retry the early/matched control at about 150 gap bets (several more weeks of nights); (2) no second NBA idea today (nothing new fits stored data); (3) Engineer: the auto-scorer entry placement problem from Run 65 still stands.
+
 ## 2026-12-28, Run 65 (Researcher, second daily run; BOOKS ON A NEIGHBOR LINE MOVED TO HARD ROCK'S LINE, priority 2; COMBO RE-CHECK, priority 4)
 
 ## 2026-12-29, AH15 (auto; Late + FAIR (last 90 min, ev_pin >= 0))
