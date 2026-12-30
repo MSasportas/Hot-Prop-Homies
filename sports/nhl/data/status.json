@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-29",
- "started_at": "2026-12-29T21:30:01-05:00",
- "status_at": "2026-12-29T21:30:01-05:00",
- "finished_at": "2026-12-29T21:30:04-05:00",
- "last_ok_at": "2026-12-29T21:30:01-05:00",
+ "started_at": "2026-12-29T21:40:00-05:00",
+ "status_at": "2026-12-29T21:40:00-05:00",
+ "finished_at": "2026-12-29T21:40:05-05:00",
+ "last_ok_at": "2026-12-29T21:40:00-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,13 +19,13 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "1 window(s) read, 1 from boxscores"
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "2 of 2 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -173,7 +173,7 @@
   "Dylan James"
  ],
  "excluded_teams": [],
- "stats_through": "2026-12-28",
+ "stats_through": "2026-12-29",
  "lineups_at": "2026-12-29T21:30:01-05:00",
  "lineups_note": "Lineups posted for 15 of 22 teams checked so far.",
  "games_today": 11,
@@ -182,7 +182,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "52660906827",
-  "iteration": 3,
+  "iteration": 4,
   "chain_link": 444,
   "chain_started_at": "2026-12-20T13:52:38-05:00",
   "run_started_at": "2026-12-29T21:13:10-05:00"
@@ -195,7 +195,7 @@
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-29T21:30:01-05:00",
+  "at": "2026-12-29T21:40:00-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
