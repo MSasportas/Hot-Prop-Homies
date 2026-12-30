@@ -1,0 +1,13 @@
+nhl hr_age (min) quantiles 10/25/50/75/90: [0.1, 0.2, 0.5, 0.8, 1.1], n 1012
+all gap bets disc            n 1006 516-490 +42.83u ROI +4.3% CI90 [-1.2, +9.6] CLV +4.1% (n 1000) | overs 152 | placebo >= real 0.0%
+   all gap bets fwd             bets 0 graded 0
+age fresh <30 disc           n 1006 516-490 +42.83u ROI +4.3% CI90 [-1.2, +9.6] CLV +4.1% (n 1000) | overs 152 | placebo >= real 0.0%
+   age fresh <30 fwd            bets 0 graded 0
+age mid 30-120 disc          bets 0 graded 0
+   age mid 30-120 fwd           bets 0 graded 0
+age stale >=120 disc         bets 0 graded 0
+   age stale >=120 fwd          bets 0 graded 0
+behind >=30 disc             bets 0 graded 0
+   behind >=30 fwd              bets 0 graded 0
+not behind disc              n 1006 516-490 +42.83u ROI +4.3% CI90 [-1.2, +9.6] CLV +4.1% (n 1000) | overs 152 | placebo >= real 0.0%
+   not behind fwd               bets 0 graded 0

@@ -537,3 +537,22 @@ NOTE: registered and committed before any test. Same rule and constants as NHL R
 - Discovery through 2026-12-28, forward from 2026-12-29. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: otherwise, or forecast skill <= 0. Variants: 3.
 Code: sports/nba/research/code/run67/pc.py (same file).
 Result (2026-12-29): FAILED. Forecast skill out of sample +4.2% / +2.9% / +2.1% (A / B / C). predicted_close_gap n 161 +3.1% [-11.3, +17.6] CLV +1.6%; predicted_only_gap n 37 -3.5% [-34.5, +29.4] CLV +3.3%; median_only_gap n 6.
+
+## Run 68 (Researcher, 2026-12-30). IS THE GAP IN THE STALE HARD ROCK QUOTES? (book comparison + price timing, priorities 2 and 3)
+NOTE: registered before any test; constants fixed now, nothing tuned. Discovery is exploratory. New: every gap test treats Hard Rock's quote as current. Each stored quote carries a last_update stamp, and no earlier run split gap bets by how old Hard Rock's own quote was, or by how far behind the other books' stamps it was. If gaps are real stale prices, they should sit in the old quotes; if they sit in fresh ones, the gap is the book's opinion, not lag.
+- Rows (as Run 67 pc.py rows): Hard Rock main line per player (two-sided, no-vig over closest to .5), other books two-sided at that exact line, hold 0-15%, updated < 60 min before the read, count needed NHL 3 / NBA 2 (NBA markets points, rebounds, assists, threes; NHL shots; reads NHL A,B / NBA A,B,C). Fair = median no-vig of the others.
+- gap bet: side with EV >= +2% vs that fair at Hard Rock's price, -200..+200, first qualifying read per player/market/night, 1u.
+- hr_age = read time minus Hard Rock's quote last_update (minutes). Split 1 (hr_age_split): fresh < 30, mid 30-120, stale >= 120. Split 2 (hr_behind_split): behind = hr_age minus the median age of the fresh others >= 30 min, vs not behind.
+- Bars: stale cell (and behind cell) n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0 (CLV = median of the others at the last later read, same line, times decimal price, minus 1), AND ROI above the fresh (not behind) cell. Falsifier: stale not above fresh, or CI low <= 0 with n >= 150. Cells: 5 (multiple comparisons; any one cell is a lead only). Descriptive: distribution of hr_age.
+- Discovery through 2026-12-29, forward from 2026-12-30.
+Code: sports/<sport>/research/code/run68/ha.py.
+Result (2026-12-30), hr_age_split / hr_behind_split: NOT TESTABLE. Hard Rock's last_update is its fetch time: median age 0.5 min (NHL, n 1012 gap bets) / 0.7 min (NBA, n 143), 90th percentile 1.1 / 1.9 min, so there is no stale cell and every bet is fresh and not behind. The stamp carries no information; closed, do not retry (a real Hard Rock staleness measure would need its own price history, e.g. the price unchanged across reads).
+
+## Run 68b (Researcher, 2026-12-30). IS THE GAP A WHOLE-GAME PRICING MISS? (book comparison, priority 2)
+NOTE: registered before any test; constants fixed now, nothing tuned. Discovery is exploratory. New: gap bets are always judged one player at a time. If Hard Rock priced a game's shot/stat environment off (a team total, pace or lineup input), several players in the same game would show a gap on the same side together; if gaps are independent noise, the lone ones are as good as the clustered ones.
+- Same rows and gap bets as Run 68 (EV >= +2% vs median of the others, same rule, first qualifying read per player/market/night, -200..+200, 1u).
+- breadth = number of gap bets (all players and markets) in the same game and night on the same side. Cells: 1 (alone), 2-3, 4+.
+- Bars: the 4+ cell n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0, AND ROI above the alone cell. Falsifier: 4+ not above alone, or CI low <= 0 with n >= 150. Cells 3 (any one is a lead only). Bets in one game are correlated, so the CI resamples games.
+- Discovery through 2026-12-29, forward from 2026-12-30.
+Code: sports/<sport>/research/code/run68/gb.py.
+Result (2026-12-30), game_gap_breadth: NOT TESTABLE on NBA. 139 gap bets in all; breadth 4+ n 8 (CLV -6.1%), 1 n 94 +5.0%, 2-3 n 37 +15.3%, every CI spans zero. NBA exact-line consensus is too rare (same shortage as Runs 62-67). Closed until about 150 gap bets in the 4+ cell.

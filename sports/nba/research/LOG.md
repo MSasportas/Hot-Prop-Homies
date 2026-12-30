@@ -1,3 +1,11 @@
+## 2026-12-30, Run 68 (Researcher, scheduled daily; HARD ROCK QUOTE AGE, priority 2/3; WHOLE-GAME BREADTH OF THE GAP, priority 2)
+Registered before the test (Run 68 and 68b in HYPOTHESES.md); nothing tuned. Code code/run68/ (ha.py, gb.py, results). Stored data only (61 odds nights), no key.
+- hr_age: NOT TESTABLE. Hard Rock's last_update is the fetch time (median 0.7 min, 90th pct 1.9 min, n 143 gap bets), so no stale cell.
+- game_gap_breadth: gap bets (EV >= +2% vs median of 2+ books, exact line) in 139 all, +8.1% [90% CI -6.3, +21.9], CLV +1.0%. Breadth 1 n 94 +5.0%; 2-3 n 37 +15.3% [-10.4, +41.6]; 4+ n 8. Too few; same shortage as Runs 62-67. The NHL version (4+ n 170, +11.3%) is the reason to check.
+**Verdict: INCONCLUSIVE / NOT TESTABLE (n 139 total, 8 in the cell that matters). No forward test, no Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is AH2 (2026-12-30, late + large moves), forward n 101, 43-58, -23.5%, CLV -3.5%, below bar. Nothing READY FOR SHARP on NBA. No second NBA idea: nothing new fits the stored data (five exact-line gap variants in a row found too few bets).
+Next: (1) retry breadth at about 150 gap bets in the 4+ cell; (2) timing signal from the exchanges (Run 67 note) still open if someone proposes a version that does not need exact-line consensus.
+
 ## 2026-12-29, Run 67 (Researcher, second daily run; BET AGAINST THE PREDICTED CLOSE, priorities 2 and 3)
 
 ## 2026-12-30, AH2 (auto; Late + large (last 90 min, move 3+ pts))
