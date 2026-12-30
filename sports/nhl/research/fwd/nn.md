@@ -5,7 +5,7 @@
 | NN2fa follow market | 201 | 201 | 98 | -18.46 | -9.2% | -18..+1% | 0.9385 | -0.0850 | False |
 | NN2fb follow HR | 201 | 201 | 103 | -15.76 | -7.8% | -17..+1% | 0.9335 | -0.0734 | False |
 | NN4 exch steam | 23 | 23 | 10 | -5.93 | -25.8% | -57..+7% | 0.9040 | -0.0127 | False |
-| NN5 market moves | 9 | 8 | 2 | -4.06 | -50.7% | -100..-2% | 0.9520 | 0.0234 | False |
+| NN5 market moves | 9 | 9 | 3 | -2.86 | -31.8% | -81..+18% | 0.8650 | 0.0234 | False |
 | NN6 fade soft | 0 | 0 | - | - | - | - | - | - | False |
 
 Descriptive, seen nights < 2026-11-11 (not a test, never a result):
