@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-30",
- "started_at": "2026-12-30T18:40:01-05:00",
- "status_at": "2026-12-30T18:40:01-05:00",
- "finished_at": "2026-12-30T18:40:04-05:00",
- "last_ok_at": "2026-12-30T18:40:01-05:00",
+ "started_at": "2026-12-30T18:50:01-05:00",
+ "status_at": "2026-12-30T18:50:01-05:00",
+ "finished_at": "2026-12-30T18:50:04-05:00",
+ "last_ok_at": "2026-12-30T18:50:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,23 +19,23 @@
   },
   {
    "step": "stats",
-   "status": "ok",
-   "note": "1 window(s) read, 1 from boxscores"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "lineups",
    "status": "ok",
-   "note": "2 of 2 team pages read"
+   "note": "4 of 4 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "ok",
-   "note": "1 team(s) changed"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "1 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 4 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "team_totals",
@@ -84,8 +84,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "31 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -139,7 +139,7 @@
   },
   {
    "n": 5,
-   "left": 67
+   "left": 62
   },
   {
    "n": 6,
@@ -158,14 +158,14 @@
    "left": 500
   }
  ],
- "pool_total": 2067,
+ "pool_total": 2062,
  "allowance": 161.9231,
  "tier": 4,
  "budget_today": 809,
- "budget_used_today": 38,
+ "budget_used_today": 43,
  "prices_state": "ok",
- "prices_at": "2026-12-30T18:20:01-05:00",
- "next_price_read_at": "2026-12-30T18:45:00-05:00",
+ "prices_at": "2026-12-30T18:50:01-05:00",
+ "next_price_read_at": "2026-12-30T20:00:00-05:00",
  "unmatched_names": [
   "Elias Pettersson"
  ],
@@ -175,18 +175,18 @@
  ],
  "excluded_teams": [],
  "stats_through": "2026-12-30",
- "lineups_at": "2026-12-30T18:40:01-05:00",
+ "lineups_at": "2026-12-30T18:50:01-05:00",
  "lineups_note": "Lineups posted for 7 of 8 teams checked so far.",
  "games_today": 5,
  "record_events": 584,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "52862819219",
+  "run_id": "52864246603",
   "iteration": 2,
-  "chain_link": 28,
+  "chain_link": 29,
   "chain_started_at": "2026-12-30T04:33:43-05:00",
-  "run_started_at": "2026-12-30T18:33:23-05:00"
+  "run_started_at": "2026-12-30T18:43:19-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -196,7 +196,7 @@
   "roi_pct": 2.9,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-30T18:40:01-05:00",
+  "at": "2026-12-30T18:50:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
