@@ -1,31 +1,31 @@
 {
- "finished_at": "2026-12-30T04:30:01-05:00",
- "slate": "2026-12-29",
+ "finished_at": "2026-12-30T05:00:01-05:00",
+ "slate": "2026-12-30",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.3
   },
   "rosters": {
    "ok": true,
-   "sec": 0.0
+   "sec": 3.3
   },
   "injuries": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.3
   },
   "lineups": {
    "ok": true,
-   "sec": 0.0
+   "sec": 0.1
   },
   "odds": {
    "ok": true,
-   "sec": 0.0
+   "sec": 1.7
   },
   "engine": {
    "ok": true,
-   "sec": 0.1
+   "sec": 0.0
   },
   "grade": {
    "ok": true,
@@ -109,7 +109,7 @@
  ],
  "pool_left": 0,
  "plan": {
-  "allowance": 0.667,
+  "allowance": 0.0,
   "reads": [
    "A",
    "C"
@@ -124,29 +124,29 @@
    "X360",
    "X60"
   ],
-  "pool_at_plan": 16,
-  "games_left": 24,
-  "games_today": 9,
+  "pool_at_plan": 0,
+  "games_left": 15,
+  "games_today": 6,
   "key_count": 13,
-  "made_at": "2026-12-29T05:00:01-05:00",
+  "made_at": "2026-12-30T05:00:01-05:00",
   "cost_per_read": 4
  },
- "spent_today": 16,
+ "spent_today": 0,
  "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
  "graded_now": 0,
  "sources": {
   "espn": {
-   "ok": 2,
+   "ok": 15,
    "failed": 0
   },
   "rotowire": {
-   "ok": 0,
+   "ok": 1,
    "failed": 0
   },
   "odds": {
-   "ok": 0,
+   "ok": 13,
    "failed": 0
   }
  },
@@ -154,15 +154,15 @@
  "unmatched": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "52717252874",
+  "run_id": "52721983092",
   "iteration": 2,
-  "chain_link": 19,
+  "chain_link": 20,
   "chain_started_at": "2026-12-29T13:31:53-05:00",
-  "run_started_at": "2026-12-30T04:04:47-05:00"
+  "run_started_at": "2026-12-30T04:34:54-05:00"
  },
- "thin_streak": 5,
+ "thin_streak": 6,
  "thin_alert": true,
- "thin_last_slate": "2026-12-29",
+ "thin_last_slate": "2026-12-30",
  "kill_gate": {
   "active": true,
   "rule": "pin_solo",
@@ -171,7 +171,7 @@
   "roi_pct": 1.8,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2026-12-30T04:30:01-05:00",
+  "at": "2026-12-30T05:00:01-05:00",
   "suspended_scopes": [
    "np1:*"
   ],

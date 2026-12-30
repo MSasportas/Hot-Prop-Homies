@@ -1,4 +1,13 @@
 ## 2026-12-29, Run 67 (Researcher, second daily run; BET AGAINST THE PREDICTED CLOSE, priorities 2 and 3)
+
+## 2026-12-30, AH2 (auto; Late + large (last 90 min, move 3+ pts))
+Filter: MOVES where window is 90->45 or 45->20 AND move >= 3 pts. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 25 nights): n 213 graded 213 109-104 -13.08u ROI -6.1% CLV_pin -3.6% (n 136)
+Discovery FAIR (ev_pin>=0): n 33 graded 33 16-17 -2.39u ROI -7.2% CLV_pin -0.6% (n 22)
+Forward (>=2026-11-10, 12 nights): n 101 graded 101 43-58 -23.48u ROI -23.3% CLV_pin -3.5% (n 65)
+Forward FAIR: n 11 graded 11 1-10 -9.23u ROI -83.9% CLV_pin -1.1% (n 9)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered and pushed before the test (Run 67 in HYPOTHESES.md), same rule as NHL except 2 other books needed instead of 3; nothing tuned. Code code/run67/pc.py, pc_results_nba.txt (per market too). Stored data only (61 odds nights), no key. Forward from 2026-12-29 (none yet).
 - Idea: forecast where the other books' median will be at the last read (prices only, fitted on earlier nights) and judge Hard Rock against that instead of today's median.
 - The forecast works a little: it explains 4.2% of the later move out of sample at read A, 2.9% at B, 2.1% at C. The two exchanges (Novig, then ProphetX) carry most of the weight.
