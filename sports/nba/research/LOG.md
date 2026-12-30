@@ -1,3 +1,17 @@
+## 2026-12-30, Run 69 (Researcher, second daily run; EXCHANGES MOVED BEFORE THE SPORTSBOOKS, priority 1; WHO OPENED THE GAP, priorities 1 and 2)
+Registered and pushed before the test (Run 69 in HYPOTHESES.md); nothing tuned. Code code/run69/xo.py, xo_results_nba.txt (per market too). Stored data only (62 odds nights), no key. Forward from 2026-12-30 (none yet).
+**1. Exchanges move first (the open lead from Run 67): FAILED.** Novig / ProphetX moved about 3+ pts, the sportsbooks and Hard Rock had not; needs no exact-line consensus.
+- exchange_first_follow: n 115, 54-61, -12.71u, ROI -11.1% [90% CI -25.1, +3.5], CLV -5.2%. With EV >= 0 as well: n 28, 11-17, -24.2% [-53.9, +7.9], CLV -2.3%. Fade: n 115, 59-56, +0.6% [-14.5, +15.1], CLV -7.2%.
+- Why: the exchanges do lead a little (the sportsbooks later moved toward them in 43% of 372 rows, against in 21%), but only 13% of the way. That is far too small to pay Hard Rock's vig.
+**2. Who opened the gap: INCONCLUSIVE.** New 2%+ gaps, by what changed since the previous read:
+- Market moved, Hard Rock's price unchanged (stale): n 50, 29-21, +10.21u, ROI +20.4% [-3.3, +44.5], CLV +1.4%, 47 unders.
+- Hard Rock moved alone: n 26, 15-11, +7.57u, +29.1% [-5.7, +65.5], CLV -0.4%. Both moved: n 60, +2.2% [-20.7, +25.0], CLV -0.4%.
+- Too few bets, the two do not differ (-7.5 pts [-50.7, +34.9], added after seeing the results), and NHL's version of the stale cell lost (n 72, -11.2%), so this is not a lead to chase.
+**Verdict: exchange_first FAILED; gap_opened_by_* INCONCLUSIVE (n 50 and 26, far below 150). No forward test, no Lab card. READY FOR SHARP: no.**
+Forward: auto-scorer latest entry is AH2 (2026-12-30), n 101, 43-58, -23.3%, CLV -3.5%, below bar. Nothing READY FOR SHARP on NBA.
+Note: slate.json says the odds keys are used up until the 1st, so expect no new NBA forward nights before then.
+Next: (1) the exchange-timing lead is closed, in both its exact-line (NP4) and any-line form; (2) re-run xo.py when gap_opened_by_market nears 150 (many weeks); (3) combos again at about 30 nights.
+
 ## 2026-12-30, Run 68 (Researcher, scheduled daily; HARD ROCK QUOTE AGE, priority 2/3; WHOLE-GAME BREADTH OF THE GAP, priority 2)
 Registered before the test (Run 68 and 68b in HYPOTHESES.md); nothing tuned. Code code/run68/ (ha.py, gb.py, results). Stored data only (61 odds nights), no key.
 - hr_age: NOT TESTABLE. Hard Rock's last_update is the fetch time (median 0.7 min, 90th pct 1.9 min, n 143 gap bets), so no stale cell.

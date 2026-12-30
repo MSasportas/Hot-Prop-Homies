@@ -570,3 +570,4 @@ NOTE: registered and committed before any test; only file layout was looked at f
 - CLV = median no-vig of the other books (>= 2) on Hard Rock's exact line at the last later read, times the decimal price, minus 1. Placebo: random side on the same rows, 1,000 shuffles.
 - Discovery through 2026-12-29, forward from 2026-12-30. Bar: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 or CLV <= 0. Variants: 6 betting cells (any one is a lead only).
 Code: sports/nba/research/code/run69/xo.py.
+Result (2026-12-30): exchange_first FAILED: follow n 115 -11.1% [-25.1, +3.5] CLV -5.2%; value n 28 -24.2% [-53.9, +7.9]; fade n 115 +0.6% [-14.5, +15.1]; exchange_lead_check 372 rows, sportsbooks follow 13% of the drift. gap_opened_by_* INCONCLUSIVE: market n 50 +20.4% [-3.3, +44.5] CLV +1.4%; hard_rock n 26 +29.1% [-5.7, +65.5] CLV -0.4%; both n 60 +2.2% [-20.7, +25.0]. No forward test.
