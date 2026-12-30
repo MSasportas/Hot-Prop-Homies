@@ -1,91 +1,91 @@
 {
  "slate_date": "2026-12-29",
- "generated_at": "2026-12-29T19:03:02-05:00",
+ "generated_at": "2026-12-29T19:10:01-05:00",
  "games": [
   {
    "game_id": 2026020627,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "19:03",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "DAL",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "OTT",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-29T19:03:02-05:00"
+   "updated_at": "2026-12-29T19:10:01-05:00"
   },
   {
    "game_id": 2026020628,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "19:43",
    "in_intermission": false,
    "running": false,
    "away": {
     "abbrev": "NSH",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "TBL",
-    "score": null,
-    "sog": null
+    "score": 0,
+    "sog": 1
    },
-   "updated_at": "2026-12-29T19:03:02-05:00"
+   "updated_at": "2026-12-29T19:10:01-05:00"
   },
   {
    "game_id": 2026020629,
-   "state": "PRE",
+   "state": "LIVE",
    "schedule_state": "OK",
-   "period": null,
-   "period_type": null,
-   "clock": null,
+   "period": 1,
+   "period_type": "REG",
+   "clock": "19:13",
    "in_intermission": false,
-   "running": false,
+   "running": true,
    "away": {
     "abbrev": "DET",
-    "score": null,
+    "score": 0,
     "sog": null
    },
    "home": {
     "abbrev": "NYR",
-    "score": null,
+    "score": 0,
     "sog": null
    },
-   "updated_at": "2026-12-29T19:03:02-05:00"
+   "updated_at": "2026-12-29T19:10:01-05:00"
   }
  ],
  "picks": {
   "2026-12-29:2026020627:8482116:points:0.5:under": {
    "game_id": 2026020627,
    "market": "points",
-   "stat": null
+   "stat": 0
   },
   "2026-12-29:2026020628:8474600:shots:2.5:under": {
    "game_id": 2026020628,
    "market": "shots",
-   "stat": null
+   "stat": 0
   },
   "2026-12-29:2026020628:8476887:shots:2.5:under": {
    "game_id": 2026020628,
    "market": "shots",
-   "stat": null
+   "stat": 0
   },
   "2026-12-29:2026020629:8475753:points:0.5:over": {
    "game_id": 2026020629,
    "market": "points",
-   "stat": null
+   "stat": 0
   }
  }
 }
