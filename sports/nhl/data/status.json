@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-31",
- "started_at": "2026-12-31T13:30:01-05:00",
- "status_at": "2026-12-31T13:30:01-05:00",
- "finished_at": "2026-12-31T13:30:03-05:00",
- "last_ok_at": "2026-12-31T13:30:01-05:00",
+ "started_at": "2026-12-31T13:40:42-05:00",
+ "status_at": "2026-12-31T13:40:42-05:00",
+ "finished_at": "2026-12-31T13:40:44-05:00",
+ "last_ok_at": "2026-12-31T13:40:42-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "Daily Faceoff did not answer: lineups not checked"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "1 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 8 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "team_totals",
@@ -84,8 +84,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "35 line read(s) logged"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -118,7 +118,7 @@
   "nhl_stats": "failed",
   "odds": "ok",
   "dailyfaceoff": "failed",
-  "dailyfaceoff_goalies": "failed"
+  "dailyfaceoff_goalies": "ok"
  },
  "keys": [
   {
@@ -178,11 +178,11 @@
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "53016264425",
-  "iteration": 2,
-  "chain_link": 65,
+  "run_id": "53018778140",
+  "iteration": 1,
+  "chain_link": 66,
   "chain_started_at": "2026-12-30T04:33:43-05:00",
-  "run_started_at": "2026-12-31T13:23:08-05:00"
+  "run_started_at": "2026-12-31T13:40:40-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -192,7 +192,7 @@
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-31T13:30:01-05:00",
+  "at": "2026-12-31T13:40:42-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
