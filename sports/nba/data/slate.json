@@ -33,7 +33,7 @@
   "last_read_at": null,
   "last_run": {
    "ok": true,
-   "at": "2026-12-30T19:00:01-05:00"
+   "at": "2026-12-30T19:10:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -41,10 +41,12 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-30T19:00:01-05:00",
+    "at": "2026-12-30T19:10:01-05:00",
     "confirmed": [
      "DET",
-     "NO"
+     "NO",
+     "TOR",
+     "WSH"
     ]
    },
    "grade": true
@@ -83,8 +85,8 @@
    "state": "pre",
    "detail": "12/30 - 7:30 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "read_at": null,
    "picks": 0,
@@ -213,6 +215,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-30T19:00:01-05:00",
- "status_at": "2026-12-30T19:00:01-05:00"
+ "generated_at": "2026-12-30T19:10:01-05:00",
+ "status_at": "2026-12-30T19:10:01-05:00"
 }
