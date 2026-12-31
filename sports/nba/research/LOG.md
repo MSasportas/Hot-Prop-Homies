@@ -1,4 +1,13 @@
 ## 2026-12-30, Run 69 (Researcher, second daily run; EXCHANGES MOVED BEFORE THE SPORTSBOOKS, priority 1; WHO OPENED THE GAP, priorities 1 and 2)
+
+## 2026-12-31, AH3 (auto; Solo + late (solo Pinnacle, last 90 min))
+Filter: MOVES where others < 1 pt AND window is 90->45 or 45->20. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 25 nights): n 165 graded 165 88-77 -2.81u ROI -1.7% CLV_pin -3.5% (n 90)
+Discovery FAIR (ev_pin>=0): n 18 graded 18 11-7 +2.80u ROI +15.6% CLV_pin -1.1% (n 13)
+Forward (>=2026-11-10, 12 nights): n 77 graded 77 36-41 -11.37u ROI -14.8% CLV_pin -4.0% (n 37)
+Forward FAIR: n 5 graded 5 1-4 -3.23u ROI -64.6% CLV_pin -3.8% (n 4)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 Registered and pushed before the test (Run 69 in HYPOTHESES.md); nothing tuned. Code code/run69/xo.py, xo_results_nba.txt (per market too). Stored data only (62 odds nights), no key. Forward from 2026-12-30 (none yet).
 **1. Exchanges move first (the open lead from Run 67): FAILED.** Novig / ProphetX moved about 3+ pts, the sportsbooks and Hard Rock had not; needs no exact-line consensus.
 - exchange_first_follow: n 115, 54-61, -12.71u, ROI -11.1% [90% CI -25.1, +3.5], CLV -5.2%. With EV >= 0 as well: n 28, 11-17, -24.2% [-53.9, +7.9], CLV -2.3%. Fade: n 115, 59-56, +0.6% [-14.5, +15.1], CLV -7.2%.
