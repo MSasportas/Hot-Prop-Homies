@@ -1,7 +1,7 @@
 {
  "slate_date": "2026-12-30",
- "generated_at": "2026-12-30T21:20:01-05:00",
- "status_at": "2026-12-30T21:20:01-05:00",
+ "generated_at": "2026-12-30T21:30:01-05:00",
+ "status_at": "2026-12-30T21:30:01-05:00",
  "valid_until": "2026-12-31T05:00:00-05:00",
  "status": {
   "prices_state": "ok",
@@ -16,7 +16,7 @@
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2026-12-30T21:20:01-05:00",
+   "at": "2026-12-30T21:30:01-05:00",
    "failed_step": null
   },
   "pool": {
@@ -32,7 +32,11 @@
   "tier": 4
  },
  "banners": [],
- "empty": null,
+ "empty": {
+  "code": "none_qualified",
+  "text": "No picks yet today",
+  "sub": "83 lines read, none cleared both checks. Today's earlier pick is on the Live tab."
+ },
  "games": [
   {
    "id": 2026020637,
@@ -212,8 +216,8 @@
      "home": "2026-12-30T18:30:01-05:00"
     }
    },
-   "started": false,
-   "reads_done": true,
+   "started": true,
+   "reads_done": false,
    "picks": 1,
    "excluded_reason": null,
    "excluded_teams": []
@@ -276,11 +280,15 @@
    "breakeven": 0.4444,
    "p_pct": 46,
    "breakeven_pct": 44,
-   "state": "lineup",
+   "state": "locked",
    "history": [
     {
      "at": "2026-12-30T20:00:01-05:00",
      "text": "Lineup confirmed"
+    },
+    {
+     "at": "2026-12-30T21:30:01-05:00",
+     "text": "Locked"
     }
    ],
    "prices": [
@@ -290,9 +298,9 @@
     }
    ],
    "pulled": null,
-   "price_final": true,
+   "price_final": false,
    "graded": null,
-   "rank": 1,
+   "rank": null,
    "tier": "main",
    "game_id": 2026020640,
    "player": "J. Lekkerim\u00e4ki",
