@@ -1,11 +1,11 @@
 {
- "finished_at": "2026-12-31T09:40:01-05:00",
+ "finished_at": "2026-12-31T10:00:00-05:00",
  "slate": "2026-12-31",
  "ok": true,
  "steps": {
   "schedule": {
    "ok": true,
-   "sec": 0.2
+   "sec": 0.1
   },
   "rosters": {
    "ok": true,
@@ -17,7 +17,7 @@
   },
   "lineups": {
    "ok": true,
-   "sec": 0.0
+   "sec": 0.1
   },
   "odds": {
    "ok": true,
@@ -132,7 +132,7 @@
   "cost_per_read": 4
  },
  "spent_today": 0,
- "odds_note": "no read due",
+ "odds_note": "9 skipped, budget used",
  "odds_errors": [],
  "unknown_teams": [],
  "graded_now": 0,
@@ -142,7 +142,7 @@
    "failed": 0
   },
   "rotowire": {
-   "ok": 0,
+   "ok": 1,
    "failed": 0
   },
   "odds": {
@@ -155,7 +155,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "52981047409",
-  "iteration": 3,
+  "iteration": 5,
   "chain_link": 63,
   "chain_started_at": "2026-12-29T13:31:53-05:00",
   "run_started_at": "2026-12-31T09:24:50-05:00"
@@ -171,7 +171,7 @@
   "roi_pct": 1.8,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2026-12-31T09:40:01-05:00",
+  "at": "2026-12-31T10:00:00-05:00",
   "suspended_scopes": [
    "np1:*"
   ],
