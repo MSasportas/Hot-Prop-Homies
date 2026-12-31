@@ -1154,3 +1154,24 @@ NOTE: registered and committed before any test; constants fixed now, nothing tun
 - Discovery through 2026-12-29, forward from 2026-12-30. Bar for exch_agree: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0, AND ROI above exch_disagree. Falsifier: CI low <= 0 with n >= 150, or agree not above disagree. Variants: 4 cells (any one is a lead only).
 Code: sports/nhl/research/code/run70/ec.py.
 Result (2026-12-31): FAILED. exch_agree n 885 +3.5% [-2.4, +9.2] CLV +4.4%; exch_neutral n 150 +6.2% [-7.8, +20.1]; exch_disagree n 27 -18.7% [-51.4, +15.7]; exch_none n 71 -0.7%. Direction right but disagree too small to compare; CI low <= 0. No forward test.
+
+## Run 71 (Researcher, 2026-12-31, second daily run). HARD ROCK'S GAME LINES VS THE MARKET (new market, priority 4, with priorities 1 and 2)
+NOTE: registered and committed before any test; only file layout and book counts were looked at first (no results). Constants fixed now, nothing tuned. Discovery is exploratory. New: S1 / R5 tried the moneyline on one 2025-26 snapshot per day (no bets at EV >= +1%); the puck line and total were never tested, nor any game line on this season's stored reads, nor lag between reads. MM4 and NN2f use game lines only as a signal for props.
+- Data: data/featured (53 nights, 396 games, moneyline, puck line, total; Hard Rock + 9 books at each shots read), snaps before puck drop only. Books updated < 60 min before the snap, two-sided, hold 0-15%, proportional no-vig. Fair = median of >= 3 other books on Hard Rock's exact line.
+- game_line_gap: Hard Rock side with EV >= +2% vs that fair. game_line_gap_zero: EV >= 0. Each at Hard Rock's price, -200..+200, first qualifying snap per game and market, 1u. Shown per market.
+- game_line_lag: consecutive snaps X to Y of a game, same line at Hard Rock and >= 3 common other books; their median fair moved >= 2 pts toward a side and Hard Rock's two prices are identical at X and Y. Bet that side at the Y price, no EV condition, first per game and market, 1u.
+- game_line_cost (descriptive, no bets): distribution of Hard Rock's best-side EV by market, i.e. how far the game lines are from being beatable.
+- Grading from the stored team stats (gf/ga, regulation + OT). A tied score there is a shootout: total counts +1, the puck line margin is 1; the stored data does not say who won, so a moneyline bet on a shootout game is graded at half win, half loss (count reported). Whole-number ties push.
+- CLV = median fair of the others (>= 2) on the same line at the last later pregame snap, times the decimal price, minus 1.
+- Discovery through 2026-12-30, forward from 2026-12-31. Bar per rule: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 with n >= 150, CLV <= 0, or fewer than 1 bet per 2 nights (no usable volume). Variants: 3 rules (any one market is a lead only).
+Code: sports/nhl/research/code/run71/gl.py.
+
+### Run 71b. HARD ROCK WALKED ITS LINE AWAY FROM A STILL MARKET (line movement, priority 1)
+NOTE: same registration rules as Run 71. New: line_mismatch (Run 60) bet every odd line blind, F8 and MM5 look at one book's line change without the other side of the story; none asks who created the odd line. Hard Rock walking its main line away from a market that did not move is either Hard Rock error or Hard Rock information.
+- Read pairs: consecutive stored reads X to Y of one game, shots. Main line per player = the two-sided line with the no-vig over closest to .5 (hold 0-15%; other books updated < 60 min before their read). Consensus line = median main line of >= 3 other books, needed at X and at Y.
+- hr_line_hop_back: Hard Rock's main line was within 0.5 (strictly) of the consensus line at X, Hard Rock changed its main line, the consensus line is the same at X and Y, and at Y Hard Rock is >= 0.5 off it. Bet back toward the market at Hard Rock's Y line and price: Hard Rock lower = OVER, higher = UNDER.
+- hr_line_hop_with (context): the other side of the same rows (Hard Rock knows something). Both cannot be the edge.
+- hr_line_left_behind (context): within 0.5 at X, Hard Rock's main line unchanged, the consensus line moved so that Hard Rock is >= 0.5 off it at Y; bet toward the market. If the profit is lag this beats hr_line_hop_back; if it is Hard Rock error the reverse.
+- All: -200..+200, first per player/night, 1u. CLV = median no-vig of the other books (>= 2) at Hard Rock's line (exact, or straight line in logit between lines within 1.0) at the last later read, times the decimal price, minus 1. Placebo: random side on the same rows, 1,000 shuffles.
+- Discovery through 2026-12-30, forward from 2026-12-31. Bar for hr_line_hop_back: n >= 150 graded, ROI > 0, 90% game-clustered CI low > 0, CLV > 0. Falsifier: CI low <= 0 with n >= 150, or CLV <= 0. Variants: 3 (1 bet, 2 context).
+Code: sports/nhl/research/code/run71/lh.py.
