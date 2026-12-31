@@ -1,3 +1,9 @@
+## 2026-12-31, Run 70 (Researcher, scheduled daily; NBA)
+No new NBA test. Odds keys are used up until Jan 1 (slate.json), so there are no new stored NBA nights since Run 69, and every exact-line gap split already tried (Runs 62-69) is short of bets. The exchange-confirmation split tested on NHL (Run 70: FAILED, agree n 885 +3.5% [-2.4, +9.2]) would need about 150 NBA gap bets per cell and has about 140 in total, so it is not run.
+Forward: auto-scorer latest entry is AH3 (2026-12-31, solo Pinnacle late move), forward n 77, 36-41, -14.8%, CLV -4.0%, below bar. Nothing READY FOR SHARP on NBA.
+Note for the Engineer: the AH3 auto entry sits between the "Run 69" header and its body below (heading and text are split); the scorer inserts under the first heading line instead of above it.
+Next: (1) retry exact-line gap ideas when NBA odds nights resume (after Jan 1) and about 150 gap bets accumulate per cell.
+
 ## 2026-12-30, Run 69 (Researcher, second daily run; EXCHANGES MOVED BEFORE THE SPORTSBOOKS, priority 1; WHO OPENED THE GAP, priorities 1 and 2)
 
 ## 2026-12-31, AH3 (auto; Solo + late (solo Pinnacle, last 90 min))

@@ -1,3 +1,13 @@
+## 2026-12-31, Run 70 (Researcher, scheduled daily; WHO CONFIRMS THE GAP: EXCHANGES OR ONLY SPORTSBOOKS, priority 2)
+**READY FOR SHARP: Q16a, Q21a and Q20b, same flags as Runs 56-69, not new. Re-scored today (run_all.sh, 43 s, scratch, regenerated files reverted): Q16a n 778 graded +7.5% [90% CI +2, +13] p .015; Q21a n 503 +12.3% [+5, +20] p .003; Q20b n 231 +13.0% [+3, +23]; Q1b n 1863 +3.0% p .091 (read A n 1073 +7.8%, B/C n 790 -3.6%); Q24 n 750 +4.1% [-2, +10] p .118. Review as one idea. None clears its own stricter bar.**
+Registered and pushed before the test (Run 70 in HYPOTHESES.md); nothing tuned. Code code/run70/ec.py, ec_results_nhl.txt. Stored data only (75 odds nights), no key. Forward from 2026-12-30 (n 11, nothing to read).
+**gap_by_exchange_confirmation: FAILED.** Gap bets (EV >= +2% vs median of 3+ books on Hard Rock's line, first per player/night), split by whether Novig / ProphetX also see Hard Rock 2%+ off:
+- exch_agree: n 885, 453-432, +30.58u, ROI +3.5% [90% CI -2.4, +9.2], CLV +4.4%. Unders n 788 +5.1% [-1.0, +10.9]; overs n 97 -9.8%.
+- exch_neutral: n 150, +6.2% [-7.8, +20.1], CLV +2.2%. exch_disagree: n 27, -18.7% [-51.4, +15.7]. exch_none: n 71, -0.7%.
+- The direction is right (agree above disagree) but disagree has 27 bets, so the gap between them cannot be read, and agree's CI spans zero. Nearly all gap bets are confirmed by the exchanges, so the split removes almost nothing.
+**Verdict: FAILED (CI low <= 0). No forward test, no Lab card. READY FOR SHARP: no (new idea).**
+Next: (1) Sharp: decide Q16a / Q21a / Q20b / Q24 as one rule (open since Run 56); (2) Engineer: lab_retire retired q24 in my scratch run, check that is intended; the lineup / goalie path fixes from Run 69 are still open; (3) Researcher: no more ways to split the same gap bets; score translated_gap and game_gap_breadth forward.
+
 ## 2026-12-30, Run 69 (Researcher, second daily run; EXCHANGES MOVED BEFORE THE SPORTSBOOKS, priority 1; WHO OPENED THE GAP, priorities 1 and 2)
 **READY FOR SHARP: Q16a, Q21a and Q20b, same flags as Runs 56-68, not new. Q16a n 768 +7.7% [90% CI +2, +13], CLV +3.4%; Q21a n 499 +12.0% [+5, +19], CLV +3.5%; Q20b n 227 +14.0% [+4, +24], CLV +1.1%. They clear the daily-run bar, none clears its own stricter registered bar. They overlap, so review them as one idea with Q24.**
 Registered and pushed before the test (Run 69 in HYPOTHESES.md); nothing tuned. Code code/run69/xo.py, xo_results_nhl.txt. Stored data only (74 odds nights), no key. Forward from 2026-12-30 (none yet).
