@@ -29,11 +29,11 @@
     "C"
    ]
   },
-  "next_read_at": "2026-12-31T15:30:00-05:00",
+  "next_read_at": "2026-12-31T16:00:00-05:00",
   "last_read_at": null,
   "last_run": {
    "ok": true,
-   "at": "2026-12-31T15:20:01-05:00"
+   "at": "2026-12-31T15:30:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -41,7 +41,7 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-31T15:20:01-05:00",
+    "at": "2026-12-31T15:30:01-05:00",
     "confirmed": [
      "ATL",
      "CHA",
@@ -62,8 +62,8 @@
    "start": "2026-12-31T13:00:00-05:00",
    "away": "SAS",
    "home": "CHA",
-   "state": "in",
-   "detail": "4:20 - 4th",
+   "state": "post",
+   "detail": "Final",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -87,7 +87,7 @@
    "away": "MIL",
    "home": "ATL",
    "state": "in",
-   "detail": "8:04 - 1st",
+   "detail": "3:33 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -111,7 +111,7 @@
    "away": "LAC",
    "home": "CLE",
    "state": "in",
-   "detail": "7:26 - 1st",
+   "detail": "3:22 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -135,7 +135,7 @@
    "away": "ORL",
    "home": "IND",
    "state": "in",
-   "detail": "7:55 - 1st",
+   "detail": "3:52 - 1st",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -169,8 +169,8 @@
    "checks": [],
    "last_check_at": null,
    "final": false,
-   "next_check_at": "2026-12-31T15:30:00-05:00",
-   "next_check_read": "X30",
+   "next_check_at": null,
+   "next_check_read": null,
    "paused": false,
    "injury_clear": {
     "away": true,
@@ -278,7 +278,7 @@
  "empty": {
   "text": "No picks yet today",
   "why": "No prices read yet. The first close look is 90 minutes before each tip.",
-  "next": "2026-12-31T15:30:00-05:00"
+  "next": "2026-12-31T16:00:00-05:00"
  },
  "counts": {
   "lines_read": 0,
@@ -291,6 +291,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-31T15:20:01-05:00",
- "status_at": "2026-12-31T15:20:01-05:00"
+ "generated_at": "2026-12-31T15:30:01-05:00",
+ "status_at": "2026-12-31T15:30:01-05:00"
 }
