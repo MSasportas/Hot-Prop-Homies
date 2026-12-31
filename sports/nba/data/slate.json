@@ -33,7 +33,7 @@
   "last_read_at": null,
   "last_run": {
    "ok": true,
-   "at": "2026-12-31T15:30:01-05:00"
+   "at": "2026-12-31T15:40:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -41,14 +41,16 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2026-12-31T15:30:01-05:00",
+    "at": "2026-12-31T15:40:01-05:00",
     "confirmed": [
      "ATL",
      "CHA",
      "CLE",
+     "DEN",
      "IND",
      "LAC",
      "MIL",
+     "MIN",
      "ORL",
      "SA"
     ]
@@ -87,7 +89,7 @@
    "away": "MIL",
    "home": "ATL",
    "state": "in",
-   "detail": "3:33 - 1st",
+   "detail": "10:27 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -111,7 +113,7 @@
    "away": "LAC",
    "home": "CLE",
    "state": "in",
-   "detail": "3:22 - 1st",
+   "detail": "10:18 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -135,7 +137,7 @@
    "away": "ORL",
    "home": "IND",
    "state": "in",
-   "detail": "3:52 - 1st",
+   "detail": "10:45 - 2nd",
    "lineups": {
     "away": "confirmed",
     "home": "confirmed"
@@ -161,8 +163,8 @@
    "state": "pre",
    "detail": "12/31 - 4:00 PM EST",
    "lineups": {
-    "away": "expected",
-    "home": "expected"
+    "away": "confirmed",
+    "home": "confirmed"
    },
    "read_at": null,
    "picks": 0,
@@ -291,6 +293,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-31T15:30:01-05:00",
- "status_at": "2026-12-31T15:30:01-05:00"
+ "generated_at": "2026-12-31T15:40:01-05:00",
+ "status_at": "2026-12-31T15:40:01-05:00"
 }
