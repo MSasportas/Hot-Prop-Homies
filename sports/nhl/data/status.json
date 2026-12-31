@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2026-12-31",
- "started_at": "2026-12-31T13:23:12-05:00",
- "status_at": "2026-12-31T13:23:12-05:00",
- "finished_at": "2026-12-31T13:23:13-05:00",
- "last_ok_at": "2026-12-31T13:23:12-05:00",
+ "started_at": "2026-12-31T13:30:01-05:00",
+ "status_at": "2026-12-31T13:30:01-05:00",
+ "finished_at": "2026-12-31T13:30:03-05:00",
+ "last_ok_at": "2026-12-31T13:30:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "checked in the last 20 minutes"
+   "status": "ok",
+   "note": "Daily Faceoff did not answer: lineups not checked"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "no pull due"
+   "note": "1 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -44,8 +44,8 @@
   },
   {
    "step": "featured",
-   "status": "skipped",
-   "note": "no new shots read to match"
+   "status": "ok",
+   "note": "sides/totals for 8 game(s), 10 book(s) max, 3 credit(s)"
   },
   {
    "step": "team_totals",
@@ -84,8 +84,8 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "35 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -104,8 +104,8 @@
   },
   {
    "step": "slate",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "0 open pick(s)"
   },
   {
    "step": "record",
@@ -117,7 +117,7 @@
   "nhl_web": "ok",
   "nhl_stats": "failed",
   "odds": "ok",
-  "dailyfaceoff": "ok",
+  "dailyfaceoff": "failed",
   "dailyfaceoff_goalies": "failed"
  },
  "keys": [
@@ -143,7 +143,7 @@
   },
   {
    "n": 6,
-   "left": 500
+   "left": 495
   },
   {
    "n": 7,
@@ -158,14 +158,14 @@
    "left": 500
   }
  ],
- "pool_total": 2001,
+ "pool_total": 1996,
  "allowance": 255.25,
  "tier": 4,
  "budget_today": 2042,
- "budget_used_today": 41,
+ "budget_used_today": 46,
  "prices_state": "ok",
- "prices_at": "2026-12-31T13:20:01-05:00",
- "next_price_read_at": "2026-12-31T13:30:00-05:00",
+ "prices_at": "2026-12-31T13:30:01-05:00",
+ "next_price_read_at": "2026-12-31T14:15:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [],
@@ -179,7 +179,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "53016264425",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 65,
   "chain_started_at": "2026-12-30T04:33:43-05:00",
   "run_started_at": "2026-12-31T13:23:08-05:00"
@@ -192,7 +192,7 @@
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2026-12-31T13:23:12-05:00",
+  "at": "2026-12-31T13:30:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
