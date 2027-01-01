@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2027-01-01",
- "started_at": "2027-01-01T14:20:01-05:00",
- "status_at": "2027-01-01T14:20:01-05:00",
- "finished_at": "2027-01-01T14:20:03-05:00",
- "last_ok_at": "2027-01-01T14:20:01-05:00",
+ "started_at": "2027-01-01T14:30:01-05:00",
+ "status_at": "2027-01-01T14:30:01-05:00",
+ "finished_at": "2027-01-01T14:30:03-05:00",
+ "last_ok_at": "2027-01-01T14:30:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "6 of 6 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -35,7 +35,7 @@
   {
    "step": "odds",
    "status": "ok",
-   "note": "1 game(s) priced"
+   "note": "2 game(s) priced"
   },
   {
    "step": "market_menu",
@@ -85,7 +85,7 @@
   {
    "step": "shadow",
    "status": "ok",
-   "note": "33 line read(s) logged"
+   "note": "77 line read(s) logged"
   },
   {
    "step": "gg_grade",
@@ -127,7 +127,7 @@
   },
   {
    "n": 2,
-   "left": 467
+   "left": 460
   },
   {
    "n": 3,
@@ -158,14 +158,14 @@
    "left": 500
   }
  ],
- "pool_total": 3952,
+ "pool_total": 3945,
  "allowance": 17.2511,
  "tier": 4,
  "budget_today": 86,
- "budget_used_today": 33,
+ "budget_used_today": 40,
  "prices_state": "ok",
- "prices_at": "2027-01-01T14:20:01-05:00",
- "next_price_read_at": "2027-01-01T14:30:00-05:00",
+ "prices_at": "2027-01-01T14:30:01-05:00",
+ "next_price_read_at": "2027-01-01T15:15:00-05:00",
  "unmatched_names": [],
  "unknown_teams": [],
  "lineup_unmatched_names": [],
@@ -179,7 +179,7 @@
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "53185762095",
-  "iteration": 2,
+  "iteration": 3,
   "chain_link": 116,
   "chain_started_at": "2026-12-30T04:33:43-05:00",
   "run_started_at": "2027-01-01T14:10:42-05:00"
@@ -192,7 +192,7 @@
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2027-01-01T14:20:01-05:00",
+  "at": "2027-01-01T14:30:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
