@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2027-01-01",
- "started_at": "2027-01-01T12:00:01-05:00",
- "status_at": "2027-01-01T12:00:01-05:00",
- "finished_at": "2027-01-01T12:00:02-05:00",
- "last_ok_at": "2027-01-01T12:00:01-05:00",
+ "started_at": "2027-01-01T12:04:13-05:00",
+ "status_at": "2027-01-01T12:04:13-05:00",
+ "finished_at": "2027-01-01T12:04:15-05:00",
+ "last_ok_at": "2027-01-01T12:04:13-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,7 +25,7 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "Daily Faceoff did not answer: lineups not checked"
+   "note": "2 of 2 team pages read"
   },
   {
    "step": "lineup_history",
@@ -117,8 +117,8 @@
   "nhl_web": "ok",
   "nhl_stats": "failed",
   "odds": "ok",
-  "dailyfaceoff": "failed",
-  "dailyfaceoff_goalies": "failed"
+  "dailyfaceoff": "ok",
+  "dailyfaceoff_goalies": "ok"
  },
  "keys": [
   {
@@ -171,20 +171,18 @@
  "lineup_unmatched_names": [],
  "excluded_teams": [],
  "stats_through": "2026-12-31",
- "lineups_at": "2027-01-01T11:20:01-05:00",
+ "lineups_at": "2027-01-01T12:04:13-05:00",
  "lineups_note": "Lineups posted for 0 of 4 teams checked so far.",
  "games_today": 5,
  "record_events": 587,
- "odds_notes": [
-  "key 1 refused (401)"
- ],
+ "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "53167468309",
-  "iteration": 3,
-  "chain_link": 111,
+  "run_id": "53170173179",
+  "iteration": 1,
+  "chain_link": 112,
   "chain_started_at": "2026-12-30T04:33:43-05:00",
-  "run_started_at": "2027-01-01T11:40:44-05:00"
+  "run_started_at": "2027-01-01T12:03:14-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -194,7 +192,7 @@
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2027-01-01T12:00:01-05:00",
+  "at": "2027-01-01T12:04:13-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
