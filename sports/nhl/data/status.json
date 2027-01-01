@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2027-01-01",
- "started_at": "2027-01-01T17:40:01-05:00",
- "status_at": "2027-01-01T17:40:01-05:00",
- "finished_at": "2027-01-01T17:40:03-05:00",
- "last_ok_at": "2027-01-01T17:40:01-05:00",
+ "started_at": "2027-01-01T17:50:01-05:00",
+ "status_at": "2027-01-01T17:50:01-05:00",
+ "finished_at": "2027-01-01T17:50:03-05:00",
+ "last_ok_at": "2027-01-01T17:50:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -19,18 +19,18 @@
   },
   {
    "step": "stats",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "1 window(s) read, 1 from boxscores"
   },
   {
    "step": "lineups",
-   "status": "skipped",
-   "note": "checked in the last 20 minutes"
+   "status": "ok",
+   "note": "2 of 2 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "1 team(s) changed"
   },
   {
    "step": "odds",
@@ -49,8 +49,8 @@
   },
   {
    "step": "team_totals",
-   "status": "ok",
-   "note": "team totals: 0 game(s) read, 1 graded"
+   "status": "skipped",
+   "note": "nothing to read or grade"
   },
   {
    "step": "book_probe",
@@ -69,13 +69,13 @@
   },
   {
    "step": "grade",
-   "status": "ok",
-   "note": "1 graded"
+   "status": "skipped",
+   "note": "nothing to grade"
   },
   {
    "step": "live",
-   "status": "ok",
-   "note": "1 game(s), 1 read this run"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "gamelogs",
@@ -84,13 +84,13 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "38 graded"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
    "status": "ok",
-   "note": "gap+guard: 2 grade"
+   "note": "gap+guard: nothing new"
   },
   {
    "step": "kill_gate",
@@ -109,8 +109,8 @@
   },
   {
    "step": "record",
-   "status": "ok",
-   "note": "record.json"
+   "status": "skipped",
+   "note": "unchanged"
   }
  ],
  "sources": {
@@ -171,18 +171,18 @@
  "lineup_unmatched_names": [],
  "excluded_teams": [],
  "stats_through": "2027-01-01",
- "lineups_at": "2027-01-01T17:30:01-05:00",
- "lineups_note": "Lineups posted for 3 of 10 teams checked so far.",
+ "lineups_at": "2027-01-01T17:50:01-05:00",
+ "lineups_note": "Lineups posted for 4 of 10 teams checked so far.",
  "games_today": 5,
  "record_events": 590,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "53209939356",
+  "run_id": "53211117670",
   "iteration": 2,
-  "chain_link": 122,
+  "chain_link": 123,
   "chain_started_at": "2026-12-30T04:33:43-05:00",
-  "run_started_at": "2027-01-01T17:33:00-05:00"
+  "run_started_at": "2027-01-01T17:43:09-05:00"
  },
  "kill_gate": {
   "active": false,
@@ -192,7 +192,7 @@
   "roi_pct": 4.4,
   "consec_l": null,
   "trigger": null,
-  "at": "2027-01-01T17:40:01-05:00",
+  "at": "2027-01-01T17:50:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
