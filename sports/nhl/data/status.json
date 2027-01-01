@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2027-01-01",
- "started_at": "2027-01-01T17:30:01-05:00",
- "status_at": "2027-01-01T17:30:01-05:00",
- "finished_at": "2027-01-01T17:30:03-05:00",
- "last_ok_at": "2027-01-01T17:30:01-05:00",
+ "started_at": "2027-01-01T17:40:01-05:00",
+ "status_at": "2027-01-01T17:40:01-05:00",
+ "finished_at": "2027-01-01T17:40:03-05:00",
+ "last_ok_at": "2027-01-01T17:40:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "2 of 2 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
@@ -49,8 +49,8 @@
   },
   {
    "step": "team_totals",
-   "status": "skipped",
-   "note": "nothing to read or grade"
+   "status": "ok",
+   "note": "team totals: 0 game(s) read, 1 graded"
   },
   {
    "step": "book_probe",
@@ -69,8 +69,8 @@
   },
   {
    "step": "grade",
-   "status": "skipped",
-   "note": "nothing to grade"
+   "status": "ok",
+   "note": "1 graded"
   },
   {
    "step": "live",
@@ -84,13 +84,13 @@
   },
   {
    "step": "shadow",
-   "status": "skipped",
-   "note": "nothing new"
+   "status": "ok",
+   "note": "38 graded"
   },
   {
    "step": "gg_grade",
    "status": "ok",
-   "note": "gap+guard: nothing new"
+   "note": "gap+guard: 2 grade"
   },
   {
    "step": "kill_gate",
@@ -109,8 +109,8 @@
   },
   {
    "step": "record",
-   "status": "skipped",
-   "note": "unchanged"
+   "status": "ok",
+   "note": "record.json"
   }
  ],
  "sources": {
@@ -174,31 +174,31 @@
  "lineups_at": "2027-01-01T17:30:01-05:00",
  "lineups_note": "Lineups posted for 3 of 10 teams checked so far.",
  "games_today": 5,
- "record_events": 589,
+ "record_events": 590,
  "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "53207568401",
-  "iteration": 3,
-  "chain_link": 121,
+  "run_id": "53209939356",
+  "iteration": 2,
+  "chain_link": 122,
   "chain_started_at": "2026-12-30T04:33:43-05:00",
-  "run_started_at": "2027-01-01T17:12:58-05:00"
+  "run_started_at": "2027-01-01T17:33:00-05:00"
  },
  "kill_gate": {
   "active": false,
   "rule": "gap_guard",
   "probation_lines": [],
-  "n": 193,
-  "roi_pct": 3.5,
+  "n": 194,
+  "roi_pct": 4.4,
   "consec_l": null,
   "trigger": null,
-  "at": "2027-01-01T17:30:01-05:00",
+  "at": "2027-01-01T17:40:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
-    "n": 193,
-    "units": 6.82,
-    "S": 2.1104,
+    "n": 194,
+    "units": 8.47,
+    "S": 1.8872,
     "S_max": 2.3335,
     "h": 2.4,
     "C": 0.0,
@@ -224,9 +224,9 @@
     "held": false
    },
    "gap_guard:points": {
-    "n": 53,
-    "units": 3.87,
-    "S": 0.4745,
+    "n": 54,
+    "units": 5.52,
+    "S": 0.2514,
     "S_max": 0.8454,
     "h": 2.8,
     "C": 0.0,
