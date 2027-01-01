@@ -1,5 +1,5 @@
 {
- "finished_at": "2027-01-01T13:30:01-05:00",
+ "finished_at": "2027-01-01T13:50:01-05:00",
  "slate": "2027-01-01",
  "ok": true,
  "steps": {
@@ -21,7 +21,7 @@
   },
   "odds": {
    "ok": true,
-   "sec": 0.8
+   "sec": 0.0
   },
   "engine": {
    "ok": true,
@@ -132,7 +132,7 @@
   "cost_per_read": 4
  },
  "spent_today": 36,
- "odds_note": "2 game(s) priced",
+ "odds_note": "no read due",
  "odds_errors": [],
  "unknown_teams": [],
  "graded_now": 0,
@@ -146,7 +146,7 @@
    "failed": 0
   },
   "odds": {
-   "ok": 2,
+   "ok": 0,
    "failed": 0
   }
  },
@@ -156,11 +156,11 @@
  ],
  "runner": {
   "event": "workflow_dispatch",
-  "run_id": "53175084456",
-  "iteration": 6,
-  "chain_link": 101,
+  "run_id": "53181206788",
+  "iteration": 3,
+  "chain_link": 102,
   "chain_started_at": "2026-12-29T13:31:53-05:00",
-  "run_started_at": "2027-01-01T12:44:57-05:00"
+  "run_started_at": "2027-01-01T13:34:46-05:00"
  },
  "thin_streak": 8,
  "thin_alert": true,
@@ -173,7 +173,7 @@
   "roi_pct": 1.8,
   "consec_l": null,
   "trigger": "leash: np1:*",
-  "at": "2027-01-01T13:30:01-05:00",
+  "at": "2027-01-01T13:50:01-05:00",
   "suspended_scopes": [
    "np1:*"
   ],
