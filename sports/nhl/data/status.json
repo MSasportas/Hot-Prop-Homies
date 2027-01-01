@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2027-01-01",
- "started_at": "2027-01-01T12:50:49-05:00",
- "status_at": "2027-01-01T12:50:49-05:00",
- "finished_at": "2027-01-01T12:50:50-05:00",
- "last_ok_at": "2027-01-01T12:50:49-05:00",
+ "started_at": "2027-01-01T13:00:01-05:00",
+ "status_at": "2027-01-01T13:00:01-05:00",
+ "finished_at": "2027-01-01T13:00:03-05:00",
+ "last_ok_at": "2027-01-01T13:00:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -25,12 +25,12 @@
   {
    "step": "lineups",
    "status": "ok",
-   "note": "2 of 2 team pages read"
+   "note": "6 of 6 team pages read"
   },
   {
    "step": "lineup_history",
-   "status": "skipped",
-   "note": "no change"
+   "status": "ok",
+   "note": "4 team(s) changed"
   },
   {
    "step": "odds",
@@ -171,15 +171,17 @@
  "lineup_unmatched_names": [],
  "excluded_teams": [],
  "stats_through": "2026-12-31",
- "lineups_at": "2027-01-01T12:50:49-05:00",
- "lineups_note": "Lineups posted for 0 of 4 teams checked so far.",
+ "lineups_at": "2027-01-01T13:00:01-05:00",
+ "lineups_note": "Lineups posted for 0 of 8 teams checked so far.",
  "games_today": 5,
  "record_events": 587,
- "odds_notes": [],
+ "odds_notes": [
+  "key 1 refused (401)"
+ ],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "53176009268",
-  "iteration": 1,
+  "iteration": 2,
   "chain_link": 113,
   "chain_started_at": "2026-12-30T04:33:43-05:00",
   "run_started_at": "2027-01-01T12:50:47-05:00"
@@ -192,7 +194,7 @@
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2027-01-01T12:50:49-05:00",
+  "at": "2027-01-01T13:00:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
