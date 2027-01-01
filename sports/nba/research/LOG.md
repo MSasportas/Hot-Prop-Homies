@@ -1,4 +1,13 @@
 ## 2026-12-31, Run 70 (Researcher, scheduled daily; NBA)
+
+## 2027-01-01, AH6 (auto; 90->45 window only)
+Filter: MOVES in the 90->45 minute window. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 23 nights): n 206 graded 206 111-95 -3.69u ROI -1.8% CLV_pin -4.0% (n 194)
+Discovery FAIR (ev_pin>=0): n 24 graded 24 9-15 -6.86u ROI -28.6% CLV_pin -0.6% (n 22)
+Forward (>=2026-11-10, 11 nights): n 99 graded 99 50-49 -8.33u ROI -8.4% CLV_pin -3.8% (n 88)
+Forward FAIR: n 11 graded 11 1-10 -9.23u ROI -83.9% CLV_pin -1.1% (n 9)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
 No new NBA test. Odds keys are used up until Jan 1 (slate.json), so there are no new stored NBA nights since Run 69, and every exact-line gap split already tried (Runs 62-69) is short of bets. The exchange-confirmation split tested on NHL (Run 70: FAILED, agree n 885 +3.5% [-2.4, +9.2]) would need about 150 NBA gap bets per cell and has about 140 in total, so it is not run.
 Forward: auto-scorer latest entry is AH3 (2026-12-31, solo Pinnacle late move), forward n 77, 36-41, -14.8%, CLV -4.0%, below bar. Nothing READY FOR SHARP on NBA.
 Note for the Engineer: the AH3 auto entry sits between the "Run 69" header and its body below (heading and text are split); the scorer inserts under the first heading line instead of above it.
