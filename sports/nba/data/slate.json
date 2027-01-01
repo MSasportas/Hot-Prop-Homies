@@ -3,10 +3,6 @@
  "valid_until": "2027-01-01T05:00:00-05:00",
  "banners": [
   {
-   "level": "stop",
-   "text": "Odds keys are used up for this month: no new prices until they refill on the 1st."
-  },
-  {
    "level": "info",
    "text": "NBA picks have been thin the last 3 nights \u2014 the team is reviewing."
   },
@@ -18,22 +14,24 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 0,
+   "pool_left": 6500,
    "low": false,
    "refused": false,
    "no_keys": false,
    "days_left": 1,
-   "allowance": 0.0,
+   "allowance": 722.222,
    "reads": [
     "A",
-    "C"
+    "B",
+    "C",
+    "D"
    ]
   },
   "next_read_at": null,
   "last_read_at": null,
   "last_run": {
    "ok": true,
-   "at": "2026-12-31T23:50:01-05:00"
+   "at": "2027-01-01T00:00:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -301,6 +299,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2026-12-31T23:50:01-05:00",
- "status_at": "2026-12-31T23:50:01-05:00"
+ "generated_at": "2027-01-01T00:00:01-05:00",
+ "status_at": "2027-01-01T00:00:01-05:00"
 }
