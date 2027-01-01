@@ -14,7 +14,7 @@
  "status": {
   "odds": {
    "keys": 13,
-   "pool_left": 6432,
+   "pool_left": 6424,
    "low": false,
    "refused": false,
    "no_keys": false,
@@ -27,11 +27,11 @@
     "D"
    ]
   },
-  "next_read_at": "2027-01-01T16:15:00-05:00",
-  "last_read_at": "2027-01-01T16:00:01-05:00",
+  "next_read_at": "2027-01-01T16:30:00-05:00",
+  "last_read_at": "2027-01-01T16:20:01-05:00",
   "last_run": {
    "ok": true,
-   "at": "2027-01-01T16:00:01-05:00"
+   "at": "2027-01-01T16:20:01-05:00"
   },
   "feeds": {
    "schedule": true,
@@ -39,8 +39,10 @@
    "rosters": true,
    "lineups": {
     "ok": true,
-    "at": "2027-01-01T16:00:01-05:00",
-    "confirmed": []
+    "at": "2027-01-01T16:20:01-05:00",
+    "confirmed": [
+     "SA"
+    ]
    },
    "grade": true
   }
@@ -54,10 +56,10 @@
    "state": "pre",
    "detail": "1/1 - 5:00 PM EST",
    "lineups": {
-    "away": "expected",
+    "away": "confirmed",
     "home": "expected"
    },
-   "read_at": "2027-01-01T15:30:01-05:00",
+   "read_at": "2027-01-01T16:20:01-05:00",
    "picks": 0,
    "checks": [
     {
@@ -71,16 +73,20 @@
     {
      "read": "B",
      "at": "2027-01-01T15:30:01-05:00"
+    },
+    {
+     "read": "C",
+     "at": "2027-01-01T16:20:01-05:00"
     }
    ],
-   "last_check_at": "2027-01-01T15:30:01-05:00",
+   "last_check_at": "2027-01-01T16:20:01-05:00",
    "final": false,
-   "next_check_at": "2027-01-01T16:15:00-05:00",
-   "next_check_read": "C",
+   "next_check_at": "2027-01-01T16:30:00-05:00",
+   "next_check_read": "X30",
    "paused": false,
    "injury_clear": {
     "away": true,
-    "home": false
+    "home": true
    }
   },
   {
@@ -244,11 +250,11 @@
  "picks": [],
  "empty": {
   "text": "No picks yet today",
-  "why": "256 lines read. Pinnacle moved alone on 2, none of them bettable yet.",
-  "next": "2027-01-01T16:15:00-05:00"
+  "why": "252 lines read. Pinnacle moved alone on 2, none of them bettable yet.",
+  "next": "2027-01-01T16:30:00-05:00"
  },
  "counts": {
-  "lines_read": 256,
+  "lines_read": 252,
   "passing": 0,
   "games": 6
  },
@@ -258,6 +264,6 @@
   "refresh_sec": 120,
   "small_sample_n": 30
  },
- "generated_at": "2027-01-01T16:00:01-05:00",
- "status_at": "2027-01-01T16:00:01-05:00"
+ "generated_at": "2027-01-01T16:20:01-05:00",
+ "status_at": "2027-01-01T16:20:01-05:00"
 }
