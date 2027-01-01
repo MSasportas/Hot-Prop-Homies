@@ -1,10 +1,10 @@
 {
  "ok": true,
  "slate_date": "2027-01-01",
- "started_at": "2027-01-01T11:00:01-05:00",
- "status_at": "2027-01-01T11:00:01-05:00",
- "finished_at": "2027-01-01T11:00:05-05:00",
- "last_ok_at": "2027-01-01T11:00:01-05:00",
+ "started_at": "2027-01-01T11:10:01-05:00",
+ "status_at": "2027-01-01T11:10:01-05:00",
+ "finished_at": "2027-01-01T11:10:02-05:00",
+ "last_ok_at": "2027-01-01T11:10:01-05:00",
  "failed_step": null,
  "steps": [
   {
@@ -24,18 +24,18 @@
   },
   {
    "step": "lineups",
-   "status": "ok",
-   "note": "2 of 2 team pages read"
+   "status": "skipped",
+   "note": "checked in the last 20 minutes"
   },
   {
    "step": "lineup_history",
-   "status": "ok",
-   "note": "2 team(s) changed"
+   "status": "skipped",
+   "note": "no change"
   },
   {
    "step": "odds",
    "status": "ok",
-   "note": "5 game(s) priced"
+   "note": "no pull due"
   },
   {
    "step": "market_menu",
@@ -44,13 +44,13 @@
   },
   {
    "step": "featured",
-   "status": "ok",
-   "note": "sides/totals for 5 game(s), 10 book(s) max, 3 credit(s)"
+   "status": "skipped",
+   "note": "no new shots read to match"
   },
   {
    "step": "team_totals",
-   "status": "ok",
-   "note": "team totals: 5 game(s) read, 0 graded"
+   "status": "skipped",
+   "note": "nothing to read or grade"
   },
   {
    "step": "book_probe",
@@ -84,8 +84,8 @@
   },
   {
    "step": "shadow",
-   "status": "ok",
-   "note": "86 line read(s) logged"
+   "status": "skipped",
+   "note": "nothing new"
   },
   {
    "step": "gg_grade",
@@ -104,8 +104,8 @@
   },
   {
    "step": "slate",
-   "status": "ok",
-   "note": "0 open pick(s)"
+   "status": "skipped",
+   "note": "unchanged"
   },
   {
    "step": "record",
@@ -175,13 +175,11 @@
  "lineups_note": "Lineups posted for 0 of 2 teams checked so far.",
  "games_today": 5,
  "record_events": 587,
- "odds_notes": [
-  "key 1 refused (401)"
- ],
+ "odds_notes": [],
  "runner": {
   "event": "workflow_dispatch",
   "run_id": "53161449805",
-  "iteration": 2,
+  "iteration": 3,
   "chain_link": 110,
   "chain_started_at": "2026-12-30T04:33:43-05:00",
   "run_started_at": "2027-01-01T10:50:53-05:00"
@@ -194,7 +192,7 @@
   "roi_pct": 3.5,
   "consec_l": null,
   "trigger": null,
-  "at": "2027-01-01T11:00:01-05:00",
+  "at": "2027-01-01T11:10:01-05:00",
   "suspended_scopes": [],
   "scopes": {
    "gap_guard:*": {
