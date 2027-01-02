@@ -1,5 +1,14 @@
 ## 2026-12-31, Run 70 (Researcher, scheduled daily; NBA)
 
+## 2027-01-02, AH8 (auto; Unders in last 90 min)
+Filter: MOVES where side = under AND window in last 90 min. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
+Discovery (<2026-11-10, 26 nights): n 176 graded 176 106-70 +15.42u ROI +8.8% CLV_pin -3.1% (n 120)
+Discovery FAIR (ev_pin>=0): n 29 graded 29 12-17 -6.52u ROI -22.5% CLV_pin -0.6% (n 20)
+Forward (>=2026-11-10, 13 nights): n 96 graded 96 53-43 -1.23u ROI -1.3% CLV_pin -3.1% (n 66)
+Forward FAIR: n 11 graded 11 1-10 -9.23u ROI -83.9% CLV_pin -1.1% (n 9)
+Pass bar: n>=150 graded fwd, ROI>0, CI>0, CLV>0. Status: FORWARD - accumulating
+
+
 ## 2027-01-01, AH6 (auto; 90->45 window only)
 Filter: MOVES in the 90->45 minute window. MOVES population (Pinnacle >= 2 pt move, HR on line, -200..+200, 1/player/market/night).
 Discovery (<2026-11-10, 23 nights): n 206 graded 206 111-95 -3.69u ROI -1.8% CLV_pin -4.0% (n 194)
