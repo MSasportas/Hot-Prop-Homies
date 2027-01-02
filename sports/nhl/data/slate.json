@@ -1,348 +1,549 @@
 {
- "slate_date": "2027-01-01",
- "generated_at": "2027-01-02T04:30:01-05:00",
- "status_at": "2027-01-02T04:30:01-05:00",
- "valid_until": "2027-01-02T05:00:00-05:00",
+ "slate_date": "2027-01-02",
+ "generated_at": "2027-01-02T05:00:01-05:00",
+ "status_at": "2027-01-02T05:00:01-05:00",
+ "valid_until": "2027-01-03T05:00:00-05:00",
  "status": {
-  "prices_state": "ok",
-  "prices_at": "2027-01-01T17:20:00-05:00",
-  "next_price_read_at": null,
+  "prices_state": "not_yet",
+  "prices_at": null,
+  "next_price_read_at": "2027-01-02T10:00:00-05:00",
   "stats_built_at": "2027-01-01T20:40:44-05:00",
   "stats_through": "2027-01-01",
-  "lineups_at": "2027-01-01T17:50:01-05:00",
+  "lineups_at": null,
   "goalies_at": null,
-  "lineups_note": "Lineups posted for 4 of 10 teams checked so far.",
-  "lineups_state": "ok",
+  "lineups_note": null,
+  "lineups_state": "not_yet",
   "stats_state": "ok",
   "last_run": {
    "ok": true,
-   "at": "2027-01-02T04:30:01-05:00",
+   "at": "2027-01-02T05:00:01-05:00",
    "failed_step": null
   },
   "pool": {
    "pulls_left": 3928,
    "keys": 9,
-   "game_days_left": 31,
-   "days_left": 31,
+   "game_days_left": 30,
+   "days_left": 30,
    "low": false
   },
   "excluded_teams": [],
-  "lines_checked": 86,
-  "flag_reads": 5,
+  "lines_checked": 0,
+  "flag_reads": 0,
   "tier": 4
  },
  "banners": [],
  "empty": {
-  "code": "all_started",
-  "text": "Every game has started.",
-  "sub": "Tonight's picks are on the Live tab."
+  "code": "not_yet",
+  "text": "No picks yet today",
+  "sub": "First read is due at 10:00 AM."
  },
  "games": [
   {
-   "id": 2026020650,
-   "away": "FLA",
-   "home": "NSH",
-   "start": "2027-01-01T14:00:00-05:00",
+   "id": 2026020656,
+   "away": "MTL",
+   "home": "FLA",
+   "start": "2027-01-02T13:00:00-05:00",
    "lineups": {
-    "away": "confirmed",
-    "home": "waiting"
+    "away": "not_checked",
+    "home": "not_checked"
    },
    "goalies": {
     "away": {
-     "name": "Akira Schmid",
-     "status": "confirmed"
+     "name": "Jacob Fowler",
+     "status": "expected"
     },
     "home": {
-     "name": "Justus Annunen",
+     "name": "Jacob Markstrom",
      "status": "confirmed"
     }
    },
    "checks": {
-    "reads": [
-     {
-      "pull": "A",
-      "at": "2027-01-01T11:00:01-05:00"
-     },
-     {
-      "pull": "B",
-      "at": "2027-01-01T12:30:02-05:00"
-     },
-     {
-      "pull": "C",
-      "at": "2027-01-01T13:20:01-05:00"
-     }
-    ],
-    "next_read": null,
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
     "lineups_at": {
-     "away": "2027-01-01T13:20:01-05:00",
+     "away": null,
      "home": null
     }
    },
-   "started": true,
+   "started": false,
    "reads_done": false,
-   "picks": 1,
+   "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
   {
-   "id": 2026020651,
-   "away": "BOS",
-   "home": "CHI",
-   "start": "2027-01-01T15:00:00-05:00",
+   "id": 2026020655,
+   "away": "EDM",
+   "home": "DET",
+   "start": "2027-01-02T15:30:00-05:00",
    "lineups": {
-    "away": "waiting",
-    "home": "confirmed"
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Devon Levi",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Michal Postava",
+     "status": "confirmed"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020657,
+   "away": "BUF",
+   "home": "TBL",
+   "start": "2027-01-02T19:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Ukko-Pekka Luukkonen",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Andrei Vasilevskiy",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020658,
+   "away": "OTT",
+   "home": "WSH",
+   "start": "2027-01-02T19:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Linus Ullmark",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Charlie Lindgren",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020659,
+   "away": "NSH",
+   "home": "CAR",
+   "start": "2027-01-02T19:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Justus Annunen",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Pyotr Kochetkov",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020660,
+   "away": "BOS",
+   "home": "CBJ",
+   "start": "2027-01-02T19:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
    },
    "goalies": {
     "away": {
      "name": "Jeremy Swayman",
-     "status": "confirmed"
+     "status": "expected"
     },
     "home": {
-     "name": "Drew Commesso",
-     "status": "confirmed"
+     "name": "Cam Talbot",
+     "status": "expected"
     }
    },
    "checks": {
-    "reads": [
-     {
-      "pull": "A",
-      "at": "2027-01-01T11:00:01-05:00"
-     },
-     {
-      "pull": "B",
-      "at": "2027-01-01T13:30:01-05:00"
-     },
-     {
-      "pull": "C",
-      "at": "2027-01-01T14:20:01-05:00"
-     }
-    ],
-    "next_read": null,
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
     "lineups_at": {
      "away": null,
-     "home": "2027-01-01T14:40:01-05:00"
+     "home": null
     }
    },
-   "started": true,
+   "started": false,
    "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
   {
-   "id": 2026020652,
-   "away": "NJD",
-   "home": "ANA",
-   "start": "2027-01-01T16:00:00-05:00",
+   "id": 2026020661,
+   "away": "STL",
+   "home": "MIN",
+   "start": "2027-01-02T19:00:00-05:00",
    "lineups": {
-    "away": "waiting",
-    "home": "waiting"
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Joel Hofer",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Filip Gustavsson",
+     "status": "confirmed"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020662,
+   "away": "CGY",
+   "home": "WPG",
+   "start": "2027-01-02T19:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Dustin Wolf",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Stuart Skinner",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020663,
+   "away": "TOR",
+   "home": "SJS",
+   "start": "2027-01-02T19:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Sergei Bobrovsky",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Alex Nedeljkovic",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020664,
+   "away": "CHI",
+   "home": "DAL",
+   "start": "2027-01-02T20:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Spencer Knight",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Jake Oettinger",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020665,
+   "away": "NJD",
+   "home": "LAK",
+   "start": "2027-01-02T21:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
    },
    "goalies": {
     "away": {
      "name": "Connor Hellebuyck",
-     "status": "confirmed"
+     "status": "expected"
     },
     "home": {
-     "name": "Laurent Brossoit",
-     "status": "confirmed"
+     "name": "Anton Forsberg",
+     "status": "expected"
     }
    },
    "checks": {
-    "reads": [
-     {
-      "pull": "A",
-      "at": "2027-01-01T11:00:01-05:00"
-     },
-     {
-      "pull": "B",
-      "at": "2027-01-01T14:30:01-05:00"
-     },
-     {
-      "pull": "C",
-      "at": "2027-01-01T15:20:01-05:00"
-     }
-    ],
-    "next_read": null,
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
     "lineups_at": {
      "away": null,
      "home": null
     }
    },
-   "started": true,
+   "started": false,
    "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
   {
-   "id": 2026020653,
-   "away": "PHI",
-   "home": "SJS",
-   "start": "2027-01-01T16:00:00-05:00",
+   "id": 2026020666,
+   "away": "VAN",
+   "home": "UTA",
+   "start": "2027-01-02T22:00:00-05:00",
    "lineups": {
-    "away": "waiting",
-    "home": "waiting"
+    "away": "not_checked",
+    "home": "not_checked"
    },
    "goalies": {
     "away": {
-     "name": "Joseph Woll",
-     "status": "confirmed"
+     "name": "Leevi Merilainen",
+     "status": "expected"
     },
     "home": {
-     "name": "Alex Nedeljkovic",
-     "status": "confirmed"
+     "name": "Karel Vejmelka",
+     "status": "expected"
     }
    },
    "checks": {
-    "reads": [
-     {
-      "pull": "A",
-      "at": "2027-01-01T11:00:01-05:00"
-     },
-     {
-      "pull": "B",
-      "at": "2027-01-01T14:30:01-05:00"
-     },
-     {
-      "pull": "C",
-      "at": "2027-01-01T15:20:01-05:00"
-     }
-    ],
-    "next_read": null,
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
     "lineups_at": {
      "away": null,
      "home": null
     }
    },
-   "started": true,
+   "started": false,
    "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   },
   {
-   "id": 2026020654,
-   "away": "MIN",
-   "home": "PIT",
-   "start": "2027-01-01T18:00:00-05:00",
+   "id": 2026020667,
+   "away": "COL",
+   "home": "VGK",
+   "start": "2027-01-02T22:00:00-05:00",
    "lineups": {
-    "away": "confirmed",
-    "home": "confirmed"
+    "away": "not_checked",
+    "home": "not_checked"
    },
    "goalies": {
     "away": {
-     "name": "Jesper Wallstedt",
-     "status": "confirmed"
+     "name": "Scott Wedgewood",
+     "status": "expected"
     },
     "home": {
-     "name": "Sergei Murashov",
-     "status": "confirmed"
+     "name": "Carter Hart",
+     "status": "expected"
     }
    },
    "checks": {
-    "reads": [
-     {
-      "pull": "A",
-      "at": "2027-01-01T11:00:01-05:00"
-     },
-     {
-      "pull": "B",
-      "at": "2027-01-01T16:30:01-05:00"
-     },
-     {
-      "pull": "C",
-      "at": "2027-01-01T17:20:00-05:00"
-     }
-    ],
-    "next_read": null,
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
     "lineups_at": {
-     "away": "2027-01-01T17:50:01-05:00",
-     "home": "2027-01-01T15:00:01-05:00"
+     "away": null,
+     "home": null
     }
    },
-   "started": true,
+   "started": false,
+   "reads_done": false,
+   "picks": 0,
+   "excluded_reason": null,
+   "excluded_teams": []
+  },
+  {
+   "id": 2026020668,
+   "away": "NYI",
+   "home": "SEA",
+   "start": "2027-01-02T22:00:00-05:00",
+   "lineups": {
+    "away": "not_checked",
+    "home": "not_checked"
+   },
+   "goalies": {
+    "away": {
+     "name": "Ilya Sorokin",
+     "status": "expected"
+    },
+    "home": {
+     "name": "Joey Daccord",
+     "status": "expected"
+    }
+   },
+   "checks": {
+    "reads": [],
+    "next_read": {
+     "pull": "A",
+     "at": "2027-01-02T10:00:00-05:00"
+    },
+    "lineups_at": {
+     "away": null,
+     "home": null
+    }
+   },
+   "started": false,
    "reads_done": false,
    "picks": 0,
    "excluded_reason": null,
    "excluded_teams": []
   }
  ],
- "picks": [
-  {
-   "id": "2027-01-01:2026020650:8477493:points:0.5:under",
-   "price": 165,
-   "first_price": 165,
-   "first_price_at": "2027-01-01T13:20:01-05:00",
-   "worst_price": 165,
-   "p": 0.4052,
-   "breakeven": 0.3774,
-   "p_pct": 40,
-   "breakeven_pct": 38,
-   "state": "locked",
-   "history": [
-    {
-     "at": "2027-01-01T13:20:01-05:00",
-     "text": "Lineup confirmed"
-    },
-    {
-     "at": "2027-01-01T14:00:01-05:00",
-     "text": "Locked"
-    }
-   ],
-   "prices": [
-    {
-     "at": "2027-01-01T13:20:01-05:00",
-     "price": 165
-    }
-   ],
-   "pulled": null,
-   "price_final": false,
-   "graded": {
-    "result": "W",
-    "actual": "had 0",
-    "units": 1.65
-   },
-   "rank": null,
-   "tier": "main",
-   "game_id": 2026020650,
-   "player": "A. Barkov",
-   "player_id": 8477493,
-   "team": "FLA",
-   "opp": "NSH",
-   "home": false,
-   "start": "2027-01-01T14:00:00-05:00",
-   "market": "points",
-   "line": 0.5,
-   "side": "under",
-   "bet": "Under 0.5 points",
-   "price_at": "2027-01-01T13:20:01-05:00",
-   "gap_pct": 4.9,
-   "market_fair_pct": 39.6,
-   "n_books": 6,
-   "guard": {
-    "verdict": "agrees",
-    "ours_pct": 40.5,
-    "model_pct": 44.2
-   },
-   "rule": "gap_guard",
-   "settled": "goalie",
-   "settled_label": "Goalie confirmed",
-   "reason": "6 other books say 39.6%; Hard Rock's +165 only needs 37.7%. Our model agrees (our blend: 40.5%).",
-   "link": "https://app.hardrock.bet/?deep_link_value=betslip/704217618028036502",
-   "links": {
-    "hardrock": {
-     "id": "704217618028036502",
-     "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/704217618028036502"
-    },
-    "draftkings": null
-   },
-   "thin": true,
-   "games_used": 18,
-   "games_this_season": 18
-  }
- ],
+ "picks": [],
  "parlays": [],
  "parlays_note": "Parlays are not offered: there is no evidence for them yet."
 }
