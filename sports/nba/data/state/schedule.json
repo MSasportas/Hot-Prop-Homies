@@ -388,13 +388,13 @@
     "start": "2027-01-01T19:30:00-05:00",
     "away": "ORL",
     "home": "DET",
-    "state": "in",
-    "completed": false,
-    "status_name": "STATUS_IN_PROGRESS",
-    "detail": "1:43 - 4th",
+    "state": "post",
+    "completed": true,
+    "status_name": "STATUS_FINAL",
+    "detail": "Final",
     "score": {
-     "ORL": "102",
-     "DET": "117"
+     "ORL": "104",
+     "DET": "119"
     }
    },
    {
@@ -403,10 +403,10 @@
     "start": "2027-01-01T19:30:00-05:00",
     "away": "LAC",
     "home": "TOR",
-    "state": "in",
-    "completed": false,
-    "status_name": "STATUS_END_PERIOD",
-    "detail": "End of 4th",
+    "state": "post",
+    "completed": true,
+    "status_name": "STATUS_FINAL",
+    "detail": "Final",
     "score": {
      "LAC": "95",
      "TOR": "130"
@@ -421,10 +421,10 @@
     "state": "in",
     "completed": false,
     "status_name": "STATUS_IN_PROGRESS",
-    "detail": "8:23 - 4th",
+    "detail": "4:08 - 4th",
     "score": {
-     "PHI": "91",
-     "MIL": "83"
+     "PHI": "100",
+     "MIL": "98"
     }
    },
    {
@@ -436,10 +436,10 @@
     "state": "in",
     "completed": false,
     "status_name": "STATUS_IN_PROGRESS",
-    "detail": "8:47 - 3rd",
+    "detail": "4:59 - 3rd",
     "score": {
-     "DAL": "71",
-     "HOU": "55"
+     "DAL": "80",
+     "HOU": "66"
     }
    },
    {
@@ -451,10 +451,10 @@
     "state": "in",
     "completed": false,
     "status_name": "STATUS_IN_PROGRESS",
-    "detail": "2:04 - 1st",
+    "detail": "10:59 - 2nd",
     "score": {
-     "BOS": "27",
-     "UTAH": "22"
+     "BOS": "37",
+     "UTAH": "30"
     }
    }
   ]
